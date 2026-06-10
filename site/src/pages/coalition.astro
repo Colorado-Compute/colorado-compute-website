@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import JoinForm from "../components/JoinForm.astro";
+
+const description =
+  "Colorado AI is a coalition of Colorado Startups and Let's Vibe AI: builders, parents, and civic leaders standing behind all three pillars.";
+---
+
+<BaseLayout title="Coalition" description={description}>
+  <section class="section container container-text">
+    <p class="eyebrow">The coalition</p>
+    <h1>Who stands behind Colorado AI</h1>
+    <hr class="page-title-rule" />
+    <p>
+      <strong>Colorado AI</strong> is a coalition of <strong>Colorado Startups</strong> and
+      <strong>Let's Vibe AI</strong>. The coalition is people, individuals and organizations, who
+      publicly stand behind all three pillars: <strong>protect</strong> Coloradans from documented
+      AI harms, <strong>govern</strong> with AI, and <strong>lead</strong> the AI compute economy.
+    </p>
+    <p>
+      Holding all three at once is the offer. Builders get the clear rules that make Colorado the
+      obvious place to build. Coloradans get a state that acts when an AI product hurts someone.
+      The synthesis is what no one else is bringing to the table.
+    </p>
+  </section>
+
+  <section class="section container" aria-label="Coalition membership">
+    <div class="stat-band">
+      <div>
+        <p class="stat-number">15,000+</p>
+        <p class="stat-label">Colorado Startups founders and operators</p>
+      </div>
+      <div>
+        <p class="stat-number">2,000+</p>
+        <p class="stat-label">Let's Vibe AI coders</p>
+      </div>
+    </div>
+    <p class="source-line counts-note">Membership counts per coalition records, June 2026.</p>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="join-heading">
+    <p class="eyebrow">Join us</p>
+    <h2 id="join-heading">What joining means</h2>
+    <p>
+      Joining means adding your name to the Coloradans who want the next governor, attorney
+      general, and senator to commit to all three pillars. We will follow up about the ways you can
+      be involved, from a public statement of support to helping the coalition grow in your
+      community.
+    </p>
+    <JoinForm />
+  </section>
+</BaseLayout>
+
+<style>
+  .counts-note { margin-block-start: var(--space-2); }
+</style>

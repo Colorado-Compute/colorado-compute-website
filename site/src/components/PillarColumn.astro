@@ -1,0 +1,101 @@
+---
+// One framework area rendered as an architectural pillar: colored capital,
+// fluted shaft, heavier base. Direct port of the Brief's CommitmentRow
+// (04_deliverables/candidate_pack/colorado_ai_brief.jsx). The fluting texture
+// is a repeating 1px channel pattern, part of the shipped canonical design.
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon: string;
+  eyebrow: string;
+  colorVar: string;
+  text: string;
+}
+const { icon, eyebrow, colorVar, text } = Astro.props;
+---
+
+<div class="pillar-column" style={`--pillar-color: var(${colorVar})`}>
+  <div class="capital" aria-hidden="true"></div>
+  <div class="shaft">
+    <div class="fluting" aria-hidden="true"></div>
+    <p class="pillar-eyebrow">
+      <Icon name={icon} size={22} />
+      <span>{eyebrow}</span>
+    </p>
+    <div class="pillar-mini-rule" aria-hidden="true"></div>
+    <p class="pillar-text">{text}</p>
+    <slot />
+  </div>
+  <div class="base" aria-hidden="true"></div>
+</div>
+
+<style>
+  .pillar-column {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .capital {
+    height: 10px;
+    background: var(--pillar-color);
+    border-radius: 4px 4px 0 0;
+    margin: 0 -4px;
+  }
+  .base {
+    height: 14px;
+    background: var(--pillar-color);
+    border-radius: 0 0 4px 4px;
+    margin: 0 -6px;
+  }
+  .shaft {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    border-left: var(--rule-hairline) solid var(--color-stone);
+    border-right: var(--rule-hairline) solid var(--color-stone);
+    background: var(--color-paper);
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  /* Fluting: faint vertical channels in the pillar color (canonical Brief texture). */
+  .fluting {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--pillar-color) 7%, transparent) 0,
+      color-mix(in srgb, var(--pillar-color) 7%, transparent) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+  }
+  .pillar-eyebrow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--pillar-color);
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .pillar-mini-rule {
+    position: relative;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--pillar-color);
+    border-radius: 1px;
+  }
+  .pillar-text {
+    position: relative;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+</style>

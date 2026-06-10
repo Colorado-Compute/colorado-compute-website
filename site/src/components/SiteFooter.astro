@@ -1,0 +1,61 @@
+---
+// Footer per the Brief's footer band: federal reassurance line, bold coalition
+// identity with the motto, and the mono contact line naming both founders.
+import { MOTTO, EMAIL_PAUL, EMAIL_DANNY, TRACKER_LIVE } from "../lib/site";
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="federal-line">
+      This framework works with the national AI framework released March 20, 2026, and keeps child
+      safety, fraud, and consumer protection in the state's hands.
+    </p>
+    <p class="attribution">
+      <strong>Colorado Startups</strong> · <strong>Let's Vibe AI</strong> ·
+      <span class="motto">"{MOTTO}"</span>
+    </p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/framework/">Framework</a></li>
+        <li><a href="/coalition/">Join the coalition</a></li>
+        <li><a href="/press/">Press</a></li>
+        <li><a href="/news/">News <span class="caption">(coming soon)</span></a></li>
+        <li><a href="/downloads/">Downloads <span class="caption">(coming soon)</span></a></li>
+        {TRACKER_LIVE && <li><a href="/tracker/">Candidate tracker</a></li>}
+      </ul>
+    </nav>
+    <p class="source-line">
+      Paul Foley of Colorado Startups · <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a> · Danny
+      Newman of Let's Vibe AI · <a href={`mailto:${EMAIL_DANNY}`}>{EMAIL_DANNY}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-block-start: var(--space-8);
+    border-top: var(--rule-accent) solid var(--color-continental-gold);
+    padding-block: var(--space-6);
+    background: var(--color-paper);
+  }
+  .federal-line {
+    font-size: var(--text-caption);
+    color: var(--color-ink);
+    margin-block-end: var(--space-3);
+  }
+  .attribution {
+    font-size: var(--text-caption);
+    color: var(--color-ink);
+    margin-block-end: var(--space-4);
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin-block-end: var(--space-4);
+  }
+  nav a { font-size: var(--text-caption); }
+  .source-line a { color: var(--color-stone); }
+</style>

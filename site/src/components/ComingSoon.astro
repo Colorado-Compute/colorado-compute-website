@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow: string;
+  heading: string;
+  body: string;
+}
+const { eyebrow, heading, body } = Astro.props;
+---
+
+<section class="section container container-text">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1>{heading}</h1>
+  <hr class="page-title-rule" />
+  <p>{body}</p>
+  <p>
+    Until then, the <a href="/framework/">framework</a> has the full picture, and the
+    <a href="/coalition/">coalition page</a> is where you can stand with us today.
+  </p>
+</section>

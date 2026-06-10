@@ -1,0 +1,243 @@
+/* Colorado AI site styles.
+   Colors, spacing, and radii come from tokens.css (generated from
+   01_doctrine/brand_tokens.yaml). The type scale below is the web mapping of
+   the print pt scale in 01_doctrine/font_guide.md: print pt sizes are tuned
+   for US Letter at arm's length, so each role is re-sized for screen reading
+   while keeping the same family, weight, leading, and tracking intent.
+   Weights: only 400/700 are vendored; the doctrine's 600 roles render at 700
+   by design (same snap as the PDF builds). */
+
+@import "./tokens.css";
+
+:root {
+  /* Type roles (web mapping of font_guide.md). */
+  --text-hero: clamp(2.125rem, 5vw, 2.875rem);        /* hero_title 36-44pt */
+  --text-page-title: clamp(1.625rem, 3.5vw, 1.875rem); /* page_title 26-30pt */
+  --text-section: 1.3125rem;                           /* section_heading 18-22pt */
+  --text-stat: clamp(2.25rem, 5vw, 3.25rem);           /* stat_headline 40-56pt */
+  --text-tagline: 1.125rem;                            /* tagline/pullquote 16-18pt */
+  --text-subhead: 0.875rem;                            /* subhead 13-14pt */
+  --text-body: 1.0625rem;                              /* body 10-11pt print floor */
+  --text-caption: 0.875rem;                            /* caption 9pt */
+  --text-eyebrow: 0.75rem;                             /* eyebrow 9pt */
+  --text-motto: 0.9375rem;                             /* motto 10-11pt */
+  --text-source: 0.8125rem;                            /* source_line 8pt */
+
+  --container: 68rem;
+  --container-text: 44rem;
+}
+
+/* ---- Reset-lite ---- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+img, svg { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-hero); line-height: 1.15; letter-spacing: -0.5px; }
+h2 { font-size: var(--text-page-title); }
+h3 { font-size: var(--text-section); line-height: 1.25; }
+
+p, li { max-width: 70ch; }
+
+a { color: var(--color-gold-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+strong { font-weight: 700; }
+
+/* ---- Accessibility plumbing ---- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: var(--space-2) var(--space-4);
+}
+.skip-link:focus {
+  left: var(--space-2);
+  top: var(--space-2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, button { transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease; }
+}
+
+/* ---- Layout primitives ---- */
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+.container-text { max-width: var(--container-text); }
+
+.section { padding-block: var(--space-7); }
+.section + .section { padding-block-start: 0; }
+
+/* ---- Brand primitives ---- */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold-ink);
+  margin-block-end: var(--space-2);
+}
+.eyebrow.lead { color: var(--color-spruce); }
+.eyebrow.govern { color: var(--color-granite); }
+.eyebrow.protect { color: var(--color-sandstone); }
+
+.page-title-rule {
+  border: 0;
+  border-top: var(--rule-accent) solid var(--color-continental-gold);
+  width: 5rem;
+  margin: var(--space-3) 0 var(--space-5);
+}
+
+.card {
+  background: var(--color-paper);
+  border: var(--rule-hairline) solid var(--color-mist);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+.pillar-rule {
+  border: 0;
+  border-top: 2px solid currentColor;
+  width: 2.5rem;
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.btn {
+  display: inline-block;
+  font-weight: 700;
+  font-size: var(--text-subhead);
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 2px solid var(--color-continental-gold);
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--space-5);
+  text-decoration: none;
+  min-height: 44px;
+  min-width: 44px;
+}
+.btn:hover { background: var(--color-mist); }
+
+.caption { font-size: var(--text-caption); color: var(--color-stone); }
+
+.source-line {
+  font-family: var(--font-mono);
+  font-size: var(--text-source);
+  color: var(--color-stone);
+  line-height: 1.4;
+}
+
+.tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-tagline);
+  line-height: 1.4;
+}
+
+.motto {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-motto);
+  letter-spacing: 0.3px;
+  color: var(--color-gold-ink);
+}
+
+/* ---- Stat band ---- */
+.stat-band {
+  background: var(--color-mist);
+  border-radius: var(--radius-card);
+  padding: var(--space-6) var(--space-5);
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+.stat-band .stat-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-stat);
+  line-height: 1;
+  color: var(--color-ink);
+}
+.stat-band .stat-label {
+  font-weight: 700;
+  font-size: var(--text-caption);
+  margin-block-start: var(--space-2);
+}
+
+/* ---- Forms ---- */
+.form-field { margin-block-end: var(--space-4); }
+.form-field label {
+  display: block;
+  font-weight: 700;
+  font-size: var(--text-subhead);
+  margin-block-end: var(--space-1);
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  max-width: 28rem;
+  background: #FFFFFF;
+  border: var(--rule-hairline) solid var(--color-stone);
+  border-radius: 4px;
+  padding: var(--space-3);
+  color: var(--color-ink);
+  min-height: 44px;
+}
+.form-field textarea { min-height: 7rem; }
+.form-field input:focus-visible,
+.form-field textarea:focus-visible { outline-offset: 0; }
+
+.form-error {
+  background: var(--color-mist);
+  border-left: var(--rule-voice-up) solid var(--color-sandstone);
+  border-radius: 4px;
+  padding: var(--space-3) var(--space-4);
+  margin-block-end: var(--space-4);
+}
+
+/* The honeypot field is hidden from everyone, including assistive tech. */
+.hp-field {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+main:focus { outline: none; }

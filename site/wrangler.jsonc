@@ -1,0 +1,35 @@
+{
+  // Colorado AI public website: static assets + the /api/join Worker.
+  // Workers Builds dashboard settings (not stored here): root directory site/,
+  // build command "npm run build", deploy command "npx wrangler deploy",
+  // build watch paths site/*, build var NODE_VERSION=22.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "coloradoai-us",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-06-01",
+  // mimetext depends on Node's "path" builtin.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Static pages are served straight from assets (free and uncapped);
+    // only the form endpoint invokes the Worker.
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "JOIN_EMAIL",
+      // Delivery only works once this address is verified as an Email Routing
+      // destination on the coloradoai.us zone (Paul's dashboard step).
+      "destination_address": "paul@coloradostartups.org"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+  // TURNSTILE_SECRET_KEY is a Worker secret, never a var here.
+  // The custom domain (coloradoai.us) is attached in the dashboard after
+  // registration; the colorado-ai.com redirect is a dashboard redirect rule.
+}

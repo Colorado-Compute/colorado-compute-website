@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Scorecard from "../components/Scorecard.astro";
+import PillarColumn from "../components/PillarColumn.astro";
+import { PILLARS, PILLAR_INTRO } from "../lib/pillars";
+
+const description =
+  "The Colorado AI three-pillar framework: protect Coloradans, govern with AI, and lead the AI economy, with the ten commitments we ask of every candidate.";
+
+const PILLAR_DETAIL: Record<string, string> = {
+  protect:
+    "When AI products hurt Coloradans, the state can act: attorney general injunctive relief, a harm-to-persons standard, revenue-scaled penalties for five named harms, and clean-energy and water rules for AI data centers. That law protects Coloradans.",
+  govern:
+    "Pennsylvania cut license processing from 8 weeks to 2 days using AI document review, and its GenAI pilot freed about 8 hours per employee per week before expanding to 3,000 or more employees. Colorado serves about 886,000 licensees and about 65,000 businesses through DORA alone. AI handles intake and screening, humans approve, and Coloradans get answers in days.",
+  lead:
+    "Colorado can make the chips, photonics, and quantum AI runs on, host the gigawatt-scale data centers and fiber that connect them, and build the cleanest grid in the country to power it all. The Denver and Boulder region holds a federal Elevate Quantum Tech Hub designation, with up to $1 billion in federal investment eligibility over a decade.",
+};
+---
+
+<BaseLayout title="Framework" description={description}>
+  <section class="section container">
+    <div class="ink-hero">
+      <p class="ink-eyebrow">Colorado AI · The framework</p>
+      <h1>A framework for Colorado's next elected officials</h1>
+      <hr class="ink-rule" />
+      <p class="ink-standfirst">
+        Colorado AI exists so the AI era makes Coloradans abundant. The promise is prosperity that
+        reaches people, more time, security, and the freedom to pursue purpose, creativity,
+        community, and contribution. Jobs, investment, and GDP are the evidence. Abundance is the
+        point.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="pillars-heading">
+    <p class="eyebrow">The framework, three areas</p>
+    <h2 id="pillars-heading" class="visually-hidden">The framework's three areas</h2>
+    <p class="container-text pillar-intro">{PILLAR_INTRO}</p>
+    <div class="pillar-grid">
+      {
+        PILLARS.map((p) => (
+          <PillarColumn icon={p.icon} eyebrow={p.eyebrow} colorVar={p.colorVar} text={p.text}>
+            <p class="pillar-body">{PILLAR_DETAIL[p.pillarClass]}</p>
+            <p class="pillar-link">
+              <a href={`/${p.pillarClass}/`}>The {p.eyebrow} plan</a>
+            </p>
+          </PillarColumn>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="ask-heading">
+    <p class="eyebrow">The ask, a scorecard</p>
+    <h2 id="ask-heading">We ask every candidate to make these ten commitments.</h2>
+    <p class="tagline ask-sub">
+      Check each box you will deliver. We back whoever commits to the most, across the races for
+      governor, attorney general, and senator.
+    </p>
+    <Scorecard />
+    <p class="tagline closing-line">
+      Leaders who endorse all three pillars build the next great American industry with us.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ink-hero {
+    background: var(--color-ink);
+    border-radius: 12px;
+    padding: var(--space-7) var(--space-6);
+  }
+  .ink-eyebrow {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-continental-gold);
+    margin-block-end: var(--space-3);
+  }
+  .ink-hero h1 {
+    color: var(--color-paper);
+    max-width: 24ch;
+  }
+  .ink-rule {
+    border: 0;
+    border-top: 2px solid var(--color-continental-gold);
+    width: 5rem;
+    margin: var(--space-4) 0;
+  }
+  .ink-standfirst {
+    color: var(--color-paper-dim);
+    max-width: 60ch;
+  }
+  .pillar-intro { margin-block-end: var(--space-4); }
+  .pillar-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .pillar-body {
+    position: relative;
+    font-size: var(--text-caption);
+    line-height: 1.55;
+  }
+  .pillar-link {
+    position: relative;
+    margin-block-start: auto;
+    font-weight: 700;
+    font-size: var(--text-caption);
+  }
+  .ask-sub {
+    color: var(--color-stone);
+    margin-block: var(--space-2) var(--space-4);
+  }
+  .closing-line { margin-block-start: var(--space-6); }
+</style>

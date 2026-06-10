@@ -1,0 +1,95 @@
+---
+// Masthead per the Brief's header band: brand-adapted Colorado flag beside
+// the serif wordmark, motto in Gold Ink, single gold rule under the band.
+import { NAV, SITE_NAME, MOTTO } from "../lib/site";
+
+const current = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === "/" ? current === "/" : current.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-lockup" href="/">
+      <img src="/brand/colorado_flag.svg" alt="" width="33" height="22" />
+      <span class="brand-name">{SITE_NAME}</span>
+      <span class="brand-motto">"{MOTTO}"</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: var(--rule-accent) solid var(--color-continental-gold);
+    background: var(--color-paper);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .brand-lockup img {
+    border: 1px solid var(--color-stone);
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.375rem;
+    letter-spacing: 0.2px;
+  }
+  .brand-motto {
+    font-size: var(--text-caption);
+    font-weight: 700;
+    color: var(--color-gold-ink);
+    letter-spacing: 0.2px;
+  }
+  @media (max-width: 44rem) {
+    .brand-motto { display: none; }
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    padding: 0;
+  }
+  nav a {
+    color: var(--color-ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: var(--text-subhead);
+    padding: var(--space-2) var(--space-1);
+    display: inline-block;
+  }
+  nav a:hover { color: var(--color-gold-ink); }
+  nav a[aria-current="page"] {
+    color: var(--color-gold-ink);
+    border-bottom: 2px solid var(--color-continental-gold);
+  }
+</style>

@@ -1,0 +1,155 @@
+---
+// Shared pillar-page body, following the Movement's pillar-page order:
+// header, takeaway (stat + label), claim cards, the pillar's commitments,
+// opportunity closer. One pillar color per page, carried by the eyebrow,
+// takeaway, rules, and icons.
+import Icon from "./Icon.astro";
+import { SCORECARD } from "../lib/scorecard";
+import type { PillarPageContent } from "../lib/pillar_pages";
+
+interface Props {
+  content: PillarPageContent;
+}
+const { content } = Astro.props;
+const asks = SCORECARD.find((g) => g.pillarClass === content.pillarClass)?.items ?? [];
+---
+
+<div style={`--pillar-color: var(${content.colorVar})`}>
+  <section class="section container container-text">
+    <p class="eyebrow pillar-colored">
+      <Icon name={content.icon} size={16} />
+      <span>{content.eyebrow}</span>
+    </p>
+    <h1>{content.title}</h1>
+    <hr class="pillar-page-rule" />
+    <p class="promise">{content.promise}</p>
+  </section>
+
+  <section class="section container container-text" aria-label="The takeaway">
+    <div class="takeaway">
+      <p class="takeaway-number">{content.takeawayNumber}</p>
+      <p class="takeaway-label">{content.takeawayLabel}</p>
+    </div>
+  </section>
+
+  <section class="section container" aria-label="The proof">
+    <div class="claim-grid">
+      {
+        content.claims.map((c) => (
+          <article class="card claim-card">
+            <p class="claim-icon">
+              <Icon name={c.icon} size={18} />
+            </p>
+            <h2>{c.title}</h2>
+            <p class="claim-body">{c.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="asks-heading">
+    <h2 id="asks-heading">{content.asksHeading}</h2>
+    <ul class="asks">
+      {
+        asks.map((item) => (
+          <li>
+            <span class="ask-badge">
+              <Icon name={content.icon} size={16} />
+            </span>
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="tagline closer">{content.closer}</p>
+    <p>
+      <a class="btn" href="/framework/#ask-heading">See the full ten-commitment scorecard</a>
+    </p>
+  </section>
+</div>
+
+<style>
+  .eyebrow.pillar-colored {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--pillar-color);
+  }
+  .pillar-page-rule {
+    border: 0;
+    border-top: 2px solid var(--pillar-color);
+    width: 5rem;
+    margin: var(--space-3) 0 var(--space-4);
+  }
+  .promise {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-tagline);
+    line-height: 1.4;
+  }
+  .takeaway {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-4);
+    background: var(--color-mist);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+  }
+  .takeaway-number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-stat);
+    line-height: 1;
+    color: var(--pillar-color);
+  }
+  .takeaway-label {
+    font-weight: 700;
+    font-size: var(--text-caption);
+    max-width: 34ch;
+  }
+  .claim-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+  .claim-icon {
+    color: var(--pillar-color);
+    margin-block-end: var(--space-2);
+  }
+  .claim-card h2 {
+    font-size: var(--text-section);
+    margin-block-end: var(--space-2);
+  }
+  .claim-body {
+    font-size: var(--text-caption);
+    line-height: 1.55;
+  }
+  .asks {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+  }
+  .asks li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .ask-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-mist);
+    color: var(--pillar-color);
+    flex-shrink: 0;
+  }
+  .closer {
+    margin-block: var(--space-6) var(--space-5);
+  }
+</style>

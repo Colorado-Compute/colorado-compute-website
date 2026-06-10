@@ -1,0 +1,30 @@
+{
+  "name": "site",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "npm run build && wrangler dev",
+    "astro": "astro",
+    "predev": "node scripts/sync-brand.mjs",
+    "prebuild": "node scripts/sync-brand.mjs",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^6.4.6",
+    "lucide-static": "^1.17.0",
+    "mimetext": "^3.0.28"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "axe-core": "^4.12.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.99.0",
+    "yaml": "^2.9.0"
+  }
+}

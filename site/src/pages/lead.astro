@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PillarPage from "../components/PillarPage.astro";
+import { PILLAR_PAGES } from "../lib/pillar_pages";
+
+const content = PILLAR_PAGES.find((p) => p.slug === "lead")!;
+---
+
+<BaseLayout title="Lead" description={content.description}>
+  <PillarPage content={content} />
+</BaseLayout>

@@ -1,0 +1,110 @@
+---
+// The ten-commitment scorecard, port of the Brief's fillable Scorecard design:
+// pillar icon + label per group, empty pillar-colored checkboxes (the
+// candidate fills them), and the tally row. Commitment text is verbatim from
+// the Brief; reword there first.
+import Icon from "./Icon.astro";
+import { SCORECARD } from "../lib/scorecard";
+
+const ICON_FOR: Record<string, string> = {
+  protect: "shield-check",
+  govern: "file-check",
+  lead: "cpu",
+  council: "users",
+};
+---
+
+<div class="scorecard">
+  {
+    SCORECARD.map((group) => (
+      <section class={`scorecard-group ${group.pillarClass}`} aria-labelledby={`scorecard-${group.pillarClass}`}>
+        <h3 class="scorecard-label" id={`scorecard-${group.pillarClass}`}>
+          <Icon name={ICON_FOR[group.pillarClass]} size={16} />
+          <span>{group.label}</span>
+        </h3>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              <span class="checkbox" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="tally" aria-hidden="true">
+    <span class="tally-candidate">Candidate <span class="blank wide"></span></span>
+    <span class="tally-count">Committed <span class="blank"></span> of 10</span>
+  </p>
+</div>
+
+<style>
+  .scorecard {
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .scorecard-group.protect { --pillar-color: var(--color-sandstone); }
+  .scorecard-group.govern { --pillar-color: var(--color-granite); }
+  .scorecard-group.lead { --pillar-color: var(--color-spruce); }
+  .scorecard-group.council { --pillar-color: var(--color-gold-ink); }
+
+  .scorecard-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pillar-color);
+    margin-block-end: var(--space-2);
+  }
+  .scorecard-group ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .scorecard-group li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .checkbox {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 2px;
+    border: 2px solid var(--pillar-color);
+    flex-shrink: 0;
+    margin-block-start: 0.2em;
+  }
+  .tally {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-top: var(--rule-hairline) solid var(--color-mist);
+    padding-block-start: var(--space-3);
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+  }
+  .tally-count {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .blank {
+    display: inline-block;
+    width: 1.75rem;
+    border-bottom: 1px solid var(--color-stone);
+  }
+  .blank.wide {
+    width: 8rem;
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { EMAIL_PAUL, EMAIL_DANNY, MOTTO } from "../lib/site";
+
+const description =
+  "Press resources for Colorado AI: boilerplate, brand marks, and press contacts.";
+
+const marks = [
+  {
+    file: "mark.svg",
+    name: "Symbolic mark",
+    note: "Sunrise-and-peak mark for light backgrounds. Minimum width 16px.",
+  },
+  {
+    file: "mark_on_ink.svg",
+    name: "Symbolic mark on Ink",
+    note: "The same mark on the dark brand panel, used for avatars and favicons. Minimum width 16px.",
+  },
+  {
+    file: "colorado_flag.svg",
+    name: "Brand-adapted Colorado flag",
+    note: "Masthead lockup companion. Use at 24px wide or larger.",
+  },
+];
+---
+
+<BaseLayout title="Press" description={description}>
+  <section class="section container container-text">
+    <p class="eyebrow">Press</p>
+    <h1>Press resources</h1>
+    <hr class="page-title-rule" />
+
+    <h2>Boilerplate</h2>
+    <p>
+      <strong>Colorado AI</strong> is a coalition of <strong>Colorado Startups</strong> and
+      <strong>Let's Vibe AI</strong> behind a three-pillar AI policy framework for Colorado.
+      <strong>Protect:</strong> hold AI to the same standard we hold ourselves, with attorney
+      general enforcement, a harm-to-persons standard, and revenue-scaled penalties for five named
+      harms. <strong>Govern:</strong> deploy AI across state government on a public timeline, with
+      faster permits, less paperwork, and fraud caught before the dollar leaves the treasury.
+      <strong>Lead:</strong> build the AI compute economy in Colorado, end to end, from the chips,
+      photonics, and quantum AI runs on to the data centers and clean power behind it. The
+      coalition asks every candidate for governor, attorney general, and United States Senate to
+      commit to all three pillars. The motto is "{MOTTO}"
+    </p>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="marks-heading">
+    <h2 id="marks-heading">Brand marks</h2>
+    <p>
+      Three marks are available for editorial use today. The full press kit, including wordmark
+      lockups, follows soon.
+    </p>
+    <ul class="marks-list">
+      {
+        marks.map((m) => (
+          <li class="card mark-card">
+            <img src={`/brand/${m.file}`} alt={`Preview of the ${m.name}`} width="96" height="72" />
+            <div>
+              <h3>{m.name}</h3>
+              <p class="caption">{m.note}</p>
+              <p>
+                <a href={`/brand/${m.file}`} download>
+                  Download {m.file}
+                </a>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="press-contact-heading">
+    <h2 id="press-contact-heading">Press contact</h2>
+    <p>
+      Paul Foley, founder: <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a><br />
+      Danny Newman, co-founder: <a href={`mailto:${EMAIL_DANNY}`}>{EMAIL_DANNY}</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .marks-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .mark-card {
+    display: flex;
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .mark-card img { flex-shrink: 0; }
+  h2 { margin-block: var(--space-5) var(--space-3); }
+</style>

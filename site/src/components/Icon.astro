@@ -1,0 +1,48 @@
+---
+// Inline Lucide icons (ISC license), the sanctioned baseline set per
+// 01_doctrine/icons_for_claude.md. Color inherits from the parent (the icons
+// use stroke="currentColor"); sizes come from the sanctioned scale.
+import atom from "lucide-static/icons/atom.svg?raw";
+import cpu from "lucide-static/icons/cpu.svg?raw";
+import fileCheck from "lucide-static/icons/file-check.svg?raw";
+import globe from "lucide-static/icons/globe.svg?raw";
+import lightbulb from "lucide-static/icons/lightbulb.svg?raw";
+import shieldCheck from "lucide-static/icons/shield-check.svg?raw";
+import users from "lucide-static/icons/users.svg?raw";
+import wind from "lucide-static/icons/wind.svg?raw";
+
+const ICONS: Record<string, string> = {
+  atom,
+  cpu,
+  "file-check": fileCheck,
+  globe,
+  lightbulb,
+  "shield-check": shieldCheck,
+  users,
+  wind,
+};
+
+interface Props {
+  name: keyof typeof ICONS | string;
+  /** Sanctioned scale: 14/16/18/22/24/32/48/64 */
+  size?: number;
+}
+
+const { name, size = 18 } = Astro.props;
+const raw = ICONS[name];
+if (!raw) throw new Error(`Unknown icon: ${name}`);
+const svg = raw
+  .replace('width="24"', `width="${size}"`)
+  .replace('height="24"', `height="${size}"`)
+  .replace("<svg", '<svg aria-hidden="true" focusable="false"');
+---
+
+<span class="icon" set:html={svg} />
+
+<style>
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    line-height: 0;
+  }
+</style>

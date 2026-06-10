@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { EMAIL_PAUL, EMAIL_DANNY } from "../lib/site";
+
+const description = "Reach the Colorado AI coalition founders directly.";
+---
+
+<BaseLayout title="Contact" description={description}>
+  <section class="section container container-text">
+    <p class="eyebrow">Contact</p>
+    <h1>Talk with the coalition</h1>
+    <hr class="page-title-rule" />
+    <div class="contact-grid">
+      <div class="card">
+        <h2>Paul Foley</h2>
+        <p class="caption">Founder · Colorado Startups</p>
+        <p><a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a></p>
+      </div>
+      <div class="card">
+        <h2>Danny Newman</h2>
+        <p class="caption">Co-founder · Let's Vibe AI</p>
+        <p><a href={`mailto:${EMAIL_DANNY}`}>{EMAIL_DANNY}</a></p>
+      </div>
+    </div>
+    <p>
+      If you want to stand with the coalition, the fastest path is the
+      <a href="/coalition/">join form</a>. For press inquiries, see the
+      <a href="/press/">press page</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    margin-block-end: var(--space-5);
+  }
+  .contact-grid h2 { font-size: var(--text-section); }
+  .contact-grid .caption { margin-block: var(--space-1) var(--space-3); }
+</style>

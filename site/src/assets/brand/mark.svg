@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" width="64" height="48" role="img" aria-label="Colorado AI symbolic mark">
+  <title>Colorado AI mark</title>
+  <desc>Three-primitive sunrise-and-peak composition. Continental Gold half-disk sun on the left, Ink horizon line spanning the width, ascending Ink peak on the right. Reads as new dawn over Colorado. The three primitives semantically echo the three pillars: sun for Lead, horizon for Govern, peak for Protect.</desc>
+  <path d="M 10 38 A 10 10 0 0 1 30 38 Z" fill="#C68A2E"/>
+  <line x1="4" y1="38" x2="60" y2="38" stroke="#15191F" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 32 38 L 46 8 L 60 38 Z" fill="#15191F"/>
+</svg>

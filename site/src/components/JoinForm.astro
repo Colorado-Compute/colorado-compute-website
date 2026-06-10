@@ -1,0 +1,95 @@
+---
+import { EMAIL_PAUL, EMAIL_DANNY } from "../lib/site";
+
+// Public sitekey. The committed fallback is Cloudflare's documented
+// visible-pass TEST key; the production key arrives via PUBLIC_TURNSTILE_SITE_KEY.
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x00000000000000000000AA";
+---
+
+<div class="join-form">
+  <div id="form-error" class="form-error" role="alert" hidden>
+    <p>
+      <strong>Your submission did not go through.</strong>
+      <span id="form-error-detail"></span>
+      You can also reach us directly at
+      <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
+    </p>
+  </div>
+
+  <form method="post" action="/api/join" novalidate={false}>
+    <div class="form-field">
+      <label for="join-name">Name (required)</label>
+      <input id="join-name" name="name" type="text" required maxlength="120" autocomplete="name" />
+    </div>
+    <div class="form-field">
+      <label for="join-email">Email (required)</label>
+      <input id="join-email" name="email" type="email" required maxlength="254" autocomplete="email" />
+    </div>
+    <div class="form-field">
+      <label for="join-org">Organization (optional)</label>
+      <input id="join-org" name="organization" type="text" maxlength="160" autocomplete="organization" />
+    </div>
+    <div class="form-field">
+      <label for="join-note">Anything you want us to know (optional)</label>
+      <textarea id="join-note" name="note" maxlength="2000"></textarea>
+    </div>
+
+    <div class="hp-field" aria-hidden="true">
+      <label for="join-website">Leave this field empty</label>
+      <input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="ts" id="join-ts" value="" />
+
+    <div class="cf-turnstile" data-sitekey={sitekey} data-appearance="always"></div>
+
+    <button class="btn" type="submit">Join the coalition</button>
+
+    <p class="caption privacy-line">
+      We use your information only to contact you about the Colorado AI coalition, and we never
+      sell or share it.
+    </p>
+
+    <noscript>
+      <p class="caption">
+        This form needs JavaScript for its spam check. With JavaScript off, email us instead at
+        <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a> or
+        <a href={`mailto:${EMAIL_DANNY}`}>{EMAIL_DANNY}</a>.
+      </p>
+    </noscript>
+  </form>
+</div>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  // Stamp submit-speed field (a cheap bot signal the Worker checks) and
+  // surface the error state when the Worker redirects back with ?error=.
+  const ts = document.getElementById("join-ts") as HTMLInputElement | null;
+  if (ts) ts.value = String(Date.now());
+
+  const params = new URLSearchParams(window.location.search);
+  const error = params.get("error");
+  if (error) {
+    const box = document.getElementById("form-error");
+    const detail = document.getElementById("form-error-detail");
+    const messages: Record<string, string> = {
+      verification: "The spam check did not verify, so the message was not sent. Please try again.",
+      invalid: "Please check that your name and a valid email are filled in, then try again.",
+      delivery: "The message could not be delivered right now.",
+    };
+    if (box && detail) {
+      detail.textContent = messages[error] ?? "Something went wrong. Please try again.";
+      box.hidden = false;
+      (box as HTMLElement).focus?.();
+      box.setAttribute("tabindex", "-1");
+      (box as HTMLElement).focus();
+    }
+  }
+</script>
+
+<style>
+  .join-form { max-width: 32rem; }
+  .privacy-line { margin-block-start: var(--space-3); }
+  .cf-turnstile { margin-block: var(--space-4); }
+  button.btn { cursor: pointer; }
+</style>
