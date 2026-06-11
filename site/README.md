@@ -4,6 +4,10 @@ The source for coloradoai.us: an Astro 6 fully static site plus the `/api/join` 
 
 Built as Task #79 (2026-06-10). The candidate tracker and news feed land in Task #80.
 
+## Deploys
+
+Workers Builds is connected (2026-06-10): every merge to `main` builds and deploys automatically. The build environment carries two required variables, `NODE_VERSION=22` and `PUBLIC_TURNSTILE_SITE_KEY` (the production Turnstile sitekey). If `PUBLIC_TURNSTILE_SITE_KEY` is ever removed from the Workers Builds settings, the form silently falls back to Cloudflare's "for testing only" widget. The Worker-side `TURNSTILE_SECRET_KEY` is a Worker secret and survives deploys; sitekey and secret must always come from the same Turnstile widget.
+
 ## How it fits the repo
 
 - Brand colors, spacing, and radii are generated from `../01_doctrine/brand_tokens.yaml` by `scripts/sync-brand.mjs` (runs on every dev/build); the script also vendors the brand TTFs into `src/assets/fonts/`. The doctrine folder is the source of truth.
