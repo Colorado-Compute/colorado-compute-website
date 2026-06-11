@@ -18,6 +18,14 @@ const FIELD_LIMITS: Record<string, number> = {
   note: 2000,
 };
 
+// Checkbox values are mapped through this allowlist, so only these fixed
+// strings can ever reach the email body.
+const PILLAR_NAMES: Record<string, string> = {
+  protect: "Protect",
+  govern: "Govern",
+  lead: "Lead",
+};
+
 // Single-line fields are stripped of CR/LF so user input can never smuggle
 // extra MIME headers into the message.
 function singleLine(value: string): string {
@@ -54,7 +62,7 @@ async function verifyTurnstile(token: string, secret: string, ip: string | null)
 
 async function sendJoinEmail(
   env: Env,
-  fields: { name: string; email: string; organization: string; note: string },
+  fields: { name: string; email: string; organization: string; note: string; pillars: string[] },
 ): Promise<void> {
   const msg = createMimeMessage();
   msg.setSender({ name: "Colorado AI website", addr: SENDER });
@@ -69,6 +77,7 @@ async function sendJoinEmail(
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
       `Organization: ${fields.organization || "(none given)"}`,
+      `Pillars of interest: ${fields.pillars.join(", ") || "(none checked)"}`,
       "",
       "Note:",
       fields.note || "(none given)",
@@ -104,6 +113,9 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
   const note = String(form.get("note") ?? "")
     .trim()
     .slice(0, FIELD_LIMITS.note);
+  const pillars = [...new Set(form.getAll("pillars").map(String))]
+    .map((v) => PILLAR_NAMES[v])
+    .filter(Boolean);
 
   if (name.length === 0 || !isPlausibleEmail(email)) {
     return redirect(url, "/coalition/", "invalid");
@@ -116,7 +128,7 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
   }
 
   try {
-    await sendJoinEmail(env, { name, email, organization, note });
+    await sendJoinEmail(env, { name, email, organization, note, pillars });
   } catch (err) {
     console.error("send_email failed:", err instanceof Error ? err.message : err);
     return redirect(url, "/coalition/", "delivery");
