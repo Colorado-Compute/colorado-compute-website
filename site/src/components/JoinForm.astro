@@ -1,6 +1,6 @@
 ---
 import { EMAIL_PAUL, EMAIL_DANNY } from "../lib/site";
-import { PILLARS } from "../lib/pillars";
+import { SCORECARD } from "../lib/scorecard";
 
 // Public sitekey. The committed fallback is Cloudflare's documented
 // visible-pass TEST key; the production key arrives via PUBLIC_TURNSTILE_SITE_KEY.
@@ -31,20 +31,23 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x0000000000000000
       <input id="join-org" name="organization" type="text" maxlength="160" autocomplete="organization" />
     </div>
     <fieldset class="pillar-checks">
-      <legend>Which pillars speak to you? (optional)</legend>
+      <legend>Which commitments matter to you? (optional)</legend>
       {
-        PILLARS.map((p) => (
-          <label class={`pillar-check ${p.pillarClass}`} for={`join-pillar-${p.pillarClass}`}>
-            <input
-              id={`join-pillar-${p.pillarClass}`}
-              type="checkbox"
-              name="pillars"
-              value={p.pillarClass}
-            />
-            <span>
-              <strong>{p.eyebrow}.</strong> {p.text}
-            </span>
-          </label>
+        SCORECARD.map((group) => (
+          <div class={`commitment-group ${group.pillarClass}`}>
+            <p class="commitment-group-label">{group.label}</p>
+            {group.items.map((item) => (
+              <label class="pillar-check" for={`join-commit-${item.id}`}>
+                <input
+                  id={`join-commit-${item.id}`}
+                  type="checkbox"
+                  name="commitments"
+                  value={item.id}
+                />
+                <span>{item.text}</span>
+              </label>
+            ))}
+          </div>
         ))
       }
     </fieldset>
@@ -124,6 +127,19 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x0000000000000000
     padding: 0;
     margin-block-end: var(--space-2);
   }
+  .commitment-group { margin-block-end: var(--space-3); }
+  .commitment-group.protect { --pillar-color: var(--color-sandstone); }
+  .commitment-group.govern { --pillar-color: var(--color-granite); }
+  .commitment-group.lead { --pillar-color: var(--color-spruce); }
+  .commitment-group.council { --pillar-color: var(--color-gold-ink); }
+  .commitment-group-label {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pillar-color);
+    margin-block: 0 var(--space-1);
+  }
   .pillar-check {
     display: flex;
     align-items: flex-start;
@@ -131,10 +147,6 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x0000000000000000
     padding-block: var(--space-2);
     cursor: pointer;
   }
-  .pillar-check.protect { --pillar-color: var(--color-sandstone); }
-  .pillar-check.govern { --pillar-color: var(--color-granite); }
-  .pillar-check.lead { --pillar-color: var(--color-spruce); }
-  .pillar-check strong { color: var(--pillar-color); }
   .pillar-check input[type="checkbox"] {
     appearance: none;
     width: 1.25rem;
