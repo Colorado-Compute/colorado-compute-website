@@ -28,8 +28,12 @@
   ],
   "observability": {
     "enabled": true
-  }
+  },
+  // Attaches the production domain on deploy (zone registered 2026-06-10).
+  "routes": [{ "pattern": "coloradoai.us", "custom_domain": true }],
+  // The production domain serves the site; the workers.dev subdomain stays off.
+  "workers_dev": false
   // TURNSTILE_SECRET_KEY is a Worker secret, never a var here.
-  // The custom domain (coloradoai.us) is attached in the dashboard after
-  // registration; the colorado-ai.com redirect is a dashboard redirect rule.
+  // The colorado-ai.com redirect is a dashboard redirect rule once that
+  // domain is registered.
 }

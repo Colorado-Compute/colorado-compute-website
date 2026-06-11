@@ -1,142 +1,380 @@
 ---
-// Shared pillar-page body, following the Movement's pillar-page order:
-// header, takeaway (stat + label), claim cards, the pillar's commitments,
-// opportunity closer. One pillar color per page, carried by the eyebrow,
-// takeaway, rules, and icons.
+// Pillar page, mirroring the Movement's pillar sections exactly
+// (04_deliverables/candidate_pack/colorado_ai_movement.jsx): proof header,
+// opportunity block (stat + bold serif intro), claim cards with matched
+// visuals (roster, bars, enumerated set, safeguards, big-number), the
+// what-this-creates ask header, the three commitments icon-led, the italic
+// opportunity closer with the pillar-colored verb, and the sources block.
 import Icon from "./Icon.astro";
-import { SCORECARD } from "../lib/scorecard";
-import type { PillarPageContent } from "../lib/pillar_pages";
+import type { PillarPageContent, Visual } from "../lib/pillar_pages";
 
 interface Props {
   content: PillarPageContent;
 }
 const { content } = Astro.props;
-const asks = SCORECARD.find((g) => g.pillarClass === content.pillarClass)?.items ?? [];
+
+const ROSTER_LEGEND = [
+  { type: "corp", text: "Company" },
+  { type: "research", text: "Research" },
+  { type: "org", text: "Organization" },
+];
+
+const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
+  Math.max(...v.rows.map((r) => r.value));
 ---
 
-<div style={`--pillar-color: var(${content.colorVar})`}>
+<div class="pillar-page" style={`--pillar-color: var(${content.colorVar})`}>
   <section class="section container container-text">
-    <p class="eyebrow pillar-colored">
-      <Icon name={content.icon} size={16} />
-      <span>{content.eyebrow}</span>
-    </p>
+    <p class="eyebrow pillar-colored">{content.eyebrow}</p>
     <h1>{content.title}</h1>
-    <hr class="pillar-page-rule" />
-    <p class="promise">{content.promise}</p>
+    <hr class="pillar-rule-full" />
   </section>
 
-  <section class="section container container-text" aria-label="The takeaway">
-    <div class="takeaway">
-      <p class="takeaway-number">{content.takeawayNumber}</p>
-      <p class="takeaway-label">{content.takeawayLabel}</p>
+  <section class="section container container-text" aria-label="The opportunity">
+    <p class="eyebrow pillar-colored">The opportunity</p>
+    <div class="opp-stat-row">
+      <p class="opp-stat">{content.opportunityStat}</p>
+      <p class="opp-stat-label">{content.opportunityLabel}</p>
     </div>
+    <p class="opp-intro">{content.opportunityIntro}</p>
+    <hr class="pillar-rule-full" />
   </section>
 
-  <section class="section container" aria-label="The proof">
-    <div class="claim-grid">
+  <section class="section container container-text" aria-label="The proof">
+    <div class="claim-stack">
       {
         content.claims.map((c) => (
           <article class="card claim-card">
-            <p class="claim-icon">
+            <h2 class="claim-heading">
               <Icon name={c.icon} size={18} />
-            </p>
-            <h2>{c.title}</h2>
-            <p class="claim-body">{c.body}</p>
+              <span>{c.claim}</span>
+            </h2>
+            <p class="claim-prose">{c.prose}</p>
+            {c.visuals.map((v) => (
+              <div class="claim-visual">
+                {v.kind === "stat" && (
+                  <div>
+                    <p class="big-stat">{v.stat}</p>
+                    <p class="big-stat-caption">{v.caption}</p>
+                  </div>
+                )}
+                {v.kind === "bars" && (
+                  <div class="bars">
+                    {v.rows.map((r) => (
+                      <div class="bar-row">
+                        <div class="bar-head">
+                          <span class="bar-label">{r.label}</span>
+                          <span class={`bar-value${r.emphasis ? " emphasis" : ""}`}>{r.valueLabel}</span>
+                        </div>
+                        <div class="bar-track">
+                          <div
+                            class={`bar-fill${r.emphasis ? " emphasis" : ""}`}
+                            style={`width: ${Math.max((r.value / barsMax(v)) * 100, 2)}%`}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {v.kind === "enum" && (
+                  <ol class="enum">
+                    {v.items.map((item, i) => (
+                      <li>
+                        <span class="enum-num" aria-hidden="true">
+                          {i + 1}
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {v.kind === "roster" && (
+                  <div class="roster">
+                    <ul class="roster-items">
+                      {v.items.map((it) => (
+                        <li class={`roster-chip ${it.type}`}>
+                          <span class="roster-dot" aria-hidden="true" />
+                          {it.label}
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="roster-legend">
+                      {ROSTER_LEGEND.map((l) => (
+                        <span class={`legend-item ${l.type}`}>
+                          <span class="roster-dot" aria-hidden="true" /> {l.text}
+                        </span>
+                      ))}
+                    </p>
+                  </div>
+                )}
+                {v.kind === "safeguards" && (
+                  <ul class="safeguards">
+                    {v.items.map((s) => (
+                      <li>
+                        <Icon name={s.icon} size={16} />
+                        <span>{s.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
           </article>
         ))
       }
     </div>
   </section>
 
-  <section class="section container container-text" aria-labelledby="asks-heading">
-    <h2 id="asks-heading">{content.asksHeading}</h2>
+  <section class="section container container-text" aria-labelledby="creates-heading">
+    <p class="eyebrow pillar-colored">What this creates</p>
+    <div class="opp-stat-row">
+      <p class="opp-stat">{content.askStat}</p>
+      <p class="opp-stat-label">{content.askStatLabel}</p>
+    </div>
+    <h2 id="creates-heading">{content.askHeadline}</h2>
+    <p class="efficacy">{content.askEfficacy}</p>
+    <hr class="pillar-rule-full" />
+  </section>
+
+  <section class="section container container-text" aria-labelledby="ask-heading">
+    <p class="eyebrow pillar-colored">The ask</p>
+    <h2 id="ask-heading" class="visually-hidden">The ask</h2>
+    <p class="efficacy">{content.commitmentsIntro}</p>
     <ul class="asks">
       {
-        asks.map((item) => (
+        content.commitments.map((item) => (
           <li>
             <span class="ask-badge">
-              <Icon name={content.icon} size={16} />
+              <Icon name={item.icon} size={16} />
             </span>
-            <span>{item}</span>
+            <span>{item.text}</span>
           </li>
         ))
       }
     </ul>
-    <p class="tagline closer">{content.closer}</p>
+    <p class="tagline closer">
+      {content.closerPre} <strong class="closer-word">{content.closerWord}</strong>
+      {" "}{content.closerPost}
+    </p>
     <p>
       <a class="btn" href="/framework/#ask-heading">See the full ten-commitment scorecard</a>
     </p>
   </section>
+
+  <section class="section container container-text" aria-label="Sources">
+    <p class="eyebrow sources-eyebrow">Sources</p>
+    <div class="sources">
+      {content.sources.map((s) => <p class="source-line">{s}</p>)}
+    </div>
+  </section>
 </div>
 
 <style>
-  .eyebrow.pillar-colored {
+  .eyebrow.pillar-colored { color: var(--pillar-color); }
+  .pillar-rule-full {
+    border: 0;
+    border-top: 1.4px solid var(--pillar-color);
+    margin: var(--space-4) 0 0;
+  }
+  .pillar-page h1 { max-width: 24ch; }
+
+  .opp-stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block: var(--space-2) var(--space-3);
+  }
+  .opp-stat {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.75rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--pillar-color);
+    flex-shrink: 0;
+  }
+  .opp-stat-label {
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    max-width: 38ch;
+    line-height: 1.4;
+  }
+  .opp-intro {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .efficacy {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    line-height: 1.55;
+    margin-block: var(--space-2) var(--space-3);
+    max-width: 60ch;
+  }
+
+  .claim-stack { display: grid; gap: var(--space-4); }
+  .claim-heading {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    color: var(--pillar-color);
-  }
-  .pillar-page-rule {
-    border: 0;
-    border-top: 2px solid var(--pillar-color);
-    width: 5rem;
-    margin: var(--space-3) 0 var(--space-4);
-  }
-  .promise {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--text-tagline);
-    line-height: 1.4;
-  }
-  .takeaway {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-4);
-    background: var(--color-mist);
-    border-radius: var(--radius-card);
-    padding: var(--space-5);
-  }
-  .takeaway-number {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--text-stat);
-    line-height: 1;
-    color: var(--pillar-color);
-  }
-  .takeaway-label {
-    font-weight: 700;
-    font-size: var(--text-caption);
-    max-width: 34ch;
-  }
-  .claim-grid {
-    display: grid;
-    gap: var(--space-4);
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  }
-  .claim-icon {
-    color: var(--pillar-color);
-    margin-block-end: var(--space-2);
-  }
-  .claim-card h2 {
     font-size: var(--text-section);
-    margin-block-end: var(--space-2);
+    color: var(--pillar-color);
   }
-  .claim-body {
+  .claim-heading span:last-child { color: var(--color-ink); }
+  .claim-prose {
     font-size: var(--text-caption);
     line-height: 1.55;
+    margin-block-start: var(--space-2);
   }
+  .claim-visual { margin-block-start: var(--space-4); }
+
+  .big-stat {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.75rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--pillar-color);
+  }
+  .big-stat-caption {
+    font-size: var(--text-caption);
+    font-weight: 700;
+    color: var(--color-stone);
+    margin-block-start: var(--space-2);
+  }
+
+  .bars { display: grid; gap: var(--space-4); }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-block-end: var(--space-1);
+  }
+  .bar-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-stone);
+  }
+  .bar-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .bar-value.emphasis { color: var(--pillar-color); }
+  .bar-track {
+    height: 12px;
+    background: var(--color-mist);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 12px; background: var(--color-stone); border-radius: 2px; }
+  .bar-fill.emphasis { background: var(--pillar-color); }
+
+  .enum {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .enum li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--text-caption);
+    line-height: 1.4;
+  }
+  .enum-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--pillar-color);
+    color: var(--color-paper);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .roster-items {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .roster-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--color-mist);
+    border-radius: 4px;
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .roster-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .roster-chip.corp .roster-dot, .legend-item.corp .roster-dot { background: var(--color-spruce); }
+  .roster-chip.research .roster-dot, .legend-item.research .roster-dot { background: var(--color-continental-gold); }
+  .roster-chip.org .roster-dot, .legend-item.org .roster-dot { background: var(--color-stone); }
+  .roster-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-block-start: var(--space-3);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-stone);
+  }
+
+  .safeguards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .safeguards li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    color: var(--pillar-color);
+  }
+  .safeguards li span:last-child { color: var(--color-ink); }
+
   .asks {
     list-style: none;
     padding: 0;
     display: grid;
     gap: var(--space-3);
-    margin-block-start: var(--space-4);
+    margin-block-start: var(--space-3);
   }
   .asks li {
     display: flex;
     align-items: flex-start;
     gap: var(--space-3);
+    font-size: var(--text-caption);
+    line-height: 1.55;
   }
   .ask-badge {
     display: inline-flex;
@@ -151,5 +389,9 @@ const asks = SCORECARD.find((g) => g.pillarClass === content.pillarClass)?.items
   }
   .closer {
     margin-block: var(--space-6) var(--space-5);
+    color: var(--color-stone);
   }
+  .closer-word { color: var(--pillar-color); font-weight: 700; font-style: italic; }
+  .sources-eyebrow { color: var(--color-stone); }
+  .sources { display: grid; gap: var(--space-1); }
 </style>

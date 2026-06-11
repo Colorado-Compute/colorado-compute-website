@@ -1,12 +1,22 @@
-// Per-pillar page content, following the Movement's pillar-page architecture:
-// takeaway stat, claim cards (outcome-led title + prose ending on a concrete
-// fact), the pillar's commitments from the scorecard, and the opportunity
-// closer. Every figure traces to 01_doctrine/policy_gotchas.md.
+// Per-pillar page content, VERBATIM from the Movement
+// (04_deliverables/candidate_pack/colorado_ai_movement.jsx, the cleared
+// 2026-06-07 revision): proof header, opportunity block, claim cards with
+// matched visuals, the ask header, three commitments, the opportunity closer,
+// and the per-pillar sources block. The Movement is the source of truth;
+// change it first, then port here.
+
+export type Visual =
+  | { kind: "stat"; stat: string; caption: string }
+  | { kind: "bars"; rows: { label: string; valueLabel: string; value: number; emphasis?: boolean }[] }
+  | { kind: "enum"; items: string[] }
+  | { kind: "roster"; items: { label: string; type: "corp" | "research" | "org" }[] }
+  | { kind: "safeguards"; items: { icon: string; text: string }[] };
 
 export interface ClaimCard {
   icon: string;
-  title: string;
-  body: string;
+  claim: string;
+  prose: string;
+  visuals: Visual[];
 }
 
 export interface PillarPageContent {
@@ -16,12 +26,20 @@ export interface PillarPageContent {
   icon: string;
   eyebrow: string;
   title: string;
-  promise: string;
-  takeawayNumber: string;
-  takeawayLabel: string;
+  opportunityStat: string;
+  opportunityLabel: string;
+  opportunityIntro: string;
   claims: ClaimCard[];
-  asksHeading: string;
-  closer: string;
+  askStat: string;
+  askStatLabel: string;
+  askHeadline: string;
+  askEfficacy: string;
+  commitmentsIntro: string;
+  commitments: { icon: string; text: string }[];
+  closerPre: string;
+  closerWord: string;
+  closerPost: string;
+  sources: string[];
   description: string;
 }
 
@@ -32,34 +50,109 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     colorVar: "--color-sandstone",
     icon: "shield-check",
     eyebrow: "Protect",
-    title: "Colorado acts when AI hurts real people",
-    promise:
-      "Coloradans get real recourse when an AI product harms them, and the companies that cause harm answer for it.",
-    takeawayNumber: "5",
-    takeawayLabel:
-      "named AI harms Colorado can lead the country on, with real accountability for the companies that cause them",
+    title: "Protect Coloradans and the Environment",
+    opportunityStat: "77%",
+    opportunityLabel:
+      "of voters, Republican and Democrat alike, prefer a candidate who protects consumers and kids from AI harms (Transparency Coalition, 2026).",
+    opportunityIntro:
+      "Voters want a leader who protects them, because certain AI providers are already hurting people, from chatbots and deepfakes that target kids to systems that deny care and rig the rent. A candidate who holds the companies behind those harms accountable earns their trust, and their vote.",
     claims: [
       {
-        icon: "shield-check",
-        title: "Coloradans get real recourse",
-        body: "The framework gives the attorney general injunctive relief to suspend a harmful AI system while an investigation proceeds, and gives Coloradans a private right of action to sue directly, which adds enforcement the state gets for free. Colorado's current law gives the attorney general no tool like this today.",
+        icon: "alert-triangle",
+        claim: "Six harms are already hitting Coloradans",
+        prose:
+          "Each of the six harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. They are happening too often, and they need real accountability.",
+        visuals: [
+          {
+            kind: "enum",
+            items: [
+              "AI-generated child sexual abuse material",
+              "Non-consensual sexual deepfakes",
+              "Chatbot manipulation preceding self-harm",
+              "AI companions exploiting emotional dependency for commercial gain",
+              "Automated denial of essential care or benefits",
+              "Algorithmic price-fixing that raises what people pay",
+            ],
+          },
+          {
+            kind: "stat",
+            stat: "90%",
+            caption:
+              "of Americans say families should be able to sue an AI company that harms their child (YouGov, 2025)",
+          },
+        ],
       },
       {
-        icon: "users",
-        title: "Five named harms, real accountability",
-        body: "AI-generated child sexual abuse material, non-consensual sexual deepfakes, chatbot manipulation preceding self-harm or suicide, AI companions exploiting emotional dependency for commercial gain, and algorithmic amplification endangering public safety. The standard is age-neutral, covers healthcare AI, and scales penalties to global revenue. Among teens nationally, 72% have used an AI companion (Common Sense Media, 2025).",
+        icon: "scale",
+        claim: "AI companies answer for the harm they cause",
+        prose:
+          "Accountability falls on the providers that cause harm, with penalties scaled to global revenue so even a trillion-dollar company changes course. The standard reaches a provider wherever it is based, and covers the healthcare AI most state laws skip.",
+        visuals: [
+          {
+            kind: "stat",
+            stat: "87%",
+            caption: "of Americans say AI companies should answer for the harms they cause (Fathom, 2026)",
+          },
+        ],
       },
       {
-        icon: "file-check",
-        title: "Responsible builders get a safe harbor",
-        body: "Companies that adopt the NIST AI Risk Management Framework and publish their safety commitments earn a rebuttable presumption of compliance, a right to cure before lawsuits, and the Colorado Responsible AI designation, usable in investor materials, marketing, and state procurement. The threshold of 100,000 Colorado users or $10 million in Colorado revenue means scope arrives only with scale.",
+        icon: "droplets",
+        claim: "AI runs only on clean power and uses water responsibly",
+        prose:
+          "Colorado's data centers are regulated to run on clean power and use water efficiently, which matters in a state where water is already scarce. As electricity demand climbs more than 40% by 2035 (Xcel), large operators must create their own clean power, easing the load on the grid families rely on.",
+        visuals: [
+          {
+            kind: "safeguards",
+            items: [
+              { icon: "wind", text: "Clean-energy standard for large operators" },
+              { icon: "droplets", text: "Water-efficiency standard, measured and capped" },
+              { icon: "eye", text: "Public reporting of energy and water use" },
+            ],
+          },
+          {
+            kind: "stat",
+            stat: "78%",
+            caption:
+              "of Americans worry new data centers will raise their energy bills (Consumer Reports, 2025)",
+          },
+        ],
       },
     ],
-    asksHeading: "What Protect asks of Colorado's next leaders",
-    closer:
-      "Colorado can be the first state where Coloradans have real recourse when an AI product hurts them, and that standard can set the national template for AI protection.",
+    askStat: "71%",
+    askStatLabel:
+      "of Republicans also prefer a candidate who supports acting on AI, so this stand wins in both parties (AI Policy Institute, 2024).",
+    askHeadline: "Be the first state to make AI answer to the people it affects",
+    askEfficacy:
+      "Built to fit the child-safety, fraud, and consumer-protection powers the March 20, 2026 federal framework leaves to the states, so the protections hold when a Coloradan is hurt.",
+    commitmentsIntro:
+      "We ask Colorado's next governor, attorney general, and senator to endorse the movement and champion these protections.",
+    commitments: [
+      {
+        icon: "scale",
+        text: "Establish a private right of action so any Coloradan harmed by an AI product can take the provider to court, the recourse families are already pursuing against AI companies today.",
+      },
+      {
+        icon: "alert-triangle",
+        text: "The attorney general holds the AI providers that cause harm accountable, across the six named harms, with penalties scaled to global revenue.",
+      },
+      {
+        icon: "shield-check",
+        text: "Reward responsible builders with safe-harbor protection for adopting the NIST AI Risk Management Framework and adhering to a safety standard, so good actors get clear rules and a right to cure before lawsuits.",
+      },
+    ],
+    closerPre: "When Colorado",
+    closerWord: "protects",
+    closerPost: "Coloradans from AI's harms, it earns the trust to govern and lead with it.",
+    sources: [
+      "Voter preference for protecting people from AI (77%, Republicans and Democrats alike): Transparency Coalition, 2026. Republican crossover (71% prefer a candidate who supports regulating AI): AI Policy Institute, 2024. Corroborated by Fox News (nearly 80% call government action on AI urgent, 2026) and Gallup (97% say AI should be subject to rules, 2025).",
+      "Support for a family's right to sue over AI harm to a child (90%): YouGov for the Institute for Family Studies, 2025.",
+      "Support for holding AI companies accountable for harms (87%): Fathom national survey, fielded by Forbes Tate Partners, 2026.",
+      "Projected peak electricity demand, 2021 to 2035: Xcel Energy. Concern that new data centers will raise energy bills (78%): Consumer Reports, 2025.",
+      "Legal basis for the named harms: federal PROTECT Act (CSAM), TAKE IT DOWN Act (deepfakes), tort and consumer-protection law (chatbot and companion harms), insurance bad-faith law (claim denial), and the Sherman Act (price-fixing). The six named harms are Colorado AI framework proposals.",
+      "Federal framework: EO 14365 (Dec 11, 2025) and the March 20, 2026 National AI Policy Framework, which preserves state police powers over child safety, fraud, and consumer protection.",
+    ],
     description:
-      "The Protect pillar: real recourse for Coloradans, five named harms, and a safe harbor for responsible builders.",
+      "The Protect pillar: six named harms with real accountability, penalties scaled to global revenue, and clean-energy and water standards for AI data centers.",
   },
   {
     slug: "govern",
@@ -67,34 +160,87 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     colorVar: "--color-granite",
     icon: "file-check",
     eyebrow: "Govern",
-    title: "Colorado becomes the first state to govern with AI",
-    promise:
-      "The state runs on AI, with faster licenses and permits, less waste, and real savings for taxpayers.",
-    takeawayNumber: "8 hours",
-    takeawayLabel:
-      "per employee per week freed by Pennsylvania's GenAI pilot, since expanded to 3,000 or more employees (Commonwealth of Pennsylvania)",
+    title: "Govern with AI",
+    opportunityStat: "$1B+",
+    opportunityLabel: "in operational cost savings Colorado can capture by 2030, a state goal.",
+    opportunityIntro:
+      "The chance is to make government work the way people deserve. Colorado can stop waste and fraud, process routine licenses and permits in a day instead of weeks, and use AI to clear outdated rules. Other states have proven the pieces. Colorado can be the first to do all three.",
     claims: [
       {
+        icon: "banknote",
+        claim: "Colorado stops fraud before the money goes out",
+        prose:
+          "AI fraud detection catches improper payments before they leave the treasury. The US Treasury stopped over $4 billion this way in a single year, and Colorado's own audits keep finding tens of millions in improper Medicaid payments.",
+        visuals: [
+          {
+            kind: "stat",
+            stat: "$100M+",
+            caption: "in fraud and improper payments Colorado can stop by 2030, a state goal",
+          },
+        ],
+      },
+      {
         icon: "file-check",
-        title: "Colorado processes permits and licenses in days",
-        body: "Pennsylvania cut license processing from 8 weeks to 2 days using AI document review. Colorado serves about 886,000 licensees and about 65,000 businesses through DORA alone. AI handles intake and screening, humans approve, and Coloradans get answers in days.",
+        claim: "Colorado processes routine licenses and permits in a day",
+        prose:
+          "Pennsylvania cut LLC license processing from 8 weeks to 2 days with AI document review. AI handles the intake, humans approve, and Coloradans get their routine licenses and permits in a day.",
+        visuals: [
+          {
+            kind: "bars",
+            rows: [
+              { label: "Colorado today", valueLabel: "weeks", value: 42 },
+              { label: "Colorado by 2030, a state goal", valueLabel: "1 day", value: 1, emphasis: true },
+            ],
+          },
+        ],
       },
       {
-        icon: "users",
-        title: "State workers spend more time helping Coloradans",
-        body: "Pennsylvania's GenAI pilot freed about 8 hours per employee per week on writing, research, summaries, and analysis before expanding to 3,000 or more employees. The same headcount delivers more services to more Coloradans, with the paperwork compressed and the human work amplified.",
-      },
-      {
-        icon: "globe",
-        title: "Colorado cuts what no longer serves Coloradans",
-        body: "AI can read all of Colorado statute and regulation in days, flagging conflicts, redundancies, and outdated rules for repeal. The same approach finds fraud and waste: AI-driven detection prevented and recovered more than $4 billion for the US Treasury in fiscal year 2024.",
+        icon: "book-open",
+        claim: "Colorado cuts what no longer serves Coloradans",
+        prose:
+          "AI can read all of Colorado statute and regulation in days, flagging conflicts, redundancies, and outdated rules for repeal. The next administration can finally keep the rulebook current.",
+        visuals: [
+          {
+            kind: "stat",
+            stat: "166,000",
+            caption: "Colorado rules and requirements AI can review for repeal by 2030, a state goal",
+          },
+        ],
       },
     ],
-    asksHeading: "What Govern asks of Colorado's next leaders",
-    closer:
-      "Governing with AI is the most open ground in the field, and the first state to put down a real plan owns it.",
+    askStat: "950,000+",
+    askStatLabel: "Coloradans and businesses who get faster state service, through DORA alone.",
+    askHeadline: "Put AI to work across Colorado government",
+    askEfficacy:
+      "With the state budget under strain, governing with AI is how Colorado does more without spending more.",
+    commitmentsIntro:
+      "We ask Colorado's next leaders to endorse the movement and deliver these on a public timeline.",
+    commitments: [
+      {
+        icon: "shield-alert",
+        text: "Deploy AI across state agencies to catch fraud and improper payments and cut the cost of routine work.",
+      },
+      {
+        icon: "file-check",
+        text: "Process routine state licenses and permits in a single day by 2030, using AI document review and intake.",
+      },
+      {
+        icon: "book-open",
+        text: "Use AI to flag every outdated rule in Colorado statute and regulation for repeal.",
+      },
+    ],
+    closerPre: "When Colorado",
+    closerWord: "governs",
+    closerPost:
+      "with AI, the result is faster service, lower cost, and time given back to the people who serve Coloradans.",
+    sources: [
+      "Government productivity opportunity (~15% of budget; $233-521B fraud and waste): McKinsey and US GAO, applied to Colorado's ~$38-44B budget. The $1B+ taxpayer-savings figure is a state goal.",
+      "License processing, 8 weeks to 2 days with AI document review: Commonwealth of Pennsylvania. Colorado licensees (about 886,000) and businesses (about 65,000): Colorado DORA.",
+      "Colorado regulatory requirements, about 166,000: Mercatus Center State RegData. Statute review by 2030 is a state goal.",
+      "Improper-payment and waste figures: US Treasury ($4B+, FY2024), HHS OIG, and Colorado Dept. of Health Care Policy & Financing. Waste-reduction figures are state goals.",
+    ],
     description:
-      "The Govern pillar: permits in days, state workers freed for real service, and waste cut before the dollar leaves the treasury.",
+      "The Govern pillar: fraud stopped before the money goes out, routine licenses in a day, and the rulebook kept current with AI.",
   },
   {
     slug: "lead",
@@ -102,33 +248,131 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     colorVar: "--color-spruce",
     icon: "cpu",
     eyebrow: "Lead",
-    title: "Colorado builds the AI compute economy",
-    promise:
-      "Colorado builds the AI economy at home, the chips, quantum, and clean power, with the jobs and prosperity that follow.",
-    takeawayNumber: "Up to $1B",
-    takeawayLabel:
-      "in federal investment eligibility for Colorado's Elevate Quantum Tech Hub over a decade",
+    title: "Build the AI Compute Economy",
+    opportunityStat: "50,000+",
+    opportunityLabel:
+      "new good-paying jobs Colorado can add across these industries by 2035, a state goal.",
+    opportunityIntro:
+      "The AI economy will be one of the largest in history, and Colorado can build its share here. The opportunity runs in three parts. Colorado can make the chips AI runs on, research and build the quantum and photonics hardware that comes next, and create the clean energy and water this future will demand.",
     claims: [
       {
+        icon: "factory",
+        claim: "Colorado makes what AI is made of",
+        prose:
+          "Colorado already builds across the chip stack, from materials to design to the only flexible-substrate foundry outside Asia. The full value chain is here.",
+        visuals: [
+          {
+            kind: "roster",
+            items: [
+              { label: "Microchip · microcontrollers and chip fabrication", type: "corp" },
+              { label: "Broadcom · networking and custom AI chips", type: "corp" },
+              { label: "Entegris · semiconductor materials", type: "corp" },
+              { label: "NVIDIA · AI GPU design", type: "corp" },
+              { label: "AMD · AI processor design", type: "corp" },
+              { label: "Micron · memory chips for AI", type: "corp" },
+              { label: "InnovaFlex · flexible-substrate chip foundry", type: "corp" },
+              { label: "NIST Boulder · CHIPS metrology research", type: "research" },
+              { label: "Colorado School of Mines · semiconductor research and engineering", type: "research" },
+              { label: "UCCS · microelectronics research lab", type: "research" },
+              { label: "Colorado OEDIT · CHIPS and semiconductor ecosystem program", type: "org" },
+            ],
+          },
+          {
+            kind: "stat",
+            stat: "6,000+",
+            caption: "chip jobs by 2035, up from ~2,900 today, a state goal",
+          },
+        ],
+      },
+      {
         icon: "atom",
-        title: "Colorado makes what AI is made of",
-        body: "The chips, photonics, and quantum AI runs on can be made here. The Denver and Boulder region holds a federal Elevate Quantum Tech Hub designation, runs the nation's largest quantum cluster, and is on a path from about 3,000 Coloradans building quantum today to about 30,000 over the next decade (OEDIT and Elevate Quantum projection).",
+        claim: "Colorado leads on quantum and photonics",
+        prose:
+          "Colorado runs the nation's largest quantum cluster and anchors federal quantum and photonics research in Boulder. Continuing to fund the research and the build keeps Colorado at the frontier of what comes after today's chips.",
+        visuals: [
+          {
+            kind: "roster",
+            items: [
+              { label: "Quantinuum · trapped-ion quantum computers", type: "corp" },
+              { label: "Infleqtion · neutral-atom quantum computing and sensing", type: "corp" },
+              { label: "IonQ · trapped-ion quantum R&D", type: "corp" },
+              { label: "Atom Computing · neutral-atom quantum computers", type: "corp" },
+              { label: "Maybell Quantum · quantum cryogenics systems", type: "corp" },
+              { label: "Vescent · photonics and laser systems", type: "corp" },
+              { label: "KMLabs · ultrafast lasers and photonics", type: "corp" },
+              { label: "JILA · NIST and CU Boulder quantum institute", type: "research" },
+              { label: "CU Boulder · CUbit Quantum Initiative", type: "research" },
+              { label: "CSU · atomic and quantum optics research", type: "research" },
+              { label: "Elevate Quantum · federal quantum tech hub consortium", type: "org" },
+            ],
+          },
+          {
+            kind: "stat",
+            stat: "30,000+",
+            caption: "Coloradans building quantum by 2035, up from ~3,000 today (Elevate Quantum)",
+          },
+        ],
       },
       {
         icon: "wind",
-        title: "Colorado hosts and powers the build",
-        body: "The gigawatt-scale data centers and the fiber that connects them can be built here, on the cleanest grid in the country. Xcel projects peak electricity demand more than 40% higher by 2035, and clean-energy and water rules turn that demand into renewable investment in Colorado.",
-      },
-      {
-        icon: "lightbulb",
-        title: "A startup-first innovation environment",
-        body: "An apprenticeship-led workforce, university research, and fast-track permitting make Colorado the obvious place to build. Each Colorado tech job supports about 2.67 additional jobs in the state economy (Colorado Technology Association, 2024 Tech Industry Report).",
+        claim: "Colorado builds the clean energy and water the economy needs",
+        prose:
+          "The AI economy runs on power and water, and Colorado can lead by building that infrastructure out. The state already manufactures wind, solar, and batteries, anchors federal renewable-energy research, and holds deep water expertise, the foundation everything depends on, from data centers to family homes.",
+        visuals: [
+          {
+            kind: "roster",
+            items: [
+              { label: "Marvel Fusion · laser fusion facility in Fort Collins", type: "corp" },
+              { label: "Xcimer Energy · laser fusion energy", type: "corp" },
+              { label: "Peak Energy · sodium-ion grid storage for data centers", type: "corp" },
+              { label: "Vestas · wind turbine manufacturing", type: "corp" },
+              { label: "VSK Energy · solar module manufacturing", type: "corp" },
+              { label: "Solid Power · solid-state battery manufacturing", type: "corp" },
+              { label: "In-Situ · water monitoring instruments", type: "corp" },
+              { label: "National Laboratory of the Rockies (formerly NREL) · federal energy research", type: "research" },
+              { label: "CSU ATLAS Fusion Hub · laser fusion research", type: "research" },
+              { label: "Colorado School of Mines WE2ST · water and energy research", type: "research" },
+              { label: "Colorado Energy Office · state clean-energy programs", type: "org" },
+            ],
+          },
+          {
+            kind: "stat",
+            stat: "13,000+",
+            caption: "clean-energy jobs Colorado can add by 2035, a state goal (Colorado Energy Office)",
+          },
+        ],
       },
     ],
-    asksHeading: "What Lead asks of Colorado's next leaders",
-    closer:
-      "The full AI stack, made, hosted, and powered in one state, is Colorado's to build.",
+    askStat: "2.67x",
+    askStatLabel: "jobs created across Colorado for every AI and tech job (Colorado Technology Association).",
+    askHeadline: "Built in Colorado, these industries create jobs and shared abundance",
+    askEfficacy:
+      "Every chip fab, quantum lab, and clean-energy plant built here multiplies into work across the state. The next leaders can keep that growth in Colorado by backing the industries building it.",
+    commitmentsIntro:
+      "We ask Colorado's next leaders to back these industries as they grow here, and to endorse the movement.",
+    commitments: [
+      {
+        icon: "factory",
+        text: "Win federal investment across chips, quantum, photonics, and fusion, and keep what Colorado builds with R&D credits and procurement preference.",
+      },
+      {
+        icon: "graduation-cap",
+        text: "Build an apprenticeship-led workforce and broad AI training, so the jobs and skills reach Coloradans.",
+      },
+      {
+        icon: "wind",
+        text: "Build out the clean energy and water infrastructure the whole economy depends on, with fast permitting and clean-energy procurement.",
+      },
+    ],
+    closerPre: "Colorado can be the manufacturing",
+    closerWord: "leader",
+    closerPost: "for chips, quantum, photonics, and energy.",
+    sources: [
+      "Colorado chip jobs, about 2,900 today: SIA. Semiconductor expansion (Microchip, Entegris): CHIPS Program Office / OEDIT.",
+      "Quantum workforce about 3,000 today to 30,000 by 2035: OEDIT / Elevate Quantum.",
+      "Clean-energy workforce need, about 13,000 by 2030: Colorado Energy Office. Tech job multiplier: Colorado Technology Association, 2024.",
+    ],
     description:
-      "The Lead pillar: Colorado makes, hosts, and powers the AI compute economy, end to end.",
+      "The Lead pillar: Colorado makes the chips, leads on quantum and photonics, and builds the clean energy and water the AI economy needs.",
   },
 ];
