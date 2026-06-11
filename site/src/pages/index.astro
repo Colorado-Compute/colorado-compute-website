@@ -6,6 +6,7 @@ import PillarColumn from "../components/PillarColumn.astro";
 import CloseCard from "../components/CloseCard.astro";
 import { SITE_NAME, SPINE } from "../lib/site";
 import { PILLARS, PILLAR_INTRO } from "../lib/pillars";
+import Scorecard from "../components/Scorecard.astro";
 
 const description =
   "Colorado AI is a coalition of Colorado Startups and Let's Vibe AI asking Colorado's next leaders to protect Coloradans, govern with AI, and lead the AI economy.";
@@ -103,8 +104,9 @@ const stats = [
       We back whoever commits to the most, across the races for governor, attorney general, and
       senator.
     </p>
-    <p class="hero-ctas">
-      <a class="btn" href="/framework/#ask-heading">See the ten commitments</a>
+    <Scorecard />
+    <p class="scorecard-more">
+      <a href="/framework/">Read the full framework</a>
     </p>
   </section>
 
@@ -162,5 +164,10 @@ const stats = [
   .ask-sub {
     color: var(--color-stone);
     margin-block-start: var(--space-2);
+    margin-block-end: var(--space-5);
+  }
+  .scorecard-more {
+    margin-block-start: var(--space-4);
+    font-size: var(--text-caption);
   }
 </style>
