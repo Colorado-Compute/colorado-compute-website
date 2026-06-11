@@ -24,12 +24,12 @@ export const SCORECARD: ScorecardGroup[] = [
       {
         id: "private-right-of-action",
         short: "Private right of action",
-        text: "Establish a private right of action for Coloradans harmed by an AI product",
+        text: "Establish a private right of action for Coloradans hurt by one of the six named harms",
       },
       {
         id: "ag-accountability",
         short: "AG accountability, revenue-scaled penalties",
-        text: "Empower the attorney general to hold the providers that cause harm accountable, with penalties scaled to global revenue",
+        text: "Empower the attorney general to act on the six named harms, with penalties scaled to global revenue",
       },
       {
         id: "safe-harbor",

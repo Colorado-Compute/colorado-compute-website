@@ -17,7 +17,7 @@ export const PILLARS: Pillar[] = [
     eyebrow: "Protect",
     pillarClass: "protect",
     colorVar: "--color-sandstone",
-    text: "Coloradans get real recourse when an AI product harms them, and the companies that cause harm answer for it.",
+    text: "Coloradans get real recourse when an AI product causes one of six named harms, and the companies behind those harms answer for it.",
   },
   {
     icon: "file-check",

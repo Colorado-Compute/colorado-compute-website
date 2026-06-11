@@ -61,7 +61,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "alert-triangle",
         claim: "Six harms are already hitting Coloradans",
         prose:
-          "Each of the six harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. They are happening too often, and they need real accountability.",
+          "Each of the six harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. The framework names them so the protection is specific: the private right of action and the attorney general's enforcement power both attach to these six harms, and only these.",
         visuals: [
           {
             kind: "enum",
@@ -86,7 +86,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "scale",
         claim: "AI companies answer for the harm they cause",
         prose:
-          "Accountability falls on the providers that cause harm, with penalties scaled to global revenue so even a trillion-dollar company changes course. The standard reaches a provider wherever it is based, and covers the healthcare AI most state laws skip.",
+          "Accountability falls on the providers that cause one of the six named harms, with penalties scaled to global revenue so even a trillion-dollar company changes course. The standard reaches a provider wherever it is based, and covers the healthcare AI most state laws skip.",
         visuals: [
           {
             kind: "stat",
@@ -129,11 +129,11 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     commitments: [
       {
         icon: "scale",
-        text: "Establish a private right of action so any Coloradan harmed by an AI product can take the provider to court, the recourse families are already pursuing against AI companies today.",
+        text: "Establish a private right of action, limited to the six named harms, so a Coloradan hurt by one of them can take the provider to court, the recourse families are already pursuing against AI companies today.",
       },
       {
         icon: "alert-triangle",
-        text: "The attorney general holds the AI providers that cause harm accountable, across the six named harms, with penalties scaled to global revenue.",
+        text: "The attorney general acts on the six named harms, and only those harms, holding the providers that cause them accountable with penalties scaled to global revenue.",
       },
       {
         icon: "shield-check",
@@ -152,7 +152,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "Federal framework: EO 14365 (Dec 11, 2025) and the March 20, 2026 National AI Policy Framework, which preserves state police powers over child safety, fraud, and consumer protection.",
     ],
     description:
-      "The Protect pillar: six named harms with real accountability, penalties scaled to global revenue, and clean-energy and water standards for AI data centers.",
+      "The Protect pillar: six named harms with a private right of action and attorney general enforcement, penalties scaled to global revenue, and clean-energy and water standards for AI data centers.",
   },
   {
     slug: "govern",
