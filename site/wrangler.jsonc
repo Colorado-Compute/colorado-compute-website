@@ -2,7 +2,7 @@
   // Colorado AI public website: static assets + the /api/join Worker.
   // Workers Builds dashboard settings (not stored here): root directory site/,
   // build command "npm run build", deploy command "npx wrangler deploy",
-  // build watch paths site/*, build var NODE_VERSION=22.
+  // build watch paths site/*, build var NODE_VERSION=26.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "coloradoai-us",
   "main": "worker/index.ts",

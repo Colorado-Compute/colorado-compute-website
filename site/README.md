@@ -6,7 +6,7 @@ Built as Task #79 (2026-06-10). The candidate tracker and news feed land in Task
 
 ## Deploys
 
-Workers Builds is connected (2026-06-10): every merge to `main` builds and deploys automatically. The build environment carries two required variables, `NODE_VERSION=22` and `PUBLIC_TURNSTILE_SITE_KEY` (the production Turnstile sitekey). If `PUBLIC_TURNSTILE_SITE_KEY` is ever removed from the Workers Builds settings, the form silently falls back to Cloudflare's "for testing only" widget. The Worker-side `TURNSTILE_SECRET_KEY` is a Worker secret and survives deploys; sitekey and secret must always come from the same Turnstile widget.
+Workers Builds is connected (2026-06-10): every merge to `main` builds and deploys automatically. The build environment carries two required variables, `NODE_VERSION=26` and `PUBLIC_TURNSTILE_SITE_KEY` (the production Turnstile sitekey). If `PUBLIC_TURNSTILE_SITE_KEY` is ever removed from the Workers Builds settings, the form silently falls back to Cloudflare's "for testing only" widget. The Worker-side `TURNSTILE_SECRET_KEY` is a Worker secret and survives deploys; sitekey and secret must always come from the same Turnstile widget.
 
 ## How it fits the repo
 
@@ -17,7 +17,7 @@ Workers Builds is connected (2026-06-10): every merge to `main` builds and deplo
 
 ## Commands
 
-Requires Node 22 (`.nvmrc`).
+Requires Node 26 (`.nvmrc`, pinned 26.3.0; install via fnm or any manager that reads `.nvmrc`).
 
 | Command | What it does |
 |---|---|
