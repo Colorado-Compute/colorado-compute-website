@@ -22,11 +22,12 @@ Requires Node 22 (`.nvmrc`).
 | Command | What it does |
 |---|---|
 | `npm install` | Install dependencies |
+| `npm run setup:https` | One-time: mint local TLS certs (mkcert) so dev servers run over HTTPS |
 | `npm run dev` | Astro dev server (pages only; the form Worker needs wrangler) |
 | `npm run build` | Production build into `dist/` |
-| `npm run preview` | Build, then `wrangler dev`: the full site plus the live `/api/join` Worker |
+| `npm run preview` | Build, then `wrangler dev` at `https://localhost:8788`: the full site plus the live `/api/join` Worker |
 
-Local form testing uses the committed Turnstile test keys (`.env.example`, `.dev.vars.example`); local email sends are simulated by wrangler, not delivered.
+Both dev servers serve HTTPS automatically when `.certs/` exists (Safari's HTTPS-Only mode blocks plain-http localhost) and fall back to HTTP otherwise. Local form testing uses the committed Turnstile test keys (`.env.example`, `.dev.vars.example`); local email sends are simulated by wrangler, not delivered.
 
 ## The tracker gate
 

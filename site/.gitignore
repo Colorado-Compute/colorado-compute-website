@@ -27,3 +27,6 @@ pnpm-debug.log*
 .wrangler/
 .dev.vars
 worker-configuration.d.ts.bak
+
+# local TLS certs for the dev preview
+.certs/

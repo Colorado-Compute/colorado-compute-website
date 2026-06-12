@@ -1,6 +1,14 @@
 // @ts-check
+import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+
+// Serve the dev server over HTTPS when local certs exist (Safari's HTTPS-Only
+// mode blocks plain-http localhost). Generate once with: npm run setup:https
+const httpsConfig =
+  existsSync("./.certs/localhost.pem") && existsSync("./.certs/localhost-key.pem")
+    ? { cert: readFileSync("./.certs/localhost.pem"), key: readFileSync("./.certs/localhost-key.pem") }
+    : undefined;
 
 // Stub routes stay out of the sitemap until their tasks ship
 // (tracker additionally waits on the election-law compliance read).
@@ -15,6 +23,7 @@ export default defineConfig({
   site: "https://coloradoai.us",
   output: "static",
   trailingSlash: "always",
+  vite: httpsConfig ? { server: { https: httpsConfig } } : {},
   integrations: [
     sitemap({
       filter: (page) => !SITEMAP_EXCLUDE.includes(page),

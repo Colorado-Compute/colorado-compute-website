@@ -8,11 +8,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "npm run build && wrangler dev",
+    "preview": "npm run build && node scripts/preview.mjs",
     "astro": "astro",
     "predev": "node scripts/sync-brand.mjs",
     "prebuild": "node scripts/sync-brand.mjs",
-    "check": "astro check"
+    "check": "astro check",
+    "setup:https": "bash scripts/setup-https.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
