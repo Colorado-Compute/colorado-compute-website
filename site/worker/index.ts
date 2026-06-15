@@ -7,6 +7,9 @@ import { EmailMessage } from "cloudflare:email";
 import { createMimeMessage, Mailbox } from "mimetext";
 import { SCORECARD } from "../src/lib/scorecard";
 
+// Form notifications go to this already-verified Email Routing destination, so
+// delivery works on deploy. The public site contact is paul@coloradoai.us
+// (EMAIL_PAUL in src/lib/site.ts). Must match destination_address in wrangler.jsonc.
 const DESTINATION = "paul@coloradostartups.org";
 // Sender must live on the Email Routing zone (coloradoai.us).
 const SENDER = "join@coloradoai.us";
@@ -67,12 +70,12 @@ async function sendJoinEmail(
   const msg = createMimeMessage();
   msg.setSender({ name: "Colorado AI website", addr: SENDER });
   msg.setRecipient(DESTINATION);
-  msg.setSubject(`Coalition join request: ${fields.name}`);
+  msg.setSubject(`Movement join request: ${fields.name}`);
   msg.setHeader("Reply-To", new Mailbox(fields.email));
   msg.addMessage({
     contentType: "text/plain",
     data: [
-      "New coalition join request from coloradoai.us.",
+      "New join request from coloradoai.us.",
       "",
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
@@ -104,7 +107,7 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
   // Submit-speed check: the page stamps ts on load; instant posts are bots.
   const ts = Number(form.get("ts") ?? 0);
   if (ts > 0 && Date.now() - ts < MIN_SUBMIT_MS) {
-    return redirect(url, "/coalition/", "verification");
+    return redirect(url, "/join/", "verification");
   }
 
   const name = singleLine(String(form.get("name") ?? "")).slice(0, FIELD_LIMITS.name);
@@ -121,20 +124,20 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
     .filter((label): label is string => Boolean(label));
 
   if (name.length === 0 || !isPlausibleEmail(email)) {
-    return redirect(url, "/coalition/", "invalid");
+    return redirect(url, "/join/", "invalid");
   }
 
   const token = String(form.get("cf-turnstile-response") ?? "");
   const ip = request.headers.get("CF-Connecting-IP");
   if (token.length === 0 || !(await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, ip))) {
-    return redirect(url, "/coalition/", "verification");
+    return redirect(url, "/join/", "verification");
   }
 
   try {
     await sendJoinEmail(env, { name, email, organization, note, commitments });
   } catch (err) {
     console.error("send_email failed:", err instanceof Error ? err.message : err);
-    return redirect(url, "/coalition/", "delivery");
+    return redirect(url, "/join/", "delivery");
   }
 
   return redirect(url, "/join/thanks/");

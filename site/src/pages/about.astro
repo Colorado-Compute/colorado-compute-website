@@ -1,60 +1,45 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { EMAIL_PAUL, EMAIL_DANNY } from "../lib/site";
+import { EMAIL_PAUL } from "../lib/site";
 
 const description =
-  "The story of Colorado AI: two Colorado communities, one three-pillar framework, and the founders carrying it to the 2026 field.";
+  "The story of Colorado AI: a standalone organization carrying a three-pillar AI framework to Colorado's 2026 field.";
 ---
 
 <BaseLayout title="About" description={description}>
   <section class="section container container-text">
     <p class="eyebrow">About</p>
-    <h1>Two communities, one framework</h1>
+    <h1>One organization, one framework</h1>
     <hr class="page-title-rule" />
     <p>
-      <strong>Colorado AI</strong> began with two Colorado communities arriving at the same
-      conclusion from different directions. <strong>Colorado Startups</strong>, a statewide
-      community of founders and operators, saw the AI economy Colorado could build. <strong>
-      Let's Vibe AI</strong>, a community of builders, saw what Coloradans could create with these
-      tools. Both saw the same opening: one framework could carry the economic opportunity and the
-      protection of Coloradans together.
+      <strong>Colorado AI</strong> began with a single conviction: the AI era should make
+      Coloradans abundant, and Colorado should be the epicenter of AI in the country and the world.
+      The economic opportunity and the protection of Coloradans belong in one framework, not at
+      odds. That is the opening no one else is taking.
     </p>
     <p>
-      So the two communities formed a coalition around three pillars. <strong>Protect</strong>
-      Coloradans when AI products hurt real people. <strong>Govern</strong> with AI, first in the
-      nation. <strong>Lead</strong> the AI compute economy, end to end. The coalition asks
-      every candidate for governor, attorney general, and United States Senate to commit to all
-      three before the June 30, 2026 primary.
+      So Colorado AI built its framework around three pillars. <strong>Lead</strong> the AI compute
+      economy, end to end, so Colorado becomes the epicenter of AI in the country and the world.
+      <strong>Govern</strong> with AI, first in the nation. <strong>Protect</strong> Coloradans when
+      AI products hurt real people. The organization asks every candidate for governor, attorney
+      general, and United States Senate to commit to all three before the June 30, 2026 primary.
     </p>
   </section>
 
   <section class="section container container-text" aria-labelledby="founders-heading">
-    <p class="eyebrow">The founders</p>
+    <p class="eyebrow">The founder</p>
     <h2 id="founders-heading">Who we are</h2>
     <div class="founder-grid">
       <article class="card">
         <h3>Paul Foley</h3>
-        <p class="caption">Founder · Colorado Startups</p>
+        <p class="caption">Founder · Colorado AI</p>
         <p>
-          Paul Foley is the founder of Colorado AI and of Colorado Startups, the state's largest
-          entrepreneur community with more than 15,000 members since 2014. A Boulder-born founder
-          and investor, he co-founded Augur, the machine-learning company that became part of
-          Wunderkind, and has invested in more than 20 Colorado startups. He started Colorado AI so
-          the AI era delivers shared abundance for every Coloradan.
+          Paul Foley is the founder of Colorado AI. A Boulder-born founder and investor, he
+          co-founded Augur, the machine-learning company that became part of Wunderkind, and has
+          invested in more than 20 startups across Colorado. He started Colorado AI so the AI era delivers
+          shared abundance for every Coloradan, and so Colorado leads the AI economy.
         </p>
         <p class="source-line"><a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a></p>
-      </article>
-      <article class="card">
-        <h3>Danny Newman</h3>
-        <p class="caption">Founder · Let's Vibe AI</p>
-        <p>
-          Danny Newman is the founder of Let's Vibe AI, the Colorado community of AI builders that
-          meets across Denver, Boulder, and Colorado Springs, and the owner of ID345, the RiNo
-          warehouse he converted into its home. A serial Denver entrepreneur, he co-founded and
-          sold the location-technology company Roximity and owns the city's beloved My Brother's
-          Bar. He built the community so anyone with an idea can learn to build with AI.
-        </p>
-        <p class="source-line"><a href={`mailto:${EMAIL_DANNY}`}>{EMAIL_DANNY}</a></p>
       </article>
     </div>
   </section>

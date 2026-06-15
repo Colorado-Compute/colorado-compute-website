@@ -1,7 +1,7 @@
 ---
 // Gold close card, port of the Brief's CloseCard: flag + motto lockup, serif
-// headline, coalition body with the numbers, and the contact pills.
-import { MOTTO, EMAIL_PAUL, EMAIL_DANNY } from "../lib/site";
+// headline, the organization's offer to candidates, and the contact pill.
+import { MOTTO, EMAIL_PAUL } from "../lib/site";
 ---
 
 <div class="close-card">
@@ -15,14 +15,12 @@ import { MOTTO, EMAIL_PAUL, EMAIL_DANNY } from "../lib/site";
   </p>
   <div class="close-rule" aria-hidden="true"></div>
   <p class="close-body">
-    Our coalition of <strong>Colorado Startups</strong> (about 15,000 founders) and
-    <strong>Let's Vibe AI</strong> (about 2,000 AI coders) will promote the most-aligned
-    candidates and host them at our AI Club House, ID345, in Denver.
+    <strong>Colorado AI</strong> will endorse and promote the most-aligned candidates, and set up a
+    meet-and-greet to support them.
   </p>
   <p class="pills">
-    <a class="pill" href="/coalition/">Join the coalition</a>
+    <a class="pill" href="/join/">Join the movement</a>
     <a class="pill" href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>
-    <a class="pill" href={`mailto:${EMAIL_DANNY}`}>{EMAIL_DANNY}</a>
   </p>
 </div>
 

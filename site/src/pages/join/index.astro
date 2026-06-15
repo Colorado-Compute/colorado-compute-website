@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JoinForm from "../../components/JoinForm.astro";
+
+const description =
+  "Join Colorado AI: the growing movement to make Colorado the epicenter of AI in the country and the world, behind all three pillars.";
+---
+
+<BaseLayout title="Movement" description={description}>
+  <section class="section container container-text">
+    <p class="eyebrow">The movement</p>
+    <h1>Stand with Colorado AI</h1>
+    <hr class="page-title-rule" />
+    <p>
+      <strong>Colorado AI</strong> is a growing movement of Coloradans who publicly stand behind
+      all three pillars: <strong>lead</strong> the AI compute economy, <strong>govern</strong> with
+      AI, and <strong>protect</strong> Coloradans from documented AI harms.
+    </p>
+    <p>
+      Holding all three at once is the offer. Builders get the clear rules that make Colorado the
+      obvious place to build. Coloradans get a state that acts when an AI product hurts someone.
+      The synthesis is what no one else is bringing to the table.
+    </p>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="join-heading">
+    <p class="eyebrow">Join us</p>
+    <h2 id="join-heading">What joining means</h2>
+    <p>
+      Joining means adding your name to the Coloradans who want the next governor, attorney
+      general, and senator to commit to all three pillars. We will follow up about the ways you can
+      be involved, from a public statement of support to helping the movement grow in your
+      community.
+    </p>
+    <JoinForm />
+  </section>
+</BaseLayout>

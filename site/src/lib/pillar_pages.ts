@@ -61,7 +61,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "alert-triangle",
         claim: "Six harms are already hitting Coloradans",
         prose:
-          "Each of the six harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. The framework names them so the protection is specific: the private right of action and the attorney general's enforcement power both attach to these six harms, and only these.",
+          "Each of the six harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. The framework names them so the protection is specific: the private right of action and the attorney general's enforcement power both attach to these six harms, and only these. Naming the six is what limits the consequences. The law reaches these harms and no further, which keeps it specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later.",
         visuals: [
           {
             kind: "enum",
@@ -253,7 +253,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityLabel:
       "new good-paying jobs Colorado can add across these industries by 2035, a state goal.",
     opportunityIntro:
-      "The AI economy will be one of the largest in history, and Colorado can build its share here. The opportunity runs in three parts. Colorado can make the chips AI runs on, research and build the quantum and photonics hardware that comes next, and create the clean energy and water this future will demand.",
+      "The AI economy will be one of the largest in history, and Colorado can make itself the epicenter of it in the country and the world. The opportunity runs in three parts. Colorado can make the chips AI runs on, research and build the quantum and photonics hardware that comes next, and create the clean energy and water this future will demand.",
     claims: [
       {
         icon: "factory",
@@ -366,7 +366,8 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     ],
     closerPre: "Colorado can be the manufacturing",
     closerWord: "leader",
-    closerPost: "for chips, quantum, photonics, and energy.",
+    closerPost:
+      "for chips, quantum, photonics, and energy, the epicenter of AI in the country and the world.",
     sources: [
       "Colorado chip jobs, about 2,900 today: SIA. Semiconductor expansion (Microchip, Entegris): CHIPS Program Office / OEDIT.",
       "Quantum workforce about 3,000 today to 30,000 by 2035: OEDIT / Elevate Quantum.",

@@ -21,8 +21,8 @@
   "send_email": [
     {
       "name": "JOIN_EMAIL",
-      // Delivery only works once this address is verified as an Email Routing
-      // destination on the coloradoai.us zone (Paul's dashboard step).
+      // Delivers to this already-verified Email Routing destination, so the
+      // form works on deploy. Must match DESTINATION in worker/index.ts.
       "destination_address": "paul@coloradostartups.org"
     }
   ],

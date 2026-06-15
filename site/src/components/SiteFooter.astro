@@ -1,7 +1,7 @@
 ---
-// Footer per the Brief's footer band: federal reassurance line, bold coalition
-// identity with the motto, and the mono contact line naming both founders.
-import { MOTTO, EMAIL_PAUL, EMAIL_DANNY, TRACKER_LIVE } from "../lib/site";
+// Footer per the Brief's footer band: federal reassurance line, the
+// organization's name with the motto, and the mono contact line.
+import { MOTTO, EMAIL_PAUL, TRACKER_LIVE } from "../lib/site";
 ---
 
 <footer class="site-footer">
@@ -11,13 +11,12 @@ import { MOTTO, EMAIL_PAUL, EMAIL_DANNY, TRACKER_LIVE } from "../lib/site";
       safety, fraud, and consumer protection in the state's hands.
     </p>
     <p class="attribution">
-      <strong>Colorado Startups</strong> · <strong>Let's Vibe AI</strong> ·
-      <span class="motto">"{MOTTO}"</span>
+      <strong>Colorado AI</strong> · <span class="motto">"{MOTTO}"</span>
     </p>
     <nav aria-label="Footer">
       <ul>
         <li><a href="/framework/">Framework</a></li>
-        <li><a href="/coalition/">Join the coalition</a></li>
+        <li><a href="/join/">Join the movement</a></li>
         <li><a href="/press/">Press</a></li>
         <li><a href="/news/">News <span class="caption">(coming soon)</span></a></li>
         <li><a href="/downloads/">Downloads <span class="caption">(coming soon)</span></a></li>
@@ -25,8 +24,7 @@ import { MOTTO, EMAIL_PAUL, EMAIL_DANNY, TRACKER_LIVE } from "../lib/site";
       </ul>
     </nav>
     <p class="source-line">
-      Paul Foley of Colorado Startups · <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a> · Danny
-      Newman of Let's Vibe AI · <a href={`mailto:${EMAIL_DANNY}`}>{EMAIL_DANNY}</a>
+      Paul Foley, founder · <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>
     </p>
   </div>
 </footer>

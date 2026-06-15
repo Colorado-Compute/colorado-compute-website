@@ -1,5 +1,5 @@
 ---
-import { EMAIL_PAUL, EMAIL_DANNY } from "../lib/site";
+import { EMAIL_PAUL } from "../lib/site";
 import { SCORECARD } from "../lib/scorecard";
 
 // Public sitekey. The committed fallback is Cloudflare's documented
@@ -65,18 +65,16 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x0000000000000000
 
     <div class="cf-turnstile" data-sitekey={sitekey} data-appearance="always"></div>
 
-    <button class="btn" type="submit">Join the coalition</button>
+    <button class="btn" type="submit">Join the movement</button>
 
     <p class="caption privacy-line">
-      We use your information only to contact you about the Colorado AI coalition, and we never
-      sell or share it.
+      We use your information only to contact you about Colorado AI, and we never sell or share it.
     </p>
 
     <noscript>
       <p class="caption">
         This form needs JavaScript for its spam check. With JavaScript off, email us instead at
-        <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a> or
-        <a href={`mailto:${EMAIL_DANNY}`}>{EMAIL_DANNY}</a>.
+        <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
       </p>
     </noscript>
   </form>
