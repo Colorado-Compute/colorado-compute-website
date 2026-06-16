@@ -21,6 +21,8 @@ const FIELD_LIMITS: Record<string, number> = {
   organization: 160,
   linkedin: 200,
   note: 2000,
+  subject: 160,
+  message: 2000,
 };
 
 // Checkbox values are mapped through this allowlist (built from the shared
@@ -231,6 +233,78 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
   return redirect(url, "/join/thanks/");
 }
 
+async function sendContactEmail(
+  env: Env,
+  fields: { name: string; email: string; subject: string; message: string },
+): Promise<void> {
+  const msg = createMimeMessage();
+  msg.setSender({ name: "Colorado AI website", addr: SENDER });
+  msg.setRecipient(DESTINATION);
+  msg.setSubject(`Website contact: ${fields.subject}`);
+  msg.setHeader("Reply-To", new Mailbox(fields.email));
+  msg.addMessage({
+    contentType: "text/plain",
+    data: [
+      "New contact message from coloradoai.us.",
+      "",
+      `Name: ${fields.name}`,
+      `Email: ${fields.email}`,
+      `Subject: ${fields.subject}`,
+      "",
+      "Message:",
+      fields.message,
+    ].join("\n"),
+  });
+
+  // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
+  // Routing send to DESTINATION, shared by the join and contact forms.
+  const message = new EmailMessage(SENDER, DESTINATION, msg.asRaw());
+  await env.JOIN_EMAIL.send(message);
+}
+
+async function handleContact(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const form = await request.formData();
+
+  // Honeypot: bots that fill the hidden field get a quiet success.
+  const honeypot = String(form.get("website") ?? "");
+  if (honeypot.length > 0) {
+    return redirect(url, "/contact/thanks/");
+  }
+
+  // Submit-speed check: the page stamps ts on load; instant posts are bots.
+  const ts = Number(form.get("ts") ?? 0);
+  if (ts > 0 && Date.now() - ts < MIN_SUBMIT_MS) {
+    return redirect(url, "/contact/", "verification");
+  }
+
+  const name = singleLine(String(form.get("name") ?? "")).slice(0, FIELD_LIMITS.name);
+  const email = singleLine(String(form.get("email") ?? "")).slice(0, FIELD_LIMITS.email);
+  const subject = singleLine(String(form.get("subject") ?? "")).slice(0, FIELD_LIMITS.subject);
+  const message = String(form.get("message") ?? "")
+    .trim()
+    .slice(0, FIELD_LIMITS.message);
+
+  if (name.length === 0 || subject.length === 0 || message.length === 0 || !isPlausibleEmail(email)) {
+    return redirect(url, "/contact/", "invalid");
+  }
+
+  const token = String(form.get("cf-turnstile-response") ?? "");
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (token.length === 0 || !(await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, ip))) {
+    return redirect(url, "/contact/", "verification");
+  }
+
+  try {
+    await sendContactEmail(env, { name, email, subject, message });
+  } catch (err) {
+    console.error("send_email failed:", err instanceof Error ? err.message : err);
+    return redirect(url, "/contact/", "delivery");
+  }
+
+  return redirect(url, "/contact/thanks/");
+}
+
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
@@ -239,6 +313,12 @@ export default {
         return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
       }
       return handleJoin(request, env);
+    }
+    if (url.pathname === "/api/contact") {
+      if (request.method !== "POST") {
+        return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
+      }
+      return handleContact(request, env);
     }
     // Any other request that reaches the Worker falls through to assets.
     return env.ASSETS.fetch(request);
