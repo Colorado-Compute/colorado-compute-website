@@ -1,0 +1,156 @@
+---
+// A card with a block of text and a one-click "Copy" button. Used on the
+// Invite page for the message templates and the share links. The visible text
+// is the single source of truth: the button copies the rendered textContent,
+// so what you see is exactly what lands on the clipboard. The wiring script is
+// a bundled module that Astro emits once per page no matter how many CopyBlocks
+// render. Falls back to a hidden-textarea copy where the async Clipboard API is
+// unavailable (older browsers, non-secure contexts).
+import Icon from "./Icon.astro";
+
+interface Props {
+  label: string;
+  text: string;
+  /** "message" preserves line breaks; "link" renders a single mono line. */
+  variant?: "message" | "link";
+  /** Optional sub-label, e.g. the channel a message is meant for. */
+  channel?: string;
+  /** Optional icon name (must exist in Icon.astro). */
+  icon?: string;
+}
+
+const { label, text, variant = "message", channel, icon } = Astro.props;
+---
+
+<div class={`copy-block card ${variant}`}>
+  <div class="copy-head">
+    {icon && <span class="copy-icon" aria-hidden="true"><Icon name={icon} size={18} /></span>}
+    <div class="copy-titles">
+      <p class="copy-label">{label}</p>
+      {channel && <p class="copy-channel caption">{channel}</p>}
+    </div>
+    <button class="btn copy-btn" type="button">
+      <span data-copy-text>Copy</span><span class="visually-hidden">&nbsp;{label}</span>
+    </button>
+  </div>
+  <div class="copy-text" data-copy-source>{text}</div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+</div>
+
+<script>
+  function fallbackCopy(text: string): boolean {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // fall through to the legacy path
+      }
+    }
+    return fallbackCopy(text);
+  }
+
+  for (const btn of document.querySelectorAll<HTMLButtonElement>(".copy-btn")) {
+    // Only the verb span swaps to "Copied"; the visually-hidden per-button
+    // label is never touched, so each button keeps its distinct accessible
+    // name ("Copy Personal note", etc.) before and after a copy.
+    const verb = btn.querySelector<HTMLElement>("[data-copy-text]");
+    let timer = 0;
+
+    btn.addEventListener("click", async () => {
+      const block = btn.closest(".copy-block");
+      const source = block?.querySelector("[data-copy-source]");
+      const status = block?.querySelector<HTMLElement>("[data-copy-status]");
+      const text = source?.textContent?.trim() ?? "";
+      if (!text || !verb) return;
+
+      const ok = await copyText(text);
+
+      // If both clipboard paths are blocked, select the visible text so the
+      // "Press Ctrl or Cmd plus C" hint is something the reader can act on.
+      if (!ok && source) {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+
+      window.clearTimeout(timer);
+      verb.textContent = ok ? "Copied" : "Press Ctrl or Cmd plus C";
+      btn.classList.toggle("is-copied", ok);
+      if (status) status.textContent = ok ? "Copied to clipboard." : "Select the text, then copy.";
+
+      timer = window.setTimeout(() => {
+        verb.textContent = "Copy";
+        btn.classList.remove("is-copied");
+        if (status) status.textContent = "";
+      }, 2000);
+    });
+  }
+</script>
+
+<style>
+  .copy-block { display: grid; gap: var(--space-3); }
+  .copy-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .copy-icon {
+    color: var(--color-gold-ink);
+    flex-shrink: 0;
+  }
+  .copy-titles { margin-inline-end: auto; }
+  .copy-label {
+    font-weight: 700;
+    font-size: var(--text-subhead);
+    line-height: 1.2;
+  }
+  .copy-channel { margin-block-start: 2px; }
+
+  .copy-btn {
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: var(--space-2) var(--space-4);
+    min-width: 6rem;
+  }
+  .copy-btn.is-copied {
+    background: var(--color-pine-green);
+    border-color: var(--color-pine-green);
+    color: var(--color-paper);
+  }
+
+  .copy-text {
+    color: var(--color-ink);
+    background: var(--color-paper);
+  }
+  .message .copy-text {
+    white-space: pre-wrap;
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+  .link .copy-text {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    word-break: break-all;
+    color: var(--color-gold-ink);
+  }
+</style>

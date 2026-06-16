@@ -22,6 +22,7 @@ describe("every built page", () => {
       "/council/",
       "/framework/",
       "/govern/",
+      "/invite/",
       "/join/",
       "/lead/",
       "/press/",

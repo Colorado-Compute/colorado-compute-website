@@ -1,0 +1,218 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CopyBlock from "../../components/CopyBlock.astro";
+import CloseCard from "../../components/CloseCard.astro";
+import Icon from "../../components/Icon.astro";
+import { MESSAGES, TALKING_POINTS, SHARE_LINKS, GRAPHICS } from "../../lib/invite";
+
+const description =
+  "The Colorado AI invite kit: ready-to-send messages, talking points, and graphics so you can bring the people you know into the movement in a couple of minutes.";
+
+const STEPS = [
+  {
+    icon: "user-plus",
+    title: "Pick someone to invite.",
+    text: "Think of one Coloradan who would want a state that builds the AI economy and protects people from its harms.",
+  },
+  {
+    icon: "copy",
+    title: "Make a message your own.",
+    text: "Copy an email, post, or text below and add a line about why this matters to you.",
+  },
+  {
+    icon: "share-2",
+    title: "Send it, and add a graphic.",
+    text: "Drop in a card from the kit so your invite stands out in a busy feed.",
+  },
+];
+---
+
+<BaseLayout title="Invite" description={description}>
+  <section class="section container container-text">
+    <p class="eyebrow">Spread the word</p>
+    <h1>Bring someone into the movement.</h1>
+    <hr class="page-title-rule" />
+    <p>
+      Colorado AI grows one person at a time, and the fastest way to build it is to invite the
+      people you know. Here is everything you need to do that in a couple of minutes. Ready-to-send
+      messages, a few words you can make your own, and graphics you can post today.
+    </p>
+    <p>
+      Pick one, make it yours, and send it. Every new voice makes the case for an abundant Colorado
+      harder to ignore.
+    </p>
+  </section>
+
+  <section class="section container" aria-labelledby="how-heading">
+    <p class="eyebrow">How to use this kit</p>
+    <h2 id="how-heading">Three steps, a couple of minutes.</h2>
+    <ol class="steps">
+      {
+        STEPS.map((step, i) => (
+          <li class="step card">
+            <span class="step-icon" aria-hidden="true"><Icon name={step.icon} size={24} /></span>
+            <p class="step-n">Step {i + 1}</p>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section container" aria-labelledby="messages-heading">
+    <div class="container-text reset-pad">
+      <p class="eyebrow">Ready to send</p>
+      <h2 id="messages-heading">Messages you can copy and send.</h2>
+      <p>
+        Each one is written and ready. Copy it, swap in a name, and add a sentence of your own so it
+        sounds like you.
+      </p>
+    </div>
+    <div class="message-list">
+      {
+        MESSAGES.map((m) => (
+          <CopyBlock label={m.label} channel={m.channel} icon={m.icon} text={m.body} variant="message" />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="points-heading">
+    <div class="container-text reset-pad">
+      <p class="eyebrow">In your words</p>
+      <h2 id="points-heading">A few ways to describe it.</h2>
+      <p>
+        For when you are talking in person or writing your own message. Short, true, and easy to say
+        out loud.
+      </p>
+      <ul class="points card">
+        {TALKING_POINTS.map((point) => <li>{point}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="links-heading">
+    <div class="container-text reset-pad">
+      <p class="eyebrow">Share a link</p>
+      <h2 id="links-heading">The links worth sharing.</h2>
+      <p>Copy a link to drop into any message, post, or bio.</p>
+    </div>
+    <div class="link-list">
+      {SHARE_LINKS.map((l) => <CopyBlock label={l.label} text={l.url} variant="link" icon="link" />)}
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="graphics-heading">
+    <p class="eyebrow">Graphics</p>
+    <h2 id="graphics-heading">Graphics you can post.</h2>
+    <p class="container-text reset-pad">
+      Brand-ready images for a post, a story, or your profile. Each one downloads as a PNG.
+    </p>
+    <div class="graphic-grid">
+      {
+        GRAPHICS.map((g) => (
+          <figure class="graphic card">
+            <div class="graphic-frame">
+              <img src={g.src} alt="" width={g.width} height={g.height} loading="lazy" />
+            </div>
+            <figcaption>
+              <h3>{g.label}</h3>
+              <p>{g.description}</p>
+            </figcaption>
+            <a class="btn btn-primary" href={g.src} download={g.download}>
+              Download<span class="visually-hidden">&nbsp;the {g.label}</span>
+            </a>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section container">
+    <CloseCard />
+  </section>
+</BaseLayout>
+
+<style>
+  /* Section headings get a little air below them, matching council.astro. */
+  h2 { margin-block-end: var(--space-3); }
+
+  /* The reading-width intros sit inside a full-width .container so the grids
+     below them can span wider. This zeroes the doubled inline padding. */
+  .reset-pad { padding-inline: 0; margin-block-end: var(--space-5); }
+
+  /* How-to steps. */
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin-block-start: var(--space-5);
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+  .step { display: grid; gap: var(--space-2); align-content: start; }
+  .step-icon { color: var(--color-gold-ink); }
+  .step-n {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+  .step h3 { font-size: var(--text-section); }
+  .step p { color: var(--color-ink); }
+
+  /* Message + link stacks. */
+  .message-list {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--container-text);
+  }
+  .link-list {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--container-text);
+  }
+
+  /* Talking points. */
+  .points {
+    list-style: none;
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .points li {
+    position: relative;
+    padding-inline-start: var(--space-5);
+    line-height: 1.45;
+  }
+  .points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-gold-ink);
+  }
+
+  /* Graphics. */
+  .graphic-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+  .graphic { display: grid; gap: var(--space-3); align-content: start; }
+  .graphic-frame {
+    background: var(--color-mist);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .graphic-frame img { width: 100%; height: auto; }
+  .graphic figcaption { display: grid; gap: var(--space-1); }
+  .graphic figcaption h3 { font-size: var(--text-section); }
+  .graphic figcaption p { font-size: var(--text-caption); color: var(--color-stone); }
+  .graphic .btn { justify-self: start; cursor: pointer; }
+</style>
