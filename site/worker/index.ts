@@ -6,6 +6,7 @@
 import { EmailMessage } from "cloudflare:email";
 import { createMimeMessage, Mailbox } from "mimetext";
 import { SCORECARD } from "../src/lib/scorecard";
+import { applySecurityHeaders } from "./lib/security-headers";
 import {
   filterCommitmentIds,
   isPlausibleEmail,
@@ -42,7 +43,33 @@ const COMMITMENT_TOTAL = SCORECARD.reduce((n, group) => n + group.items.length, 
 function redirect(url: URL, path: string, error?: string): Response {
   const target = new URL(path, url.origin);
   if (error) target.searchParams.set("error", error);
-  return Response.redirect(target.toString(), 303);
+  // Build the redirect by hand rather than Response.redirect(): that helper
+  // returns an immutable response, so we could not attach the security headers.
+  const headers = new Headers({ Location: target.toString() });
+  applySecurityHeaders(headers);
+  return new Response(null, { status: 303, headers });
+}
+
+function methodNotAllowed(): Response {
+  const headers = new Headers({ Allow: "POST" });
+  applySecurityHeaders(headers);
+  return new Response("Method not allowed", { status: 405, headers });
+}
+
+// CSP violation sink. While the policy ships in Report-Only mode the browser
+// POSTs any violation here; we log a compact summary to observability (so we
+// can confirm the policy is clean before enforcing) and store nothing.
+async function handleCspReport(request: Request): Promise<Response> {
+  if (request.method !== "POST") return methodNotAllowed();
+  try {
+    const body = await request.text();
+    if (body) console.warn("csp-report:", body.slice(0, 2000));
+  } catch {
+    // A malformed or empty report is not worth failing over.
+  }
+  const headers = new Headers();
+  applySecurityHeaders(headers);
+  return new Response(null, { status: 204, headers });
 }
 
 async function verifyTurnstile(token: string, secret: string, ip: string | null): Promise<boolean> {
@@ -357,24 +384,26 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/api/join") {
-      if (request.method !== "POST") {
-        return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
-      }
+      if (request.method !== "POST") return methodNotAllowed();
       return handleJoin(request, env);
     }
     if (url.pathname === "/api/contact") {
-      if (request.method !== "POST") {
-        return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
-      }
+      if (request.method !== "POST") return methodNotAllowed();
       return handleContact(request, env);
     }
     if (url.pathname === "/api/press") {
-      if (request.method !== "POST") {
-        return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
-      }
+      if (request.method !== "POST") return methodNotAllowed();
       return handlePress(request, env);
     }
-    // Any other request that reaches the Worker falls through to assets.
-    return env.ASSETS.fetch(request);
+    if (url.pathname === "/api/csp-report") {
+      return handleCspReport(request);
+    }
+    // Any other request that reaches the Worker falls through to assets. Copy
+    // the asset response into a mutable one so the security headers attach
+    // (responses returned by fetch() have immutable headers).
+    const assetRes = await env.ASSETS.fetch(request);
+    const out = new Response(assetRes.body, assetRes);
+    applySecurityHeaders(out.headers);
+    return out;
   },
 } satisfies ExportedHandler<Env>;
