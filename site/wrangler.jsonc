@@ -26,6 +26,17 @@
       "destination_address": "paul@coloradostartups.org"
     }
   ],
+  // Stores join submissions (best-effort, alongside the email). The Worker
+  // writes via the DB binding; schema lives in migrations/. Apply with:
+  // npx wrangler d1 migrations apply coloradoai-join [--local | --remote].
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "coloradoai-join",
+      "database_id": "3f049a74-7eec-4839-96e3-fb2749cd4aca",
+      "migrations_dir": "migrations"
+    }
+  ],
   "observability": {
     "enabled": true
   },

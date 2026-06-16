@@ -5,6 +5,10 @@ import { SCORECARD } from "../lib/scorecard";
 // Public sitekey. The committed fallback is Cloudflare's documented
 // visible-pass TEST key; the production key arrives via PUBLIC_TURNSTILE_SITE_KEY.
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x00000000000000000000AA";
+
+// Client-side hint only (the Worker re-validates LinkedIn URLs authoritatively).
+// Bound as an expression so the regex backslashes survive Astro's compiler.
+const LINKEDIN_PATTERN = "(https?://)?([a-z0-9-]+\\.)?linkedin\\.com/.+";
 ---
 
 <div class="join-form">
@@ -30,8 +34,24 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x0000000000000000
       <label for="join-org">Organization (optional)</label>
       <input id="join-org" name="organization" type="text" maxlength="160" autocomplete="organization" />
     </div>
+    <div class="form-field">
+      <label for="join-linkedin">LinkedIn profile (optional)</label>
+      <input
+        id="join-linkedin"
+        name="linkedin"
+        type="text"
+        inputmode="url"
+        maxlength="200"
+        placeholder="linkedin.com/in/yourname"
+        pattern={LINKEDIN_PATTERN}
+        autocomplete="url"
+      />
+    </div>
     <fieldset class="pillar-checks">
-      <legend>Which commitments matter to you? (optional)</legend>
+      <legend>Which commitments are you looking for? (optional)</legend>
+      <p class="commit-tally">
+        <span data-commit-count>0</span> of <span data-commit-total>10</span> selected
+      </p>
       {
         SCORECARD.map((group) => (
           <div class={`commitment-group ${group.pillarClass}`}>
@@ -83,6 +103,9 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x0000000000000000
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <script>
+  // Live commitment counter + cross-page carry-over of the checked boxes.
+  import "../scripts/scorecard-sync.ts";
+
   // Stamp submit-speed field (a cheap bot signal the Worker checks) and
   // surface the error state when the Worker redirects back with ?error=.
   const ts = document.getElementById("join-ts") as HTMLInputElement | null;
@@ -96,6 +119,7 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x0000000000000000
     const messages: Record<string, string> = {
       verification: "The spam check did not verify, so the message was not sent. Please try again.",
       invalid: "Please check that your name and a valid email are filled in, then try again.",
+      linkedin: "Please enter a valid LinkedIn profile URL, or leave it blank.",
       delivery: "The message could not be delivered right now.",
     };
     if (box && detail) {
@@ -123,7 +147,12 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x0000000000000000
     font-weight: 700;
     font-size: var(--text-subhead);
     padding: 0;
-    margin-block-end: var(--space-2);
+    margin-block-end: var(--space-1);
+  }
+  .commit-tally {
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    margin-block: 0 var(--space-3);
   }
   .commitment-group { margin-block-end: var(--space-3); }
   .commitment-group.protect { --pillar-color: var(--color-sandstone); }

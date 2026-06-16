@@ -19,6 +19,7 @@ const FIELD_LIMITS: Record<string, number> = {
   name: 120,
   email: 254,
   organization: 160,
+  linkedin: 200,
   note: 2000,
 };
 
@@ -38,6 +39,27 @@ function singleLine(value: string): string {
 function isPlausibleEmail(value: string): boolean {
   // Deliberately simple shape check (local@domain.tld, no spaces, no CR/LF).
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+}
+
+// LinkedIn is optional. Empty input returns "". A non-empty value must parse as
+// a linkedin.com profile URL (any subdomain, e.g. www. or regional in.) with a
+// non-empty path; the scheme is added if the visitor omitted it. Returns the
+// normalized URL, or null when a non-empty value is not a valid LinkedIn URL.
+function normalizeLinkedIn(raw: string): string | null {
+  const value = raw.trim();
+  if (value.length === 0) return "";
+  const withScheme = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  let parsed: URL;
+  try {
+    parsed = new URL(withScheme);
+  } catch {
+    return null;
+  }
+  const host = parsed.hostname.toLowerCase();
+  const isLinkedIn = host === "linkedin.com" || host.endsWith(".linkedin.com");
+  const hasPath = parsed.pathname.length > 1;
+  if (!isLinkedIn || !hasPath) return null;
+  return parsed.toString();
 }
 
 function redirect(url: URL, path: string, error?: string): Response {
@@ -63,9 +85,48 @@ async function verifyTurnstile(token: string, secret: string, ip: string | null)
   }
 }
 
+// Persists the submission to D1 so we keep a queryable record of who joined and
+// which commitments resonate. Best-effort: the caller logs and continues on
+// failure so a DB hiccup never breaks the email + thank-you flow.
+async function recordSubmission(
+  env: Env,
+  row: {
+    name: string;
+    email: string;
+    organization: string;
+    linkedin: string;
+    note: string;
+    commitmentIds: string[];
+  },
+): Promise<void> {
+  await env.DB.prepare(
+    `INSERT INTO join_submissions
+       (created_at, name, email, organization, linkedin, note, commitments, commitment_count)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+  )
+    .bind(
+      new Date().toISOString(),
+      row.name,
+      row.email,
+      row.organization || null,
+      row.linkedin || null,
+      row.note || null,
+      JSON.stringify(row.commitmentIds),
+      row.commitmentIds.length,
+    )
+    .run();
+}
+
 async function sendJoinEmail(
   env: Env,
-  fields: { name: string; email: string; organization: string; note: string; commitments: string[] },
+  fields: {
+    name: string;
+    email: string;
+    organization: string;
+    linkedin: string;
+    note: string;
+    commitments: string[];
+  },
 ): Promise<void> {
   const msg = createMimeMessage();
   msg.setSender({ name: "Colorado AI website", addr: SENDER });
@@ -80,6 +141,7 @@ async function sendJoinEmail(
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
       `Organization: ${fields.organization || "(none given)"}`,
+      `LinkedIn: ${fields.linkedin || "(none given)"}`,
       `Commitments of interest (${fields.commitments.length} of ${COMMITMENT_TOTAL}):`,
       ...(fields.commitments.length
         ? fields.commitments.map((label) => `  - ${label}`)
@@ -116,15 +178,27 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
     0,
     FIELD_LIMITS.organization,
   );
+  const linkedinRaw = singleLine(String(form.get("linkedin") ?? "")).slice(
+    0,
+    FIELD_LIMITS.linkedin,
+  );
   const note = String(form.get("note") ?? "")
     .trim()
     .slice(0, FIELD_LIMITS.note);
-  const commitments = [...new Set(form.getAll("commitments").map(String))]
-    .map((v) => COMMITMENT_LABELS.get(v))
-    .filter((label): label is string => Boolean(label));
+  // Keep the validated ids (for the D1 row) and their labels (for the email).
+  const commitmentIds = [...new Set(form.getAll("commitments").map(String))].filter((id) =>
+    COMMITMENT_LABELS.has(id),
+  );
+  const commitmentLabels = commitmentIds.map((id) => COMMITMENT_LABELS.get(id) as string);
 
   if (name.length === 0 || !isPlausibleEmail(email)) {
     return redirect(url, "/join/", "invalid");
+  }
+
+  // LinkedIn is optional; when present it must be a linkedin.com profile URL.
+  const linkedin = normalizeLinkedIn(linkedinRaw);
+  if (linkedin === null) {
+    return redirect(url, "/join/", "linkedin");
   }
 
   const token = String(form.get("cf-turnstile-response") ?? "");
@@ -133,8 +207,22 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
     return redirect(url, "/join/", "verification");
   }
 
+  // Record to D1 first (best-effort) so an email hiccup never loses the row.
   try {
-    await sendJoinEmail(env, { name, email, organization, note, commitments });
+    await recordSubmission(env, { name, email, organization, linkedin, note, commitmentIds });
+  } catch (err) {
+    console.error("D1 insert failed:", err instanceof Error ? err.message : err);
+  }
+
+  try {
+    await sendJoinEmail(env, {
+      name,
+      email,
+      organization,
+      linkedin,
+      note,
+      commitments: commitmentLabels,
+    });
   } catch (err) {
     console.error("send_email failed:", err instanceof Error ? err.message : err);
     return redirect(url, "/join/", "delivery");
