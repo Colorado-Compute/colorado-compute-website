@@ -13,6 +13,9 @@
     "predev": "node scripts/sync-brand.mjs",
     "prebuild": "node scripts/sync-brand.mjs",
     "check": "astro check",
+    "test": "vitest run --project unit --project worker",
+    "test:watch": "vitest",
+    "test:full": "npm run check && npm run test",
     "setup:https": "bash scripts/setup-https.sh"
   },
   "dependencies": {
@@ -23,9 +26,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@cloudflare/vitest-pool-workers": "^0.16.15",
     "axe-core": "^4.12.1",
+    "msw": "^2",
     "typescript": "^6.0.3",
-    "wrangler": "^4.99.0",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.100.0",
     "yaml": "^2.9.0"
   }
 }

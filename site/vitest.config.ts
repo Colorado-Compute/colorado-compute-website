@@ -1,0 +1,59 @@
+import { mkdirSync } from "node:fs";
+import path from "node:path";
+
+import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-pool-workers";
+import { defineConfig } from "vitest/config";
+
+// Two projects in one config:
+//   - "worker": integration tests that run INSIDE workerd via the Cloudflare
+//     pool, so cloudflare:email resolves, the JOIN_EMAIL send binding and D1
+//     are real (in-memory), and the Worker's outbound Turnstile fetch can be
+//     mocked. Bindings come from wrangler.jsonc.
+//   - "unit": pure-function tests in plain Node. Fast, no workerd.
+// `npm test` runs both (it does not need a build); the content/a11y "dom"
+// project arrives in a later PR.
+export default defineConfig(async () => {
+  // The Worker's wrangler.jsonc declares an `assets` binding at ./dist. When
+  // tests run without a prior `npm run build`, Miniflare still needs that
+  // directory to exist, so ensure an empty one. Real builds overwrite it and
+  // dist is gitignored, so this is harmless.
+  mkdirSync(path.join(__dirname, "dist"), { recursive: true });
+
+  // Read the D1 schema once; the worker project applies it per test file via a
+  // test-only TEST_MIGRATIONS binding (see test/worker/apply-migrations.ts).
+  const migrations = await readD1Migrations(path.join(__dirname, "migrations"));
+
+  return {
+    test: {
+      projects: [
+        {
+          plugins: [
+            cloudflareTest({
+              wrangler: { configPath: "./wrangler.jsonc" },
+              miniflare: {
+                bindings: {
+                  TEST_MIGRATIONS: migrations,
+                  // Turnstile siteverify is mocked in tests (test/worker/msw.ts),
+                  // so the secret value is arbitrary; it just must be present.
+                  TURNSTILE_SECRET_KEY: "test-secret",
+                },
+              },
+            }),
+          ],
+          test: {
+            name: "worker",
+            include: ["test/worker/**/*.test.ts"],
+            setupFiles: ["./test/worker/apply-migrations.ts", "./test/worker/msw.ts"],
+          },
+        },
+        {
+          test: {
+            name: "unit",
+            environment: "node",
+            include: ["test/unit/**/*.test.ts"],
+          },
+        },
+      ],
+    },
+  };
+});

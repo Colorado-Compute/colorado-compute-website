@@ -6,6 +6,12 @@
 import { EmailMessage } from "cloudflare:email";
 import { createMimeMessage, Mailbox } from "mimetext";
 import { SCORECARD } from "../src/lib/scorecard";
+import {
+  filterCommitmentIds,
+  isPlausibleEmail,
+  normalizeLinkedIn,
+  singleLine,
+} from "./lib/validate";
 
 // Form notifications go to this already-verified Email Routing destination, so
 // delivery works on deploy. The public site contact is paul@coloradoai.us
@@ -32,38 +38,6 @@ const COMMITMENT_LABELS = new Map(
   SCORECARD.flatMap((group) => group.items.map((item) => [item.id, `${item.short} (${group.label})`])),
 );
 const COMMITMENT_TOTAL = SCORECARD.reduce((n, group) => n + group.items.length, 0);
-
-// Single-line fields are stripped of CR/LF so user input can never smuggle
-// extra MIME headers into the message.
-function singleLine(value: string): string {
-  return value.replace(/[\r\n]+/g, " ").trim();
-}
-
-function isPlausibleEmail(value: string): boolean {
-  // Deliberately simple shape check (local@domain.tld, no spaces, no CR/LF).
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-}
-
-// LinkedIn is optional. Empty input returns "". A non-empty value must parse as
-// a linkedin.com profile URL (any subdomain, e.g. www. or regional in.) with a
-// non-empty path; the scheme is added if the visitor omitted it. Returns the
-// normalized URL, or null when a non-empty value is not a valid LinkedIn URL.
-function normalizeLinkedIn(raw: string): string | null {
-  const value = raw.trim();
-  if (value.length === 0) return "";
-  const withScheme = /^https?:\/\//i.test(value) ? value : `https://${value}`;
-  let parsed: URL;
-  try {
-    parsed = new URL(withScheme);
-  } catch {
-    return null;
-  }
-  const host = parsed.hostname.toLowerCase();
-  const isLinkedIn = host === "linkedin.com" || host.endsWith(".linkedin.com");
-  const hasPath = parsed.pathname.length > 1;
-  if (!isLinkedIn || !hasPath) return null;
-  return parsed.toString();
-}
 
 function redirect(url: URL, path: string, error?: string): Response {
   const target = new URL(path, url.origin);
@@ -189,8 +163,9 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
     .trim()
     .slice(0, FIELD_LIMITS.note);
   // Keep the validated ids (for the D1 row) and their labels (for the email).
-  const commitmentIds = [...new Set(form.getAll("commitments").map(String))].filter((id) =>
-    COMMITMENT_LABELS.has(id),
+  const commitmentIds = filterCommitmentIds(
+    form.getAll("commitments").map(String),
+    COMMITMENT_LABELS,
   );
   const commitmentLabels = commitmentIds.map((id) => COMMITMENT_LABELS.get(id) as string);
 
