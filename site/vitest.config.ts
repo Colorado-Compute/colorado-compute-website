@@ -53,6 +53,17 @@ export default defineConfig(async () => {
             include: ["test/unit/**/*.test.ts"],
           },
         },
+        {
+          // Content/build assertions and axe-core a11y over the built dist/
+          // HTML, plus the scorecard-sync client script. Needs a prior
+          // `npm run build` (the test:content script does this).
+          test: {
+            name: "dom",
+            environment: "jsdom",
+            include: ["test/dom/**/*.test.ts"],
+            setupFiles: ["./test/dom/setup.ts"],
+          },
+        },
       ],
     },
   };

@@ -1,0 +1,164 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { builtPages, DIST_DIR, sitemapPaths, SITE_DIR } from "./pages";
+
+const pages = builtPages();
+const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
+
+function isNoindex(doc: Document): boolean {
+  return doc.querySelector('meta[name="robots"][content~="noindex"]') !== null;
+}
+
+describe("every built page", () => {
+  it("emits the expected routes (regression guard for missing/renamed pages)", () => {
+    const routes = pages.map((p) => p.route);
+    for (const expected of [
+      "/",
+      "/about/",
+      "/contact/",
+      "/council/",
+      "/framework/",
+      "/govern/",
+      "/join/",
+      "/lead/",
+      "/press/",
+      "/protect/",
+      "/404.html",
+    ]) {
+      expect(routes).toContain(expected);
+    }
+  });
+
+  it.each(pages.map((p) => [p.route, p] as const))(
+    "%s has the SEO + structural contract from BaseLayout",
+    (_route, page) => {
+      const doc = parse(page.html);
+      expect(doc.documentElement.getAttribute("lang")).toBe("en");
+      expect(doc.querySelector("title")?.textContent?.trim()).toBeTruthy();
+      expect(
+        doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim(),
+      ).toBeTruthy();
+      expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBeTruthy();
+      for (const prop of ["og:title", "og:description", "og:url", "og:image"]) {
+        expect(
+          doc.querySelector(`meta[property="${prop}"]`)?.getAttribute("content")?.trim(),
+        ).toBeTruthy();
+      }
+      expect(doc.querySelector("main#main")).not.toBeNull();
+    },
+  );
+});
+
+describe("voice/brand discipline in rendered text", () => {
+  // The unambiguous, context-free subset of the check-voice / check-brand hooks,
+  // applied to the rendered public text so it also holds cross-platform in CI.
+  // Context-dependent checks (NREL, EO numbers, "March 26") stay in the hooks.
+  const banned: Array<[string, RegExp]> = [
+    ["em dash (no em dashes, ever)", /—/],
+    ["banned term 'Big Tech'", /\bBig Tech\b/],
+    ["stale figure '$8.9B by 2034'", /\$8\.9B\s+by\s+2034/],
+    ["old contact email", /(?:email|me)@paulnfoley\.com/],
+    ["internal-only motto", /Love first,\s+love creates,\s+love protects/],
+    ["'Stand with us.' fragment", /Stand with us\./],
+  ];
+
+  // Body text plus head-level public copy (title + meta/og descriptions), since
+  // those are authored prose where a voice slip would also be public-facing.
+  function publicText(doc: Document): string {
+    const metaContent = (selector: string) =>
+      doc.querySelector(selector)?.getAttribute("content") ?? "";
+    return [
+      doc.body?.textContent ?? "",
+      doc.querySelector("title")?.textContent ?? "",
+      metaContent('meta[name="description"]'),
+      metaContent('meta[property="og:title"]'),
+      metaContent('meta[property="og:description"]'),
+    ].join("\n");
+  }
+
+  it.each(pages.map((p) => [p.route, p] as const))("%s is clean", (_route, page) => {
+    const text = publicText(parse(page.html));
+    const hits = banned.filter(([, re]) => re.test(text)).map(([label]) => label);
+    expect(hits).toEqual([]);
+  });
+});
+
+describe("form confirmation pages", () => {
+  it.each(["/join/thanks/", "/contact/thanks/", "/press/thanks/"])(
+    "%s is noindex",
+    (route) => {
+      const page = pages.find((p) => p.route === route);
+      expect(page, `${route} should be built`).toBeDefined();
+      expect(isNoindex(parse(page!.html))).toBe(true);
+    },
+  );
+});
+
+describe("internal links", () => {
+  function resolveTarget(href: string): string | null {
+    if (!href.startsWith("/")) return null; // external, mailto, tel, #fragment, relative
+    const clean = href.split("#")[0].split("?")[0];
+    if (clean === "") return null;
+    const last = clean.split("/").pop() ?? "";
+    if (last.includes(".")) return clean.replace(/^\//, ""); // direct file (e.g. .pdf, .xml)
+    const withSlash = clean.endsWith("/") ? clean : clean + "/";
+    return withSlash.replace(/^\//, "") + "index.html";
+  }
+
+  it("every internal <a href> resolves to a built file", () => {
+    const broken: string[] = [];
+    for (const page of pages) {
+      const doc = parse(page.html);
+      for (const a of doc.querySelectorAll("a[href]")) {
+        const href = a.getAttribute("href") ?? "";
+        const target = resolveTarget(href);
+        if (target && !existsSync(path.join(DIST_DIR, target))) {
+          broken.push(`${page.route} -> ${href}`);
+        }
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+});
+
+describe("sitemap", () => {
+  it("has a sitemap index", () => {
+    expect(existsSync(path.join(DIST_DIR, "sitemap-index.xml"))).toBe(true);
+  });
+
+  it("excludes every noindex page (search engines must not be pointed at them)", () => {
+    const noindexRoutes = pages
+      .filter((p) => isNoindex(parse(p.html)) && p.route.endsWith("/"))
+      .map((p) => p.route);
+    const listed = sitemapPaths();
+    const leaked = noindexRoutes.filter((route) => listed.includes(route));
+    expect(leaked).toEqual([]);
+  });
+
+  it("only lists routes that were actually built", () => {
+    const builtRoutes = new Set(pages.map((p) => p.route));
+    const missing = sitemapPaths().filter((route) => !builtRoutes.has(route));
+    expect(missing).toEqual([]);
+  });
+});
+
+describe("brand tokens", () => {
+  const ALLOWED = new Set(
+    [
+      "#F7F3EB", "#15191F", "#5A6068", "#E8E4DC", "#C68A2E", "#8B5E14",
+      "#1F4E48", "#475063", "#8C4A2A", "#2C2F36", "#D5D0C5", "#B4B2A9",
+      "#7BB3A8", "#A8B3C2", "#D89568", "#FFFFFF", "#000000",
+    ].map((h) => h.toUpperCase()),
+  );
+
+  it("generated tokens.css uses only the brand palette", () => {
+    const css = readFileSync(path.join(SITE_DIR, "src/styles/tokens.css"), "utf8");
+    const offPalette = (css.match(/#[0-9a-fA-F]{6}/g) ?? []).filter(
+      (hex) => !ALLOWED.has(hex.toUpperCase()),
+    );
+    expect(offPalette).toEqual([]);
+  });
+});

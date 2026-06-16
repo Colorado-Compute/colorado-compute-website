@@ -15,7 +15,8 @@
     "check": "astro check",
     "test": "vitest run --project unit --project worker",
     "test:watch": "vitest",
-    "test:full": "npm run check && npm run test",
+    "test:content": "npm run build && vitest run --project dom",
+    "test:full": "npm run check && npm run test && npm run test:content",
     "setup:https": "bash scripts/setup-https.sh"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
     "@astrojs/check": "^0.9.9",
     "@cloudflare/vitest-pool-workers": "^0.16.15",
     "axe-core": "^4.12.1",
+    "jsdom": "^26",
     "msw": "^2",
     "typescript": "^6.0.3",
     "vitest": "^4.1.0",
