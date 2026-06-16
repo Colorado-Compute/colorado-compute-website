@@ -30,3 +30,9 @@ worker-configuration.d.ts.bak
 
 # local TLS certs for the dev preview
 .certs/
+
+# playwright e2e artifacts and browser cache
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

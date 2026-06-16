@@ -17,6 +17,8 @@
     "test:watch": "vitest",
     "test:content": "npm run build && vitest run --project dom",
     "test:full": "npm run check && npm run test && npm run test:content",
+    "test:e2e": "playwright test",
+    "preview:dist": "astro preview --port 4321",
     "setup:https": "bash scripts/setup-https.sh"
   },
   "dependencies": {
@@ -27,7 +29,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@axe-core/playwright": "^4.10.2",
     "@cloudflare/vitest-pool-workers": "^0.16.15",
+    "@playwright/test": "^1.50.0",
     "axe-core": "^4.12.1",
     "jsdom": "^26",
     "msw": "^2",
