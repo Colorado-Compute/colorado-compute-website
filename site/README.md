@@ -26,8 +26,26 @@ Requires Node 26 (`.nvmrc`, pinned 26.3.0; install via fnm or any manager that r
 | `npm run dev` | Astro dev server (pages only; the form Worker needs wrangler) |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Build, then `wrangler dev` at `https://localhost:8788`: the full site plus the live `/api/join` Worker |
+| `npm test` | The fast core suite: unit + Worker integration (seconds, no build) |
+| `npm run test:full` | What CI runs: `astro check` + unit + Worker + content/a11y |
+| `npm run test:e2e` | Playwright browser tests (local-first; run `npx playwright install` once first) |
 
 Both dev servers serve HTTPS automatically when `.certs/` exists (Safari's HTTPS-Only mode blocks plain-http localhost) and fall back to HTTP otherwise. Local form testing uses the committed Turnstile test keys (`.env.example`, `.dev.vars.example`); local email sends are simulated by wrangler, not delivered.
+
+## Testing
+
+A full pyramid, weighted toward the Worker (where the real logic lives) and the built output. Most layers run both locally and in CI; the browser layer is local-first to keep GitHub Actions minutes lean.
+
+| Layer | Where | What it covers |
+|---|---|---|
+| Unit (`test/unit/`) | Vitest, node | The pure validators in `worker/lib/validate.ts` and the `SCORECARD` invariants |
+| Worker integration (`test/worker/`) | Vitest + `@cloudflare/vitest-pool-workers` (workerd) | `/api/join`, `/api/contact`, `/api/press`: validation, redirects/`?error=`, the D1 insert, email (captured by Miniflare), honeypot, submit-speed gate, Turnstile (mocked with MSW) |
+| Content/build + a11y (`test/dom/`) | Vitest, jsdom, over `dist/` | SEO/structural contract, rendered-text voice/brand rules, internal links, the sitemap/noindex invariant, on-palette tokens, axe-core structural checks, the scorecard `localStorage` script |
+| E2E + deep a11y (`e2e/`) | Playwright, real Chromium | Scorecard carry-over across pages, `?error=` rendering, the 404, and axe-core with color-contrast (the rule jsdom can't run) |
+
+- **CI** (`.github/workflows/site-tests.yml`) runs `npm run test:full` on every PR that touches `site/`, and is a required check on `main`. It does **not** run Playwright (no browser download).
+- **E2E** runs against the built static site served by `astro preview`; it never submits the forms, so it needs no Turnstile, D1, or email. After `npx playwright install`, run `npm run test:e2e`.
+- Tooling is verified-current as of the testing-suite PRs (#37, #39, #40); see those for the rationale behind each choice.
 
 ## The tracker gate
 

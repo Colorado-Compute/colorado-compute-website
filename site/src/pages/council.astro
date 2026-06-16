@@ -254,7 +254,11 @@ const COUNCIL_STRUCTURE = [
 
   .structure {
     margin-block-start: var(--space-6);
-    background: var(--color-mist);
+    /* Paper fill with a mist hairline (the scorecard panel pattern) keeps the
+       boxed callout while lifting the gold-ink label to AA contrast (~5.2:1);
+       gold-ink on a mist fill was 4.46:1, just under 4.5. */
+    background: var(--color-paper);
+    border: var(--rule-hairline) solid var(--color-mist);
     border-radius: var(--radius-card);
     padding: var(--space-5);
   }
