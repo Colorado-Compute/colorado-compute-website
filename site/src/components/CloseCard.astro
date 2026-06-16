@@ -36,6 +36,13 @@ import { MOTTO, EMAIL_PAUL } from "../lib/site";
     align-items: center;
     justify-content: center;
     gap: var(--space-3);
+    /* .lockup is a <p>, so it inherits global.css's prose measure
+       (p { max-width: 70ch }). Without this the capped box stays pinned to
+       the content's left edge and the flag + motto land left of the centered
+       stack below. fit-content + auto margins recenter it. */
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
   }
   .lockup img {
     border: 1px solid var(--color-stone);
