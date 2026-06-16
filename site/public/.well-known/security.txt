@@ -1,0 +1,7 @@
+# Colorado AI security contact (RFC 9116).
+# If you believe you have found a security issue with coloradoai.us, please
+# email the contact below. See SECURITY.md in the source repository for scope.
+Contact: mailto:paul@coloradoai.us
+Expires: 2027-06-15T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://coloradoai.us/.well-known/security.txt
