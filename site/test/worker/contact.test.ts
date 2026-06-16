@@ -22,9 +22,17 @@ function contactBody(overrides: Record<string, string> = {}): FormData {
   return fd;
 }
 
+// A fresh CF-Connecting-IP per request so each test gets its own rate-limit
+// bucket (the Worker pool enforces the FORM_RATE_LIMIT binding locally).
+let nextIp = 0;
 async function postContact(body: FormData): Promise<Response> {
   return exports.default.fetch(
-    new Request(`${ORIGIN}/api/contact`, { method: "POST", body, redirect: "manual" }),
+    new Request(`${ORIGIN}/api/contact`, {
+      method: "POST",
+      body,
+      redirect: "manual",
+      headers: { "CF-Connecting-IP": `203.0.113.${(nextIp++ % 250) + 1}` },
+    }),
   );
 }
 

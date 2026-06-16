@@ -74,6 +74,7 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x0000000000000000
       verification: "The spam check did not verify, so the message was not sent. Please try again.",
       invalid: "Please check that your name, email, subject, and message are filled in, then try again.",
       delivery: "The message could not be delivered right now.",
+      ratelimit: "You've sent several messages in a short time. Please wait a minute and try again.",
     };
     if (box && detail) {
       detail.textContent = messages[error] ?? "Something went wrong. Please try again.";

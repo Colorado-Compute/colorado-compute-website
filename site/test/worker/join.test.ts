@@ -31,9 +31,18 @@ function joinBody(overrides: Record<string, string> = {}): FormData {
   return fd;
 }
 
+// A fresh CF-Connecting-IP per request so each test gets its own rate-limit
+// bucket (the Worker pool enforces the FORM_RATE_LIMIT binding locally; without
+// unique IPs many same-key posts in one file would trip the limit).
+let nextIp = 0;
 async function postJoin(body: FormData): Promise<Response> {
   return exports.default.fetch(
-    new Request(`${ORIGIN}/api/join`, { method: "POST", body, redirect: "manual" }),
+    new Request(`${ORIGIN}/api/join`, {
+      method: "POST",
+      body,
+      redirect: "manual",
+      headers: { "CF-Connecting-IP": `203.0.113.${(nextIp++ % 250) + 1}` },
+    }),
   );
 }
 

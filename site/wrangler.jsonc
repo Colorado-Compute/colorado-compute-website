@@ -37,6 +37,17 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Per-visitor throttle on the form endpoints (GA binding). The Worker keys
+  // limit() on CF-Connecting-IP + form path: 10 submissions / 60s per IP per
+  // form. Defense-in-depth behind Turnstile; the Worker fails open if the
+  // limiter errors. Enforced only on Cloudflare's network, not in local dev.
+  "ratelimits": [
+    {
+      "name": "FORM_RATE_LIMIT",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
   "observability": {
     "enabled": true
   },

@@ -121,6 +121,7 @@ const LINKEDIN_PATTERN = "(https?://)?([a-z0-9-]+\\.)?linkedin\\.com/.+";
       invalid: "Please check that your name and a valid email are filled in, then try again.",
       linkedin: "Please enter a valid LinkedIn profile URL, or leave it blank.",
       delivery: "The message could not be delivered right now.",
+      ratelimit: "You've sent several submissions in a short time. Please wait a minute and try again.",
     };
     if (box && detail) {
       detail.textContent = messages[error] ?? "Something went wrong. Please try again.";

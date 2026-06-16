@@ -72,6 +72,23 @@ async function handleCspReport(request: Request): Promise<Response> {
   return new Response(null, { status: 204, headers });
 }
 
+// Per-visitor throttle on the form endpoints, keyed on the visitor IP and the
+// specific form so the three forms have independent budgets. Returns true when
+// the visitor is over the limit. Fails OPEN: any limiter error is logged and
+// treated as "allowed", because a rate-limiter hiccup must never block a real
+// supporter (Turnstile remains the authoritative bot gate). The binding is only
+// enforced on Cloudflare's network, not in local dev.
+async function isRateLimited(request: Request, env: Env, path: string): Promise<boolean> {
+  try {
+    const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+    const { success } = await env.FORM_RATE_LIMIT.limit({ key: `${ip}:${path}` });
+    return !success;
+  } catch (err) {
+    console.error("rate-limit check failed (allowing):", err instanceof Error ? err.message : err);
+    return false;
+  }
+}
+
 async function verifyTurnstile(token: string, secret: string, ip: string | null): Promise<boolean> {
   const body = new FormData();
   body.append("secret", secret);
@@ -162,6 +179,9 @@ async function sendJoinEmail(
 
 async function handleJoin(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
+  if (await isRateLimited(request, env, "/api/join")) {
+    return redirect(url, "/join/", "ratelimit");
+  }
   const form = await request.formData();
 
   // Honeypot: bots that fill the hidden field get a quiet success.
@@ -267,6 +287,9 @@ async function sendContactEmail(
 
 async function handleContact(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
+  if (await isRateLimited(request, env, "/api/contact")) {
+    return redirect(url, "/contact/", "ratelimit");
+  }
   const form = await request.formData();
 
   // Honeypot: bots that fill the hidden field get a quiet success.
@@ -339,6 +362,9 @@ async function sendPressEmail(
 
 async function handlePress(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
+  if (await isRateLimited(request, env, "/api/press")) {
+    return redirect(url, "/press/", "ratelimit");
+  }
   const form = await request.formData();
 
   // Honeypot: bots that fill the hidden field get a quiet success.
