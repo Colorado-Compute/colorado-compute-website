@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { EMAIL_PAUL, MOTTO } from "../lib/site";
+import PressContactForm from "../components/PressContactForm.astro";
 
 const description =
   "Press resources for Colorado AI: boilerplate, brand marks, and press contacts.";
@@ -74,7 +75,12 @@ const marks = [
   <section class="section container container-text" aria-labelledby="press-contact-heading">
     <h2 id="press-contact-heading">Press contact</h2>
     <p>
-      Paul Foley, founder: <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>
+      For interviews, comment, or background, send a note to Paul Foley, founder, and we will follow
+      up soon.
+    </p>
+    <PressContactForm />
+    <p class="caption press-fallback">
+      Prefer email? Reach us at <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
     </p>
   </section>
 </BaseLayout>
@@ -93,4 +99,5 @@ const marks = [
   }
   .mark-card img { flex-shrink: 0; }
   h2 { margin-block: var(--space-5) var(--space-3); }
+  .press-fallback { margin-block-start: var(--space-4); }
 </style>
