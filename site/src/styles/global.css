@@ -42,6 +42,9 @@ body {
   line-height: 1.55;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+  /* Guards the full-bleed hero ridgeline (100vw) against a horizontal
+     scrollbar. clip, not hidden, so it never becomes a scroll container. */
+  overflow-x: clip;
 }
 
 h1, h2, h3 {
@@ -155,6 +158,19 @@ strong { font-weight: 700; }
   min-width: 44px;
 }
 .btn:hover { background: var(--color-mist); }
+
+/* Solid-gold primary action. Ink on Continental Gold is AA (5.94:1); the
+   hover swaps to Gold Ink with Paper text (5.12:1). Add alongside .btn. */
+.btn-primary {
+  background: var(--color-continental-gold);
+  color: var(--color-ink);
+  border-color: var(--color-continental-gold);
+}
+.btn-primary:hover {
+  background: var(--color-gold-ink);
+  border-color: var(--color-gold-ink);
+  color: var(--color-paper);
+}
 
 .caption { font-size: var(--text-caption); color: var(--color-stone); }
 

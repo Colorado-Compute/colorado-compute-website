@@ -4,7 +4,7 @@ import Icon from "../components/Icon.astro";
 import StackStrip from "../components/StackStrip.astro";
 import PillarColumn from "../components/PillarColumn.astro";
 import CloseCard from "../components/CloseCard.astro";
-import { SITE_NAME, SPINE } from "../lib/site";
+import { SITE_NAME, SPINE, MOTTO } from "../lib/site";
 import { PILLARS, PILLAR_INTRO } from "../lib/pillars";
 import Scorecard from "../components/Scorecard.astro";
 
@@ -32,23 +32,40 @@ const stats = [
 
 <BaseLayout title={SITE_NAME} description={description}>
   <section class="section container hero">
-    <div class="hero-row">
-      <h1>{SPINE}</h1>
-      <img class="hero-mark" src="/brand/mark.svg" alt="" width="104" height="78" />
-    </div>
+    <p class="eyebrow hero-eyebrow">Lead &middot; Govern &middot; Protect</p>
+    <h1>{SPINE}</h1>
     <p class="hero-standfirst">
       <strong>Colorado AI</strong> is a fast-growing movement of Coloradans making the state the
       epicenter of AI in the country and the world. Add your name, and help us hold every candidate
       to all three pillars.
     </p>
     <p class="hero-ctas">
+      <a class="btn btn-primary" href="/join/">Join the movement</a>
       <a class="btn" href="/framework/">Read the framework</a>
-      <a class="btn" href="/join/">Join the movement</a>
     </p>
+    <p class="motto hero-motto">{MOTTO}</p>
+    <div class="hero-ridge" aria-hidden="true">
+      <svg viewBox="0 0 640 120" preserveAspectRatio="xMidYMax meet">
+        <circle cx="430" cy="86" r="42" fill="#C68A2E" />
+        <path
+          d="M0,120 L0,94 L120,70 L270,52 L360,86 L400,99 L430,101 L460,99 L500,86 L560,58 L640,78 L640,120 Z"
+          fill="#F7F3EB"
+        />
+        <path
+          d="M0,94 L120,70 L270,52 L360,86 L400,99 L430,101 L460,99 L500,86 L560,58 L640,78"
+          fill="none"
+          stroke="#15191F"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
   </section>
 
   <section class="section container" aria-labelledby="opportunity-heading">
     <p class="eyebrow">The opportunity</p>
+    <hr class="page-title-rule" />
     <h2 id="opportunity-heading" class="visually-hidden">The opportunity</h2>
     <p class="container-text">
       The AI era is the biggest economic opportunity in a generation, and Colorado can lead it. We
@@ -61,6 +78,7 @@ const stats = [
 
   <section class="section container" aria-labelledby="numbers-heading">
     <p class="eyebrow">The opportunity, in three numbers</p>
+    <hr class="page-title-rule" />
     <h2 id="numbers-heading" class="visually-hidden">The opportunity by the numbers</h2>
     <div class="stat-band">
       {
@@ -118,17 +136,8 @@ const stats = [
 
 <style>
   .hero { padding-block-start: var(--space-8); }
-  .hero-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-6);
-  }
-  .hero h1 { max-width: 18ch; }
-  .hero-mark { flex-shrink: 0; }
-  @media (max-width: 44rem) {
-    .hero-mark { display: none; }
-  }
+  .hero h1 { max-width: 20ch; }
+  .hero-eyebrow { margin-block-end: var(--space-3); }
   .hero-standfirst {
     max-width: 56ch;
     margin-block-start: var(--space-4);
@@ -137,7 +146,21 @@ const stats = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-block: var(--space-5);
+    margin-block: var(--space-5) var(--space-4);
+  }
+  .hero-motto { margin-block-end: var(--space-6); }
+  /* Front Range ridgeline spans the viewport while the text stays in the
+     container; the sun rises behind the peaks at the base of the hero. */
+  .hero-ridge {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+  .hero-ridge svg {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 44rem) {
+    .hero-ridge svg { min-height: 88px; }
   }
   #opportunity-heading + p { margin-block-end: var(--space-4); }
   .stat-icon {
