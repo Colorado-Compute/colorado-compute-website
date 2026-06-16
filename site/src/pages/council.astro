@@ -1,0 +1,282 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PillarColumn from "../components/PillarColumn.astro";
+import CloseCard from "../components/CloseCard.astro";
+
+const description =
+  "What the Council for the Advancement of AI is: the public, cross-pillar body Colorado's next governor convenes in the first 90 days to lead the AI economy, govern with AI, and protect Coloradans, modeled on Colorado's 2018 blockchain council.";
+
+// The Council's three-pillar mandate. Icons and colors match the framework
+// pillars in src/lib/pillars.ts; the text describes what the Council does in
+// each area, not the generic pillar summary.
+const MANDATE = [
+  {
+    icon: "cpu",
+    eyebrow: "Lead",
+    colorVar: "--color-spruce",
+    text: "Design the siting and incentive architecture for AI compute, the chips, photonics, and quantum, and for the data centers, fiber, and clean energy that host and run it.",
+  },
+  {
+    icon: "file-check",
+    eyebrow: "Govern",
+    colorVar: "--color-granite",
+    text: "Set the public timeline for deploying AI inside state government, with an annual scorecard the public can hold leaders to.",
+  },
+  {
+    icon: "shield-check",
+    eyebrow: "Protect",
+    colorVar: "--color-sandstone",
+    text: "Shape the enforcement framework that holds AI to a harm-to-persons standard and rewards the builders who get it right.",
+  },
+];
+
+// Two parallel lists, not a row-paired table: the roles and the seats are
+// independent (source: 02_framework/governance_framework.md, Council section).
+const COUNCIL_DOES = [
+  "Advises the attorney general on enforcement priorities",
+  "Designates which safety frameworks count, such as the NIST AI Risk Management Framework",
+  "Publishes an annual public report on AI harm in Colorado",
+  "Publishes an annual Colorado AI Competitiveness Index",
+  "Reviews and adjusts the thresholds every year",
+];
+const COUNCIL_SEATS = [
+  "Colorado AI founders and startups",
+  "Consumer-protection advocates",
+  "Academic and technical experts",
+  "Attorney general and OEDIT representatives",
+  "Venture-capital representatives, with conflict-of-interest disclosure",
+];
+const COUNCIL_STRUCTURE = [
+  "A 90-day initial mandate, so it starts fast",
+  "Public standards, with no closed-door designations",
+  "Conflict-of-interest disclosure for every venture-capital member",
+  "A structure that survives changes in elected leadership",
+];
+---
+
+<BaseLayout title="Council" description={description}>
+  <section class="section container">
+    <div class="ink-hero">
+      <p class="ink-eyebrow">Colorado AI · The Council</p>
+      <h1>The Council for the Advancement of AI</h1>
+      <hr class="ink-rule" />
+      <p class="ink-standfirst">
+        The Council for the Advancement of AI is a public body that Colorado's next governor
+        convenes in the first 90 days. It brings industry, government, and the people AI affects to
+        one table, with one charge: help Colorado lead the AI economy, govern with AI, and protect
+        Coloradans. Colorado has done this before, and it worked.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="what-heading">
+    <p class="eyebrow">What it is</p>
+    <h2 id="what-heading">A standing table where Colorado decides how AI serves its people.</h2>
+    <p>
+      Most states are letting the AI era happen to them. The Council is how Colorado shapes it on
+      purpose. It is not a regulator and not a lobby. It is a public, time-bound body that sets
+      clear standards, tracks how Colorado is doing, and reports back to the people in the open. Its
+      membership spans the builders who create AI, the advocates who watch it, the experts who
+      understand it, and the state officials accountable for it.
+    </p>
+    <p class="define">
+      In plain terms, the Council is the room where Colorado's AI strategy gets made, in public,
+      with the right people at the table.
+    </p>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="precedent-heading">
+    <p class="eyebrow">The precedent</p>
+    <h2 id="precedent-heading">Colorado has done this before.</h2>
+    <p>
+      In 2018, Governor John Hickenlooper and the Colorado Office of Economic Development and
+      International Trade convened the Council for the Advancement of Blockchain Technology Use. It
+      ran on a public, 90-day mandate and put industry and government at the same table to position
+      Colorado for an emerging technology. The Council for the Advancement of AI follows that proven
+      model, scaled to the stakes of AI. Our founder, Paul Foley, served on the 2018 council, so
+      this movement builds from direct experience, not theory.
+    </p>
+  </section>
+
+  <section class="section container" aria-labelledby="mandate-heading">
+    <p class="eyebrow">What it does</p>
+    <h2 id="mandate-heading">One body, the whole framework.</h2>
+    <p class="container-text mandate-intro">
+      The Council's mandate spans all three pillars, so the same table that grows the AI economy is
+      also accountable for governing with AI and protecting Coloradans.
+    </p>
+    <div class="pillar-grid">
+      {
+        MANDATE.map((m) => (
+          <PillarColumn icon={m.icon} eyebrow={m.eyebrow} colorVar={m.colorVar} text={m.text} />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="table-heading">
+    <p class="eyebrow">What it should look like</p>
+    <h2 id="table-heading">Who sits at the table, and what they do.</h2>
+    <div class="council-cols">
+      <div class="council-col">
+        <h3>What the Council does</h3>
+        <ul>
+          {COUNCIL_DOES.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="council-col">
+        <h3>Who serves on it</h3>
+        <ul>
+          {COUNCIL_SEATS.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="structure">
+      <p class="structure-label">Built to last</p>
+      <ul>
+        {COUNCIL_STRUCTURE.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    <div class="index-callout card">
+      <p class="eyebrow">The Colorado AI Competitiveness Index</p>
+      <p>
+        Once a year, the Council publishes the state's report card: investment flowing into Colorado
+        AI companies, new companies formed, talent kept and recruited, and how Colorado stacks up
+        against peer states. It is how a three-pillar promise stays measurable.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="groundwork-heading">
+    <p class="eyebrow">We are not waiting</p>
+    <h2 id="groundwork-heading">The groundwork is already underway.</h2>
+    <p>
+      The next governor convenes the Council, but the coalition is making sure it can move on day
+      one. We have already built the three-pillar framework and the ten-commitment scorecard we ask
+      every candidate to sign. We are designing the Colorado AI Competitiveness Index the Council
+      would publish. And we are convening the founders, advocates, and experts who would serve, so
+      the table is ready when the call comes. When Colorado's next leader is ready to lead on AI,
+      the Council will not start from a blank page.
+    </p>
+  </section>
+
+  <section class="section container">
+    <CloseCard />
+  </section>
+</BaseLayout>
+
+<style>
+  /* Ink hero band, replicated from framework.astro (Astro scopes styles per page). */
+  .ink-hero {
+    background: var(--color-ink);
+    border-radius: 12px;
+    padding: var(--space-7) var(--space-6);
+  }
+  .ink-eyebrow {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-continental-gold);
+    margin-block-end: var(--space-3);
+  }
+  .ink-hero h1 {
+    color: var(--color-paper);
+    max-width: 24ch;
+  }
+  .ink-rule {
+    border: 0;
+    border-top: 2px solid var(--color-continental-gold);
+    width: 5rem;
+    margin: var(--space-4) 0;
+  }
+  .ink-standfirst {
+    color: var(--color-paper-dim);
+    max-width: 60ch;
+  }
+
+  h2 { margin-block-end: var(--space-3); }
+
+  /* Plain-terms definition line. */
+  .define {
+    margin-block-start: var(--space-4);
+    border-left: var(--rule-voice-up) solid var(--color-continental-gold);
+    background: var(--color-mist);
+    padding: var(--space-3) var(--space-4);
+    border-radius: 0 4px 4px 0;
+    font-weight: 700;
+  }
+
+  .mandate-intro { margin-block-end: var(--space-5); }
+  .pillar-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  /* Two independent lists, side by side. Not a row-paired table. */
+  .council-cols {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    margin-block-start: var(--space-4);
+  }
+  .council-col h3 {
+    color: var(--color-gold-ink);
+    margin-block-end: var(--space-3);
+  }
+  .council-col ul,
+  .structure ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .council-col li,
+  .structure li {
+    position: relative;
+    padding-inline-start: var(--space-5);
+    line-height: 1.45;
+  }
+  .council-col li::before,
+  .structure li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-continental-gold);
+  }
+
+  .structure {
+    margin-block-start: var(--space-6);
+    background: var(--color-mist);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+  }
+  .structure-label {
+    font-weight: 700;
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold-ink);
+    margin-block-end: var(--space-3);
+  }
+
+  .index-callout {
+    margin-block-start: var(--space-6);
+    border-left: var(--rule-voice-up) solid var(--color-continental-gold);
+  }
+  .index-callout .eyebrow {
+    font-family: var(--font-display);
+    font-size: var(--text-section);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-ink);
+    margin-block-end: var(--space-2);
+  }
+</style>
