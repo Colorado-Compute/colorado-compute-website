@@ -124,6 +124,39 @@ describe("internal links", () => {
   });
 });
 
+describe("community group links", () => {
+  const LINKEDIN = "https://www.linkedin.com/groups/31020007/";
+  const WHATSAPP = "https://chat.whatsapp.com/HSeIq4sjA5oK47l35JSRpZ?mode=gi_t";
+
+  const anchorsTo = (doc: Document, url: string) =>
+    Array.from(doc.querySelectorAll("a[href]")).filter((a) => a.getAttribute("href") === url);
+
+  it("every page links to both groups (footer at minimum), opened safely", () => {
+    for (const page of pages) {
+      const doc = parse(page.html);
+      for (const url of [LINKEDIN, WHATSAPP]) {
+        const matches = anchorsTo(doc, url);
+        expect(matches.length, `${page.route} should link to ${url}`).toBeGreaterThan(0);
+        for (const a of matches) {
+          expect(a.getAttribute("target"), `${page.route} ${url}`).toBe("_blank");
+          const rel = a.getAttribute("rel") ?? "";
+          expect(rel, `${page.route} ${url}`).toContain("noopener");
+          expect(rel, `${page.route} ${url}`).toContain("noreferrer");
+        }
+      }
+    }
+  });
+
+  it("surfaces the groups as cards on the conversion pages (footer + card)", () => {
+    for (const route of ["/", "/join/", "/join/thanks/"]) {
+      const page = pages.find((p) => p.route === route);
+      expect(page, `${route} should be built`).toBeDefined();
+      const doc = parse(page!.html);
+      expect(anchorsTo(doc, WHATSAPP).length, `${route} expects footer + card`).toBeGreaterThanOrEqual(2);
+    }
+  });
+});
+
 describe("sitemap", () => {
   it("has a sitemap index", () => {
     expect(existsSync(path.join(DIST_DIR, "sitemap-index.xml"))).toBe(true);

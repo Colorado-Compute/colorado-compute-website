@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CommunityLinks from "../../components/CommunityLinks.astro";
 ---
 
 <BaseLayout
@@ -15,5 +16,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       Your message reached us, and we will follow up soon. Until then, the
       <a href="/framework/">framework</a> is the best read on what Colorado AI stands for.
     </p>
+  </section>
+
+  <section class="section container">
+    <CommunityLinks
+      eyebrow={null}
+      lead="Two open groups are where the movement actually happens, so jump into whichever fits how you want to be involved."
+    />
   </section>
 </BaseLayout>

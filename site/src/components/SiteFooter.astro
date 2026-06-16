@@ -1,7 +1,7 @@
 ---
 // Footer per the Brief's footer band: federal reassurance line, the
 // organization's name with the motto, and the mono contact line.
-import { MOTTO, TRACKER_LIVE } from "../lib/site";
+import { MOTTO, TRACKER_LIVE, GROUP_LINKEDIN, GROUP_WHATSAPP } from "../lib/site";
 ---
 
 <footer class="site-footer">
@@ -22,6 +22,16 @@ import { MOTTO, TRACKER_LIVE } from "../lib/site";
         <li><a href="/news/">News <span class="caption">(coming soon)</span></a></li>
         <li><a href="/downloads/">Downloads <span class="caption">(coming soon)</span></a></li>
         {TRACKER_LIVE && <li><a href="/tracker/">Candidate tracker</a></li>}
+        <li>
+          <a href={GROUP_LINKEDIN} target="_blank" rel="noopener noreferrer">
+            LinkedIn group<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a href={GROUP_WHATSAPP} target="_blank" rel="noopener noreferrer">
+            WhatsApp group<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </li>
       </ul>
     </nav>
     <p class="source-line">Paul Foley, founder</p>

@@ -4,6 +4,7 @@ import Icon from "../components/Icon.astro";
 import StackStrip from "../components/StackStrip.astro";
 import PillarColumn from "../components/PillarColumn.astro";
 import CloseCard from "../components/CloseCard.astro";
+import CommunityLinks from "../components/CommunityLinks.astro";
 import { SITE_NAME, SPINE, MOTTO } from "../lib/site";
 import { PILLARS, PILLAR_INTRO } from "../lib/pillars";
 import Scorecard from "../components/Scorecard.astro";
@@ -131,6 +132,10 @@ const stats = [
 
   <section class="section container">
     <CloseCard />
+  </section>
+
+  <section class="section container">
+    <CommunityLinks />
   </section>
 </BaseLayout>
 

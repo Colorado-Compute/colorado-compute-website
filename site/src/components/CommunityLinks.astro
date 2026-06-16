@@ -1,0 +1,122 @@
+---
+// The two live community spaces, rendered as clickable cards. URLs come from
+// site.ts so a rotated invite link is a one-line change. Used on the home
+// closing block, the join page (after the form), and the join thank-you page;
+// the footer links to the same groups in its compact list instead.
+import { GROUP_LINKEDIN, GROUP_WHATSAPP } from "../lib/site";
+import Icon from "./Icon.astro";
+
+interface Props {
+  /** Pass null to drop the eyebrow (e.g. on the thank-you page). */
+  eyebrow?: string | null;
+  /** Pass null to drop the heading. */
+  heading?: string | null;
+  /** The lead sentence above the two cards. */
+  lead?: string;
+}
+
+const {
+  eyebrow = "The community",
+  heading = "Join the conversation",
+  lead = "The movement also lives in two open groups. The WhatsApp group is where Coloradans organize day to day, and the LinkedIn group is where the policy conversation plays out in public.",
+} = Astro.props;
+
+const groups = [
+  {
+    href: GROUP_WHATSAPP,
+    icon: "message-circle",
+    cls: "is-whatsapp",
+    label: "Join the WhatsApp group",
+    blurb: "Day-to-day organizing with Coloradans across the movement.",
+    note: "WhatsApp shows your number to other members in the group.",
+  },
+  {
+    href: GROUP_LINKEDIN,
+    icon: "network",
+    cls: "is-linkedin",
+    label: "Join the LinkedIn group",
+    blurb: "The public policy conversation, out in the open.",
+    note: null,
+  },
+];
+---
+
+<div class="community">
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  {heading && <h2 class="community-heading">{heading}</h2>}
+  {lead && <p class="community-lead">{lead}</p>}
+  <ul class="community-grid">
+    {
+      groups.map((g) => (
+        <li>
+          <a class:list={["community-card", g.cls]} href={g.href} target="_blank" rel="noopener noreferrer">
+            <span class="community-icon"><Icon name={g.icon} size={22} /></span>
+            <span class="community-label">
+              {g.label}
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </span>
+            <span class="community-blurb">{g.blurb}</span>
+            {g.note && <span class="community-note">{g.note}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .community-heading {
+    font-size: var(--text-section);
+    margin-block-end: var(--space-2);
+  }
+  .community-lead {
+    max-width: 44rem;
+    margin-block-end: var(--space-5);
+  }
+  .community-grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+  .community-grid li { max-width: none; }
+
+  .community-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 100%;
+    background: var(--color-paper);
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .community-card:hover {
+    background: var(--color-mist);
+    border-color: var(--color-pine-green);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .community-card { transition: background-color 120ms ease, border-color 120ms ease; }
+  }
+
+  /* Icon color cues the platform; the brand palette keeps it on-system. */
+  .community-icon { line-height: 0; }
+  .is-whatsapp .community-icon { color: var(--color-pine-green); }
+  .is-linkedin .community-icon { color: var(--color-teal-ink); }
+
+  .community-label {
+    font-weight: 700;
+    font-size: var(--text-tagline);
+    color: var(--color-ink);
+  }
+  .community-card:hover .community-label { text-decoration: underline; text-underline-offset: 3px; }
+  .community-blurb { font-size: var(--text-caption); }
+  .community-note {
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    margin-block-start: var(--space-1);
+  }
+</style>
