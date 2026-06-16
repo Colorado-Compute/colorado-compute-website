@@ -8,7 +8,6 @@ export interface Pillar {
   icon: string;
   eyebrow: string;
   pillarClass: "protect" | "govern" | "lead";
-  colorVar: string;
   text: string;
 }
 
@@ -17,21 +16,18 @@ export const PILLARS: Pillar[] = [
     icon: "cpu",
     eyebrow: "Lead",
     pillarClass: "lead",
-    colorVar: "--color-spruce",
     text: "Colorado builds the AI economy at home, the chips, quantum, and clean power, with the jobs and prosperity that follow.",
   },
   {
     icon: "file-check",
     eyebrow: "Govern",
     pillarClass: "govern",
-    colorVar: "--color-granite",
     text: "The state runs on AI, with faster licenses and permits, less waste, and real savings for taxpayers.",
   },
   {
     icon: "shield-check",
     eyebrow: "Protect",
     pillarClass: "protect",
-    colorVar: "--color-sandstone",
     text: "Coloradans get real recourse when an AI product causes one of six named harms, and the companies behind those harms answer for it.",
   },
 ];

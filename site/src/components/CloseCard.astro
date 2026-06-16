@@ -1,12 +1,12 @@
 ---
-// Gold close card, port of the Brief's CloseCard: flag + motto lockup, serif
-// headline, and the organization's offer to candidates.
+// Pine Green close card, port of the Brief's CloseCard: mark + motto lockup,
+// serif headline, and the organization's offer to candidates.
 import { MOTTO } from "../lib/site";
 ---
 
 <div class="close-card">
   <p class="lockup">
-    <img src="/brand/colorado_flag.svg" alt="" width="52" height="35" />
+    <img src="/brand/colorado-ai-mark.svg" alt="" width="44" height="44" />
     <span class="lockup-motto">{MOTTO}</span>
   </p>
   <p class="close-headline">
@@ -25,7 +25,7 @@ import { MOTTO } from "../lib/site";
 
 <style>
   .close-card {
-    background: var(--color-continental-gold);
+    background: var(--color-pine-green);
     border-radius: 10px;
     padding: var(--space-6) var(--space-6);
     text-align: center;
@@ -43,22 +43,19 @@ import { MOTTO } from "../lib/site";
     max-width: 100%;
     margin-inline: auto;
   }
-  .lockup img {
-    border: 1px solid var(--color-stone);
-  }
   .lockup-motto {
     font-size: var(--text-subhead);
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-ink);
+    color: var(--color-paper);
   }
   .close-headline {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.25rem;
     line-height: 1.3;
-    color: var(--color-ink);
+    color: var(--color-paper);
     max-width: 34rem;
     margin: var(--space-4) auto 0;
     text-wrap: balance;
@@ -66,12 +63,11 @@ import { MOTTO } from "../lib/site";
   .close-rule {
     height: 2px;
     width: 3.25rem;
-    background: var(--color-ink);
-    opacity: 0.85;
+    background: var(--color-flag-gold);
     margin: var(--space-4) auto;
   }
   .close-body {
-    color: var(--color-ink);
+    color: var(--color-paper);
     max-width: 32rem;
     margin-inline: auto;
   }
@@ -85,8 +81,8 @@ import { MOTTO } from "../lib/site";
   }
   .pill {
     display: inline-block;
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-flag-gold);
+    color: var(--color-ink);
     font-size: var(--text-caption);
     font-weight: 700;
     border-radius: var(--radius-pill);
@@ -97,11 +93,12 @@ import { MOTTO } from "../lib/site";
     transition: background-color 0.15s ease, transform 0.15s ease;
   }
   .pill:hover {
-    background: var(--color-charcoal);
+    background: var(--color-gold-ink);
+    color: var(--color-paper);
     transform: translateY(-1px);
   }
   .pill:focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-paper);
     outline-offset: 3px;
   }
 </style>

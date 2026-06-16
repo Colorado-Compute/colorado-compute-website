@@ -22,7 +22,6 @@ export interface ClaimCard {
 export interface PillarPageContent {
   slug: string;
   pillarClass: "protect" | "govern" | "lead";
-  colorVar: string;
   icon: string;
   eyebrow: string;
   title: string;
@@ -47,7 +46,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
   {
     slug: "protect",
     pillarClass: "protect",
-    colorVar: "--color-sandstone",
     icon: "shield-check",
     eyebrow: "Protect",
     title: "Protect Coloradans and the Environment",
@@ -157,7 +155,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
   {
     slug: "govern",
     pillarClass: "govern",
-    colorVar: "--color-granite",
     icon: "file-check",
     eyebrow: "Govern",
     title: "Govern with AI",
@@ -245,7 +242,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
   {
     slug: "lead",
     pillarClass: "lead",
-    colorVar: "--color-spruce",
     icon: "cpu",
     eyebrow: "Lead",
     title: "Build the AI Compute Economy",

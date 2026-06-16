@@ -11,6 +11,7 @@ import { MOTTO, TRACKER_LIVE } from "../lib/site";
       safety, fraud, and consumer protection in the state's hands.
     </p>
     <p class="attribution">
+      <img class="footer-mark" src="/brand/colorado-ai-mark.svg" alt="" width="24" height="24" />
       <strong>Colorado AI</strong> · <span class="motto">"{MOTTO}"</span>
     </p>
     <nav aria-label="Footer">
@@ -30,7 +31,7 @@ import { MOTTO, TRACKER_LIVE } from "../lib/site";
 <style>
   .site-footer {
     margin-block-start: var(--space-8);
-    border-top: var(--rule-accent) solid var(--color-continental-gold);
+    border-top: var(--rule-accent) solid var(--color-gold-ink);
     padding-block: var(--space-6);
     background: var(--color-paper);
   }
@@ -40,10 +41,15 @@ import { MOTTO, TRACKER_LIVE } from "../lib/site";
     margin-block-end: var(--space-3);
   }
   .attribution {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
     font-size: var(--text-caption);
     color: var(--color-ink);
     margin-block-end: var(--space-4);
   }
+  .footer-mark { flex-shrink: 0; }
   nav ul {
     display: flex;
     flex-wrap: wrap;

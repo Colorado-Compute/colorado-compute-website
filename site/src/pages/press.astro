@@ -8,19 +8,19 @@ const description =
 
 const marks = [
   {
-    file: "mark.svg",
-    name: "Symbolic mark",
-    note: "Sunrise-and-peak mark for light backgrounds. Minimum width 16px.",
+    file: "colorado-ai-logo.svg",
+    name: "Primary logo",
+    note: "The inverted Colorado flag C with the AI network. Use at 200px wide or larger.",
   },
   {
-    file: "mark_on_ink.svg",
-    name: "Symbolic mark on Ink",
-    note: "The same mark on the dark brand panel, used for avatars and favicons. Minimum width 16px.",
+    file: "colorado-ai-mark.svg",
+    name: "Simplified mark",
+    note: "The C and disc without the network, for small sizes and favicons. Minimum width 16px.",
   },
   {
-    file: "colorado_flag.svg",
-    name: "Brand-adapted Colorado flag",
-    note: "Masthead lockup companion. Use at 24px wide or larger.",
+    file: "colorado-ai-logo-1000.png",
+    name: "Primary logo (PNG)",
+    note: "A 1000px raster of the primary logo for slides and other raster contexts.",
   },
 ];
 ---
@@ -56,7 +56,7 @@ const marks = [
       {
         marks.map((m) => (
           <li class="card mark-card">
-            <img src={`/brand/${m.file}`} alt={`Preview of the ${m.name}`} width="96" height="72" />
+            <img src={`/brand/${m.file}`} alt={`Preview of the ${m.name}`} width="72" height="72" />
             <div>
               <h3>{m.name}</h3>
               <p class="caption">{m.note}</p>

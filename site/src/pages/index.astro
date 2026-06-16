@@ -46,15 +46,15 @@ const stats = [
     <p class="motto hero-motto">{MOTTO}</p>
     <div class="hero-ridge" aria-hidden="true">
       <svg viewBox="0 0 640 120" preserveAspectRatio="xMidYMax meet">
-        <circle cx="430" cy="86" r="42" fill="#C68A2E" />
+        <circle class="ridge-sun" cx="430" cy="86" r="42" />
         <path
+          class="ridge-fill"
           d="M0,120 L0,94 L120,70 L270,52 L360,86 L400,99 L430,101 L460,99 L500,86 L560,58 L640,78 L640,120 Z"
-          fill="#F7F3EB"
         />
         <path
+          class="ridge-line"
           d="M0,94 L120,70 L270,52 L360,86 L400,99 L430,101 L460,99 L500,86 L560,58 L640,78"
           fill="none"
-          stroke="#15191F"
           stroke-width="2.5"
           stroke-linejoin="round"
           stroke-linecap="round"
@@ -102,7 +102,7 @@ const stats = [
     <div class="pillar-grid">
       {
         PILLARS.map((p) => (
-          <PillarColumn icon={p.icon} eyebrow={p.eyebrow} colorVar={p.colorVar} text={p.text}>
+          <PillarColumn icon={p.icon} eyebrow={p.eyebrow} pillarClass={p.pillarClass} text={p.text}>
             <p class="pillar-link">
               <a href={`/${p.pillarClass}/`}>The {p.eyebrow} plan</a>
             </p>
@@ -159,6 +159,12 @@ const stats = [
     width: 100%;
     height: auto;
   }
+  /* Ridgeline recolored to the new palette: Flag Gold sun (graphic), Paper
+     horizon fill, Evergreen ridge stroke. var() resolves here because these
+     are CSS rules, not SVG presentation attributes. */
+  .ridge-sun { fill: var(--color-flag-gold); }
+  .ridge-fill { fill: var(--color-paper); }
+  .ridge-line { stroke: var(--color-evergreen); }
   @media (max-width: 44rem) {
     .hero-ridge svg { min-height: 88px; }
   }
@@ -180,7 +186,7 @@ const stats = [
     font-size: var(--text-caption);
   }
   .candidate-case {
-    border-left: 3px solid var(--color-continental-gold);
+    border-left: 3px solid var(--color-gold-ink);
     padding-inline-start: var(--space-4);
     margin-block-start: var(--space-6);
     max-width: 60ch;

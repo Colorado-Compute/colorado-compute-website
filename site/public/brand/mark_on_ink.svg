@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Colorado AI symbolic mark on dark surface">
-  <title>Colorado AI mark on Ink</title>
-  <desc>Favicon and social avatar variant. Continental Gold sun, Paper horizon, Paper peak on Ink background. 8pt corner radius so it sits cleanly as a square avatar.</desc>
-  <rect width="64" height="64" rx="8" fill="#15191F"/>
-  <path d="M 10 46 A 10 10 0 0 1 30 46 Z" fill="#C68A2E"/>
-  <line x1="4" y1="46" x2="60" y2="46" stroke="#F7F3EB" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 32 46 L 46 16 L 60 46 Z" fill="#F7F3EB"/>
-</svg>

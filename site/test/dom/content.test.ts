@@ -151,6 +151,9 @@ describe("brand tokens", () => {
       "#F7F3EB", "#15191F", "#5A6068", "#E8E4DC", "#C68A2E", "#8B5E14",
       "#1F4E48", "#475063", "#8C4A2A", "#2C2F36", "#D5D0C5", "#B4B2A9",
       "#7BB3A8", "#A8B3C2", "#D89568", "#FFFFFF", "#000000",
+      // 2026-06-15 identity update (brand_identity_locked.md): turquoise,
+      // pine green, evergreen, alpine teal, teal ink, flag gold.
+      "#22B2C2", "#20543C", "#143D2B", "#1C8A7C", "#0F5E55", "#FFC72C",
     ].map((h) => h.toUpperCase()),
   );
 

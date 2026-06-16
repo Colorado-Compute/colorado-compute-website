@@ -8,13 +8,13 @@ import Icon from "./Icon.astro";
 interface Props {
   icon: string;
   eyebrow: string;
-  colorVar: string;
+  pillarClass: "protect" | "govern" | "lead";
   text: string;
 }
-const { icon, eyebrow, colorVar, text } = Astro.props;
+const { icon, eyebrow, pillarClass, text } = Astro.props;
 ---
 
-<div class="pillar-column" style={`--pillar-color: var(${colorVar})`}>
+<div class:list={["pillar-column", pillarClass]}>
   <div class="capital" aria-hidden="true"></div>
   <div class="shaft">
     <div class="fluting" aria-hidden="true"></div>
@@ -37,13 +37,13 @@ const { icon, eyebrow, colorVar, text } = Astro.props;
   }
   .capital {
     height: 10px;
-    background: var(--pillar-color);
+    background: var(--pillar-bright);
     border-radius: 4px 4px 0 0;
     margin: 0 -4px;
   }
   .base {
     height: 14px;
-    background: var(--pillar-color);
+    background: var(--pillar-bright);
     border-radius: 0 0 4px 4px;
     margin: 0 -6px;
   }
@@ -66,8 +66,8 @@ const { icon, eyebrow, colorVar, text } = Astro.props;
     pointer-events: none;
     background-image: repeating-linear-gradient(
       90deg,
-      color-mix(in srgb, var(--pillar-color) 7%, transparent) 0,
-      color-mix(in srgb, var(--pillar-color) 7%, transparent) 1px,
+      color-mix(in srgb, var(--pillar-bright) 7%, transparent) 0,
+      color-mix(in srgb, var(--pillar-bright) 7%, transparent) 1px,
       transparent 1px,
       transparent 16px
     );
@@ -87,7 +87,7 @@ const { icon, eyebrow, colorVar, text } = Astro.props;
     position: relative;
     width: 2.5rem;
     height: 2px;
-    background: var(--pillar-color);
+    background: var(--pillar-bright);
     border-radius: 1px;
   }
   .pillar-text {

@@ -23,7 +23,7 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
   Math.max(...v.rows.map((r) => r.value));
 ---
 
-<div class="pillar-page" style={`--pillar-color: var(${content.colorVar})`}>
+<div class:list={["pillar-page", content.pillarClass]}>
   <section class="section container container-text">
     <p class="eyebrow pillar-colored">{content.eyebrow}</p>
     <h1>{content.title}</h1>
@@ -274,7 +274,7 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
     overflow: hidden;
   }
   .bar-fill { height: 12px; background: var(--color-stone); border-radius: 2px; }
-  .bar-fill.emphasis { background: var(--pillar-color); }
+  .bar-fill.emphasis { background: var(--pillar-bright); }
 
   .enum {
     list-style: none;
@@ -326,8 +326,8 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
     border-radius: 50%;
     flex-shrink: 0;
   }
-  .roster-chip.corp .roster-dot, .legend-item.corp .roster-dot { background: var(--color-spruce); }
-  .roster-chip.research .roster-dot, .legend-item.research .roster-dot { background: var(--color-continental-gold); }
+  .roster-chip.corp .roster-dot, .legend-item.corp .roster-dot { background: var(--color-pine-green); }
+  .roster-chip.research .roster-dot, .legend-item.research .roster-dot { background: var(--color-flag-gold); }
   .roster-chip.org .roster-dot, .legend-item.org .roster-dot { background: var(--color-stone); }
   .roster-legend {
     display: flex;

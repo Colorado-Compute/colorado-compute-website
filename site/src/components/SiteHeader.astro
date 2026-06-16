@@ -11,7 +11,7 @@ const isCurrent = (href: string) =>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand-lockup" href="/">
-      <img src="/brand/colorado_flag.svg" alt="" width="33" height="22" />
+      <img src="/brand/colorado-ai-mark.svg" alt="" width="30" height="30" />
       <span class="brand-name">{SITE_NAME}</span>
       <span class="brand-motto">"{MOTTO}"</span>
     </a>
@@ -36,7 +36,7 @@ const isCurrent = (href: string) =>
 
 <style>
   .site-header {
-    border-bottom: var(--rule-accent) solid var(--color-continental-gold);
+    border-bottom: var(--rule-accent) solid var(--color-gold-ink);
     background: var(--color-paper);
   }
   .header-inner {
@@ -53,9 +53,6 @@ const isCurrent = (href: string) =>
     gap: var(--space-3);
     text-decoration: none;
     color: var(--color-ink);
-  }
-  .brand-lockup img {
-    border: 1px solid var(--color-stone);
   }
   .brand-name {
     font-family: var(--font-display);
@@ -90,6 +87,6 @@ const isCurrent = (href: string) =>
   nav a:hover { color: var(--color-gold-ink); }
   nav a[aria-current="page"] {
     color: var(--color-gold-ink);
-    border-bottom: 2px solid var(--color-continental-gold);
+    border-bottom: 2px solid var(--color-gold-ink);
   }
 </style>

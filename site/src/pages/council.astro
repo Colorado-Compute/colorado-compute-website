@@ -13,19 +13,19 @@ const MANDATE = [
   {
     icon: "cpu",
     eyebrow: "Lead",
-    colorVar: "--color-spruce",
+    pillarClass: "lead" as const,
     text: "Design the siting and incentive architecture for AI compute, the chips, photonics, and quantum, and for the data centers, fiber, and clean energy that host and run it.",
   },
   {
     icon: "file-check",
     eyebrow: "Govern",
-    colorVar: "--color-granite",
+    pillarClass: "govern" as const,
     text: "Set the public timeline for deploying AI inside state government, with an annual scorecard the public can hold leaders to.",
   },
   {
     icon: "shield-check",
     eyebrow: "Protect",
-    colorVar: "--color-sandstone",
+    pillarClass: "protect" as const,
     text: "Shape the enforcement framework that holds AI to a harm-to-persons standard and rewards the builders who get it right.",
   },
 ];
@@ -107,7 +107,7 @@ const COUNCIL_STRUCTURE = [
     <div class="pillar-grid">
       {
         MANDATE.map((m) => (
-          <PillarColumn icon={m.icon} eyebrow={m.eyebrow} colorVar={m.colorVar} text={m.text} />
+          <PillarColumn icon={m.icon} eyebrow={m.eyebrow} pillarClass={m.pillarClass} text={m.text} />
         ))
       }
     </div>
@@ -178,7 +178,7 @@ const COUNCIL_STRUCTURE = [
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-continental-gold);
+    color: var(--color-paper);
     margin-block-end: var(--space-3);
   }
   .ink-hero h1 {
@@ -187,7 +187,7 @@ const COUNCIL_STRUCTURE = [
   }
   .ink-rule {
     border: 0;
-    border-top: 2px solid var(--color-continental-gold);
+    border-top: 2px solid var(--color-flag-gold);
     width: 5rem;
     margin: var(--space-4) 0;
   }
@@ -201,7 +201,7 @@ const COUNCIL_STRUCTURE = [
   /* Plain-terms definition line. */
   .define {
     margin-block-start: var(--space-4);
-    border-left: var(--rule-voice-up) solid var(--color-continental-gold);
+    border-left: var(--rule-voice-up) solid var(--color-gold-ink);
     background: var(--color-mist);
     padding: var(--space-3) var(--space-4);
     border-radius: 0 4px 4px 0;
@@ -248,7 +248,7 @@ const COUNCIL_STRUCTURE = [
     width: 8px;
     height: 8px;
     border-radius: 2px;
-    background: var(--color-continental-gold);
+    background: var(--color-gold-ink);
   }
 
   .structure {
@@ -272,7 +272,7 @@ const COUNCIL_STRUCTURE = [
 
   .index-callout {
     margin-block-start: var(--space-6);
-    border-left: var(--rule-voice-up) solid var(--color-continental-gold);
+    border-left: var(--rule-voice-up) solid var(--color-gold-ink);
   }
   .index-callout .eyebrow {
     font-family: var(--font-display);

@@ -118,13 +118,22 @@ strong { font-weight: 700; }
   color: var(--color-gold-ink);
   margin-block-end: var(--space-2);
 }
-.eyebrow.lead { color: var(--color-spruce); }
-.eyebrow.govern { color: var(--color-granite); }
+.eyebrow.lead { color: var(--color-gold-ink); }
+.eyebrow.govern { color: var(--color-teal-ink); }
 .eyebrow.protect { color: var(--color-sandstone); }
+
+/* Pillar accent variables (identity LOCKED 2026-06-15). --pillar-color is the
+   text-safe ink for type, thin rules on Paper, and filled marks that carry a
+   white glyph; --pillar-bright is the vivid display color for solid graphic
+   fills with no text on them. Flag Gold and Alpine Teal are graphic only and
+   are never set as type (see 01_doctrine/brand_identity_locked.md). */
+.lead    { --pillar-color: var(--color-gold-ink);  --pillar-bright: var(--color-flag-gold); }
+.govern  { --pillar-color: var(--color-teal-ink);  --pillar-bright: var(--color-alpine-teal); }
+.protect { --pillar-color: var(--color-sandstone); --pillar-bright: var(--color-sandstone); }
 
 .page-title-rule {
   border: 0;
-  border-top: var(--rule-accent) solid var(--color-continental-gold);
+  border-top: var(--rule-accent) solid var(--color-gold-ink);
   width: 5rem;
   margin: var(--space-3) 0 var(--space-5);
 }
@@ -150,7 +159,7 @@ strong { font-weight: 700; }
   letter-spacing: 0.02em;
   color: var(--color-ink);
   background: var(--color-paper);
-  border: 2px solid var(--color-continental-gold);
+  border: 2px solid var(--color-pine-green);
   border-radius: var(--radius-pill);
   padding: var(--space-3) var(--space-5);
   text-decoration: none;
@@ -159,12 +168,13 @@ strong { font-weight: 700; }
 }
 .btn:hover { background: var(--color-mist); }
 
-/* Solid-gold primary action. Ink on Continental Gold is AA (5.94:1); the
-   hover swaps to Gold Ink with Paper text (5.12:1). Add alongside .btn. */
+/* Solid Flag Gold primary action. Ink on Flag Gold is a strong 12:1 (gold is
+   the background, not type); the hover swaps to Gold Ink with Paper text
+   (5.12:1). Add alongside .btn. */
 .btn-primary {
-  background: var(--color-continental-gold);
+  background: var(--color-flag-gold);
   color: var(--color-ink);
-  border-color: var(--color-continental-gold);
+  border-color: var(--color-flag-gold);
 }
 .btn-primary:hover {
   background: var(--color-gold-ink);

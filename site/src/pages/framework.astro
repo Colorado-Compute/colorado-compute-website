@@ -40,7 +40,7 @@ const PILLAR_DETAIL: Record<string, string> = {
     <div class="pillar-grid">
       {
         PILLARS.map((p) => (
-          <PillarColumn icon={p.icon} eyebrow={p.eyebrow} colorVar={p.colorVar} text={p.text}>
+          <PillarColumn icon={p.icon} eyebrow={p.eyebrow} pillarClass={p.pillarClass} text={p.text}>
             <p class="pillar-body">{PILLAR_DETAIL[p.pillarClass]}</p>
             <p class="pillar-link">
               <a href={`/${p.pillarClass}/`}>The {p.eyebrow} plan</a>
@@ -81,7 +81,7 @@ const PILLAR_DETAIL: Record<string, string> = {
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-continental-gold);
+    color: var(--color-paper);
     margin-block-end: var(--space-3);
   }
   .ink-hero h1 {
@@ -90,7 +90,7 @@ const PILLAR_DETAIL: Record<string, string> = {
   }
   .ink-rule {
     border: 0;
-    border-top: 2px solid var(--color-continental-gold);
+    border-top: 2px solid var(--color-flag-gold);
     width: 5rem;
     margin: var(--space-4) 0;
   }
