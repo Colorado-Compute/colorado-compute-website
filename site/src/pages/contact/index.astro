@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ContactForm from "../../components/ContactForm.astro";
-import { EMAIL_PAUL } from "../../lib/site";
 
 const description = "Send Colorado AI a message.";
 ---
@@ -17,10 +16,7 @@ const description = "Send Colorado AI a message.";
       <a href="/press/">press page</a>.
     </p>
     <ContactForm />
-    <p class="caption contact-byline">
-      Paul Foley, Founder, Colorado AI. Prefer email? Reach us directly at
-      <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
-    </p>
+    <p class="caption contact-byline">Paul Foley, Founder, Colorado AI.</p>
   </section>
 </BaseLayout>
 

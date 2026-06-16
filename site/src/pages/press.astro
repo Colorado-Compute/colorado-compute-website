@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { EMAIL_PAUL, MOTTO } from "../lib/site";
+import { MOTTO } from "../lib/site";
 import PressContactForm from "../components/PressContactForm.astro";
 
 const description =
@@ -79,9 +79,6 @@ const marks = [
       up soon.
     </p>
     <PressContactForm />
-    <p class="caption press-fallback">
-      Prefer email? Reach us at <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
-    </p>
   </section>
 </BaseLayout>
 
@@ -99,5 +96,4 @@ const marks = [
   }
   .mark-card img { flex-shrink: 0; }
   h2 { margin-block: var(--space-5) var(--space-3); }
-  .press-fallback { margin-block-start: var(--space-4); }
 </style>

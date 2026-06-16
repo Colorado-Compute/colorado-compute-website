@@ -1,7 +1,7 @@
 ---
 // Gold close card, port of the Brief's CloseCard: flag + motto lockup, serif
-// headline, the organization's offer to candidates, and the contact pill.
-import { MOTTO, EMAIL_PAUL } from "../lib/site";
+// headline, and the organization's offer to candidates.
+import { MOTTO } from "../lib/site";
 ---
 
 <div class="close-card">
@@ -20,7 +20,6 @@ import { MOTTO, EMAIL_PAUL } from "../lib/site";
   </p>
   <p class="pills">
     <a class="pill" href="/join/">Join the movement</a>
-    <a class="pill" href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>
   </p>
 </div>
 
@@ -91,12 +90,18 @@ import { MOTTO, EMAIL_PAUL } from "../lib/site";
     font-size: var(--text-caption);
     font-weight: 700;
     border-radius: var(--radius-pill);
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-2) var(--space-5);
     text-decoration: none;
     min-height: 44px;
     line-height: 28px;
+    transition: background-color 0.15s ease, transform 0.15s ease;
   }
   .pill:hover {
     background: var(--color-charcoal);
+    transform: translateY(-1px);
+  }
+  .pill:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
   }
 </style>
