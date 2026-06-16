@@ -25,6 +25,7 @@ function joinBody(overrides: Record<string, string> = {}): FormData {
   fd.set("linkedin", "linkedin.com/in/ada");
   fd.set("note", "Excited to help.");
   fd.set("cf-turnstile-response", "dummy-token");
+  fd.set("return_to", "/framework/");
   // No `ts`: the submit-speed gate only fires when ts > 0, so omitting it keeps
   // the happy path deterministic.
   for (const [key, value] of Object.entries(overrides)) fd.set(key, value);
@@ -116,7 +117,7 @@ describe("POST /api/join", () => {
   it("rejects an invalid email: ?error=invalid, no row", async () => {
     const res = await postJoin(joinBody({ email: "not-an-email" }));
     expect(res.status).toBe(303);
-    expect(location(res).pathname).toBe("/join/");
+    expect(location(res).pathname).toBe("/framework/");
     expect(location(res).searchParams.get("error")).toBe("invalid");
     expect(await joinCount()).toBe(0);
   });
@@ -142,7 +143,7 @@ describe("POST /api/join", () => {
 
   it("rejects an instant submit (speed gate): ?error=verification, no row", async () => {
     const res = await postJoin(joinBody({ ts: String(Date.now()) }));
-    expect(location(res).pathname).toBe("/join/");
+    expect(location(res).pathname).toBe("/framework/");
     expect(location(res).searchParams.get("error")).toBe("verification");
     expect(await joinCount()).toBe(0);
   });
@@ -158,5 +159,25 @@ describe("POST /api/join", () => {
     const res = await postJoin(joinBody({ "cf-turnstile-response": "" }));
     expect(location(res).searchParams.get("error")).toBe("verification");
     expect(await joinCount()).toBe(0);
+  });
+
+  it("defaults return_to to home when the field is absent", async () => {
+    const body = joinBody({ email: "not-an-email" });
+    body.delete("return_to");
+    const res = await postJoin(body);
+    expect(location(res).pathname).toBe("/");
+    expect(location(res).searchParams.get("error")).toBe("invalid");
+  });
+
+  it("rejects an off-allowlist return_to and falls back to home", async () => {
+    const res = await postJoin(joinBody({ email: "x", return_to: "https://evil.example/" }));
+    expect(location(res).pathname).toBe("/");
+    expect(location(res).searchParams.get("error")).toBe("invalid");
+  });
+
+  it("honors an allowlisted return_to of home", async () => {
+    const res = await postJoin(joinBody({ email: "x", return_to: "/" }));
+    expect(location(res).pathname).toBe("/");
+    expect(location(res).searchParams.get("error")).toBe("invalid");
   });
 });

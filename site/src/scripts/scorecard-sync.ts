@@ -1,6 +1,7 @@
-// Client behavior shared by the standalone Scorecard and the JoinForm:
-// a live "you're with us on N of M" counter, plus carry-over of the checked
-// commitments across pages via localStorage (home -> framework -> join).
+// Client behavior for the JoinForm commitments: a live "you're with us on
+// N of M" counter, plus carry-over of the checked commitments via localStorage.
+// Only the deep (Framework) join renders commitments; on the compact (home)
+// form there are no checkboxes, so this no-ops there.
 //
 // Progressive enhancement only: the checkboxes are real inputs that work
 // without this script; it adds the counter and the remembered selections.

@@ -60,7 +60,7 @@ describe("form rate limiting", () => {
     stubLimiter(async () => ({ success: false }));
     const res = await postJoin(joinBody());
     expect(res.status).toBe(303);
-    expect(location(res).pathname).toBe("/join/");
+    expect(location(res).pathname).toBe("/");
     expect(location(res).searchParams.get("error")).toBe("ratelimit");
     expect(await joinCount()).toBe(0); // blocked before any DB write
   });

@@ -23,7 +23,6 @@ describe("every built page", () => {
       "/framework/",
       "/govern/",
       "/invite/",
-      "/join/",
       "/lead/",
       "/press/",
       "/protect/",
@@ -31,6 +30,10 @@ describe("every built page", () => {
     ]) {
       expect(routes).toContain(expected);
     }
+  });
+
+  it("no longer builds the standalone /join/ page", () => {
+    expect(pages.map((p) => p.route)).not.toContain("/join/");
   });
 
   it.each(pages.map((p) => [p.route, p] as const))(
@@ -125,6 +128,36 @@ describe("internal links", () => {
   });
 });
 
+describe("home page is the lean, pillar-free join entry", () => {
+  const home = pages.find((p) => p.route === "/");
+
+  it("is built", () => {
+    expect(home, "home page should be built").toBeDefined();
+  });
+
+  it("renders the compact join form (name + email, no commitments)", () => {
+    const doc = parse(home!.html);
+    expect(doc.querySelector('form[action="/api/join"] input[name="name"]')).not.toBeNull();
+    expect(doc.querySelector('form[action="/api/join"] input[name="email"]')).not.toBeNull();
+    expect(doc.querySelector('form[action="/api/join"] input[name="return_to"]')
+      ?.getAttribute("value")).toBe("/");
+    expect(doc.querySelectorAll('input[name="commitments"]').length).toBe(0);
+  });
+
+  it("has a #join anchor the hero links to", () => {
+    const doc = parse(home!.html);
+    expect(doc.querySelector("#join")).not.toBeNull();
+    expect(doc.querySelector('a.btn[href="#join"]')).not.toBeNull();
+  });
+
+  it("does not name the pillars on the home page", () => {
+    const doc = parse(home!.html);
+    expect(doc.querySelector(".pillar-grid")).toBeNull();
+    expect(doc.querySelector(".stack-strip")).toBeNull();
+    expect(doc.querySelector(".stat-band")).toBeNull();
+  });
+});
+
 describe("community group links", () => {
   const LINKEDIN = "https://www.linkedin.com/groups/31020007/";
   const WHATSAPP = "https://chat.whatsapp.com/HSeIq4sjA5oK47l35JSRpZ?mode=gi_t";
@@ -149,12 +182,25 @@ describe("community group links", () => {
   });
 
   it("surfaces the groups as cards on the conversion pages (footer + card)", () => {
-    for (const route of ["/", "/join/", "/join/thanks/"]) {
+    for (const route of ["/", "/join/thanks/"]) {
       const page = pages.find((p) => p.route === route);
       expect(page, `${route} should be built`).toBeDefined();
       const doc = parse(page!.html);
       expect(anchorsTo(doc, WHATSAPP).length, `${route} expects footer + card`).toBeGreaterThanOrEqual(2);
     }
+  });
+});
+
+describe("framework page hosts the deep join", () => {
+  const fw = pages.find((p) => p.route === "/framework/");
+
+  it("renders one posting form with the ten commitments and a return_to of /framework/", () => {
+    const doc = parse(fw!.html);
+    const form = doc.querySelector('form[action="/api/join"]');
+    expect(form).not.toBeNull();
+    expect(form!.querySelector('input[name="return_to"]')?.getAttribute("value")).toBe("/framework/");
+    expect(doc.querySelectorAll('input[name="commitments"]').length).toBe(10);
+    expect(doc.querySelector('input[name="name"]')).not.toBeNull();
   });
 });
 

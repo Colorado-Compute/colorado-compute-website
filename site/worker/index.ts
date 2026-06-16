@@ -177,12 +177,23 @@ async function sendJoinEmail(
   await env.JOIN_EMAIL.send(message);
 }
 
+// return_to is attacker-controllable form input, so it is only ever reflected
+// into a redirect after passing this fixed allowlist. Anything else falls back
+// to home. The two values are the only pages that host a join form.
+const JOIN_RETURN_TO = new Set(["/", "/framework/"]);
+function safeReturnTo(value: FormDataEntryValue | null): string {
+  const v = typeof value === "string" ? value : "";
+  return JOIN_RETURN_TO.has(v) ? v : "/";
+}
+
 async function handleJoin(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  if (await isRateLimited(request, env, "/api/join")) {
-    return redirect(url, "/join/", "ratelimit");
-  }
   const form = await request.formData();
+  const returnTo = safeReturnTo(form.get("return_to"));
+
+  if (await isRateLimited(request, env, "/api/join")) {
+    return redirect(url, returnTo, "ratelimit");
+  }
 
   // Honeypot: bots that fill the hidden field get a quiet success.
   const honeypot = String(form.get("website") ?? "");
@@ -193,7 +204,7 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
   // Submit-speed check: the page stamps ts on load; instant posts are bots.
   const ts = Number(form.get("ts") ?? 0);
   if (ts > 0 && Date.now() - ts < MIN_SUBMIT_MS) {
-    return redirect(url, "/join/", "verification");
+    return redirect(url, returnTo, "verification");
   }
 
   const name = singleLine(String(form.get("name") ?? "")).slice(0, FIELD_LIMITS.name);
@@ -217,19 +228,19 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
   const commitmentLabels = commitmentIds.map((id) => COMMITMENT_LABELS.get(id) as string);
 
   if (name.length === 0 || !isPlausibleEmail(email)) {
-    return redirect(url, "/join/", "invalid");
+    return redirect(url, returnTo, "invalid");
   }
 
   // LinkedIn is optional; when present it must be a linkedin.com profile URL.
   const linkedin = normalizeLinkedIn(linkedinRaw);
   if (linkedin === null) {
-    return redirect(url, "/join/", "linkedin");
+    return redirect(url, returnTo, "linkedin");
   }
 
   const token = String(form.get("cf-turnstile-response") ?? "");
   const ip = request.headers.get("CF-Connecting-IP");
   if (token.length === 0 || !(await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, ip))) {
-    return redirect(url, "/join/", "verification");
+    return redirect(url, returnTo, "verification");
   }
 
   // Record to D1 first (best-effort) so an email hiccup never loses the row.
@@ -250,7 +261,7 @@ async function handleJoin(request: Request, env: Env): Promise<Response> {
     });
   } catch (err) {
     console.error("send_email failed:", err instanceof Error ? err.message : err);
-    return redirect(url, "/join/", "delivery");
+    return redirect(url, returnTo, "delivery");
   }
 
   return redirect(url, "/join/thanks/");

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Scorecard from "../components/Scorecard.astro";
+import JoinForm from "../components/JoinForm.astro";
 import PillarColumn from "../components/PillarColumn.astro";
 import { PILLARS, PILLAR_INTRO } from "../lib/pillars";
 
@@ -58,7 +58,7 @@ const PILLAR_DETAIL: Record<string, string> = {
       Check the ones you want your next governor, attorney general, and senator to deliver, then
       join us. We back whoever commits to the most.
     </p>
-    <Scorecard />
+    <JoinForm returnTo="/framework/" />
     <p class="caption council-note">
       One of the ten commitments is to convene the Council for the Advancement of AI.
       <a href="/council/">What is the Council?</a>

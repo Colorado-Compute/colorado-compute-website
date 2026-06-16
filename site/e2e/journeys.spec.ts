@@ -1,21 +1,20 @@
 import { expect, test } from "@playwright/test";
 
-test("home scorecard selections carry over into the join form", async ({ page }) => {
-  await page.goto("/");
-
+test("framework deep join counts selected commitments", async ({ page }) => {
+  await page.goto("/framework/");
   await page.locator('input[name="commitments"][value="federal-investment"]').check();
   await page.locator('input[name="commitments"][value="council-90-days"]').check();
   await expect(page.locator("[data-commit-count]").first()).toHaveText("2");
+  await expect(page.locator('form[action="/api/join"] input[name="name"]')).toBeVisible();
+});
 
-  // localStorage (coai:commitments) carries the selection across pages.
-  await page.goto("/join/");
-  await expect(
-    page.locator('input[name="commitments"][value="federal-investment"]'),
-  ).toBeChecked();
-  await expect(
-    page.locator('input[name="commitments"][value="council-90-days"]'),
-  ).toBeChecked();
-  await expect(page.locator("[data-commit-count]").first()).toHaveText("2");
+test("home join is light and names no pillars", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('form[action="/api/join"] input[name="name"]')).toBeVisible();
+  await expect(page.locator('form[action="/api/join"] input[name="email"]')).toBeVisible();
+  await expect(page.locator('input[name="commitments"]')).toHaveCount(0);
+  await page.locator('a.btn[href="#join"]').first().click();
+  await expect(page.locator("#join")).toBeInViewport();
 });
 
 test("primary navigation reaches the framework page", async ({ page }) => {

@@ -1,50 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Icon from "../components/Icon.astro";
-import StackStrip from "../components/StackStrip.astro";
-import PillarColumn from "../components/PillarColumn.astro";
+import JoinForm from "../components/JoinForm.astro";
 import CloseCard from "../components/CloseCard.astro";
 import CommunityLinks from "../components/CommunityLinks.astro";
-import { SITE_NAME, SPINE, MOTTO } from "../lib/site";
-import { PILLARS, PILLAR_INTRO } from "../lib/pillars";
-import Scorecard from "../components/Scorecard.astro";
+import { SITE_NAME } from "../lib/site";
 
 const description =
-  "Colorado AI is a growing movement of Coloradans working to make Colorado the epicenter of AI in the country and the world: lead the AI economy, govern with AI, and protect Coloradans.";
+  "Colorado AI is a movement to make the AI era bring abundance to all Coloradans. Join the community building the future of AI in Colorado.";
 
-const stats = [
-  {
-    icon: "globe",
-    number: "$15.7T",
-    label: "Global AI economy by 2030 (PwC)",
-  },
-  {
-    icon: "cpu",
-    number: "$1.5T",
-    label: "AI-driven chip market by 2030 (TSMC)",
-  },
-  {
-    icon: "trending-up",
-    number: "$1T+",
-    label: "AI infrastructure investment, annual by 2030 (Goldman Sachs)",
-  },
+const beliefs = [
+  "Colorado can lead the AI economy and become the nation's epicenter for it.",
+  "AI can make life better and more prosperous for every Coloradan.",
+  "We can build AI safely and ethically.",
 ];
 ---
 
 <BaseLayout title={SITE_NAME} description={description}>
   <section class="section container hero">
-    <p class="eyebrow hero-eyebrow">Lead &middot; Govern &middot; Protect</p>
-    <h1>{SPINE}</h1>
+    <p class="eyebrow hero-eyebrow">A movement of Coloradans</p>
+    <h1>Make Colorado the epicenter of AI.</h1>
     <p class="hero-standfirst">
-      <strong>Colorado AI</strong> is a fast-growing movement of Coloradans making our state the
-      number one place in the country to build, deploy, and trust AI. Add your name, and help us
-      turn that lead into shared prosperity for every Coloradan.
+      <strong>Colorado AI</strong> is a movement to make the AI era bring abundance to all Coloradans.
     </p>
     <p class="hero-ctas">
-      <a class="btn btn-primary" href="/join/">Join the movement</a>
+      <a class="btn btn-primary" href="#join">Join the movement</a>
       <a class="btn" href="/framework/">Read the framework</a>
     </p>
-    <p class="motto hero-motto">{MOTTO}</p>
     <div class="hero-ridge" aria-hidden="true">
       <svg viewBox="0 0 640 120" preserveAspectRatio="xMidYMax meet">
         <circle class="ridge-sun" cx="430" cy="86" r="42" />
@@ -64,84 +45,36 @@ const stats = [
     </div>
   </section>
 
-  <section class="section container" aria-labelledby="opportunity-heading">
-    <p class="eyebrow">The opportunity</p>
+  <section class="section container" aria-labelledby="believe-heading">
+    <p class="eyebrow">What we believe</p>
     <hr class="page-title-rule" />
-    <h2 id="opportunity-heading" class="visually-hidden">The opportunity</h2>
-    <p class="container-text">
-      The AI era is the biggest economic opportunity in a generation, and Colorado can lead it. We
-      can build the whole AI stack at home and power it with the cleanest grid in the country, running
-      AI end to end on home ground. That is how Colorado becomes the epicenter of AI in the country
-      and the world, and how this era turns into shared abundance that reaches every Coloradan.
-    </p>
-    <StackStrip />
+    <h2 id="believe-heading" class="visually-hidden">What we believe</h2>
+    <p class="container-text believe-intro">We believe a few simple things.</p>
+    <ul class="believe-list">
+      {beliefs.map((b) => <li>{b}</li>)}
+    </ul>
   </section>
 
-  <section class="section container" aria-labelledby="numbers-heading">
-    <p class="eyebrow">The opportunity, in three numbers</p>
-    <hr class="page-title-rule" />
-    <h2 id="numbers-heading" class="visually-hidden">The opportunity by the numbers</h2>
-    <div class="stat-band">
-      {
-        stats.map((s) => (
-          <div>
-            <p class="stat-icon">
-              <Icon name={s.icon} size={18} />
-            </p>
-            <p class="stat-number">{s.number}</p>
-            <p class="stat-label">{s.label}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="section container" aria-labelledby="pillars-heading">
-    <p class="eyebrow">The framework, three areas</p>
-    <h2 id="pillars-heading" class="visually-hidden">The framework's three areas</h2>
-    <p class="container-text pillar-intro">{PILLAR_INTRO}</p>
-    <div class="pillar-grid">
-      {
-        PILLARS.map((p) => (
-          <PillarColumn icon={p.icon} eyebrow={p.eyebrow} pillarClass={p.pillarClass} text={p.text}>
-            <p class="pillar-link">
-              <a href={`/${p.pillarClass}/`}>The {p.eyebrow} plan</a>
-            </p>
-          </PillarColumn>
-        ))
-      }
-    </div>
-    <p class="tagline candidate-case">
-      For Colorado's next leaders, this is the chance to get ahead of AI instead of reacting to
-      it, and to make Colorado the epicenter of AI in the country and the world.
+  <section class="section container container-text" id="join" aria-labelledby="join-heading">
+    <p class="eyebrow">Join us</p>
+    <h2 id="join-heading">Will you join us?</h2>
+    <p class="join-lead">We are building a community that moves AI forward in Colorado.</p>
+    <CommunityLinks eyebrow={null} heading={null} lead="" />
+    <h3 class="add-name-heading">Or add your name</h3>
+    <p class="add-name-lead">
+      Leave your email and we will keep you posted on how to help make Colorado the epicenter of AI.
     </p>
-  </section>
-
-  <section class="section container container-text" aria-labelledby="ask-heading">
-    <p class="eyebrow">The platform</p>
-    <h2 id="ask-heading">This is what we are asking every candidate to commit to.</h2>
-    <p class="tagline ask-sub">
-      Check the ones you want your next governor, attorney general, and senator to deliver, then
-      join us. We back whoever commits to the most.
-    </p>
-    <Scorecard />
-    <p class="scorecard-more">
-      <a href="/framework/">Read the full framework</a>
-    </p>
+    <JoinForm compact returnTo="/" />
   </section>
 
   <section class="section container">
     <CloseCard />
   </section>
-
-  <section class="section container">
-    <CommunityLinks />
-  </section>
 </BaseLayout>
 
 <style>
   .hero { padding-block-start: var(--space-8); }
-  .hero h1 { max-width: 20ch; }
+  .hero h1 { max-width: 18ch; }
   .hero-eyebrow { margin-block-end: var(--space-3); }
   .hero-standfirst {
     max-width: 56ch;
@@ -151,11 +84,8 @@ const stats = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-block: var(--space-5) var(--space-4);
+    margin-block: var(--space-5) var(--space-6);
   }
-  .hero-motto { margin-block-end: var(--space-6); }
-  /* Front Range ridgeline spans the viewport while the text stays in the
-     container; the sun rises behind the peaks at the base of the hero. */
   .hero-ridge {
     width: 100vw;
     margin-inline: calc(50% - 50vw);
@@ -164,45 +94,35 @@ const stats = [
     width: 100%;
     height: auto;
   }
-  /* Ridgeline recolored to the new palette: Flag Gold sun (graphic), Paper
-     horizon fill, Evergreen ridge stroke. var() resolves here because these
-     are CSS rules, not SVG presentation attributes. */
   .ridge-sun { fill: var(--color-flag-gold); }
   .ridge-fill { fill: var(--color-paper); }
   .ridge-line { stroke: var(--color-evergreen); }
   @media (max-width: 44rem) {
     .hero-ridge svg { min-height: 88px; }
   }
-  #opportunity-heading + p { margin-block-end: var(--space-4); }
-  .stat-icon {
-    color: var(--color-gold-ink);
-    margin-block-end: var(--space-2);
-  }
-  .pillar-intro { margin-block-end: var(--space-4); }
-  .pillar-grid {
-    display: grid;
-    gap: var(--space-5);
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  }
-  .pillar-link {
-    position: relative;
-    margin-block-start: auto;
+  .believe-intro {
     font-weight: 700;
-    font-size: var(--text-caption);
+    margin-block-end: var(--space-4);
   }
-  .candidate-case {
-    border-left: 3px solid var(--color-gold-ink);
-    padding-inline-start: var(--space-4);
-    margin-block-start: var(--space-6);
+  .believe-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
     max-width: 60ch;
   }
-  .ask-sub {
-    color: var(--color-stone);
-    margin-block-start: var(--space-2);
-    margin-block-end: var(--space-5);
+  .believe-list li {
+    padding-inline-start: var(--space-4);
+    border-left: 3px solid var(--color-gold-ink);
   }
-  .scorecard-more {
-    margin-block-start: var(--space-4);
-    font-size: var(--text-caption);
+  .join-lead {
+    max-width: 52ch;
+    margin-block: var(--space-2) var(--space-4);
+  }
+  .add-name-heading { margin-block-start: var(--space-6); margin-block-end: var(--space-2); }
+  .add-name-lead {
+    max-width: 52ch;
+    margin-block-end: var(--space-4);
   }
 </style>

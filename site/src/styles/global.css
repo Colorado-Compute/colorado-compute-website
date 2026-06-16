@@ -206,28 +206,6 @@ strong { font-weight: 700; }
   color: var(--color-gold-ink);
 }
 
-/* ---- Stat band ---- */
-.stat-band {
-  background: var(--color-mist);
-  border-radius: var(--radius-card);
-  padding: var(--space-6) var(--space-5);
-  display: grid;
-  gap: var(--space-6);
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-}
-.stat-band .stat-number {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-stat);
-  line-height: 1;
-  color: var(--color-ink);
-}
-.stat-band .stat-label {
-  font-weight: 700;
-  font-size: var(--text-caption);
-  margin-block-start: var(--space-2);
-}
-
 /* ---- Forms ---- */
 .form-field { margin-block-end: var(--space-4); }
 .form-field label {
