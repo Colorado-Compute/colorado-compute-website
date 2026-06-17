@@ -24,6 +24,7 @@ export const TRACKER_LIVE = false;
 
 export const NAV = [
   { href: "/", label: "Home" },
+  { href: "/opportunity/", label: "Opportunity" },
   { href: "/framework/", label: "Framework" },
   { href: "/lead/", label: "Lead" },
   { href: "/govern/", label: "Govern" },

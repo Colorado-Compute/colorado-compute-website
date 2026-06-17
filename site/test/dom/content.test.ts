@@ -24,6 +24,7 @@ describe("every built page", () => {
       "/govern/",
       "/invite/",
       "/lead/",
+      "/opportunity/",
       "/press/",
       "/protect/",
       "/404.html",
