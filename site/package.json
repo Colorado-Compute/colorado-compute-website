@@ -25,14 +25,14 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "astro": "^6.4.6",
-    "lucide-static": "^1.17.0",
+    "astro": "^6.4.7",
+    "lucide-static": "^1.20.0",
     "mimetext": "^3.0.28"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "@axe-core/playwright": "^4.10.2",
-    "@cloudflare/vitest-pool-workers": "^0.16.15",
+    "@cloudflare/vitest-pool-workers": "^0.16.16",
     "@playwright/test": "^1.50.0",
     "axe-core": "^4.12.1",
     "jsdom": "^26",
