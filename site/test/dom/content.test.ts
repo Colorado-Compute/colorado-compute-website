@@ -24,6 +24,7 @@ describe("every built page", () => {
       "/framework/",
       "/govern/",
       "/invite/",
+      "/join/",
       "/lead/",
       "/opportunity/",
       "/press/",
@@ -32,10 +33,6 @@ describe("every built page", () => {
     ]) {
       expect(routes).toContain(expected);
     }
-  });
-
-  it("no longer builds the standalone /join/ page", () => {
-    expect(pages.map((p) => p.route)).not.toContain("/join/");
   });
 
   it.each(pages.map((p) => [p.route, p] as const))(

@@ -180,8 +180,8 @@ async function sendJoinEmail(
 
 // return_to is attacker-controllable form input, so it is only ever reflected
 // into a redirect after passing this fixed allowlist. Anything else falls back
-// to home. The two values are the only pages that host a join form.
-const JOIN_RETURN_TO = new Set(["/", "/framework/"]);
+// to home. These are the only pages that host a join form.
+const JOIN_RETURN_TO = new Set(["/", "/framework/", "/join/"]);
 function safeReturnTo(value: FormDataEntryValue | null): string {
   const v = typeof value === "string" ? value : "";
   return JOIN_RETURN_TO.has(v) ? v : "/";

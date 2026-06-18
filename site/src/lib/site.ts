@@ -22,18 +22,22 @@ export const PRIMARY_DATE = "June 30, 2026";
 // records the election-law compliance read; flipping this adds the nav link.
 export const TRACKER_LIVE = false;
 
-export const NAV = [
-  { href: "/", label: "Home" },
+// Top-bar content links. Trimmed to a movement-lean set (research 2026-06-18):
+// the logo is the home link, the join action is the CTA below, and the
+// secondary/utility links (Invite, Feedback, Press, Contact) live in the
+// footer. The three pillars carry a `pillar` tag so the header can mark them
+// as one group under Framework using the LOCKED pillar colors (global.css).
+export const NAV: { href: string; label: string; pillar?: "lead" | "govern" | "protect" }[] = [
   { href: "/opportunity/", label: "Opportunity" },
   { href: "/framework/", label: "Framework" },
-  { href: "/lead/", label: "Lead" },
-  { href: "/govern/", label: "Govern" },
-  { href: "/protect/", label: "Protect" },
+  { href: "/lead/", label: "Lead", pillar: "lead" },
+  { href: "/govern/", label: "Govern", pillar: "govern" },
+  { href: "/protect/", label: "Protect", pillar: "protect" },
   { href: "/council/", label: "Council" },
-  { href: "/#join", label: "Join" },
-  { href: "/invite/", label: "Invite" },
   { href: "/about/", label: "About" },
-  { href: "/feedback/", label: "Feedback" },
-  { href: "/press/", label: "Press" },
-  { href: "/contact/", label: "Contact" },
-] as const;
+];
+
+// The single primary call to action, rendered as a distinct button in the
+// header (and the canonical destination every "Join the movement" link points
+// to, except the home hero's on-page scroll).
+export const JOIN_CTA = { href: "/join/", label: "Join" };

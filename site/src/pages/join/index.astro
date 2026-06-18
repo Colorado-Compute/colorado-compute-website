@@ -1,0 +1,37 @@
+---
+// The dedicated join page: the canonical destination for the header CTA and
+// every "Join the movement" link except the home hero's on-page scroll. It
+// leads with the low-friction sign-up form, then the two community groups,
+// and points deeper to the framework where candidates take the Pledge.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JoinForm from "../../components/JoinForm.astro";
+import CommunityLinks from "../../components/CommunityLinks.astro";
+
+const description = "Join the movement to make the AI era bring abundance to all Coloradans.";
+---
+
+<BaseLayout title="Join" description={description}>
+  <section class="section container container-text">
+    <p class="eyebrow">Join us</p>
+    <h1>Join the movement.</h1>
+    <hr class="page-title-rule" />
+    <p>
+      Colorado AI is a movement to make the AI era bring abundance to all Coloradans. Add your name
+      and we will keep you posted on how to help make Colorado the capital of AI.
+    </p>
+    <JoinForm returnTo="/join/" compact />
+    <p class="join-deeper">
+      Want to go deeper? The <a href="/framework/">framework</a> is where candidates take the Pledge.
+    </p>
+  </section>
+
+  <section class="section container">
+    <CommunityLinks
+      lead="The movement also lives in two open groups, so jump into whichever fits how you want to be involved."
+    />
+  </section>
+</BaseLayout>
+
+<style>
+  .join-deeper { margin-block-start: var(--space-5); }
+</style>

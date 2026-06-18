@@ -24,6 +24,13 @@ test("primary navigation reaches the framework page", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
+test("the header Join CTA reaches the dedicated join page", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('header a[href="/join/"]').first().click();
+  await expect(page).toHaveURL(/\/join\/$/);
+  await expect(page.locator('form[action="/api/join"] input[name="name"]')).toBeVisible();
+});
+
 test("an unknown route serves the custom 404", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist/");
   expect(response?.status()).toBe(404);

@@ -20,9 +20,9 @@ test("a copy button puts the message text on the clipboard", async ({ page }) =>
   await expect(block.getByRole("button")).toHaveText(/Copied/);
 });
 
-test("the Invite tab in the main nav reaches the page", async ({ page }) => {
+test("the Invite link in the footer reaches the page", async ({ page }) => {
   await page.goto("/");
-  await page.locator('header a[href="/invite/"]').first().click();
+  await page.locator('footer a[href="/invite/"]').first().click();
   await expect(page).toHaveURL(/\/invite\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
