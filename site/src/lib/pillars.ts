@@ -1,4 +1,4 @@
-// The three areas of the framework, descriptive voice, adapted from the
+// The three pillars of the framework, descriptive voice, adapted from the
 // candidate Brief (04_deliverables/candidate_pack/colorado_ai_brief.jsx,
 // PILLARS constant, 2026-06-07 revision). Public-site display order is Lead,
 // Govern, Protect (Paul, 2026-06-15), leading with the economic opportunity.
@@ -32,7 +32,7 @@ export const PILLARS: Pillar[] = [
   },
 ];
 
-// The reconciliation line that introduces the three areas. Order leads with
+// The reconciliation line that introduces the three pillars. Order leads with
 // Lead to match the site's economic-opportunity-first framing.
 export const PILLAR_INTRO =
-  "Lead, Govern, and Protect are one plan. Colorado builds the AI economy at home, runs the state on AI, and earns the public's trust by guarding against the harm AI can cause.";
+  "The AI framework we are proposing is Lead, Govern, and Protect. Colorado massively benefits from the build-out of AI hardware, runs the state on AI, and increases the safety of Coloradans everywhere.";

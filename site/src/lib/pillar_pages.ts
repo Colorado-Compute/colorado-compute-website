@@ -249,7 +249,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityLabel:
       "new good-paying jobs Colorado can add across these industries by 2035, a state goal.",
     opportunityIntro:
-      "The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country and the world. The opportunity runs in three parts. Colorado can make the chips AI runs on, research and build the quantum and photonics hardware that comes next, and create the clean energy and water this future will demand.",
+      "The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. The opportunity runs in three parts. Colorado can make the chips AI runs on, research and build the quantum and photonics hardware that comes next, and create the clean energy and water this future will demand.",
     claims: [
       {
         icon: "factory",
@@ -363,7 +363,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     closerPre: "Colorado can be the manufacturing",
     closerWord: "leader",
     closerPost:
-      "for chips, quantum, photonics, and energy, the capital of AI in the country and the world.",
+      "for chips, quantum, photonics, and energy, the capital of AI in the country.",
     sources: [
       "Colorado chip jobs, about 2,900 today: SIA. Semiconductor expansion (Microchip, Entegris): CHIPS Program Office / OEDIT.",
       "Quantum workforce about 3,000 today to 30,000 by 2035: OEDIT / Elevate Quantum.",
