@@ -16,7 +16,7 @@ export const PILLARS: Pillar[] = [
     icon: "cpu",
     eyebrow: "Lead",
     pillarClass: "lead",
-    text: "Colorado builds the AI economy at home, the chips, quantum, and clean power, with the jobs and prosperity that follow.",
+    text: "Colorado builds the AI economy at home, the photonic chips, quantum systems, and clean power, with the jobs and prosperity that follow.",
   },
   {
     icon: "file-check",
@@ -28,7 +28,7 @@ export const PILLARS: Pillar[] = [
     icon: "shield-check",
     eyebrow: "Protect",
     pillarClass: "protect",
-    text: "Coloradans get real recourse when an AI product causes one of six named harms, and the companies behind those harms answer for it.",
+    text: "Coloradans get real recourse when an AI product causes one of the named harms, and the companies behind those harms answer for it.",
   },
 ];
 

@@ -5,7 +5,7 @@ import { SCORECARD } from "../../src/lib/scorecard";
 const items = SCORECARD.flatMap((group) => group.items);
 
 describe("SCORECARD", () => {
-  it("has exactly ten commitments (guards the join 'N of 10' email and scorecard copy)", () => {
+  it("has exactly ten pledges (guards the join 'N of 10' email and scorecard copy)", () => {
     expect(items).toHaveLength(10);
   });
 
@@ -20,10 +20,11 @@ describe("SCORECARD", () => {
     }
   });
 
-  it("gives every commitment a short label and full text", () => {
+  it("gives every pledge a short label, full text, and detail line", () => {
     for (const item of items) {
       expect(item.short.trim().length).toBeGreaterThan(0);
       expect(item.text.trim().length).toBeGreaterThan(0);
+      expect(item.detail.trim().length).toBeGreaterThan(0);
     }
   });
 

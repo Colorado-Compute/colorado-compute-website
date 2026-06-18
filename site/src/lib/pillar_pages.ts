@@ -57,9 +57,9 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     claims: [
       {
         icon: "alert-triangle",
-        claim: "Six harms are already hitting Coloradans",
+        claim: "The named harms are already hitting Coloradans",
         prose:
-          "Each of the six harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. The framework names them so the protection is specific: the private right of action and the attorney general's enforcement power both attach to these six harms, and only these. Naming the six is what limits the consequences. The law reaches these harms and no further, which keeps it specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later.",
+          "Each of the harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. The framework names them so the protection is specific: the private right of action and the attorney general's enforcement power both attach to these named harms, and only these. Naming them is what limits the consequences. The law reaches these harms and no further, which keeps it specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later.",
         visuals: [
           {
             kind: "enum",
@@ -84,7 +84,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "scale",
         claim: "AI companies answer for the harm they cause",
         prose:
-          "Accountability falls on the providers that cause one of the six named harms, with penalties scaled to global revenue so even a trillion-dollar company changes course. The standard reaches a provider wherever it is based, and covers the healthcare AI most state laws skip.",
+          "Accountability falls on the providers that cause one of the named harms, with penalties scaled to global revenue so even a trillion-dollar company changes course. The standard reaches a provider wherever it is based, and covers the healthcare AI most state laws skip.",
         visuals: [
           {
             kind: "stat",
@@ -127,11 +127,11 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     commitments: [
       {
         icon: "scale",
-        text: "Establish a private right of action, limited to the six named harms, so a Coloradan hurt by one of them can take the provider to court, the recourse families are already pursuing against AI companies today.",
+        text: "Establish a private right of action, limited to the named harms, so a Coloradan hurt by one of them can take the provider to court, the recourse families are already pursuing against AI companies today.",
       },
       {
         icon: "alert-triangle",
-        text: "The attorney general acts on the six named harms, and only those harms, holding the providers that cause them accountable with penalties scaled to global revenue.",
+        text: "The attorney general acts on the named harms, and only those harms, holding the providers that cause them accountable with penalties scaled to global revenue.",
       },
       {
         icon: "shield-check",
@@ -146,11 +146,11 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "Support for a family's right to sue over AI harm to a child (90%): YouGov for the Institute for Family Studies, 2025.",
       "Support for holding AI companies accountable for harms (87%): Fathom national survey, fielded by Forbes Tate Partners, 2026.",
       "Projected peak electricity demand, 2021 to 2035: Xcel Energy. Concern that new data centers will raise energy bills (78%): Consumer Reports, 2025.",
-      "Legal basis for the named harms: federal PROTECT Act (CSAM), TAKE IT DOWN Act (deepfakes), tort and consumer-protection law (chatbot and companion harms), insurance bad-faith law (claim denial), and the Sherman Act (price-fixing). The six named harms are Colorado AI framework proposals.",
+      "Legal basis for the named harms: federal PROTECT Act (CSAM), TAKE IT DOWN Act (deepfakes), tort and consumer-protection law (chatbot and companion harms), insurance bad-faith law (claim denial), and the Sherman Act (price-fixing). The named harms are Colorado AI framework proposals.",
       "Federal framework: EO 14365 (Dec 11, 2025) and the March 20, 2026 National AI Policy Framework, which preserves state police powers over child safety, fraud, and consumer protection.",
     ],
     description:
-      "The Protect pillar: six named harms with a private right of action and attorney general enforcement, penalties scaled to global revenue, and clean-energy and water standards for AI data centers.",
+      "The Protect pillar: named harms with a private right of action and attorney general enforcement, penalties scaled to global revenue, and clean-energy and water standards for AI data centers.",
   },
   {
     slug: "govern",
@@ -159,7 +159,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     eyebrow: "Govern",
     title: "Govern with AI",
     opportunityStat: "$1B+",
-    opportunityLabel: "in operational cost savings Colorado can capture by 2030, a state goal.",
+    opportunityLabel: "a year in operational cost savings Colorado can capture by the end of 2030, a state goal.",
     opportunityIntro:
       "The chance is to make government work the way people deserve. Colorado can stop waste and fraud, process routine licenses and permits in a day instead of weeks, and use AI to clear outdated rules. Other states have proven the pieces. Colorado can be the first to do all three.",
     claims: [
@@ -172,7 +172,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
           {
             kind: "stat",
             stat: "$100M+",
-            caption: "in fraud and improper payments Colorado can stop by 2030, a state goal",
+            caption: "in fraud and improper payments Colorado can stop by the end of 2030, a state goal",
           },
         ],
       },
@@ -186,7 +186,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
             kind: "bars",
             rows: [
               { label: "Colorado today", valueLabel: "weeks", value: 42 },
-              { label: "Colorado by 2030, a state goal", valueLabel: "1 day", value: 1, emphasis: true },
+              { label: "Colorado by the end of 2030, a state goal", valueLabel: "1 day", value: 1, emphasis: true },
             ],
           },
         ],
@@ -200,7 +200,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
           {
             kind: "stat",
             stat: "166,000",
-            caption: "Colorado rules and requirements AI can review for repeal by 2030, a state goal",
+            caption: "Colorado rules and requirements AI can review for repeal by the end of 2030, a state goal",
           },
         ],
       },
@@ -219,7 +219,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "file-check",
-        text: "Process routine state licenses and permits in a single day by 2030, using AI document review and intake.",
+        text: "Process routine state licenses and permits in a single day by the end of 2030, using AI document review and intake.",
       },
       {
         icon: "book-open",
@@ -233,7 +233,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     sources: [
       "Government productivity opportunity (~15% of budget; $233-521B fraud and waste): McKinsey and US GAO, applied to Colorado's ~$38-44B budget. The $1B+ taxpayer-savings figure is a state goal.",
       "License processing, 8 weeks to 2 days with AI document review: Commonwealth of Pennsylvania. Colorado licensees (about 886,000) and businesses (about 65,000): Colorado DORA.",
-      "Colorado regulatory requirements, about 166,000: Mercatus Center State RegData. Statute review by 2030 is a state goal.",
+      "Colorado regulatory requirements, about 166,000: Mercatus Center State RegData. Statute review by the end of 2030 is a state goal.",
       "Improper-payment and waste figures: US Treasury ($4B+, FY2024), HHS OIG, and Colorado Dept. of Health Care Policy & Financing. Waste-reduction figures are state goals.",
     ],
     description:
@@ -249,7 +249,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityLabel:
       "new good-paying jobs Colorado can add across these industries by 2035, a state goal.",
     opportunityIntro:
-      "The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. The opportunity runs in three parts. Colorado can make the chips AI runs on, research and build the quantum and photonics hardware that comes next, and create the clean energy and water this future will demand.",
+      "The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. Colorado already draws about $5 billion a year in federal research funding, part of a broader federal footprint of about $38 billion a year, and the next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030. The opportunity runs in three parts. Colorado can make the photonic chips AI runs on, research and build the quantum systems that come next, and create the clean energy and water this future will demand.",
     claims: [
       {
         icon: "factory",
@@ -349,11 +349,11 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     commitments: [
       {
         icon: "factory",
-        text: "Win federal investment across chips, quantum, photonics, and fusion, and keep what Colorado builds with R&D credits and procurement preference.",
+        text: "Secure federal investment across photonic chips, quantum computers, and fusion reactors, and keep what Colorado builds with R&D credits and procurement preference.",
       },
       {
         icon: "graduation-cap",
-        text: "Build an apprenticeship-led workforce and broad AI training, so the jobs and skills reach Coloradans.",
+        text: "Build an apprenticeship-led workforce and broad AI training, making Colorado #1 in the nation per capita for registered apprentices, so the jobs and skills reach Coloradans.",
       },
       {
         icon: "wind",

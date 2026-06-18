@@ -196,12 +196,13 @@ describe("community group links", () => {
 describe("framework page hosts the deep join", () => {
   const fw = pages.find((p) => p.route === "/framework/");
 
-  it("renders one posting form with the ten commitments and a return_to of /framework/", () => {
+  it("renders one posting form with the ten pledges and a return_to of /framework/", () => {
     const doc = parse(fw!.html);
     const form = doc.querySelector('form[action="/api/join"]');
     expect(form).not.toBeNull();
     expect(form!.querySelector('input[name="return_to"]')?.getAttribute("value")).toBe("/framework/");
     expect(doc.querySelectorAll('input[name="commitments"]').length).toBe(10);
+    expect(doc.querySelectorAll(".pillar-check-detail").length).toBe(10);
     expect(doc.querySelector('input[name="name"]')).not.toBeNull();
   });
 });

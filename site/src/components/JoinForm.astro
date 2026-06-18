@@ -59,7 +59,7 @@ const { returnTo, compact = false } = Astro.props;
     )}
     {!compact && (
     <fieldset class="pillar-checks">
-      <legend>Which commitments are you looking for? (optional)</legend>
+      <legend>Which pledges are you looking for? (optional)</legend>
       <p class="commit-tally">
         <span data-commit-count>0</span> of <span data-commit-total>10</span> selected
       </p>
@@ -75,7 +75,10 @@ const { returnTo, compact = false } = Astro.props;
                   name="commitments"
                   value={item.id}
                 />
-                <span>{item.text}</span>
+                <span class="pillar-check-body">
+                  <span class="pillar-check-text">{item.text}</span>
+                  <span class="pillar-check-detail">{item.detail}</span>
+                </span>
               </label>
             ))}
           </div>
@@ -189,6 +192,16 @@ const { returnTo, compact = false } = Astro.props;
     gap: var(--space-3);
     padding-block: var(--space-2);
     cursor: pointer;
+  }
+  .pillar-check-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .pillar-check-detail {
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    line-height: 1.5;
   }
   .pillar-check input[type="checkbox"] {
     appearance: none;

@@ -5,15 +5,15 @@ import PillarColumn from "../components/PillarColumn.astro";
 import { PILLARS, PILLAR_INTRO } from "../lib/pillars";
 
 const description =
-  "The Colorado AI three-pillar framework: lead the AI economy, govern with AI, and protect Coloradans, plus the ten commitments we are asking every candidate to make. Join the movement.";
+  "The Colorado AI three-pillar framework: lead the AI economy, govern with AI, and protect Coloradans, plus the ten pledges we are asking every candidate to make. Join the movement.";
 
 const PILLAR_DETAIL: Record<string, string> = {
   protect:
-    "When AI products hurt Coloradans, the state can act on six named harms: a private right of action and attorney general injunctive relief, both limited to those six, with a harm-to-persons standard, revenue-scaled penalties, and clean-energy and water rules for AI data centers. Naming the six is deliberate. It limits the consequences to those six harms, which keeps the law specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later. That law protects Coloradans.",
+    "When AI products hurt Coloradans, the state can act on the named harms: a private right of action and attorney general injunctive relief, both limited to those harms, with a harm-to-persons standard, revenue-scaled penalties, and clean-energy and water rules for AI data centers. Naming them is deliberate. It limits the consequences to those harms, which keeps the law specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later. That law protects Coloradans.",
   govern:
     "Pennsylvania cut license processing from 8 weeks to 2 days using AI document review, and its GenAI pilot freed about 8 hours per employee per week before expanding to 3,000 or more employees. Colorado serves about 886,000 licensees and about 65,000 businesses through DORA alone. AI handles intake and screening, humans approve, and Coloradans get answers in days.",
   lead:
-    "Colorado can make the chips, photonics, and quantum AI runs on, host the gigawatt-scale data centers and fiber that connect them, and build the cleanest grid in the country to power it all. The Denver and Boulder region holds a federal Elevate Quantum Tech Hub designation, with up to $1 billion in federal investment eligibility over a decade.",
+    "Colorado can make the photonic chips and quantum systems AI runs on, host the gigawatt-scale data centers and fiber that connect them, and build the cleanest grid in the country to power it all. Colorado already draws about $5 billion a year in federal research funding, across its 33 federal labs and its universities, part of a broader federal footprint of about $38 billion a year. The next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030, with wins like the Elevate Quantum Tech Hub as the start.",
 };
 ---
 
@@ -53,13 +53,19 @@ const PILLAR_DETAIL: Record<string, string> = {
   <section class="section container container-text" aria-labelledby="ask-heading">
     <p class="eyebrow">The platform</p>
     <h2 id="ask-heading">This is what we are asking every candidate to commit to.</h2>
+    <p class="scorecard-lede">
+      Our working group has identified 10 of the highest leverage items the next administration can
+      do immediately upon arrival in office. Each one shows where Colorado is today and where we can
+      go together by a date. The candidates most aligned with leading Colorado into the AI era are
+      the ones we will support.
+    </p>
     <p class="tagline ask-sub">
       Check the ones you want your next governor, attorney general, and senator to deliver, then
       join us. We back whoever commits to the most.
     </p>
     <JoinForm returnTo="/framework/" />
     <p class="caption council-note">
-      One of the ten commitments is to convene the Council for the Advancement of AI.
+      One of the ten pledges is to convene the Council for the Advancement of AI.
       <a href="/council/">What is the Council?</a>
     </p>
     <p class="tagline closing-line">
@@ -113,6 +119,10 @@ const PILLAR_DETAIL: Record<string, string> = {
     margin-block-start: auto;
     font-weight: 700;
     font-size: var(--text-caption);
+  }
+  .scorecard-lede {
+    max-width: 60ch;
+    margin-block: var(--space-3) var(--space-2);
   }
   .ask-sub {
     color: var(--color-stone);
