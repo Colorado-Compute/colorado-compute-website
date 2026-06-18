@@ -10,7 +10,9 @@
 // strings (the motto, the join URL, the pillar names) and do not need a swap.
 //
 // Voice law (01_doctrine/writing_guide.md): no em dashes, complete-sentence
-// closers, abundance-led, pillars in Lead/Govern/Protect order, the motto
+// closers, lead with better-life framing ("a better life for every Coloradan")
+// rather than "abundance" (which stays the internal north star), pillars in
+// Lead/Govern/Protect order, the motto
 // written "AI to serve all Coloradans." with its terminal period, no figures,
 // and no embedded contact email (every message routes to the /join/ link and
 // the supporter sends it from their own account).
@@ -88,7 +90,7 @@ It is worth two minutes of your time.`,
 export const TALKING_POINTS: string[] = [
   "Colorado AI is a movement to make Colorado the best place in the country to build and benefit from AI.",
   "It holds three things together: lead the AI economy, govern the state with AI, and protect Coloradans from real AI harms.",
-  "The goal is shared abundance, an AI era that makes life better for every Coloradan, with prosperity that reaches people and more time for what matters.",
+  "The goal is a better life for every Coloradan, an AI era with prosperity that reaches people and more time for what matters.",
   "Builders get clear rules that make Colorado the obvious place to build. Coloradans get a state that acts when an AI product hurts someone.",
   "Adding your name is free, takes a minute, and tells the next governor where Coloradans stand.",
 ];

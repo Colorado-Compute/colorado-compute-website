@@ -341,7 +341,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     ],
     askStat: "2.67x",
     askStatLabel: "jobs created across Colorado for every AI and tech job (Colorado Technology Association).",
-    askHeadline: "Built in Colorado, these industries create jobs and shared abundance",
+    askHeadline: "Built in Colorado, these industries create jobs and a stronger economy for every Coloradan",
     askEfficacy:
       "Every chip fab, quantum lab, and clean-energy plant built here multiplies into work across the state. The next leaders can keep that growth in Colorado by backing the industries building it.",
     commitmentsIntro:
