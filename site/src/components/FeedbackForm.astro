@@ -1,0 +1,90 @@
+---
+import { EMAIL_PAUL } from "../lib/site";
+
+// Public sitekey. The committed fallback is Cloudflare's documented
+// visible-pass TEST key; the production key arrives via PUBLIC_TURNSTILE_SITE_KEY.
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "1x00000000000000000000AA";
+---
+
+<div class="feedback-form">
+  <div id="feedback-form-error" class="form-error" role="alert" hidden>
+    <p>
+      <strong>Your feedback did not go through.</strong>
+      <span id="feedback-form-error-detail"></span>
+      You can also reach us directly at
+      <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
+    </p>
+  </div>
+
+  <form method="post" action="/api/feedback" novalidate={false}>
+    <div class="form-field">
+      <label for="feedback-name">Name (required)</label>
+      <input id="feedback-name" name="name" type="text" required maxlength="120" autocomplete="name" />
+    </div>
+    <div class="form-field">
+      <label for="feedback-email">Email (required)</label>
+      <input id="feedback-email" name="email" type="email" required maxlength="254" autocomplete="email" />
+    </div>
+    <div class="form-field">
+      <label for="feedback-message">Your feedback (required)</label>
+      <textarea id="feedback-message" name="feedback" required maxlength="4000"></textarea>
+    </div>
+
+    <div class="hp-field" aria-hidden="true">
+      <label for="feedback-website">Leave this field empty</label>
+      <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="ts" id="feedback-ts" value="" />
+
+    <div class="cf-turnstile" data-sitekey={sitekey} data-appearance="always"></div>
+
+    <button class="btn btn-primary" type="submit">Send your feedback</button>
+
+    <p class="caption privacy-line">
+      We use your information only to read and follow up on your feedback, and we never sell or share it.
+    </p>
+
+    <noscript>
+      <p class="caption">
+        This form needs JavaScript for its spam check. With JavaScript off, email us instead at
+        <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
+      </p>
+    </noscript>
+  </form>
+</div>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  // Stamp submit-speed field (a cheap bot signal the Worker checks) and
+  // surface the error state when the Worker redirects back with ?error=.
+  const ts = document.getElementById("feedback-ts") as HTMLInputElement | null;
+  if (ts) ts.value = String(Date.now());
+
+  const params = new URLSearchParams(window.location.search);
+  const error = params.get("error");
+  if (error) {
+    const box = document.getElementById("feedback-form-error");
+    const detail = document.getElementById("feedback-form-error-detail");
+    const messages: Record<string, string> = {
+      verification: "The spam check did not verify, so your feedback was not sent. Please try again.",
+      invalid: "Please check that your name, a valid email, and your feedback are filled in, then try again.",
+      delivery: "Your feedback could not be delivered right now.",
+      ratelimit: "You've sent several notes in a short time. Please wait a minute and try again.",
+    };
+    if (box && detail) {
+      detail.textContent = messages[error] ?? "Something went wrong. Please try again.";
+      box.hidden = false;
+      box.setAttribute("tabindex", "-1");
+      (box as HTMLElement).focus();
+    }
+  }
+</script>
+
+<style>
+  .feedback-form { max-width: 32rem; }
+  .feedback-form textarea { min-height: 9rem; }
+  .privacy-line { margin-block-start: var(--space-3); }
+  .cf-turnstile { margin-block: var(--space-4); }
+  button.btn { cursor: pointer; }
+</style>

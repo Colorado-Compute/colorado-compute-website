@@ -10,7 +10,7 @@ async function get(path: string): Promise<Response> {
 }
 
 describe("Worker routing", () => {
-  it.each(["/api/join", "/api/contact", "/api/press"])(
+  it.each(["/api/join", "/api/contact", "/api/press", "/api/feedback"])(
     "returns 405 with Allow: POST for GET %s",
     async (path) => {
       const res = await get(path);

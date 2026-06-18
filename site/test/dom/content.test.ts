@@ -20,6 +20,7 @@ describe("every built page", () => {
       "/about/",
       "/contact/",
       "/council/",
+      "/feedback/",
       "/framework/",
       "/govern/",
       "/invite/",
@@ -92,7 +93,7 @@ describe("voice/brand discipline in rendered text", () => {
 });
 
 describe("form confirmation pages", () => {
-  it.each(["/join/thanks/", "/contact/thanks/", "/press/thanks/"])(
+  it.each(["/join/thanks/", "/contact/thanks/", "/press/thanks/", "/feedback/thanks/"])(
     "%s is noindex",
     (route) => {
       const page = pages.find((p) => p.route === route);

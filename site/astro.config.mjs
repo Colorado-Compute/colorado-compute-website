@@ -19,6 +19,7 @@ const SITEMAP_EXCLUDE = [
   "https://coloradoai.us/join/thanks/",
   "https://coloradoai.us/contact/thanks/",
   "https://coloradoai.us/press/thanks/",
+  "https://coloradoai.us/feedback/thanks/",
 ];
 
 export default defineConfig({

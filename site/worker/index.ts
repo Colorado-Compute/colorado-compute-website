@@ -31,6 +31,7 @@ const FIELD_LIMITS: Record<string, number> = {
   subject: 160,
   outlet: 160,
   message: 2000,
+  feedback: 4000,
 };
 
 // Checkbox values are mapped through this allowlist (built from the shared
@@ -417,6 +418,80 @@ async function handlePress(request: Request, env: Env): Promise<Response> {
   return redirect(url, "/press/thanks/");
 }
 
+async function sendFeedbackEmail(
+  env: Env,
+  fields: { name: string; email: string; feedback: string },
+): Promise<void> {
+  const msg = createMimeMessage();
+  msg.setSender({ name: "Colorado AI website", addr: SENDER });
+  msg.setRecipient(DESTINATION);
+  msg.setSubject(`Movement feedback from ${fields.name}`);
+  msg.setHeader("Reply-To", new Mailbox(fields.email));
+  msg.addMessage({
+    contentType: "text/plain",
+    data: [
+      "New feedback from coloradoai.us.",
+      "",
+      `Name: ${fields.name}`,
+      `Email: ${fields.email}`,
+      "",
+      "Feedback:",
+      fields.feedback,
+    ].join("\n"),
+  });
+
+  // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
+  // Routing send to DESTINATION, shared by the join, contact, press, and
+  // feedback forms.
+  const message = new EmailMessage(SENDER, DESTINATION, msg.asRaw());
+  await env.JOIN_EMAIL.send(message);
+}
+
+async function handleFeedback(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  if (await isRateLimited(request, env, "/api/feedback")) {
+    return redirect(url, "/feedback/", "ratelimit");
+  }
+  const form = await request.formData();
+
+  // Honeypot: bots that fill the hidden field get a quiet success.
+  const honeypot = String(form.get("website") ?? "");
+  if (honeypot.length > 0) {
+    return redirect(url, "/feedback/thanks/");
+  }
+
+  // Submit-speed check: the page stamps ts on load; instant posts are bots.
+  const ts = Number(form.get("ts") ?? 0);
+  if (ts > 0 && Date.now() - ts < MIN_SUBMIT_MS) {
+    return redirect(url, "/feedback/", "verification");
+  }
+
+  const name = singleLine(String(form.get("name") ?? "")).slice(0, FIELD_LIMITS.name);
+  const email = singleLine(String(form.get("email") ?? "")).slice(0, FIELD_LIMITS.email);
+  const feedback = String(form.get("feedback") ?? "")
+    .trim()
+    .slice(0, FIELD_LIMITS.feedback);
+
+  if (name.length === 0 || feedback.length === 0 || !isPlausibleEmail(email)) {
+    return redirect(url, "/feedback/", "invalid");
+  }
+
+  const token = String(form.get("cf-turnstile-response") ?? "");
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (token.length === 0 || !(await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, ip))) {
+    return redirect(url, "/feedback/", "verification");
+  }
+
+  try {
+    await sendFeedbackEmail(env, { name, email, feedback });
+  } catch (err) {
+    console.error("send_email failed:", err instanceof Error ? err.message : err);
+    return redirect(url, "/feedback/", "delivery");
+  }
+
+  return redirect(url, "/feedback/thanks/");
+}
+
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
@@ -431,6 +506,10 @@ export default {
     if (url.pathname === "/api/press") {
       if (request.method !== "POST") return methodNotAllowed();
       return handlePress(request, env);
+    }
+    if (url.pathname === "/api/feedback") {
+      if (request.method !== "POST") return methodNotAllowed();
+      return handleFeedback(request, env);
     }
     if (url.pathname === "/api/csp-report") {
       return handleCspReport(request);

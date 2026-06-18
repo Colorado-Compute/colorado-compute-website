@@ -33,6 +33,7 @@ export const NAV = [
   { href: "/#join", label: "Join" },
   { href: "/invite/", label: "Invite" },
   { href: "/about/", label: "About" },
+  { href: "/feedback/", label: "Feedback" },
   { href: "/press/", label: "Press" },
   { href: "/contact/", label: "Contact" },
 ] as const;

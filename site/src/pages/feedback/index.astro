@@ -1,0 +1,225 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FeedbackForm from "../../components/FeedbackForm.astro";
+import CommunityLinks from "../../components/CommunityLinks.astro";
+import CloseCard from "../../components/CloseCard.astro";
+
+const description =
+  "Tell Colorado AI what you think of the movement, the framework, and where Colorado should go next. Use Claude to dig in first, then send us your honest feedback. We read every note.";
+
+// The starter prompt visitors copy into Claude. Kept here as one constant so it
+// renders in the page and is the single source for the copy-to-clipboard button.
+const PROMPT = `I want to give honest, useful feedback to Colorado AI, a movement working to make the AI era reach everyone in Colorado.
+
+First, read their site at https://coloradoai.us, including the Framework page and the three pillars, Lead, Govern, and Protect.
+
+Then help me think it through. Ask me what I care about, where I agree, and where I have doubts. Push on my reasoning, and on theirs.
+
+When we are done, help me write clear feedback on three things: the movement overall, the policy framework, and where Colorado should go next. Keep it specific and constructive, and short enough that I will actually send it.`;
+---
+
+<BaseLayout title="Feedback" description={description}>
+  <section class="section container">
+    <div class="ink-hero">
+      <p class="ink-eyebrow">Colorado AI · Feedback</p>
+      <h1>Help shape where Colorado AI goes next.</h1>
+      <hr class="ink-rule" />
+      <p class="ink-standfirst">
+        We are building this movement for Coloradans, so Coloradans should shape it. Tell us what is
+        working, what is missing, and where you think Colorado should take AI from here. We read
+        every note, and we fold what we learn back into the movement.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="claude-heading">
+    <p class="eyebrow">Look with fresh eyes</p>
+    <h2 id="claude-heading">Use Claude to dig in, then tell us what you think.</h2>
+    <p>
+      The sharpest feedback comes from people who have really looked. Claude can help you do that in
+      a few minutes. Download it for free, ask it to read this site and our framework, and talk the
+      whole thing through. Then send us what you conclude. It is the movement's own idea made real,
+      with AI as a tool that helps a person think and decide.
+    </p>
+
+    <ol class="steps">
+      <li>
+        <h3>Download Claude</h3>
+        <p>Claude Desktop is free. Install it on your computer, then open a new chat.</p>
+        <p class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://claude.ai/download"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download Claude<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </li>
+      <li>
+        <h3>Copy this prompt</h3>
+        <p>
+          Paste it into Claude to get started. It asks Claude to read our site and then help you form
+          your own view.
+        </p>
+        <div class="prompt">
+          <pre id="feedback-prompt" class="prompt-text">{PROMPT}</pre>
+          <button id="feedback-copy" class="btn copy-btn" type="button">Copy prompt</button>
+        </div>
+        <p class="caption prompt-note">
+          If Claude cannot open the link, turn on web search in its settings, or paste in the text
+          from our <a href="/framework/">Framework page</a>.
+        </p>
+      </li>
+      <li>
+        <h3>Talk it through</h3>
+        <p>
+          Tell Claude where you agree, where you have doubts, and what matters to you. Push back on
+          it, and on us. The point is to reach your own honest, considered view.
+        </p>
+      </li>
+      <li>
+        <h3>Send us what you find</h3>
+        <p>
+          Use the form below. Paste the summary Claude helped you write, or just tell us in your own
+          words. Either one is welcome.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="form-heading">
+    <p class="eyebrow">Your feedback</p>
+    <h2 id="form-heading">Send it our way.</h2>
+    <p>
+      No account, no length requirement. A single sharp sentence is as welcome as a full critique. We
+      read every note that comes in.
+    </p>
+    <FeedbackForm />
+  </section>
+
+  <section class="section container">
+    <CommunityLinks
+      eyebrow="Another way"
+      heading="Or bring it to the group."
+      lead="If you would rather talk it out, the movement lives in two open groups. Drop your feedback in either one, and the conversation keeps going."
+    />
+  </section>
+
+  <section class="section container">
+    <CloseCard />
+  </section>
+</BaseLayout>
+
+<script>
+  // Copy the starter prompt to the clipboard. The script is bundled by Astro
+  // (not inline), so it runs cleanly under the site's strict CSP.
+  const btn = document.getElementById("feedback-copy");
+  const pre = document.getElementById("feedback-prompt");
+  if (btn && pre) {
+    btn.addEventListener("click", async () => {
+      const text = pre.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = btn.textContent;
+        btn.textContent = "Copied";
+        window.setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      } catch {
+        // Clipboard can be blocked (permissions, http). Select the text so the
+        // visitor can copy it by hand instead of getting nothing.
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    });
+  }
+</script>
+
+<style>
+  /* Ink hero band, replicated from council.astro (Astro scopes styles per page). */
+  .ink-hero {
+    background: var(--color-ink);
+    border-radius: 12px;
+    padding: var(--space-7) var(--space-6);
+  }
+  .ink-eyebrow {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-paper);
+    margin-block-end: var(--space-3);
+  }
+  .ink-hero h1 {
+    color: var(--color-paper);
+    max-width: 24ch;
+  }
+  .ink-rule {
+    border: 0;
+    border-top: 2px solid var(--color-flag-gold);
+    width: 5rem;
+    margin: var(--space-4) 0;
+  }
+  .ink-standfirst {
+    color: var(--color-paper-dim);
+    max-width: 60ch;
+  }
+
+  h2 { margin-block-end: var(--space-3); }
+
+  /* Numbered steps. The count is a CSS counter so the markup stays a clean <ol>
+     and screen readers get real list semantics, no hand-typed numbers. */
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin-block-start: var(--space-5);
+    counter-reset: step;
+    display: grid;
+    gap: var(--space-6);
+  }
+  .steps > li {
+    counter-increment: step;
+    max-width: none;
+  }
+  .steps h3 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-block-end: var(--space-2);
+  }
+  .steps h3::before {
+    content: counter(step);
+    font-family: var(--font-mono);
+    font-size: var(--text-section);
+    color: var(--color-gold-ink);
+  }
+  .cta-row { margin-block-start: var(--space-3); }
+
+  .prompt { margin-block-start: var(--space-3); }
+  .prompt-text {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: none;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    padding: var(--space-4);
+  }
+  .copy-btn {
+    cursor: pointer;
+    margin-block-start: var(--space-3);
+  }
+  .prompt-note {
+    margin-block-start: var(--space-3);
+    max-width: 60ch;
+  }
+</style>

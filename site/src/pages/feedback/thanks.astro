@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CommunityLinks from "../../components/CommunityLinks.astro";
+
+const description = "Your feedback reached Colorado AI.";
+---
+
+<BaseLayout title="Feedback sent" description={description} noindex>
+  <section class="section container container-text">
+    <p class="eyebrow">Thank you</p>
+    <h1>Your feedback is on its way</h1>
+    <hr class="page-title-rule" />
+    <p>
+      Thanks for taking the time to think this through with us. We read every note, and we fold what
+      we learn back into the movement. When your feedback changes something, we say so in the open.
+      Until then, the <a href="/framework/">framework</a> is the best read on what Colorado AI stands
+      for.
+    </p>
+  </section>
+
+  <section class="section container">
+    <CommunityLinks
+      eyebrow="Keep going"
+      heading="Stay in the conversation."
+      lead="The movement also lives in two open groups, where the back-and-forth keeps going day to day."
+    />
+  </section>
+</BaseLayout>
