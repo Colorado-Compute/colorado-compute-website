@@ -87,36 +87,6 @@ const NUMBERS = [
     </div>
   </section>
 
-  <section class="section container" aria-labelledby="shot-heading">
-    <p class="eyebrow">Colorado's shot</p>
-    <hr class="page-title-rule" />
-    <h2 id="shot-heading">Colorado can capture this.</h2>
-    <p class="container-text opp-lead">
-      Colorado can build this here at home. We can make the chips, photonics, and quantum AI runs on,
-      host the data centers and fiber that connect them, and power all of it with the cleanest grid in
-      the country. The work that builds this economy is the work that makes Coloradans abundant.
-    </p>
-    <div class="shot-grid">
-      <div class="card shot-card">
-        <p class="shot-figure">Up to $1B</p>
-        <p class="shot-label">
-          Federal investment Colorado is eligible for through the Elevate Quantum Tech Hub, over a
-          decade.
-        </p>
-      </div>
-      <div class="card shot-card">
-        <p class="shot-figure">~80%</p>
-        <p class="shot-label">
-          Renewable electricity Xcel plans for its Colorado grid by 2030, up from about 43% today.
-        </p>
-        <p class="source-line">Xcel Energy Colorado Clean Energy Plan</p>
-      </div>
-    </div>
-    <p class="shot-link">
-      <a href="/lead/">See how Colorado builds it, in the Lead plan.</a>
-    </p>
-  </section>
-
   <section class="section container container-text">
     <p class="tagline closing-line">
       Leaders who endorse all three pillars make Colorado the capital of AI in the country and the
@@ -208,31 +178,6 @@ const NUMBERS = [
     margin-block-start: var(--space-2);
   }
   .stat-card .source-line { margin-block-start: var(--space-1); }
-
-  /* Colorado lane: fenced from the global lane, two state callouts. */
-  .shot-grid {
-    display: grid;
-    gap: var(--space-5);
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    margin-block-start: var(--space-2);
-  }
-  .shot-figure {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--text-page-title);
-    line-height: 1.1;
-    color: var(--color-gold-ink);
-  }
-  .shot-label {
-    margin-block-start: var(--space-2);
-    font-size: var(--text-caption);
-    line-height: 1.55;
-  }
-  .shot-card .source-line { margin-block-start: var(--space-2); }
-  .shot-link {
-    margin-block-start: var(--space-5);
-    font-weight: 700;
-  }
 
   .closing-line { color: var(--color-ink); }
   .cta-row {
