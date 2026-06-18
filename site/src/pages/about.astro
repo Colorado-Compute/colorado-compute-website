@@ -1,8 +1,80 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { existsSync } from "node:fs";
+import path from "node:path";
 
 const description =
-  "The story of Colorado AI: a standalone movement carrying a three-pillar AI framework to Colorado's 2026 field.";
+  "The story of Colorado AI, and the founder and founding members carrying a three-pillar AI framework to Colorado's 2026 field.";
+
+// The founder and the founding members. Headshots live in
+// /public/people/<slug>.jpg. photo() checks for the file at build time and
+// falls back to an initials monogram if it is missing, so an absent headshot
+// degrades gracefully instead of rendering a broken image.
+// Set linkedin to null on any person to hide their profile link.
+const FOUNDER = {
+  name: "Paul Foley",
+  role: "Founder",
+  slug: "paul-foley",
+  linkedin: "https://www.linkedin.com/in/paulnfoley/",
+  bio:
+    "Paul Foley is the founder of Colorado AI. A Boulder-born founder and investor, he co-founded Augur in 2014, the machine-learning and deep learning AdTech company that is now Wunderkind, and has invested in more than 30 startups across Colorado. He started Colorado AI so the AI era delivers shared abundance for every Coloradan, and so Colorado leads the AI economy.",
+};
+
+const MEMBERS = [
+  {
+    name: "Sarah Moses",
+    role: "Community Lead",
+    slug: "sarah-moses",
+    linkedin: "https://www.linkedin.com/in/sarah-moses-bb45b051/",
+  },
+  {
+    name: "Robert Reich",
+    role: "Community Lead",
+    slug: "robert-reich",
+    linkedin: "https://www.linkedin.com/in/robertreich/",
+  },
+  {
+    name: "Uriel Espinoza",
+    role: "Education Lead",
+    slug: "uriel-espinoza",
+    linkedin: "https://www.linkedin.com/in/uriel-berrum/",
+  },
+  {
+    name: "Daniel Ritchie",
+    role: "Community Lead",
+    slug: "daniel-ritchie",
+    linkedin: "https://www.linkedin.com/in/danielritchie123/",
+  },
+  {
+    name: "Gregarious Narain",
+    role: "Entrepreneur Lead",
+    slug: "gregarious-narain",
+    linkedin: "https://www.linkedin.com/in/gregarious/",
+  },
+];
+
+// Web path to the headshot if it exists at build time, else null. Resolves
+// from the project root (Astro runs from site/), not import.meta.url, which no
+// longer points at this source file once the frontmatter is compiled.
+function photo(slug: string): string | null {
+  const webPath = `/people/${slug}.jpg`;
+  const abs = path.join(process.cwd(), "public", webPath);
+  return existsSync(abs) ? webPath : null;
+}
+
+// First letter of the first two name parts, for the monogram fallback.
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0] ?? "")
+    .join("")
+    .toUpperCase();
+}
+
+const founder = { ...FOUNDER, src: photo(FOUNDER.slug), initials: initials(FOUNDER.name) };
+const members = MEMBERS.map((m) => ({ ...m, src: photo(m.slug), initials: initials(m.name) }));
 ---
 
 <BaseLayout title="About" description={description}>
@@ -25,30 +97,149 @@ const description =
     </p>
   </section>
 
-  <section class="section container container-text" aria-labelledby="founders-heading">
-    <p class="eyebrow">The founder</p>
-    <h2 id="founders-heading">Who we are</h2>
-    <div class="founder-grid">
-      <article class="card">
-        <h3>Paul Foley</h3>
-        <p class="caption">Founder · Colorado AI</p>
-        <p>
-          Paul Foley is the founder of Colorado AI. A Boulder-born founder and investor, he
-          co-founded Augur in 2014, the machine-learning and deep learning AdTech company that is
-          now Wunderkind, and has invested in more than 30 startups across Colorado. He started
-          Colorado AI so the AI era delivers shared abundance for every Coloradan, and so Colorado
-          leads the AI economy.
-        </p>
-      </article>
-    </div>
+  <section class="section container" aria-labelledby="people-heading">
+    <p class="eyebrow">Who we are</p>
+    <h2 id="people-heading">The people behind Colorado AI</h2>
+
+    <article class="founder card">
+      <div class="avatar avatar-lg">
+        {
+          founder.src ? (
+            <img src={founder.src} alt="" width="112" height="112" loading="lazy" decoding="async" />
+          ) : (
+            <span class="avatar-monogram" aria-hidden="true">{founder.initials}</span>
+          )
+        }
+      </div>
+      <div class="founder-body">
+        <h3>{founder.name}</h3>
+        <p class="caption role-line">{founder.role} · Colorado AI</p>
+        <p>{founder.bio}</p>
+        {
+          founder.linkedin && (
+            <a
+              class="profile-link"
+              href={founder.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="network" size={16} />
+              LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          )
+        }
+      </div>
+    </article>
+
+    <h3 class="members-heading">Founding members</h3>
+    <ul class="member-grid">
+      {
+        members.map((m) => (
+          <li class="member card">
+            <div class="avatar">
+              {m.src ? (
+                <img src={m.src} alt="" width="88" height="88" loading="lazy" decoding="async" />
+              ) : (
+                <span class="avatar-monogram" aria-hidden="true">{m.initials}</span>
+              )}
+            </div>
+            <h4>{m.name}</h4>
+            <p class="caption role-line">{m.role}</p>
+            <a class="profile-link" href={m.linkedin} target="_blank" rel="noopener noreferrer">
+              <Icon name="network" size={16} />
+              LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </BaseLayout>
 
 <style>
-  .founder-grid {
+  h2 { margin-block-end: var(--space-5); }
+
+  /* Founder: avatar beside the bio, stacking on narrow screens. */
+  .founder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: flex-start;
+  }
+  .founder-body { flex: 1 1 18rem; }
+  .founder-body h3 { margin-block-end: var(--space-1); }
+  .role-line { margin-block-end: var(--space-3); }
+  .founder-body p:not(.role-line) { margin-block-end: var(--space-4); }
+
+  .members-heading {
+    margin-block: var(--space-6) var(--space-4);
+  }
+
+  .member-grid {
+    list-style: none;
+    padding: 0;
     display: grid;
     gap: var(--space-4);
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
   }
-  .founder-grid .caption { margin-block: var(--space-1) var(--space-3); }
+  .member-grid li { max-width: none; }
+
+  /* Member card: centered column. */
+  .member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-1);
+  }
+  .member h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-tagline);
+    margin-block-start: var(--space-2);
+  }
+  .member .role-line { margin-block-end: var(--space-2); }
+
+  /* Avatars: round, cover-cropped. The monogram fallback fills the same disc. */
+  .avatar {
+    width: 88px;
+    height: 88px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--color-mist);
+  }
+  .avatar-lg { width: 112px; height: 112px; }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .avatar-monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: var(--color-pine-green);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-subhead);
+    font-weight: 700;
+    color: var(--color-gold-ink);
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .profile-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .member .profile-link { margin-block-start: auto; }
 </style>
