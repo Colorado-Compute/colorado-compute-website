@@ -1,43 +1,92 @@
 ---
-// Footer per the Brief's footer band: federal reassurance line, the
-// organization's name with the motto, and the mono contact line.
-import { MOTTO, TRACKER_LIVE, GROUP_LINKEDIN, GROUP_WHATSAPP } from "../lib/site";
+// Footer, three stacked bands inside one .container:
+//   1. brand rail (mark, motto, spine, repeated Join CTA) + four labeled link
+//      columns sourced from FOOTER_GROUPS (site.ts);
+//   2. the dated federal-reassurance policy line;
+//   3. a quiet meta bar: computed-year copyright, the form-data reassurance,
+//      and the mono founder credit.
+// The community-group links (LinkedIn/WhatsApp) carry the safe-link rel + a
+// new-tab affordance; content.test.ts requires both on every page.
+import {
+  MOTTO,
+  SPINE,
+  SITE_NAME,
+  JOIN_CTA,
+  TRACKER_LIVE,
+  FOOTER_GROUPS,
+  FOOTER_FEDERAL_LINE,
+  FOOTER_DATA_NOTE,
+} from "../lib/site";
+import Icon from "./Icon.astro";
+
+// The candidate tracker is gated; when live it joins the "More" column. Keeping
+// the gate here (not in the FOOTER_GROUPS data) keeps the conditional in one
+// obvious place.
+const groups = FOOTER_GROUPS.map((group) =>
+  group.eyebrow === "More" && TRACKER_LIVE
+    ? { ...group, links: [...group.links, { href: "/tracker/", label: "Candidate tracker" }] }
+    : group,
+);
+
+const year = new Date().getFullYear();
+
+// A stable id per group so each column's <ul> is aria-labelledby its eyebrow.
+const groupId = (eyebrow: string) => `footer-${eyebrow.toLowerCase().replace(/\s+/g, "-")}`;
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <p class="federal-line">
-      This framework works with the national AI framework released March 20, 2026, and keeps child
-      safety, fraud, and consumer protection in the state's hands.
-    </p>
-    <p class="attribution">
-      <img class="footer-mark" src="/brand/colorado-ai-mark.svg" alt="" width="24" height="24" />
-      <strong>Colorado AI</strong> · <span class="motto">"{MOTTO}"</span>
-    </p>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="/framework/">Framework</a></li>
-        <li><a href="/join/">Join the movement</a></li>
-        <li><a href="/invite/">Invite a friend</a></li>
-        <li><a href="/feedback/">Feedback</a></li>
-        <li><a href="/press/">Press</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/news/">News <span class="caption">(coming soon)</span></a></li>
-        <li><a href="/downloads/">Downloads <span class="caption">(coming soon)</span></a></li>
-        {TRACKER_LIVE && <li><a href="/tracker/">Candidate tracker</a></li>}
-        <li>
-          <a href={GROUP_LINKEDIN} target="_blank" rel="noopener noreferrer">
-            LinkedIn group<span class="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        </li>
-        <li>
-          <a href={GROUP_WHATSAPP} target="_blank" rel="noopener noreferrer">
-            WhatsApp group<span class="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-    <p class="source-line">Paul Foley, founder</p>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-lockup">
+          <img src="/brand/colorado-ai-mark.svg" alt="" width="24" height="24" />
+          <span class="footer-name">{SITE_NAME}</span>
+        </p>
+        <p class="motto">"{MOTTO}"</p>
+        <p class="footer-spine">{SPINE}</p>
+        <a class="btn btn-primary footer-cta" href={JOIN_CTA.href}>Join the movement</a>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        {
+          groups.map((group) => (
+            <div class="footer-col">
+              <p class="eyebrow" id={groupId(group.eyebrow)}>{group.eyebrow}</p>
+              <ul aria-labelledby={groupId(group.eyebrow)}>
+                {group.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
+                    >
+                      {link.icon && <Icon name={link.icon} size={16} />}
+                      <span class="footer-link-text">
+                        {link.label}
+                        {link.soon && <span class="footer-soon"> (coming soon)</span>}
+                        {link.external && (
+                          <span class="visually-hidden"> (opens in a new tab)</span>
+                        )}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <p class="footer-federal">{FOOTER_FEDERAL_LINE}</p>
+
+    <div class="footer-meta">
+      <div class="footer-meta-text">
+        <p class="footer-copyright">© {year} {SITE_NAME}. {MOTTO}</p>
+        <p class="footer-data-note">{FOOTER_DATA_NOTE}</p>
+      </div>
+      <p class="source-line">Paul Foley, founder</p>
+    </div>
   </div>
 </footer>
 
@@ -48,28 +97,121 @@ import { MOTTO, TRACKER_LIVE, GROUP_LINKEDIN, GROUP_WHATSAPP } from "../lib/site
     padding-block: var(--space-6);
     background: var(--color-paper);
   }
-  .federal-line {
-    font-size: var(--text-caption);
-    color: var(--color-ink);
-    margin-block-end: var(--space-3);
+
+  /* Band 1: brand rail + the four link columns. */
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) 2.4fr;
+    align-items: start;
+    gap: var(--space-6) var(--space-7);
   }
-  .attribution {
+
+  .footer-brand {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .footer-lockup {
+    display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+  }
+  .footer-lockup img { flex-shrink: 0; }
+  .footer-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-section);
+    line-height: 1.1;
+  }
+  .footer-brand .motto { margin: 0; }
+  .footer-spine {
     font-size: var(--text-caption);
     color: var(--color-ink);
-    margin-block-end: var(--space-4);
+    max-width: 22rem;
   }
-  .footer-mark { flex-shrink: 0; }
-  nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
+  .footer-cta { margin-block-start: var(--space-1); }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+  .footer-col { display: flex; flex-direction: column; }
+  .footer-col .eyebrow { margin-block-end: var(--space-3); }
+  .footer-col ul {
     list-style: none;
     padding: 0;
-    margin-block-end: var(--space-4);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
   }
-  nav a { font-size: var(--text-caption); }
+  .footer-col li { max-width: none; }
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    font-size: var(--text-caption);
+    color: var(--color-ink);
+    text-decoration: none;
+    padding-block: var(--space-2);
+  }
+  .footer-nav a:hover {
+    color: var(--color-gold-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer-nav .icon { color: var(--color-stone); }
+  .footer-soon { color: var(--color-stone); }
+
+  /* Band 2: the dated federal-reassurance policy line. */
+  .footer-federal {
+    font-size: var(--text-caption);
+    color: var(--color-ink);
+    max-width: var(--container-text);
+    margin-block-start: var(--space-6);
+    padding-block-start: var(--space-5);
+    border-top: var(--rule-hairline) solid var(--color-mist);
+  }
+
+  /* Band 3: the quiet meta bar. */
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-3) var(--space-5);
+    margin-block-start: var(--space-4);
+    padding-block-start: var(--space-4);
+    border-top: var(--rule-hairline) solid var(--color-mist);
+  }
+  .footer-meta-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .footer-copyright,
+  .footer-data-note {
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+  }
+  .footer-meta .source-line { margin: 0; }
+
+  /* Below the two-rail fit, stack the brand above the columns. */
+  @media (max-width: 62rem) {
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+  }
+  /* Tablet: the four groups become two rows of two. */
+  @media (max-width: 48rem) {
+    .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Phone: single column. */
+  @media (max-width: 30rem) {
+    .footer-nav { grid-template-columns: 1fr; }
+  }
 </style>
