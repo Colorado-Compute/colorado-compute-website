@@ -102,7 +102,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "droplets",
         claim: "AI runs only on renewable energy and recycles water",
         prose:
-          "Colorado should create renewable-energy and water-recycling standards for large AI data centers, both to protect a state where water is already scarce and to give responsible builders the clear rules they need to invest with confidence. As electricity demand climbs more than 40% by 2035 (Xcel), large operators should bring their own clean power online, so AI growth eases the load on the grid families rely on instead of straining it.",
+          "Colorado should create renewable-energy and water-recycling standards for large AI data centers, both to protect a state where water is already scarce and to give responsible builders the clear rules they need to invest with confidence. As electricity demand climbs more than 40% by 2035 (Xcel), large operators should bring their own renewable power online, so AI growth eases the load on the grid families rely on instead of straining it.",
         visuals: [
           {
             kind: "safeguards",
