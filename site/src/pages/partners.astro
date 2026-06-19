@@ -1,69 +1,63 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CloseCard from "../components/CloseCard.astro";
-import { PARTNERS } from "../lib/site";
+import { PARTNERS, COLLABORATORS } from "../lib/site";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
 const description =
-  "AI Colorado is Colorado AI's education partner, a separate, independent organization that teaches Coloradans to use AI through hands-on lessons.";
+  "Colorado AI works with organizations across Colorado's AI and innovation ecosystem, from education and startups to quantum, research labs, and entrepreneurship. Meet the partners and collaborators, and see what each one does.";
 
-// Web path to the partner logo if the asset exists at build time, else null,
-// so a missing logo degrades to a clean name-only card instead of a broken
-// image. Mirrors the photo() pattern on /about/ (Astro runs from site/).
+// Web path to a logo if the asset exists at build time, else null, so a missing
+// logo degrades to a clean name card instead of a broken image. Mirrors the
+// photo() pattern on /about/ (Astro runs from site/).
 function logoSrc(webPath?: string): string | null {
   if (!webPath) return null;
   const abs = path.join(process.cwd(), "public", webPath);
   return existsSync(abs) ? webPath : null;
 }
 const partners = PARTNERS.map((p) => ({ ...p, src: logoSrc(p.logo) }));
+const collaborators = COLLABORATORS.map((c) => ({ ...c, src: logoSrc(c.logo) }));
 ---
 
 <BaseLayout title="Partners" description={description}>
   <section class="section container">
     <div class="ink-hero">
       <p class="ink-eyebrow">Colorado AI · Partners</p>
-      <h1>Our education partner</h1>
+      <h1>The organizations building Colorado's AI future</h1>
       <hr class="ink-rule" />
       <p class="ink-standfirst">
-        Colorado AI builds the movement and the policy for an AI era that serves everyone. AI
-        Colorado teaches Coloradans how to actually use AI. The two names look alike, so here is the
-        difference in one line: Colorado AI is this movement, and AI Colorado is where you go to
-        learn. They are separate organizations with one shared belief, that the AI era should serve
-        all of us.
+        Colorado AI builds the movement and the policy for an AI era that serves everyone, and we do
+        not do it alone. Across the state, organizations are teaching people to use AI, helping
+        founders build, advancing quantum and research, and making the case for Colorado's innovation
+        economy. These are the partners and collaborators we work with and point our community to.
+        Each one is a separate, independent organization with its own mission.
       </p>
     </div>
   </section>
 
   <section class="section container container-text" aria-labelledby="why-heading">
     <p class="eyebrow">Why we partner</p>
-    <h2 id="why-heading">An AI era that serves everyone needs a public that understands AI.</h2>
+    <h2 id="why-heading">An AI era that serves everyone takes more than policy.</h2>
     <p>
-      Good policy governs AI. It does not teach a single Coloradan how to use it. That is the work AI
-      Colorado does, and it is the other half of making the AI era serve everyone. AI Colorado is an
-      independent education organization, led by Colorado AI founding member Robert Reich, that helps
-      Coloradans build real AI skills. We are proud to name it our education partner, and to send
-      Coloradans who want to learn straight to it.
+      Good policy governs AI. It does not teach a Coloradan to use it, help a founder ship a product,
+      stand up a quantum lab, or fund the next company. That is the work these organizations do, and
+      it is how the AI era actually reaches people. We focus on the movement and the policy, we name
+      the organizations doing the rest, and we send Coloradans straight to them.
     </p>
   </section>
 
   <section class="section container" aria-labelledby="partner-heading">
-    <h2 id="partner-heading" class="visually-hidden">Our partners</h2>
+    <p class="eyebrow">Partners</p>
+    <h2 id="partner-heading">The organizations we partner with directly</h2>
     <ul class="partner-grid">
       {
         partners.map((p) => (
           <li class="partner-card card">
             <p class="eyebrow partner-role">{p.role}</p>
             {p.src && (
-              <span class="partner-logo">
-                <img
-                  src={p.src}
-                  alt={`${p.name} logo`}
-                  width="200"
-                  height="25"
-                  loading="lazy"
-                  decoding="async"
-                />
+              <span class:list={["partner-logo", p.logoCompact && "partner-logo--compact"]}>
+                <img src={p.src} alt={`${p.name} logo`} loading="lazy" decoding="async" />
               </span>
             )}
             <h3 class:list={["partner-name", p.src && "visually-hidden"]}>{p.name}</h3>
@@ -78,9 +72,40 @@ const partners = PARTNERS.map((p) => ({ ...p, src: logoSrc(p.logo) }));
       }
     </ul>
     <p class="partner-note caption">
-      The partnership is about education. It does not mean AI Colorado endorses Colorado AI's policy
+      We partner with these organizations on education and Colorado's startup ecosystem. It does not
+      mean they endorse Colorado AI's policy positions.
+    </p>
+  </section>
+
+  <section class="section container" aria-labelledby="collab-heading">
+    <p class="eyebrow">Working together</p>
+    <h2 id="collab-heading">Across Colorado's innovation ecosystem</h2>
+    <p class="collab-intro">
+      From AI education and startups to quantum, federal research, and entrepreneurship, these are
+      organizations we work alongside and point our community to. Each is a separate, independent
+      organization, and listing it here is not a mutual endorsement of Colorado AI's policy
       positions.
     </p>
+    <ul class="collab-grid">
+      {
+        collaborators.map((c) => (
+          <li class="collab-card card">
+            {c.src && (
+              <span class="collab-logo">
+                <img src={c.src} alt="" loading="lazy" decoding="async" />
+              </span>
+            )}
+            <p class="eyebrow collab-role">{c.role}</p>
+            <h3 class="collab-name">{c.name}</h3>
+            <p class="collab-blurb">{c.blurb}</p>
+            <a class="collab-link" href={c.url} target="_blank" rel="noopener noreferrer">
+              Visit {c.name}
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="section container">
@@ -121,13 +146,11 @@ const partners = PARTNERS.map((p) => ({ ...p, src: logoSrc(p.logo) }));
 
   h2 { margin-block-end: var(--space-3); }
 
-  /* Single "featured partner" card, centered, with room to grow to a 2-3 card
-     grid later without a rewrite. */
+  /* Named-partner cards (rich): role tag, wordmark, blurb, clarifier, CTA. */
   .partner-grid {
     list-style: none;
     padding: 0;
-    margin: var(--space-4) auto 0;
-    max-width: 40rem;
+    margin: var(--space-4) 0 0;
     display: grid;
     gap: var(--space-5);
     grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
@@ -152,6 +175,16 @@ const partners = PARTNERS.map((p) => ({ ...p, src: logoSrc(p.logo) }));
     width: 100%;
     height: auto;
   }
+  /* Compact badge/icon logos (e.g. a crest that already contains the name) are
+     sized by height so they sit beside a wide wordmark without dominating. */
+  .partner-logo--compact {
+    width: auto;
+    max-width: none;
+  }
+  .partner-logo--compact img {
+    width: auto;
+    height: 80px;
+  }
   .partner-role { margin: 0; }
   .partner-name {
     font-family: var(--font-display);
@@ -164,8 +197,52 @@ const partners = PARTNERS.map((p) => ({ ...p, src: logoSrc(p.logo) }));
   .partner-cta { margin-block-start: var(--space-2); }
 
   .partner-note {
-    max-width: 40rem;
-    margin: var(--space-5) auto 0;
-    text-align: center;
+    max-width: 60ch;
+    margin: var(--space-5) 0 0;
+  }
+
+  /* Collaborator cards (lighter): height-constrained logo, name, role, one-line
+     blurb, plain "Visit" link. Logos vary in aspect ratio, so they are sized by
+     height, not width, to keep the grid even. */
+  .collab-intro { max-width: 60ch; }
+  .collab-grid {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .collab-grid li { max-width: none; }
+
+  .collab-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .collab-logo {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin-block-end: var(--space-1);
+  }
+  .collab-logo img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .collab-role { margin: 0; }
+  .collab-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-section);
+    margin: 0;
+  }
+  .collab-blurb { margin: 0; }
+  .collab-link {
+    margin-block-start: var(--space-2);
+    font-weight: 600;
   }
 </style>

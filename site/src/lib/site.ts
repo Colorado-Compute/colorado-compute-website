@@ -106,13 +106,16 @@ export const FOOTER_FEDERAL_LINE =
 export const FOOTER_DATA_NOTE =
   "We use your information only to organize the movement, and we never sell it.";
 
-// Allied organizations credited on /partners/. AI Colorado is a SEPARATE,
-// independent education org (not part of the movement); the near-mirror name
-// "AI Colorado" vs "Colorado AI" is why every field below uses full names and
-// a standing separation clarifier. Relationship is credit-and-refer: they run
-// the education, we point Coloradans to them. Logo is optional; the page falls
-// back to a monogram when public/partners/<file> is absent. Blurb is a draft
-// pending Paul's review (the live site is JS-rendered and yields no text).
+// Organizations credited on /partners/, in two tiers. PARTNERS are named
+// partners with a defined role (AI Colorado = AI Education Partner, Colorado
+// Startups = Startup Ecosystem Partner). COLLABORATORS are organizations across
+// Colorado's innovation ecosystem we work alongside and point our community to.
+// Every entry uses FULL names (the near-mirror "AI Colorado" vs "Colorado AI",
+// plus "Rocky Mountain AI" and others, is why); named partners carry a standing
+// separation clarifier, and the page carries one shared non-endorsement note.
+// Listing a collaborator is not a claim of a formal partnership or a mutual
+// endorsement. Logo is optional; the page falls back to the visible name when
+// public/partners/<file> is absent.
 export type Partner = {
   /** Full name, always; never abbreviated (avoids the AI-Colorado / Colorado-AI mix-up). */
   name: string;
@@ -120,8 +123,10 @@ export type Partner = {
   role: string;
   /** Their site; rendered as a safe external link. */
   url: string;
-  /** Web path under /public, e.g. "/partners/ai-colorado.svg". Omit for the monogram fallback. */
+  /** Web path under /public, e.g. "/partners/ai-colorado.svg". Omit for the name-only fallback. */
   logo?: string;
+  /** Set when the logo is a compact badge/icon (sized by height) rather than a wide wordmark. */
+  logoCompact?: boolean;
   /** What they do, 50-80 words. */
   blurb: string;
   /** The standing "separate organization" line, shown beneath the blurb. */
@@ -133,7 +138,7 @@ export type Partner = {
 export const PARTNERS: Partner[] = [
   {
     name: "AI Colorado",
-    role: "Education partner",
+    role: "AI Education Partner",
     url: "https://www.aicolorado.org/",
     logo: "/partners/ai-colorado.svg",
     blurb:
@@ -141,5 +146,92 @@ export const PARTNERS: Partner[] = [
     clarifier:
       "AI Colorado is a separate, independent organization, led by Colorado AI founding member Robert Reich.",
     cta: "Visit AI Colorado to start learning",
+  },
+  {
+    name: "Colorado Startups",
+    role: "Startup Ecosystem Partner",
+    url: "https://www.coloradostartups.org/",
+    logo: "/partners/colorado-startups.png",
+    logoCompact: true,
+    blurb:
+      "Colorado Startups is a starting and scaling place for the people building the next generation of companies here. It connects founders through active LinkedIn, Slack, and Facebook communities, curates resources like its ecosystem canvas and leaderboard, and runs events that turn one of the world's largest startup ecosystems into real introductions, mentors, and momentum.",
+    clarifier:
+      "Colorado Startups is a separate, independent organization, led by Executive Director Micah Mador.",
+    cta: "Visit Colorado Startups to plug in",
+  },
+];
+
+// Lighter tier: organizations across Colorado's innovation ecosystem we work
+// alongside and point our community to. No per-card clarifier or CTA; the page
+// carries one shared non-endorsement note and a "Visit" link per card.
+export type Collaborator = {
+  /** Full name, always (the name-collision rule applies here too). */
+  name: string;
+  /** What the organization IS, e.g. "Builder community", "Quantum tech hub". */
+  role: string;
+  /** Their site; rendered as a safe external link. */
+  url: string;
+  /** Web path under /public; omit for the name-only fallback. */
+  logo?: string;
+  /** A factual one-liner of what they do, ~20-35 words. */
+  blurb: string;
+};
+
+export const COLLABORATORS: Collaborator[] = [
+  {
+    name: "Let's Vibe AI",
+    role: "Builder community",
+    url: "https://letsvibe.org/",
+    logo: "/partners/lets-vibe-ai.svg",
+    blurb:
+      "A community of builders, hackers, and vibe coders meeting across Denver, Boulder, and Colorado Springs to build with AI together, open to everyone from a first prompt to a production app.",
+  },
+  {
+    name: "Rocky Mountain AI",
+    role: "AI community nonprofit",
+    url: "https://www.rockymountainai.org/",
+    logo: "/partners/rocky-mountain-ai.svg",
+    blurb:
+      "A volunteer-run 501(c)(3) behind the Rocky Mountain AI Interest Group, growing AI education, ethics, and collaboration through meetups and subgroups across Colorado and the Mountain West.",
+  },
+  {
+    name: "Elevate Quantum",
+    role: "Quantum tech hub",
+    url: "https://www.elevatequantum.org/",
+    logo: "/partners/elevate-quantum.png",
+    blurb:
+      "A federally designated Tech Hub and consortium of more than 70 organizations working to make Colorado and the Mountain West the world's center for quantum technology, from research to commercialization.",
+  },
+  {
+    name: "CO-LABS",
+    role: "Research labs consortium",
+    url: "https://www.co-labs.org/",
+    logo: "/partners/co-labs.png",
+    blurb:
+      "A 501(c)(3) consortium connecting Colorado's federal research laboratories with universities, industry, and civic leaders, championing the taxpayer-funded science that makes the state a global research hub.",
+  },
+  {
+    name: "Endeavor Colorado",
+    role: "Scale-up entrepreneur network",
+    url: "https://www.endeavorcolorado.org/",
+    logo: "/partners/endeavor-colorado.svg",
+    blurb:
+      "The Colorado affiliate of the global Endeavor network, backing high-impact founders with mentorship, capital, and worldwide connections as they scale companies across energy, space, health, and technology.",
+  },
+  {
+    name: "Engage Colorado",
+    role: "Innovation community & media",
+    url: "https://engagecolorado.org/",
+    logo: "/partners/engage-colorado.svg",
+    blurb:
+      "A platform documenting Colorado's journey to become a top innovation ecosystem, through the Bear Roars newsletter and podcast and community events that bring Coloradans together across geography and generation.",
+  },
+  {
+    name: "Ensuring Colorado's Innovation Future",
+    role: "Innovation-economy coalition",
+    url: "https://ensuringcolorado.com/",
+    logo: "/partners/ensuring-colorado.svg",
+    blurb:
+      "A bipartisan coalition of more than 230 Colorado business and civic leaders advocating a long-term, cross-sector strategy to keep the state competitive in technology and innovation, from quantum and aerospace to software and energy.",
   },
 ];
