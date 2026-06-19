@@ -85,29 +85,30 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         ],
       },
       {
-        icon: "scale",
-        claim: "AI companies answer for the harm they cause",
+        icon: "file-check",
+        claim: "Responsible builders get a safe harbor under the NIST standard",
         prose:
-          "Accountability falls on the providers that cause one of the named harms, with penalties scaled to global revenue so even a trillion-dollar company changes course. The standard reaches a provider wherever it is based, and covers the healthcare AI most state laws skip.",
+          "Builders who adopt the NIST AI Risk Management Framework, the closest thing to a recognized national AI safety standard, earn a safe harbor: a right to cure problems before any lawsuit, and clear rules so the companies doing it right aren't punished alongside the ones causing the harms above.",
         visuals: [
           {
             kind: "stat",
-            stat: "87%",
-            caption: "of Americans say AI companies should answer for the harms they cause (Fathom, 2026)",
+            stat: "80%",
+            caption:
+              "of voters, across both parties, want enforceable AI safety standards over letting companies regulate themselves (AI Policy Institute, 2024)",
           },
         ],
       },
       {
         icon: "droplets",
-        claim: "AI runs only on clean power and uses water responsibly",
+        claim: "AI runs only on renewable energy and recycles water",
         prose:
-          "Colorado's data centers are regulated to run on clean power and use water efficiently, which matters in a state where water is already scarce. As electricity demand climbs more than 40% by 2035 (Xcel), large operators must create their own clean power, easing the load on the grid families rely on.",
+          "Colorado should create renewable-energy and water-recycling standards for large AI data centers, both to protect a state where water is already scarce and to give responsible builders the clear rules they need to invest with confidence. As electricity demand climbs more than 40% by 2035 (Xcel), large operators should bring their own clean power online, so AI growth eases the load on the grid families rely on instead of straining it.",
         visuals: [
           {
             kind: "safeguards",
             items: [
-              { icon: "wind", text: "Clean-energy standard for large operators" },
-              { icon: "droplets", text: "Water-efficiency standard, measured and capped" },
+              { icon: "wind", text: "Renewable-energy standard for large operators" },
+              { icon: "droplets", text: "Water-recycling standard, measured and capped" },
               { icon: "eye", text: "Public reporting of energy and water use" },
             ],
           },
@@ -120,9 +121,9 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         ],
       },
     ],
-    askStat: "71%",
+    askStat: "87%",
     askStatLabel:
-      "of Republicans also prefer a candidate who supports acting on AI, so this stand wins in both parties (AI Policy Institute, 2024).",
+      "of Americans say AI companies should answer for the harms they cause (Fathom, 2026).",
     askHeadline: "Be the first state to make AI answer to the people it affects",
     askEfficacy:
       "Built to fit the child-safety, fraud, and consumer-protection powers the March 20, 2026 federal framework leaves to the states, so the protections hold when a Coloradan is hurt.",
@@ -135,12 +136,13 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "Voter preference for protecting people from AI (77%, Republicans and Democrats alike): Transparency Coalition, 2026. Republican crossover (71% prefer a candidate who supports regulating AI): AI Policy Institute, 2024. Corroborated by Fox News (nearly 80% call government action on AI urgent, 2026) and Gallup (97% say AI should be subject to rules, 2025).",
       "Support for a family's right to sue over AI harm to a child (90%): YouGov for the Institute for Family Studies, 2025.",
       "Support for holding AI companies accountable for harms (87%): Fathom national survey, fielded by Forbes Tate Partners, 2026.",
+      "Voter preference for enforceable AI safety standards over industry self-regulation (80%): AI Policy Institute national poll, June 2024 (76% of Republicans, 84% of Democrats; only 24% prefer industry self-regulation).",
       "Projected peak electricity demand, 2021 to 2035: Xcel Energy. Concern that new data centers will raise energy bills (78%): Consumer Reports, 2025.",
       "Legal basis for the named harms: federal PROTECT Act (CSAM), TAKE IT DOWN Act (deepfakes), tort and consumer-protection law (chatbot and companion harms), insurance bad-faith law (claim denial), and the Sherman Act (price-fixing). The named harms are Colorado AI framework proposals.",
       "Federal framework: EO 14365 (Dec 11, 2025) and the March 20, 2026 National AI Policy Framework, which preserves state police powers over child safety, fraud, and consumer protection.",
     ],
     description:
-      "The Protect pillar: named harms with a private right of action and attorney general enforcement, penalties scaled to global revenue, and clean-energy and water standards for AI data centers.",
+      "The Protect pillar: named harms with a private right of action and attorney general enforcement, a NIST safe harbor for responsible builders, and renewable-energy and water-recycling standards for AI data centers.",
   },
   {
     slug: "govern",
