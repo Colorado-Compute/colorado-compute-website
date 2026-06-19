@@ -35,6 +35,7 @@ describe("every built page", () => {
       "/join/",
       "/lead/",
       "/opportunity/",
+      "/partners/",
       "/press/",
       "/protect/",
       "/404.html",

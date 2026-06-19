@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CloseCard from "../components/CloseCard.astro";
+import { PARTNERS } from "../lib/site";
+import { existsSync } from "node:fs";
+import path from "node:path";
+
+const description =
+  "AI Colorado is Colorado AI's education partner, a separate, independent organization that teaches Coloradans to use AI through hands-on lessons.";
+
+// Web path to the partner logo if the asset exists at build time, else null,
+// so a missing logo degrades to a clean name-only card instead of a broken
+// image. Mirrors the photo() pattern on /about/ (Astro runs from site/).
+function logoSrc(webPath?: string): string | null {
+  if (!webPath) return null;
+  const abs = path.join(process.cwd(), "public", webPath);
+  return existsSync(abs) ? webPath : null;
+}
+const partners = PARTNERS.map((p) => ({ ...p, src: logoSrc(p.logo) }));
+---
+
+<BaseLayout title="Partners" description={description}>
+  <section class="section container">
+    <div class="ink-hero">
+      <p class="ink-eyebrow">Colorado AI · Partners</p>
+      <h1>Our education partner</h1>
+      <hr class="ink-rule" />
+      <p class="ink-standfirst">
+        Colorado AI builds the movement and the policy for an AI era that serves everyone. AI
+        Colorado teaches Coloradans how to actually use AI. The two names look alike, so here is the
+        difference in one line: Colorado AI is this movement, and AI Colorado is where you go to
+        learn. They are separate organizations with one shared belief, that the AI era should serve
+        all of us.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container container-text" aria-labelledby="why-heading">
+    <p class="eyebrow">Why we partner</p>
+    <h2 id="why-heading">An AI era that serves everyone needs a public that understands AI.</h2>
+    <p>
+      Good policy governs AI. It does not teach a single Coloradan how to use it. That is the work AI
+      Colorado does, and it is the other half of making the AI era serve everyone. AI Colorado is an
+      independent education organization, led by Colorado AI founding member Robert Reich, that helps
+      Coloradans build real AI skills. We are proud to name it our education partner, and to send
+      Coloradans who want to learn straight to it.
+    </p>
+  </section>
+
+  <section class="section container" aria-labelledby="partner-heading">
+    <h2 id="partner-heading" class="visually-hidden">Our partners</h2>
+    <ul class="partner-grid">
+      {
+        partners.map((p) => (
+          <li class="partner-card card">
+            <p class="eyebrow partner-role">{p.role}</p>
+            {p.src && (
+              <span class="partner-logo">
+                <img
+                  src={p.src}
+                  alt={`${p.name} logo`}
+                  width="200"
+                  height="25"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+            )}
+            <h3 class:list={["partner-name", p.src && "visually-hidden"]}>{p.name}</h3>
+            <p class="partner-blurb">{p.blurb}</p>
+            <p class="partner-clarifier caption">{p.clarifier}</p>
+            <a class="btn partner-cta" href={p.url} target="_blank" rel="noopener noreferrer">
+              {p.cta}
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="partner-note caption">
+      The partnership is about education. It does not mean AI Colorado endorses Colorado AI's policy
+      positions.
+    </p>
+  </section>
+
+  <section class="section container">
+    <CloseCard />
+  </section>
+</BaseLayout>
+
+<style>
+  /* Ink hero band, replicated from council.astro / framework.astro (Astro
+     scopes styles per page). */
+  .ink-hero {
+    background: var(--color-ink);
+    border-radius: 12px;
+    padding: var(--space-7) var(--space-6);
+  }
+  .ink-eyebrow {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-paper);
+    margin-block-end: var(--space-3);
+  }
+  .ink-hero h1 {
+    color: var(--color-paper);
+    max-width: 24ch;
+  }
+  .ink-rule {
+    border: 0;
+    border-top: 2px solid var(--color-flag-gold);
+    width: 5rem;
+    margin: var(--space-4) 0;
+  }
+  .ink-standfirst {
+    color: var(--color-paper-dim);
+    max-width: 60ch;
+  }
+
+  h2 { margin-block-end: var(--space-3); }
+
+  /* Single "featured partner" card, centered, with room to grow to a 2-3 card
+     grid later without a rewrite. */
+  .partner-grid {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) auto 0;
+    max-width: 40rem;
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  }
+  .partner-grid li { max-width: none; }
+
+  .partner-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  /* Cap the wordmark width and let height scale, so it keeps its aspect ratio
+     at every card width (no padding intrusion on narrow screens). */
+  .partner-logo {
+    display: block;
+    line-height: 0;
+    width: 100%;
+    max-width: 320px;
+  }
+  .partner-logo img {
+    width: 100%;
+    height: auto;
+  }
+  .partner-role { margin: 0; }
+  .partner-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-section);
+    margin: 0;
+  }
+  .partner-blurb { margin: 0; }
+  .partner-clarifier { margin: 0; }
+  .partner-cta { margin-block-start: var(--space-2); }
+
+  .partner-note {
+    max-width: 40rem;
+    margin: var(--space-5) auto 0;
+    text-align: center;
+  }
+</style>

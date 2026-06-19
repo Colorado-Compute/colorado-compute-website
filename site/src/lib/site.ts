@@ -84,6 +84,7 @@ export const FOOTER_GROUPS: FooterGroup[] = [
     links: [
       { href: "/contact/", label: "Contact" },
       { href: "/press/", label: "Press" },
+      { href: "/partners/", label: "Partners" },
       { href: GROUP_LINKEDIN, label: "LinkedIn group", external: true, icon: "network" },
       { href: GROUP_WHATSAPP, label: "WhatsApp group", external: true, icon: "message-circle" },
     ],
@@ -104,3 +105,41 @@ export const FOOTER_FEDERAL_LINE =
   "This framework works with the national AI framework released March 20, 2026, and keeps child safety, fraud, and consumer protection in the state's hands.";
 export const FOOTER_DATA_NOTE =
   "We use your information only to organize the movement, and we never sell it.";
+
+// Allied organizations credited on /partners/. AI Colorado is a SEPARATE,
+// independent education org (not part of the movement); the near-mirror name
+// "AI Colorado" vs "Colorado AI" is why every field below uses full names and
+// a standing separation clarifier. Relationship is credit-and-refer: they run
+// the education, we point Coloradans to them. Logo is optional; the page falls
+// back to a monogram when public/partners/<file> is absent. Blurb is a draft
+// pending Paul's review (the live site is JS-rendered and yields no text).
+export type Partner = {
+  /** Full name, always; never abbreviated (avoids the AI-Colorado / Colorado-AI mix-up). */
+  name: string;
+  /** Relationship label shown as the card tag. */
+  role: string;
+  /** Their site; rendered as a safe external link. */
+  url: string;
+  /** Web path under /public, e.g. "/partners/ai-colorado.svg". Omit for the monogram fallback. */
+  logo?: string;
+  /** What they do, 50-80 words. */
+  blurb: string;
+  /** The standing "separate organization" line, shown beneath the blurb. */
+  clarifier: string;
+  /** Card call to action. */
+  cta: string;
+};
+
+export const PARTNERS: Partner[] = [
+  {
+    name: "AI Colorado",
+    role: "Education partner",
+    url: "https://www.aicolorado.org/",
+    logo: "/partners/ai-colorado.svg",
+    blurb:
+      "AI Colorado helps Coloradans learn to use AI by doing, not by sitting through lectures. Its growing library of hands-on lessons runs from first conversations with AI to applied and practitioner-level skills, so anyone can build real fluency and reskill for the AI era.",
+    clarifier:
+      "AI Colorado is a separate, independent organization, led by Colorado AI founding member Robert Reich.",
+    cta: "Visit AI Colorado to start learning",
+  },
+];

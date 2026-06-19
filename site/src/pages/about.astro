@@ -147,6 +147,12 @@ const members = MEMBERS.map((m) => ({ ...m, src: photo(m.slug), initials: initia
         ))
       }
     </ul>
+
+    <p class="partners-note">
+      Colorado AI's education partner is <strong>AI Colorado</strong>, a separate, independent
+      organization led by founding member Robert Reich that teaches Coloradans to use AI. Read more
+      on our <a href="/partners/">partners page</a>.
+    </p>
   </section>
 </BaseLayout>
 
@@ -236,4 +242,10 @@ const members = MEMBERS.map((m) => ({ ...m, src: photo(m.slug), initials: initia
   }
   .profile-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .member .profile-link { margin-block-start: auto; }
+
+  /* Cross-link to /partners/, set off below the people grid. */
+  .partners-note {
+    margin-block-start: var(--space-6);
+    max-width: 44rem;
+  }
 </style>
