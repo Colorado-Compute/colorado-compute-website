@@ -8,6 +8,22 @@ test("framework deep join counts selected commitments", async ({ page }) => {
   await expect(page.locator('form[action="/api/join"] input[name="name"]')).toBeVisible();
 });
 
+test("a pillar pledge carries over and pre-fills the framework join", async ({ page }) => {
+  // Build a platform on the Lead page.
+  await page.goto("/lead/");
+  const leadPledge = page.locator('input[name="commitments"][value="federal-investment"]');
+  await leadPledge.check();
+  await expect(page.locator("[data-commit-count]").first()).toHaveText("1");
+  await expect(page.locator("[data-commit-overall]").first()).toHaveText("1");
+
+  // It follows the visitor to the deep join, pre-checked.
+  await page.goto("/framework/");
+  await expect(
+    page.locator('input[name="commitments"][value="federal-investment"]'),
+  ).toBeChecked();
+  await expect(page.locator("[data-commit-count]").first()).toHaveText("1");
+});
+
 test("home join is light and names no pillars", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('form[action="/api/join"] input[name="name"]')).toBeVisible();

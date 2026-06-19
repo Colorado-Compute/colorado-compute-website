@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { SCORECARD } from "../../src/lib/scorecard";
+
 const STORAGE_KEY = "coai:commitments";
+
+// Real pledge ids from different pillars, so the merge/prune and overall-count
+// logic (which keys off the canonical ids) is exercised the way the site does.
+const LEAD_ID = SCORECARD.find((g) => g.pillarClass === "lead")!.items[0].id;
+const GOVERN_ID = SCORECARD.find((g) => g.pillarClass === "govern")!.items[0].id;
 
 const SCORECARD_HTML = `
   <p>You're with us on <span data-commit-count>0</span> of <span data-commit-total>0</span></p>
@@ -76,5 +83,55 @@ describe("scorecard-sync", () => {
     setBody(`<p>nothing to track here</p>`);
     await expect(runScript()).resolves.not.toThrow();
     expect(countText()).toBeNull();
+  });
+
+  it("sets --commit-ratio and toggles is-complete on the progress element", async () => {
+    setBody(SCORECARD_HTML + `<div data-commit-progress></div>`);
+    await runScript();
+    const bar = document.querySelector<HTMLElement>("[data-commit-progress]")!;
+
+    expect(bar.style.getPropertyValue("--commit-ratio")).toBe("0");
+    expect(bar.classList.contains("is-complete")).toBe(false);
+
+    const a = box("a");
+    a.checked = true;
+    a.dispatchEvent(new Event("change"));
+    // 1 of 3 boxes checked.
+    expect(bar.style.getPropertyValue("--commit-ratio")).toBe(String(1 / 3));
+    expect(bar.classList.contains("is-complete")).toBe(false);
+
+    for (const v of ["b", "c"]) {
+      const el = box(v);
+      el.checked = true;
+      el.dispatchEvent(new Event("change"));
+    }
+    // All 3 of 3 checked: full bar, marked complete.
+    expect(bar.style.getPropertyValue("--commit-ratio")).toBe("1");
+    expect(bar.classList.contains("is-complete")).toBe(true);
+  });
+
+  it("accumulates the overall count across pages and preserves other pillars' picks", async () => {
+    // A pick made on another pillar page is already saved.
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([GOVERN_ID]));
+    // This page (a different pillar) holds only its own pledge plus the cues.
+    setBody(`
+      <span data-commit-overall>0</span>
+      <label><input type="checkbox" name="commitments" value="${LEAD_ID}" /> Lead</label>
+    `);
+    await runScript();
+
+    const overall = () => document.querySelector("[data-commit-overall]")?.textContent;
+    // The govern pick survives even though it is not on this page.
+    expect(overall()).toBe("1");
+
+    const lead = box(LEAD_ID);
+    lead.checked = true;
+    lead.dispatchEvent(new Event("change"));
+
+    // Now two real pledges are selected across the framework, and storage keeps both.
+    expect(overall()).toBe("2");
+    expect(new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]"))).toEqual(
+      new Set([GOVERN_ID, LEAD_ID]),
+    );
   });
 });

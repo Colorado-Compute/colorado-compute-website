@@ -1,9 +1,14 @@
 // Per-pillar page content, VERBATIM from the Movement
 // (04_deliverables/candidate_pack/colorado_ai_movement.jsx, the cleared
 // 2026-06-07 revision): proof header, opportunity block, claim cards with
-// matched visuals, the ask header, three commitments, the opportunity closer,
-// and the per-pillar sources block. The Movement is the source of truth;
-// change it first, then port here.
+// matched visuals, the ask header and intro, the opportunity closer, and the
+// per-pillar sources block. The Movement is the source of truth; change it
+// first, then port here.
+//
+// EXCEPTION: the three asks themselves are NOT stored here. They are the
+// pillar's three scorecard pledges, rendered directly from SCORECARD
+// (lib/scorecard.ts, synced from 02_framework/pledges.md) by PillarPage.astro,
+// so the asks can never drift from the canonical pledge register.
 
 export type Visual =
   | { kind: "stat"; stat: string; caption: string }
@@ -34,7 +39,6 @@ export interface PillarPageContent {
   askHeadline: string;
   askEfficacy: string;
   commitmentsIntro: string;
-  commitments: { icon: string; text: string }[];
   closerPre: string;
   closerWord: string;
   closerPost: string;
@@ -124,20 +128,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "Built to fit the child-safety, fraud, and consumer-protection powers the March 20, 2026 federal framework leaves to the states, so the protections hold when a Coloradan is hurt.",
     commitmentsIntro:
       "We ask Colorado's next governor, attorney general, and senator to endorse the movement and champion these protections.",
-    commitments: [
-      {
-        icon: "scale",
-        text: "Establish a private right of action, limited to the named harms, so a Coloradan hurt by one of them can take the provider to court, the recourse families are already pursuing against AI companies today.",
-      },
-      {
-        icon: "alert-triangle",
-        text: "The attorney general acts on the named harms, and only those harms, holding the providers that cause them accountable with penalties scaled to global revenue.",
-      },
-      {
-        icon: "shield-check",
-        text: "Reward responsible builders with safe-harbor protection for adopting the NIST AI Risk Management Framework and adhering to a safety standard, so good actors get clear rules and a right to cure before lawsuits.",
-      },
-    ],
     closerPre: "When Colorado",
     closerWord: "protects",
     closerPost: "Coloradans from AI's harms, it earns the trust to govern and lead with it.",
@@ -212,20 +202,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "With the state budget under strain, governing with AI is how Colorado does more without spending more.",
     commitmentsIntro:
       "We ask Colorado's next leaders to endorse the movement and deliver these on a public timeline.",
-    commitments: [
-      {
-        icon: "shield-alert",
-        text: "Deploy AI across state agencies to catch fraud and improper payments and cut the cost of routine work.",
-      },
-      {
-        icon: "file-check",
-        text: "Process routine state licenses and permits in a single day by the end of 2030, using AI document review and intake.",
-      },
-      {
-        icon: "book-open",
-        text: "Use AI to flag every outdated rule in Colorado statute and regulation for repeal.",
-      },
-    ],
     closerPre: "When Colorado",
     closerWord: "governs",
     closerPost:
@@ -346,20 +322,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "Every chip fab, quantum lab, and clean-energy plant built here multiplies into work across the state. The next leaders can keep that growth in Colorado by backing the industries building it.",
     commitmentsIntro:
       "We ask Colorado's next leaders to back these industries as they grow here, and to endorse the movement.",
-    commitments: [
-      {
-        icon: "factory",
-        text: "Secure federal investment across photonic chips, quantum computers, and fusion reactors, and keep what Colorado builds with R&D credits and procurement preference.",
-      },
-      {
-        icon: "graduation-cap",
-        text: "Build an apprenticeship-led workforce and broad AI training, making Colorado #1 in the nation per capita for registered apprentices, so the jobs and skills reach Coloradans.",
-      },
-      {
-        icon: "wind",
-        text: "Build out the clean energy and water infrastructure the whole economy depends on, with fast permitting and clean-energy procurement.",
-      },
-    ],
     closerPre: "Colorado can be the manufacturing",
     closerWord: "leader",
     closerPost:

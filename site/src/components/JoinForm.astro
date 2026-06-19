@@ -1,6 +1,7 @@
 ---
 import { EMAIL_PAUL } from "../lib/site";
 import { SCORECARD } from "../lib/scorecard";
+import PledgeChecks from "./PledgeChecks.astro";
 
 // Public sitekey. The committed fallback is Cloudflare's documented
 // visible-pass TEST key; the production key arrives via PUBLIC_TURNSTILE_SITE_KEY.
@@ -63,27 +64,7 @@ const { returnTo, compact = false } = Astro.props;
       <p class="commit-tally">
         <span data-commit-count>0</span> of <span data-commit-total>10</span> selected
       </p>
-      {
-        SCORECARD.map((group) => (
-          <div class={`commitment-group ${group.pillarClass}`}>
-            <p class="commitment-group-label">{group.label}</p>
-            {group.items.map((item) => (
-              <label class="pillar-check" for={`join-commit-${item.id}`}>
-                <input
-                  id={`join-commit-${item.id}`}
-                  type="checkbox"
-                  name="commitments"
-                  value={item.id}
-                />
-                <span class="pillar-check-body">
-                  <span class="pillar-check-text">{item.text}</span>
-                  <span class="pillar-check-detail">{item.detail}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-        ))
-      }
+      <PledgeChecks groups={SCORECARD} />
     </fieldset>
     )}
 
@@ -172,57 +153,5 @@ const { returnTo, compact = false } = Astro.props;
     font-size: var(--text-caption);
     color: var(--color-stone);
     margin-block: 0 var(--space-3);
-  }
-  .commitment-group { margin-block-end: var(--space-3); }
-  .commitment-group.protect { --pillar-color: var(--color-sandstone); }
-  .commitment-group.govern { --pillar-color: var(--color-teal-ink); }
-  .commitment-group.lead { --pillar-color: var(--color-gold-ink); }
-  .commitment-group.council { --pillar-color: var(--color-gold-ink); }
-  .commitment-group-label {
-    font-size: var(--text-eyebrow);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--pillar-color);
-    margin-block: 0 var(--space-1);
-  }
-  .pillar-check {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-3);
-    padding-block: var(--space-2);
-    cursor: pointer;
-  }
-  .pillar-check-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-  .pillar-check-detail {
-    font-size: var(--text-caption);
-    color: var(--color-stone);
-    line-height: 1.5;
-  }
-  .pillar-check input[type="checkbox"] {
-    appearance: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 2px solid var(--pillar-color);
-    border-radius: 2px;
-    background: #FFFFFF;
-    flex-shrink: 0;
-    margin-block-start: 0.2em;
-    cursor: pointer;
-  }
-  .pillar-check input[type="checkbox"]:checked {
-    background-color: var(--pillar-color);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E");
-    background-size: 0.85rem;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-  .pillar-check input[type="checkbox"]:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
   }
 </style>

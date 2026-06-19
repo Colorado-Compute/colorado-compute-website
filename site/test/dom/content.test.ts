@@ -4,9 +4,17 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { builtPages, DIST_DIR, sitemapPaths, SITE_DIR } from "./pages";
+import { SCORECARD } from "../../src/lib/scorecard";
 
 const pages = builtPages();
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
+
+const commitmentValues = (doc: Document) =>
+  Array.from(doc.querySelectorAll('input[name="commitments"]')).map((el) =>
+    el.getAttribute("value"),
+  );
+const groupFor = (pillarClass: string) =>
+  SCORECARD.find((g) => g.pillarClass === pillarClass)!;
 
 function isNoindex(doc: Document): boolean {
   return doc.querySelector('meta[name="robots"][content~="noindex"]') !== null;
@@ -201,6 +209,40 @@ describe("framework page hosts the deep join", () => {
     expect(doc.querySelectorAll('input[name="commitments"]').length).toBe(10);
     expect(doc.querySelectorAll(".pillar-check-detail").length).toBe(10);
     expect(doc.querySelector('input[name="name"]')).not.toBeNull();
+  });
+});
+
+describe("pillar + council asks are the scorecard pledges (synced, interactive)", () => {
+  it.each([
+    ["/lead/", "lead"],
+    ["/govern/", "govern"],
+    ["/protect/", "protect"],
+  ])("%s renders exactly its three pledges as commitment checkboxes", (route, pillarClass) => {
+    const page = pages.find((p) => p.route === route);
+    expect(page, `${route} should be built`).toBeDefined();
+    const values = commitmentValues(parse(page!.html));
+    expect(values).toEqual(groupFor(pillarClass).items.map((i) => i.id));
+  });
+
+  it("/council/ renders the single council pledge as a commitment checkbox", () => {
+    const page = pages.find((p) => p.route === "/council/");
+    expect(page, "/council/ should be built").toBeDefined();
+    expect(commitmentValues(parse(page!.html))).toEqual(["council-90-days"]);
+  });
+
+  it.each(["/lead/", "/govern/", "/protect/"])(
+    "%s exposes the per-pillar progress bar + overall counter the sync script drives",
+    (route) => {
+      const doc = parse(pages.find((p) => p.route === route)!.html);
+      expect(doc.querySelector("[data-commit-progress]")).not.toBeNull();
+      expect(doc.querySelector("[data-commit-overall]")).not.toBeNull();
+      expect(doc.querySelector("[data-commit-count]")).not.toBeNull();
+    },
+  );
+
+  it("/council/ exposes the overall counter (no per-item bar for a single pledge)", () => {
+    const doc = parse(pages.find((p) => p.route === "/council/")!.html);
+    expect(doc.querySelector("[data-commit-overall]")).not.toBeNull();
   });
 });
 

@@ -6,12 +6,19 @@
 // what-this-creates ask header, the three commitments icon-led, the italic
 // opportunity closer with the pillar-colored verb, and the sources block.
 import Icon from "./Icon.astro";
+import PledgeChecks from "./PledgeChecks.astro";
+import { SCORECARD } from "../lib/scorecard";
 import type { PillarPageContent, Visual } from "../lib/pillar_pages";
 
 interface Props {
   content: PillarPageContent;
 }
 const { content } = Astro.props;
+
+// The asks ARE this pillar's three scorecard pledges, derived from the single
+// in-site source (scorecard.ts, itself synced from 02_framework/pledges.md) so
+// they cannot drift from the register again.
+const askGroup = SCORECARD.find((g) => g.pillarClass === content.pillarClass);
 
 const ROSTER_LEGEND = [
   { type: "corp", text: "Company" },
@@ -140,18 +147,22 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
     <p class="eyebrow pillar-colored">The ask</p>
     <h2 id="ask-heading" class="visually-hidden">The ask</h2>
     <p class="efficacy">{content.commitmentsIntro}</p>
-    <ul class="asks">
-      {
-        content.commitments.map((item) => (
-          <li>
-            <span class="ask-badge">
-              <Icon name={item.icon} size={16} />
-            </span>
-            <span>{item.text}</span>
-          </li>
-        ))
-      }
-    </ul>
+    <p class="ask-invite">
+      Check the ones you want your next leaders to deliver. Your picks come with you when you join.
+    </p>
+    <div class="ask-checks">
+      {askGroup && <PledgeChecks groups={[askGroup]} showGroupLabel={false} />}
+    </div>
+    <div class="ask-progress" data-commit-progress>
+      <div class="ask-progress-bar" aria-hidden="true">
+        <div class="ask-progress-fill"></div>
+      </div>
+      <p class="ask-progress-text">
+        <span data-commit-count>0</span> of <span data-commit-total>3</span> on this pillar,
+        <span data-commit-overall>0</span> of 10 pledges across the framework.
+      </p>
+      <p class="ask-allset" aria-hidden="true">You're with us on all three.</p>
+    </div>
     <p class="tagline closer">
       {content.closerPre} <strong class="closer-word">{content.closerWord}</strong>
       {" "}{content.closerPost}
@@ -168,6 +179,13 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
     </div>
   </section>
 </div>
+
+<script>
+  // Live per-pillar counter + progress bar, and cross-page carry-over of the
+  // checked pledges (shared with the Join form). Progressive enhancement: the
+  // checkboxes are real inputs that work without this script.
+  import "../scripts/scorecard-sync.ts";
+</script>
 
 <style>
   .eyebrow.pillar-colored { color: var(--pillar-color); }
@@ -362,30 +380,50 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
   }
   .safeguards li span:last-child { color: var(--color-ink); }
 
-  .asks {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-3);
+  .ask-invite {
+    font-size: var(--text-caption);
+    font-weight: 700;
     margin-block-start: var(--space-3);
   }
-  .asks li {
+  .ask-checks { margin-block-start: var(--space-3); }
+  .ask-allset {
     display: flex;
-    align-items: flex-start;
-    gap: var(--space-3);
-    font-size: var(--text-caption);
-    line-height: 1.55;
-  }
-  .ask-badge {
-    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--color-mist);
+    gap: var(--space-2);
+    font-size: var(--text-caption);
+    font-weight: 700;
     color: var(--pillar-color);
-    flex-shrink: 0;
+    margin-block-start: var(--space-2);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .ask-allset::before { content: "\2713"; }
+  /* Revealed when the sync script marks the ask complete (all boxes checked).
+     Driven by a JS class, not :has(), because the inputs live in a child
+     component whose Astro scope id this selector could not reach. */
+  .ask-progress.is-complete .ask-allset { opacity: 1; }
+  .ask-progress { margin-block-start: var(--space-3); }
+  .ask-progress-bar {
+    height: 8px;
+    background: var(--color-mist);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .ask-progress-fill {
+    height: 100%;
+    width: calc(var(--commit-ratio, 0) * 100%);
+    background: var(--pillar-bright);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+  .ask-progress-text {
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    margin-block-start: var(--space-2);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ask-progress-fill { transition: none; }
+    .ask-allset { transition: none; }
   }
   .closer {
     margin-block: var(--space-6) var(--space-5);

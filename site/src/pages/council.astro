@@ -1,43 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PillarColumn from "../components/PillarColumn.astro";
 import CloseCard from "../components/CloseCard.astro";
+import PledgeChecks from "../components/PledgeChecks.astro";
+import { SCORECARD } from "../lib/scorecard";
 
 const description =
-  "What the Council for the Advancement of AI is: the public, cross-pillar body Colorado's next governor convenes in the first 90 days to lead the AI economy, govern with AI, and protect Coloradans, modeled on Colorado's 2018 blockchain council.";
+  "What the Council for the Advancement of AI is: the public body Colorado's next governor convenes in the first 90 days to make sure the AI era serves all Coloradans, modeled on Colorado's 2018 blockchain council.";
 
-// The Council's three-pillar mandate. Icons and colors match the framework
-// pillars in src/lib/pillars.ts; the text describes what the Council does in
-// each area, not the generic pillar summary.
-const MANDATE = [
-  {
-    icon: "cpu",
-    eyebrow: "Lead",
-    pillarClass: "lead" as const,
-    text: "Design the siting and incentive architecture for AI compute, the photonic chips and quantum systems, and for the data centers, fiber, and clean energy that host and run it.",
-  },
-  {
-    icon: "file-check",
-    eyebrow: "Govern",
-    pillarClass: "govern" as const,
-    text: "Set the public timeline for deploying AI inside state government, with an annual scorecard the public can hold leaders to.",
-  },
-  {
-    icon: "shield-check",
-    eyebrow: "Protect",
-    pillarClass: "protect" as const,
-    text: "Shape the enforcement framework that holds AI to a harm-to-persons standard and rewards the builders who get it right.",
-  },
-];
+// The Council pledge (pledge 10) derives from the same single source as the
+// pillar asks and the Join scorecard, so it stays in sync with the register.
+const councilGroup = SCORECARD.find((g) => g.pillarClass === "council");
 
 // Two parallel lists, not a row-paired table: the roles and the seats are
 // independent (source: 02_framework/governance_framework.md, Council section).
 const COUNCIL_DOES = [
   "Advises the attorney general on enforcement priorities",
   "Designates which safety frameworks count, such as the NIST AI Risk Management Framework",
-  "Publishes an annual public report on AI harm in Colorado",
   "Publishes an annual Colorado AI Competitiveness Index",
-  "Reviews and adjusts the thresholds every year",
 ];
 const COUNCIL_SEATS = [
   "Colorado AI founders and startups",
@@ -63,8 +42,8 @@ const COUNCIL_STRUCTURE = [
       <p class="ink-standfirst">
         The Council for the Advancement of AI is a public body that Colorado's next governor
         convenes in the first 90 days. It brings industry, government, and the people AI affects to
-        one table, with one charge: help Colorado lead the AI economy, govern with AI, and protect
-        Coloradans. Colorado has done this before, and it worked.
+        one table, with one charge: make the AI era serve all Coloradans. Colorado has done this
+        before, and it worked.
       </p>
     </div>
   </section>
@@ -97,22 +76,6 @@ const COUNCIL_STRUCTURE = [
     </p>
   </section>
 
-  <section class="section container" aria-labelledby="mandate-heading">
-    <p class="eyebrow">What it does</p>
-    <h2 id="mandate-heading">One body, the whole framework.</h2>
-    <p class="container-text mandate-intro">
-      The Council's mandate spans all three pillars, so the same table that grows the AI economy is
-      also accountable for governing with AI and protecting Coloradans.
-    </p>
-    <div class="pillar-grid">
-      {
-        MANDATE.map((m) => (
-          <PillarColumn icon={m.icon} eyebrow={m.eyebrow} pillarClass={m.pillarClass} text={m.text} />
-        ))
-      }
-    </div>
-  </section>
-
   <section class="section container" aria-labelledby="table-heading">
     <p class="eyebrow">What it should look like</p>
     <h2 id="table-heading">Who sits at the table, and what they do.</h2>
@@ -143,7 +106,7 @@ const COUNCIL_STRUCTURE = [
       <p>
         Once a year, the Council publishes the state's report card: investment flowing into Colorado
         AI companies, new companies formed, talent kept and recruited, and how Colorado stacks up
-        against peer states. It is how a three-pillar promise stays measurable.
+        against peer states.
       </p>
     </div>
   </section>
@@ -153,17 +116,47 @@ const COUNCIL_STRUCTURE = [
     <h2 id="groundwork-heading">The groundwork is already underway.</h2>
     <p>
       The next governor convenes the Council, but the coalition is making sure it can move on day
-      one. We have already built the three-pillar framework and the ten-pledge scorecard we ask
-      every candidate to sign. We are designing the Colorado AI Competitiveness Index the Council
-      would publish. And we are convening the founders, advocates, and experts who would serve, so
-      the table is ready when the call comes. When Colorado's next leader is ready to lead on AI,
-      the Council will not start from a blank page.
+      one. We are designing the Colorado AI Competitiveness Index the Council would publish. And we
+      are convening the founders, advocates, and experts who would serve, so the table is ready when
+      the call comes. When Colorado's next leader is ready to lead on AI, the Council will not start
+      from a blank page.
+    </p>
+  </section>
+
+  <section class="section container container-text council-ask" aria-labelledby="council-ask-heading">
+    <p class="eyebrow council-ask-eyebrow">The ask</p>
+    <h2 id="council-ask-heading">The pledge that brings Coloradans together.</h2>
+    <p>
+      The Council is where Coloradans come together to make the AI era serve all of us. We ask
+      Colorado's next governor to convene it in their first 90 days.
+    </p>
+    <p class="ask-invite">
+      Check the pledge you want your next governor to make.
+    </p>
+    <div class="council-ask-checks">
+      {councilGroup && <PledgeChecks groups={[councilGroup]} showGroupLabel={false} />}
+    </div>
+    <p class="ask-overall">
+      <span data-commit-overall>0</span> of 10 pledges across the framework.
+    </p>
+    <p class="tagline council-closer">
+      When Colorado <strong class="closer-word">convenes</strong> the Council, Coloradans shape the
+      AI era together.
+    </p>
+    <p>
+      <a class="btn" href="/framework/#ask-heading">See the full ten-pledge scorecard</a>
     </p>
   </section>
 
   <section class="section container">
     <CloseCard />
   </section>
+
+  <script>
+    // Carry-over of the council pledge to the Join scorecard, plus the running
+    // "X of 10" total. Progressive enhancement; the checkbox works without it.
+    import "../scripts/scorecard-sync.ts";
+  </script>
 </BaseLayout>
 
 <style>
@@ -206,13 +199,6 @@ const COUNCIL_STRUCTURE = [
     padding: var(--space-3) var(--space-4);
     border-radius: 0 4px 4px 0;
     font-weight: 700;
-  }
-
-  .mandate-intro { margin-block-end: var(--space-5); }
-  .pillar-grid {
-    display: grid;
-    gap: var(--space-5);
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   }
 
   /* Two independent lists, side by side. Not a row-paired table. */
@@ -281,5 +267,28 @@ const COUNCIL_STRUCTURE = [
     text-transform: none;
     color: var(--color-ink);
     margin-block-end: var(--space-2);
+  }
+
+  /* The keystone ask, mirroring the pillar pages' "The ask" pattern. */
+  .council-ask-eyebrow { color: var(--color-gold-ink); }
+  .ask-invite {
+    font-size: var(--text-caption);
+    font-weight: 700;
+    margin-block-start: var(--space-4);
+  }
+  .council-ask-checks { margin-block: var(--space-3); }
+  .ask-overall {
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    margin-block-start: var(--space-2);
+  }
+  .council-closer {
+    margin-block: var(--space-5) var(--space-4);
+    color: var(--color-stone);
+  }
+  .council-closer .closer-word {
+    color: var(--color-gold-ink);
+    font-weight: 700;
+    font-style: italic;
   }
 </style>

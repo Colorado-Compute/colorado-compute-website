@@ -1,0 +1,106 @@
+---
+// Shared checkable-pledge list. One definition of the pledge checkbox row,
+// used by the Join form (all ten), each pillar page (its three), and the
+// council page (the one). Inputs are real checkboxes named "commitments" with
+// the stable pledge `id` as the value, so they ride the existing cross-page
+// sync (src/scripts/scorecard-sync.ts) with no extra wiring. No icon: the row
+// matches the Join form so the same pledge renders identically everywhere.
+import type { ScorecardGroup } from "../lib/scorecard";
+
+interface Props {
+  /** One or more scorecard groups to render. */
+  groups: ScorecardGroup[];
+  /** Show the pillar label above each group. Off in single-group contexts
+   *  (a pillar page, the council page) where the section already names it. */
+  showGroupLabel?: boolean;
+}
+const { groups, showGroupLabel = true } = Astro.props;
+---
+
+{
+  groups.map((group) => (
+    <div class:list={["commitment-group", group.pillarClass]}>
+      {showGroupLabel && <p class="commitment-group-label">{group.label}</p>}
+      {group.items.map((item) => (
+        /* The input is nested in its label, so the association is implicit. No
+           `for`/`id`: pairing nesting with `for` double-fires the toggle on a
+           real pointer click (one toggle from the input, one forwarded by the
+           label), which nets to no change. */
+        <label class="pillar-check">
+          <input type="checkbox" name="commitments" value={item.id} />
+          <span class="pillar-check-body">
+            <span class="pillar-check-text">{item.text}</span>
+            <span class="pillar-check-detail">{item.detail}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+  ))
+}
+
+<style>
+  .commitment-group { margin-block-end: var(--space-3); }
+  .commitment-group.protect { --pillar-color: var(--color-sandstone); }
+  .commitment-group.govern { --pillar-color: var(--color-teal-ink); }
+  .commitment-group.lead { --pillar-color: var(--color-gold-ink); }
+  .commitment-group.council { --pillar-color: var(--color-gold-ink); }
+  .commitment-group-label {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pillar-color);
+    margin-block: 0 var(--space-1);
+  }
+  .pillar-check {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+    cursor: pointer;
+  }
+  .pillar-check-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .pillar-check-detail {
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    line-height: 1.5;
+  }
+  .pillar-check input[type="checkbox"] {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--pillar-color);
+    border-radius: 2px;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    margin-block-start: 0.2em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .pillar-check input[type="checkbox"]:checked {
+    background-color: var(--pillar-color);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E");
+    background-size: 0.85rem;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Restrained "pop" on check (~200ms), the satisfying microinteraction. */
+    animation: check-pop 0.2s ease;
+  }
+  .pillar-check input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  @keyframes check-pop {
+    0% { transform: scale(0.85); }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pillar-check input[type="checkbox"] { transition: none; }
+    .pillar-check input[type="checkbox"]:checked { animation: none; }
+  }
+</style>
