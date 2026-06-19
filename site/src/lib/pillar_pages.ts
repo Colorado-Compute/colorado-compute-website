@@ -5,6 +5,13 @@
 // per-pillar sources block. The Movement is the source of truth; change it
 // first, then port here.
 //
+// DIVERGENCE NOTE: the claim-card titles have since diverged from the Movement
+// (the 2026-06 Protect rebuild, then the 2026-06-19 title standardization). All
+// nine now follow the two-part "where Colorado is, and where it can go" pattern,
+// `Colorado [present strength], and can [the leap]`, codified in
+// 01_doctrine/writing_guide.md section 8.2. The website is the live surface for
+// these titles; re-syncing the held-back Movement PDF is a separate task.
+//
 // EXCEPTION: the three asks themselves are NOT stored here. They are the
 // pillar's three scorecard pledges, rendered directly from SCORECARD
 // (lib/scorecard.ts, synced from 02_framework/pledges.md) by PillarPage.astro,
@@ -60,8 +67,8 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "Voters want a leader who protects them, because certain AI providers are already hurting people, from chatbots and deepfakes that target kids to systems that deny care and rig the rent. A candidate who holds the companies behind those harms accountable earns their trust, and their vote.",
     claims: [
       {
-        icon: "alert-triangle",
-        claim: "The named harms are already hitting Coloradans",
+        icon: "scale",
+        claim: "Colorado already holds people accountable for these harms, and can hold AI to the same standard",
         prose:
           "Each of the harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. The framework names them so the protection is specific: the private right of action and the attorney general's enforcement power both attach to these named harms, and only these. Naming them is what limits the consequences. The law reaches these harms and no further, which keeps it specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later.",
         visuals: [
@@ -86,7 +93,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "file-check",
-        claim: "Responsible builders get a safe harbor under the NIST standard",
+        claim: "Colorado already gives good businesses clear rules, and can give AI builders the same",
         prose:
           "Builders who adopt the NIST AI Risk Management Framework, the closest thing to a recognized national AI safety standard, earn a safe harbor: a right to cure problems before any lawsuit, and clear rules so the companies doing it right aren't punished alongside the ones causing the harms above.",
         visuals: [
@@ -100,7 +107,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "droplets",
-        claim: "AI runs only on renewable energy and recycles water",
+        claim: "Colorado already protects its water and clean energy, and can hold AI data centers to the same standard",
         prose:
           "Colorado should create renewable-energy and water-recycling standards for large AI data centers, both to protect a state where water is already scarce and to give responsible builders the clear rules they need to invest with confidence. As electricity demand climbs more than 40% by 2035 (Xcel), large operators should bring their own renewable power online, so AI growth eases the load on the grid families rely on instead of straining it.",
         visuals: [
@@ -157,7 +164,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     claims: [
       {
         icon: "banknote",
-        claim: "Colorado stops fraud before the money goes out",
+        claim: "Colorado finds millions in fraud today, and can stop $100M+ before it leaves",
         prose:
           "AI fraud detection catches improper payments before they leave the treasury. The US Treasury stopped over $4 billion this way in a single year, and Colorado's own audits keep finding tens of millions in improper Medicaid payments.",
         visuals: [
@@ -170,7 +177,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "file-check",
-        claim: "Colorado processes routine licenses and permits in a day",
+        claim: "Colorado takes weeks to issue permits today, and can do it in a day",
         prose:
           "Pennsylvania cut LLC license processing from 8 weeks to 2 days with AI document review. AI handles the intake, humans approve, and Coloradans get their routine licenses and permits in a day.",
         visuals: [
@@ -185,7 +192,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "book-open",
-        claim: "Colorado cuts what no longer serves Coloradans",
+        claim: "Colorado carries 166,000 rules today, and can clear what no longer serves",
         prose:
           "AI can read all of Colorado statute and regulation in days, flagging conflicts, redundancies, and outdated rules for repeal. The next administration can finally keep the rulebook current.",
         visuals: [
@@ -231,7 +238,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     claims: [
       {
         icon: "factory",
-        claim: "Colorado makes what AI is made of",
+        claim: "Colorado already makes the chips AI runs on, and can double the jobs by 2035",
         prose:
           "Colorado already builds across the chip stack, from materials to design to the only flexible-substrate foundry outside Asia. The full value chain is here.",
         visuals: [
@@ -260,7 +267,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "atom",
-        claim: "Colorado leads on quantum and photonics",
+        claim: "Colorado runs the nation's largest quantum cluster, and can grow it tenfold by 2035",
         prose:
           "Colorado runs the nation's largest quantum cluster and anchors federal quantum and photonics research in Boulder. Continuing to fund the research and the build keeps Colorado at the frontier of what comes after today's chips.",
         visuals: [
@@ -289,7 +296,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "wind",
-        claim: "Colorado builds the clean energy and water the economy needs",
+        claim: "Colorado already builds clean energy, and can power the entire AI economy",
         prose:
           "The AI economy runs on power and water, and Colorado can lead by building that infrastructure out. The state already manufactures wind, solar, and batteries, anchors federal renewable-energy research, and holds deep water expertise, the foundation everything depends on, from data centers to family homes.",
         visuals: [
@@ -334,6 +341,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "Clean-energy workforce need, about 13,000 by 2030: Colorado Energy Office. Tech job multiplier: Colorado Technology Association, 2024.",
     ],
     description:
-      "The Lead pillar: Colorado makes the chips, leads on quantum and photonics, and builds the clean energy and water the AI economy needs.",
+      "The Lead pillar: Colorado makes the chips, runs the nation's largest quantum cluster, and builds the clean energy and water the AI economy needs.",
   },
 ];
