@@ -179,14 +179,6 @@ export type Collaborator = {
 
 export const COLLABORATORS: Collaborator[] = [
   {
-    name: "Let's Vibe AI",
-    role: "Builder community",
-    url: "https://letsvibe.org/",
-    logo: "/partners/lets-vibe-ai.svg",
-    blurb:
-      "A community of builders, hackers, and vibe coders meeting across Denver, Boulder, and Colorado Springs to build with AI together, open to everyone from a first prompt to a production app.",
-  },
-  {
     name: "Rocky Mountain AI",
     role: "AI community nonprofit",
     url: "https://www.rockymountainai.org/",
@@ -200,7 +192,7 @@ export const COLLABORATORS: Collaborator[] = [
     url: "https://www.elevatequantum.org/",
     logo: "/partners/elevate-quantum.png",
     blurb:
-      "A federally designated Tech Hub and consortium of more than 70 organizations working to make Colorado and the Mountain West the world's center for quantum technology, from research to commercialization.",
+      "A federally designated Tech Hub and consortium of 120 organizations working to make Colorado and the Mountain West the world's center for quantum technology, from research to commercialization.",
   },
   {
     name: "CO-LABS",
@@ -233,5 +225,13 @@ export const COLLABORATORS: Collaborator[] = [
     logo: "/partners/ensuring-colorado.svg",
     blurb:
       "A bipartisan coalition of more than 230 Colorado business and civic leaders advocating a long-term, cross-sector strategy to keep the state competitive in technology and innovation, from quantum and aerospace to software and energy.",
+  },
+  {
+    name: "Let's Vibe AI",
+    role: "Builder community",
+    url: "https://letsvibe.org/",
+    logo: "/partners/lets-vibe-ai.svg",
+    blurb:
+      "A community of builders, hackers, and vibe coders meeting across Denver, Boulder, and Colorado Springs to build with AI together, open to everyone from a first prompt to a production app.",
   },
 ];
