@@ -16,6 +16,13 @@ export const EMAIL_PAUL = "paul@coloradoai.us";
 export const GROUP_LINKEDIN = "https://www.linkedin.com/groups/31020007/";
 export const GROUP_WHATSAPP = "https://chat.whatsapp.com/HSeIq4sjA5oK47l35JSRpZ?mode=gi_t";
 
+// The WhatsApp group is built but not launched yet (Paul, 2026-06-21). While
+// this is false, the WhatsApp card and footer link are withheld everywhere and
+// LinkedIn is the only community group shown. Flip to true to restore WhatsApp
+// across the site in one move. Mirrors TRACKER_LIVE below; GROUP_WHATSAPP stays
+// defined above so re-enabling is just this flip (plus the two skill files).
+export const WHATSAPP_LIVE = false;
+
 export const PRIMARY_DATE = "June 30, 2026";
 
 // Gate for the candidate tracker route (Task #80). Stays false until Paul
@@ -86,7 +93,18 @@ export const FOOTER_GROUPS: FooterGroup[] = [
       { href: "/press/", label: "Press" },
       { href: "/partners/", label: "Partners" },
       { href: GROUP_LINKEDIN, label: "LinkedIn group", external: true, icon: "network" },
-      { href: GROUP_WHATSAPP, label: "WhatsApp group", external: true, icon: "message-circle" },
+      // WhatsApp is gated until launch (WHATSAPP_LIVE). The entry stays in code,
+      // withheld from the footer, so restoring it is just flipping the flag.
+      ...(WHATSAPP_LIVE
+        ? [
+            {
+              href: GROUP_WHATSAPP,
+              label: "WhatsApp group",
+              external: true,
+              icon: "message-circle",
+            } as FooterLink,
+          ]
+        : []),
     ],
   },
   {

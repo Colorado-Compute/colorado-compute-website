@@ -1,8 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CommunityLinks from "../../components/CommunityLinks.astro";
+import { WHATSAPP_LIVE } from "../../lib/site";
 
 const description = "Your feedback reached Colorado AI.";
+
+// Two groups when WhatsApp is live, the LinkedIn-only line while it is paused.
+const communityLead = WHATSAPP_LIVE
+  ? "The movement also lives in two open groups, where the back-and-forth keeps going day to day."
+  : "The conversation continues in an open LinkedIn group, and your voice is welcome in it.";
 ---
 
 <BaseLayout title="Feedback sent" description={description} noindex>
@@ -22,7 +28,7 @@ const description = "Your feedback reached Colorado AI.";
     <CommunityLinks
       eyebrow="Keep going"
       heading="Stay in the conversation."
-      lead="The movement also lives in two open groups, where the back-and-forth keeps going day to day."
+      lead={communityLead}
     />
   </section>
 </BaseLayout>

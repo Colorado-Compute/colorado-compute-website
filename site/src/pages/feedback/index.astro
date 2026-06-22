@@ -3,6 +3,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import FeedbackForm from "../../components/FeedbackForm.astro";
 import CommunityLinks from "../../components/CommunityLinks.astro";
 import CloseCard from "../../components/CloseCard.astro";
+import { WHATSAPP_LIVE } from "../../lib/site";
+
+// Two groups when WhatsApp is live, the LinkedIn-only line while it is paused.
+const communityLead = WHATSAPP_LIVE
+  ? "If you would rather talk it out, the movement lives in two open groups. Drop your feedback in either one, and the conversation keeps going."
+  : "If you would rather talk it out, the movement lives in an open LinkedIn group. Bring your feedback there, and the conversation keeps going.";
 
 const description =
   "Tell Colorado AI what you think of the movement, the framework, and where Colorado should go next. Use Claude to dig in first, then send us your honest feedback. We read every note.";
@@ -103,7 +109,7 @@ When we are done, help me write clear feedback on three things: the movement ove
     <CommunityLinks
       eyebrow="Another way"
       heading="Or bring it to the group."
-      lead="If you would rather talk it out, the movement lives in two open groups. Drop your feedback in either one, and the conversation keeps going."
+      lead={communityLead}
     />
   </section>
 

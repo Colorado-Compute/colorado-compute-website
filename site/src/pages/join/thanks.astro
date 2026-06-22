@@ -1,6 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CommunityLinks from "../../components/CommunityLinks.astro";
+import { WHATSAPP_LIVE } from "../../lib/site";
+
+// Two groups when WhatsApp is live, the LinkedIn-only line while it is paused.
+const communityLead = WHATSAPP_LIVE
+  ? "Two open groups are where the movement actually happens, so jump into whichever fits how you want to be involved."
+  : "The conversation keeps going in an open LinkedIn group, and you are welcome there.";
 ---
 
 <BaseLayout
@@ -19,9 +25,6 @@ import CommunityLinks from "../../components/CommunityLinks.astro";
   </section>
 
   <section class="section container">
-    <CommunityLinks
-      eyebrow={null}
-      lead="Two open groups are where the movement actually happens, so jump into whichever fits how you want to be involved."
-    />
+    <CommunityLinks eyebrow={null} lead={communityLead} />
   </section>
 </BaseLayout>

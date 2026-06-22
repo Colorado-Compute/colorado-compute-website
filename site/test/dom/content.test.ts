@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { builtPages, DIST_DIR, sitemapPaths, SITE_DIR } from "./pages";
 import { SCORECARD } from "../../src/lib/scorecard";
+import { WHATSAPP_LIVE } from "../../src/lib/site";
 
 const pages = builtPages();
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
@@ -173,10 +174,15 @@ describe("community group links", () => {
   const anchorsTo = (doc: Document, url: string) =>
     Array.from(doc.querySelectorAll("a[href]")).filter((a) => a.getAttribute("href") === url);
 
-  it("every page links to both groups (footer at minimum), opened safely", () => {
+  // WhatsApp is gated by WHATSAPP_LIVE (site.ts). While it is paused, LinkedIn is
+  // the only group every page must carry; the assertions track the flag so they
+  // hold both now and when WhatsApp is restored.
+  const liveGroups = WHATSAPP_LIVE ? [LINKEDIN, WHATSAPP] : [LINKEDIN];
+
+  it("every page links to its live groups (footer at minimum), opened safely", () => {
     for (const page of pages) {
       const doc = parse(page.html);
-      for (const url of [LINKEDIN, WHATSAPP]) {
+      for (const url of liveGroups) {
         const matches = anchorsTo(doc, url);
         expect(matches.length, `${page.route} should link to ${url}`).toBeGreaterThan(0);
         for (const a of matches) {
@@ -189,12 +195,22 @@ describe("community group links", () => {
     }
   });
 
-  it("surfaces the groups as cards on the conversion pages (footer + card)", () => {
+  it("surfaces the live groups as cards on the conversion pages (footer + card)", () => {
     for (const route of ["/", "/join/thanks/"]) {
       const page = pages.find((p) => p.route === route);
       expect(page, `${route} should be built`).toBeDefined();
       const doc = parse(page!.html);
-      expect(anchorsTo(doc, WHATSAPP).length, `${route} expects footer + card`).toBeGreaterThanOrEqual(2);
+      for (const url of liveGroups) {
+        expect(anchorsTo(doc, url).length, `${route} expects footer + card`).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it("does not surface WhatsApp anywhere while it is paused", () => {
+    if (WHATSAPP_LIVE) return; // the live-groups assertions cover the enabled case
+    for (const page of pages) {
+      const doc = parse(page.html);
+      expect(anchorsTo(doc, WHATSAPP).length, `${page.route} must not link WhatsApp`).toBe(0);
     }
   });
 });

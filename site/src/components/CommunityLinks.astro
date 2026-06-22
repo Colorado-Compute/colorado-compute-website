@@ -3,7 +3,7 @@
 // site.ts so a rotated invite link is a one-line change. Used on the home
 // closing block, the join page (after the form), and the join thank-you page;
 // the footer links to the same groups in its compact list instead.
-import { GROUP_LINKEDIN, GROUP_WHATSAPP } from "../lib/site";
+import { GROUP_LINKEDIN, GROUP_WHATSAPP, WHATSAPP_LIVE } from "../lib/site";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -15,12 +15,19 @@ interface Props {
   lead?: string;
 }
 
+// The default lead tracks WHATSAPP_LIVE: two groups when WhatsApp is live, the
+// LinkedIn-only line while it is paused. Pages that pass their own lead override
+// this; they branch on the same flag.
 const {
   eyebrow = "The community",
   heading = "Join the conversation",
-  lead = "The movement also lives in two open groups. The WhatsApp group is where Coloradans organize day to day, and the LinkedIn group is where the policy conversation plays out in public.",
+  lead = WHATSAPP_LIVE
+    ? "The movement also lives in two open groups. The WhatsApp group is where Coloradans organize day to day, and the LinkedIn group is where the policy conversation plays out in public."
+    : "The movement also lives in an open LinkedIn group, where the policy conversation plays out in public.",
 } = Astro.props;
 
+// Both cards stay defined so restoring WhatsApp is just flipping WHATSAPP_LIVE;
+// the WhatsApp card is filtered out while the flag is off.
 const groups = [
   {
     href: GROUP_WHATSAPP,
@@ -38,7 +45,7 @@ const groups = [
     blurb: "The public policy conversation, out in the open.",
     note: null,
   },
-];
+].filter((g) => g.cls !== "is-whatsapp" || WHATSAPP_LIVE);
 ---
 
 <div class="community">
@@ -81,6 +88,9 @@ const groups = [
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   }
   .community-grid li { max-width: none; }
+  /* With a single group (e.g. while WhatsApp is paused) the auto-fit track spans
+     the full width; cap the lone card so it does not stretch awkwardly wide. */
+  .community-grid li:only-child { max-width: 32rem; }
 
   .community-card {
     display: flex;
