@@ -8,8 +8,9 @@
 //
 // Order is Lead, Govern, Protect, Council (matching the site's Lead-first
 // display order in lib/pillars.ts). Sentences synced to the register 2026-06-18
-// (permits and rulebook "by the end of 2030", Protect 7 "the named harms");
-// per-pledge detail lines added from the preview.
+// (permits and rulebook "by the end of 2030"). Protect pledges 7 and 8 re-synced
+// 2026-06-21 to the dual-liability Option 1 and affirmative-defense safe-harbor
+// register language. Per-pledge detail lines added from the preview.
 
 export interface ScorecardItem {
   id: string;
@@ -85,14 +86,14 @@ export const SCORECARD: ScorecardGroup[] = [
       {
         id: "private-action-ag-enforcement",
         short: "Private right of action and AG enforcement on the named harms",
-        text: "Establish a private right of action and attorney general enforcement, limited to the named harms, against the providers that cause them, with penalties matched to the harm",
+        text: "Establish a private right of action against the AI company and attorney general enforcement, limited to the named harms, with penalties matched to the harm",
         detail:
           "No such protection exists today, create and sign into law in the 2027 legislative session.",
       },
       {
         id: "safe-harbor-nist",
         short: "NIST safe harbor with right to cure",
-        text: "Create a safe harbor for good actors who adopt the NIST AI Risk Management Framework, with a right to cure before lawsuits",
+        text: "Create a safe harbor for good actors who adopt the NIST AI Risk Management Framework and publish their safety practices, with a right to cure and protection from the named-harm lawsuits when they followed best practices",
         detail:
           "No such safe harbor exists today, create and sign into law in the 2027 legislative session.",
       },

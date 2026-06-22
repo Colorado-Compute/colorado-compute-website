@@ -28,7 +28,7 @@ export const PILLARS: Pillar[] = [
     icon: "shield-check",
     eyebrow: "Protect",
     pillarClass: "protect",
-    text: "Coloradans get real recourse when an AI product causes one of the named harms, and the companies behind those harms answer for it.",
+    text: "Coloradans get real recourse when an AI product causes one of the named harms, and both the person who misused it and the company that built it answer for it.",
   },
 ];
 

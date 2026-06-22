@@ -70,7 +70,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "scale",
         claim: "Colorado already holds people accountable for these harms, and can hold AI to the same standard",
         prose:
-          "Each of the harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. The framework names them so the protection is specific: the private right of action and the attorney general's enforcement power both attach to these named harms, and only these. Naming them is what limits the consequences. The law reaches these harms and no further, which keeps it specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later.",
+          "Each of the harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. When AI causes one of these harms, both the person and the company answer: the person who misused the AI is already liable under existing law, and a new private right of action adds the missing claim against the company that built the system. The framework names the harms so the protection is specific: the private right of action and the attorney general's enforcement power both attach to these named harms, and only these. Naming them is what limits the consequences. The law reaches these harms and no further, which keeps it specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later.",
         visuals: [
           {
             kind: "enum",
@@ -95,7 +95,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "file-check",
         claim: "Colorado already gives good businesses clear rules, and can give AI builders the same",
         prose:
-          "Builders who adopt the NIST AI Risk Management Framework, the closest thing to a recognized national AI safety standard, earn a safe harbor: a right to cure problems before any lawsuit, and clear rules so the companies doing it right aren't punished alongside the ones causing the harms above.",
+          "A builder that adopts the NIST AI Risk Management Framework, the closest thing to a recognized national AI safety standard, publishes its safety practices, and reports harms is protected from the named-harm lawsuits when it did it right, an affirmative defense earned by showing good-faith compliance, plus a right to cure a first-time, fixable problem before any penalty. The two intentional harms, child sexual abuse material and non-consensual sexual deepfakes, sit outside this shield, but a builder whose state-of-the-art safeguards are defeated by someone breaking the rules has still met the standard of care.",
         visuals: [
           {
             kind: "stat",
@@ -109,13 +109,13 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "droplets",
         claim: "Colorado already protects its water and clean energy, and can hold AI data centers to the same standard",
         prose:
-          "Colorado should create renewable-energy and water-recycling standards for large AI data centers, both to protect a state where water is already scarce and to give responsible builders the clear rules they need to invest with confidence. As electricity demand climbs more than 40% by 2035 (Xcel), large operators should bring their own renewable power online, so AI growth eases the load on the grid families rely on instead of straining it.",
+          "There is no statewide rule today, so cities are banning data centers one at a time, and a builder cannot plan a multibillion-dollar project against a moving patchwork of local bans. One clear standard answers both questions at once, where you can build and what you must meet, which is the certainty the build actually needs. Colorado should set three plain rules: bring your own new clean power, no potable water for cooling, and report energy and water use publicly every year. As electricity demand climbs more than 40% by 2035 (Xcel), bringing new power online means AI growth eases the load on the grid families rely on instead of straining it.",
         visuals: [
           {
             kind: "safeguards",
             items: [
-              { icon: "wind", text: "Renewable-energy standard for large operators" },
-              { icon: "droplets", text: "Water-recycling standard, measured and capped" },
+              { icon: "wind", text: "Bring your own new clean power" },
+              { icon: "droplets", text: "No potable water for cooling" },
               { icon: "eye", text: "Public reporting of energy and water use" },
             ],
           },
@@ -145,7 +145,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "Support for holding AI companies accountable for harms (87%): Fathom national survey, fielded by Forbes Tate Partners, 2026.",
       "Voter preference for enforceable AI safety standards over industry self-regulation (80%): AI Policy Institute national poll, June 2024 (76% of Republicans, 84% of Democrats; only 24% prefer industry self-regulation).",
       "Projected peak electricity demand, 2021 to 2035: Xcel Energy. Concern that new data centers will raise energy bills (78%): Consumer Reports, 2025.",
-      "Legal basis for the named harms: federal PROTECT Act (CSAM), TAKE IT DOWN Act (deepfakes), tort and consumer-protection law (chatbot and companion harms), insurance bad-faith law (claim denial), and the Sherman Act (price-fixing). The named harms are Colorado AI framework proposals.",
+      "Legal basis for the named harms: federal PROTECT Act (CSAM), TAKE IT DOWN Act (deepfakes), tort and consumer-protection law (chatbot and companion harms), insurance bad-faith law (claim denial), and the Sherman Act (price-fixing). The named harms are Colorado AI framework proposals. Colorado is one of only a few states that has not yet updated its own child-exploitation statute to include AI-generated images, and the framework recommends adding AI-generated CSAM to the state definition, a clean child-safety fix that aligns Colorado law with federal law.",
       "Federal framework: EO 14365 (Dec 11, 2025) and the March 20, 2026 National AI Policy Framework, which preserves state police powers over child safety, fraud, and consumer protection.",
     ],
     description:
