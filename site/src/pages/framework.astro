@@ -9,11 +9,11 @@ const description =
 
 const PILLAR_DETAIL: Record<string, string> = {
   protect:
-    "When AI products hurt Coloradans, both the person and the company answer: the person who misused the AI is already liable under existing law, and a new private right of action adds the missing claim against the company that built the system, alongside attorney general injunctive relief, both limited to the named harms, with a harm-to-persons standard, revenue-scaled penalties, and clean-energy and water rules for AI data centers. This is not a compliance regime. There is no licensing, no pre-approval, and no upfront paperwork. You answer only if you cause a named harm, and the safe harbor for responsible builders is optional. Naming the harms is deliberate. It limits the consequences to those harms, which keeps the law specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later. That law protects Coloradans.",
+    "Strong protection is what lets Coloradans trust the AI era, and it holds AI to the same standard Colorado already applies to people. When an AI product causes one of the named harms, both the person and the company answer: the person who misused the AI is already liable under existing law, and a new private right of action adds the missing claim against the company that built the system, alongside attorney general injunctive relief, both limited to the named harms, with a harm-to-persons standard, revenue-scaled penalties, and clean-energy and water rules for AI data centers. This is not a compliance regime. There is no licensing, no pre-approval, and no upfront paperwork. You answer only if you cause a named harm, and the safe harbor for responsible builders is optional. Naming the harms is deliberate. It limits the consequences to those harms, which keeps the law specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later. That law protects Coloradans.",
   govern:
-    "Pennsylvania cut license processing from 8 weeks to 2 days using AI document review, and its GenAI pilot freed about 8 hours per employee per week before expanding to 3,000 or more employees. Colorado serves about 886,000 licensees and about 65,000 businesses through DORA alone. AI handles intake and screening, humans approve, and Coloradans get answers in days.",
+    "Governing with AI gives Coloradans their time and money back, and lets the state do more without spending more. Pennsylvania cut license processing from 8 weeks to 2 days using AI document review, and its GenAI pilot freed about 8 hours per employee per week before expanding to 3,000 or more employees. Colorado serves about 886,000 licensees and about 65,000 businesses through DORA alone. AI handles intake and screening, humans approve, and Coloradans get answers in days.",
   lead:
-    "Colorado can make the photonic chips AI runs on, power them with the cleanest grid in the country, and invent what comes next, because the nation's largest quantum cluster is here to design the materials the next chips and the next grid will be made of. Colorado already draws about $5 billion a year in federal research funding, across its 33 federal labs and its universities, part of a broader federal footprint of about $38 billion a year. The next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030, with wins like the Elevate Quantum Tech Hub as the start.",
+    "This build is what makes the AI era pay off for a normal Coloradan, in durable jobs that are hard to automate, a share of the wealth it creates, and a lower cost of living as AI drives down the price of essentials. Colorado can make the photonic chips AI runs on, power them with the cleanest grid in the country, and invent what comes next, because the nation's largest quantum cluster is here to design the materials the next chips and the next grid will be made of. Colorado already draws about $5 billion a year in federal research funding, across its 33 federal labs and its universities, part of a broader federal footprint of about $38 billion a year. The next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030, with wins like the Elevate Quantum Tech Hub as the start.",
 };
 ---
 
@@ -48,6 +48,27 @@ const PILLAR_DETAIL: Record<string, string> = {
         ))
       }
     </div>
+
+    <aside class="council-foundation" aria-labelledby="council-foundation-heading">
+      <div class="council-foundation-rule" aria-hidden="true">
+        <span class="seg lead"></span>
+        <span class="seg govern"></span>
+        <span class="seg protect"></span>
+      </div>
+      <div class="council-foundation-body">
+        <p class="eyebrow">The foundation under all three</p>
+        <h3 id="council-foundation-heading">The Council for the Advancement of AI</h3>
+        <p class="container-text council-foundation-text">
+          The governor convenes the Council in the first 90 days. It brings industry, government, and
+          AI experts to one table and hears the Coloradans the AI era affects. It shapes the state's
+          AI direction in the open, publishing the Coloradan Benefit Scorecard and the Colorado
+          Competitiveness Scorecard and setting the Company Safe-Harbor Framework.
+        </p>
+        <p class="pillar-link">
+          <a href="/council/">What is the Council?</a>
+        </p>
+      </div>
+    </aside>
   </section>
 
   <section class="section container container-text" aria-labelledby="ask-heading">
@@ -65,8 +86,8 @@ const PILLAR_DETAIL: Record<string, string> = {
     </p>
     <JoinForm returnTo="/framework/" />
     <p class="caption council-note">
-      One of the ten pledges is to convene the Council for the Advancement of AI.
-      <a href="/council/">What is the Council?</a>
+      One of the ten pledges is to convene the Council for the Advancement of AI, the foundation
+      under the three pillars above.
     </p>
     <p class="tagline closing-line">
       Leaders who endorse all three pillars make Colorado the capital of AI in the country, and
@@ -119,6 +140,37 @@ const PILLAR_DETAIL: Record<string, string> = {
     margin-block-start: auto;
     font-weight: 700;
     font-size: var(--text-caption);
+  }
+  /* The Council, rendered as the foundation that carries all three pillars. The
+     tri-segment top rule (Lead gold, Govern teal, Protect sandstone) signals it
+     supports each one. */
+  .council-foundation {
+    margin-block-start: var(--space-5);
+    background: var(--color-paper);
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .council-foundation-rule {
+    display: flex;
+    height: 8px;
+  }
+  .council-foundation-rule .seg {
+    flex: 1;
+    background: var(--pillar-bright);
+  }
+  .council-foundation-body {
+    padding: var(--space-5) var(--space-5) var(--space-4);
+  }
+  .council-foundation-body h3 {
+    font-size: var(--text-section);
+    margin-block: var(--space-1) var(--space-3);
+  }
+  .council-foundation-text {
+    color: var(--color-stone);
+  }
+  .council-foundation .pillar-link {
+    margin-block-start: var(--space-3);
   }
   .scorecard-lede {
     max-width: 60ch;

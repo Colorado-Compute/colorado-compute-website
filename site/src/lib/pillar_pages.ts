@@ -69,7 +69,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityLabel:
       "of voters, Republican and Democrat alike, prefer a candidate who protects consumers and kids from AI harms (Transparency Coalition, 2026).",
     opportunityIntro:
-      "Voters want a leader who protects them, because certain AI providers are already hurting people, from chatbots and deepfakes that target kids to systems that deny care and rig the rent. A candidate who holds the companies behind those harms accountable earns their trust, and their vote.",
+      "Coloradans want the confidence that AI is on their side, and protection is how they get it. Certain AI providers are already hurting people, from chatbots and deepfakes that target kids to systems that deny care and rig the rent, and a leader who holds the companies behind those harms accountable earns Coloradans' trust, and their vote.",
     claims: [
       {
         icon: "scale",
@@ -165,7 +165,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityStat: "$1B+",
     opportunityLabel: "a year in operational cost savings Colorado can capture by the end of 2030, a state goal.",
     opportunityIntro:
-      "The chance is to make government work the way people deserve. Colorado can stop waste and fraud, process routine licenses and permits in a day instead of weeks, and use AI to clear outdated rules. Other states have proven the pieces. Colorado can be the first to do all three.",
+      "The chance is to give Coloradans their time and money back, and make government work the way people deserve. Colorado can stop waste and fraud, process routine licenses and permits in a day instead of weeks, and use AI to clear outdated rules. Other states have proven the pieces. Colorado can be the first to do all three.",
     claims: [
       {
         icon: "banknote",
@@ -239,7 +239,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityLabel:
       "new good-paying jobs Colorado can add across these industries by 2035, a state goal.",
     opportunityIntro:
-      "The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. Colorado already draws about $5 billion a year in federal research funding, part of a broader federal footprint of about $38 billion a year, and the next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030. The opportunity runs in three parts. Colorado can make the photonic chips AI runs on, power them with the cleanest grid in the country and in time with fusion, and invent what comes next, because the nation's largest quantum cluster is here to design the materials the next chips and the next grid will be made of.",
+      "The point of building the AI economy here is what it does for Coloradans, durable jobs, a share of the wealth it creates, and a lower cost of living as AI makes essentials cheaper. The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. Colorado already draws about $5 billion a year in federal research funding, part of a broader federal footprint of about $38 billion a year, and the next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030. The opportunity runs in three parts. Colorado can make the photonic chips AI runs on, power them with the cleanest grid in the country and in time with fusion, and invent what comes next, because the nation's largest quantum cluster is here to design the materials the next chips and the next grid will be made of.",
     claims: [
       {
         icon: "factory",
