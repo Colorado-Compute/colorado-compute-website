@@ -114,7 +114,7 @@ export const SCORECARD: ScorecardGroup[] = [
         short: "AI council within 90 days",
         text: "Convene the Council for the Advancement of AI within 90 days",
         detail:
-          "Bring together 5 heads of governor's office departments, 2 state senators, 2 state representatives, 4 AI entrepreneurs, and 4 AI research leads.",
+          "Bring together 5 heads of governor's office departments, 2 state senators, 2 state representatives, 3 AI entrepreneurs, 3 AI research leads, and the attorney general's office.",
       },
     ],
   },
