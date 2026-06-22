@@ -45,6 +45,17 @@ describe("every built page", () => {
     }
   });
 
+  it("renders the ColorAIdo widget on the home page (CHAT_LIVE on by default)", () => {
+    // CHAT_LIVE defaults on, so the default build renders the assistant on the
+    // home page. Guards against the flag silently flipping off (which would
+    // pull the widget on the next deploy).
+    const home = pages.find((p) => p.route === "/");
+    expect(home, "home page should be built").toBeTruthy();
+    const doc = parse(home!.html);
+    expect(doc.querySelector("[data-chat]")).not.toBeNull();
+    expect(home!.html).toContain("Ask ColorAIdo");
+  });
+
   it.each(pages.map((p) => [p.route, p] as const))(
     "%s has the SEO + structural contract from BaseLayout",
     (_route, page) => {

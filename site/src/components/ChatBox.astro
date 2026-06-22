@@ -1,0 +1,397 @@
+---
+// ColorAIdo: the front-page assistant. A grounded, guardrailed chat card that
+// answers questions about Colorado AI from worker/lib/knowledge.ts (the
+// movement, the three pillars, the ten pledges, the Council, how to get
+// involved). It posts to the same-origin /api/chat Worker route, which runs the
+// answer on Workers AI (gpt-oss-20b) and degrades to a "message us" fallback on
+// any error. The script is a bundled module (no is:inline), so it satisfies the
+// strict script-src 'self' CSP, and same-origin fetch satisfies connect-src.
+//
+// Renders as a self-contained block (no own <section>/container) so the home
+// page can drop it into the right column of the two-column hero.
+//
+// Logging defaults to SHARE: the conversation is always saved, a name and email
+// are saved only if the visitor fills them, and a provided email is added to the
+// movement list. A one-tap "Chat anonymously" control turns identity off. The
+// consent line and privacy note disclose this, verbatim from
+// 00_project_system/chat_assistant_prep.md section 3.
+import { EMAIL_PAUL } from "../lib/site";
+
+const SUGGESTIONS = [
+  "What is Colorado AI?",
+  "What is the opportunity for Colorado?",
+  "What are the three pillars?",
+  "How can I get involved?",
+];
+
+const GREETING =
+  "Hello, I am ColorAIdo. Paul built me to help answer questions about the Colorado AI movement and framework. Let me know what questions you have and I will answer them directly. If I don't know the answer, I will direct you to email paul@coloradoai.us.";
+
+const CONSENT_SHARE =
+  "Your chat is saved to improve our answers. Add your name and email (optional) to get a reply and movement updates, or switch to anonymous to save nothing that identifies you.";
+const CONSENT_ANON =
+  "You are chatting anonymously. We save the questions to improve answers, nothing that identifies you.";
+---
+
+<div class="assistant-col">
+  <p class="eyebrow">Ask ColorAIdo</p>
+  <h2 id="assistant-heading">Have a question? Ask ColorAIdo.</h2>
+  <p class="assistant-lead">
+    Ask anything about who we are, the framework, and what we are asking candidates to commit to.
+  </p>
+
+  <div class="card assistant" data-chat data-endpoint="/api/chat">
+    <div
+      class="assistant-log"
+      data-log
+      role="log"
+      aria-live="polite"
+      aria-label="Conversation with ColorAIdo"
+    >
+      <p class="msg msg-bot" data-greeting>{GREETING}</p>
+    </div>
+
+    <ul class="suggestions" data-suggestions aria-label="Suggested questions">
+      {
+        SUGGESTIONS.map((q) => (
+          <li>
+            <button type="button" class="chip" data-suggestion={q}>
+              {q}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <form class="assistant-form" data-form>
+      <label class="visually-hidden" for="assistant-input">Type your question for ColorAIdo</label>
+      <input
+        id="assistant-input"
+        name="question"
+        type="text"
+        autocomplete="off"
+        maxlength="1500"
+        placeholder="Type your question"
+        data-input
+      />
+      <button type="submit" class="btn btn-primary" data-send>Ask</button>
+    </form>
+
+    <div class="assistant-share">
+      <div class="share-fields" data-share-fields>
+        <label class="visually-hidden" for="assistant-name">Your name (optional)</label>
+        <input
+          id="assistant-name"
+          type="text"
+          autocomplete="name"
+          maxlength="120"
+          placeholder="Your name (optional)"
+          data-name
+        />
+        <label class="visually-hidden" for="assistant-email">Your email (optional)</label>
+        <input
+          id="assistant-email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          placeholder="Your email (optional)"
+          data-email
+        />
+      </div>
+      <p class="assistant-consent">
+        <span data-consent-share>{CONSENT_SHARE}</span>
+        <span data-consent-anon hidden>{CONSENT_ANON}</span>
+      </p>
+      <label class="assistant-anon">
+        <input type="checkbox" data-anon />
+        <span>Chat anonymously</span>
+      </label>
+    </div>
+  </div>
+
+  <p class="caption assistant-note">
+    Answers are AI-generated and may be imperfect. Chats are saved to improve our answers, and if you
+    share your email, to keep you posted. We never store your IP. For anything specific, message us at
+    <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a> or the <a href="/contact/">contact page</a>.
+  </p>
+</div>
+
+<script>
+  // One assistant per page. All state lives in this closure.
+  const root = document.querySelector<HTMLElement>("[data-chat]");
+  if (root) {
+    const endpoint = root.dataset.endpoint || "/api/chat";
+    const log = root.querySelector<HTMLElement>("[data-log]")!;
+    const form = root.querySelector<HTMLFormElement>("[data-form]")!;
+    const input = root.querySelector<HTMLInputElement>("[data-input]")!;
+    const sendBtn = root.querySelector<HTMLButtonElement>("[data-send]")!;
+    const suggestions = root.querySelector<HTMLElement>("[data-suggestions]");
+    const nameInput = root.querySelector<HTMLInputElement>("[data-name]");
+    const emailInput = root.querySelector<HTMLInputElement>("[data-email]");
+    const shareFields = root.querySelector<HTMLElement>("[data-share-fields]");
+    const anon = root.querySelector<HTMLInputElement>("[data-anon]");
+    const consentShare = root.querySelector<HTMLElement>("[data-consent-share]");
+    const consentAnon = root.querySelector<HTMLElement>("[data-consent-anon]");
+
+    // Groups all turns of this visit. Not personal; only used to reconstruct a
+    // conversation in the log table.
+    const sessionId =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `s-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+    // Full turn history sent to the server so follow-ups keep context. The server
+    // re-injects its own system prompt and caps the history, so this is only user
+    // and assistant turns.
+    const history: { role: "user" | "assistant"; content: string }[] = [];
+    let busy = false;
+
+    function anonymous(): boolean {
+      return !!anon && anon.checked;
+    }
+
+    // Reflect the share/anonymous state: hide the identity fields and swap the
+    // consent line. Switching to anonymous mid-chat stops identity capture.
+    function syncMode() {
+      const isAnon = anonymous();
+      if (shareFields) shareFields.hidden = isAnon;
+      if (consentShare) consentShare.hidden = isAnon;
+      if (consentAnon) consentAnon.hidden = !isAnon;
+      if (isAnon) {
+        if (nameInput) nameInput.value = "";
+        if (emailInput) emailInput.value = "";
+      }
+    }
+
+    function addMessage(role: "user" | "assistant", text: string): HTMLElement {
+      const p = document.createElement("p");
+      p.className = role === "user" ? "msg msg-user" : "msg msg-bot";
+      p.textContent = text; // textContent, never innerHTML: model output is untrusted
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+      return p;
+    }
+
+    function setBusy(state: boolean) {
+      busy = state;
+      input.disabled = state;
+      sendBtn.disabled = state;
+      sendBtn.textContent = state ? "..." : "Ask";
+    }
+
+    async function ask(question: string) {
+      const q = question.trim();
+      if (!q || busy) return;
+      if (suggestions) suggestions.hidden = true;
+
+      addMessage("user", q);
+      history.push({ role: "user", content: q });
+      input.value = "";
+      setBusy(true);
+
+      const thinking = addMessage("assistant", "Thinking...");
+      thinking.classList.add("msg-thinking");
+
+      const isAnon = anonymous();
+      const payload = {
+        messages: history,
+        sessionId,
+        mode: isAnon ? "anonymous" : "share",
+        name: isAnon ? "" : (nameInput?.value ?? ""),
+        email: isAnon ? "" : (emailInput?.value ?? ""),
+      };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = (await res.json().catch(() => null)) as { reply?: string } | null;
+        const reply =
+          (data && typeof data.reply === "string" && data.reply.trim()) ||
+          "The assistant is unavailable right now. Please message us and we will help.";
+        thinking.classList.remove("msg-thinking");
+        thinking.textContent = reply;
+        history.push({ role: "assistant", content: reply });
+      } catch {
+        thinking.classList.remove("msg-thinking");
+        thinking.textContent =
+          "I could not reach the assistant. Please check your connection, or message us and we will help.";
+      } finally {
+        setBusy(false);
+        log.scrollTop = log.scrollHeight;
+        input.focus();
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      ask(input.value);
+    });
+
+    if (anon) anon.addEventListener("change", syncMode);
+    syncMode();
+
+    if (suggestions) {
+      suggestions.querySelectorAll<HTMLButtonElement>("[data-suggestion]").forEach((btn) => {
+        btn.addEventListener("click", () => ask(btn.dataset.suggestion || btn.textContent || ""));
+      });
+    }
+  }
+</script>
+
+<style>
+  .assistant-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .assistant-lead {
+    margin-block: var(--space-2) var(--space-4);
+  }
+  .assistant {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  /* Transcript. Scrolls within a bounded height so the page does not jump. */
+  .assistant-log {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-height: 22rem;
+    overflow-y: auto;
+  }
+
+  .msg {
+    max-width: 90%;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-card);
+    line-height: 1.5;
+    font-size: var(--text-caption);
+    white-space: pre-wrap;
+  }
+  .msg-bot {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+  }
+  .msg-user {
+    background: var(--color-pine-green);
+    color: var(--color-paper);
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+  }
+  .msg-thinking {
+    color: var(--color-stone);
+    font-style: italic;
+  }
+
+  /* Suggested-question buttons. */
+  .suggestions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .chip {
+    font-family: var(--font-body);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: var(--rule-hairline) solid var(--color-stone);
+    border-radius: var(--radius-pill);
+    padding: var(--space-2) var(--space-4);
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .chip:hover {
+    background: var(--color-mist);
+  }
+
+  /* Input row. */
+  .assistant-form {
+    display: flex;
+    gap: var(--space-2);
+    align-items: stretch;
+  }
+  .assistant-form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--color-paper);
+    border: var(--rule-hairline) solid var(--color-stone);
+    border-radius: var(--radius-pill);
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-ink);
+    min-height: 44px;
+    font-size: var(--text-body);
+  }
+  .assistant-form .btn {
+    flex: 0 0 auto;
+    cursor: pointer;
+  }
+  .assistant-form .btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  /* Share / anonymous controls. */
+  .assistant-share {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    border-top: var(--rule-hairline) solid var(--color-mist);
+    padding-block-start: var(--space-4);
+  }
+  .share-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .share-fields input {
+    flex: 1 1 12rem;
+    min-width: 0;
+    background: var(--color-paper);
+    border: var(--rule-hairline) solid var(--color-stone);
+    border-radius: var(--radius-card);
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-ink);
+    min-height: 44px;
+    font-size: var(--text-body);
+  }
+  .assistant-consent {
+    margin: 0;
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    line-height: 1.5;
+  }
+  .assistant-anon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    color: var(--color-ink);
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .assistant-anon input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-pine-green);
+    cursor: pointer;
+  }
+
+  .assistant-note {
+    margin-block: var(--space-3) 0;
+  }
+  .assistant-note a {
+    color: var(--color-gold-ink);
+  }
+</style>

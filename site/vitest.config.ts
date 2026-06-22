@@ -29,6 +29,13 @@ export default defineConfig(async () => {
         {
           plugins: [
             cloudflareTest({
+              // The wrangler `ai` binding is remote-only (Workers AI has no local
+              // emulator). Left on, the pool opens a remote proxy session at
+              // startup, which needs Cloudflare creds and so breaks CI. We never
+              // need real inference in tests: the chat tests inject their own mock
+              // AI per request (test/worker/chat.test.ts), so disabling remote
+              // bindings keeps the whole worker suite hermetic and offline.
+              remoteBindings: false,
               wrangler: { configPath: "./wrangler.jsonc" },
               miniflare: {
                 bindings: {

@@ -6,6 +6,7 @@
 import { EmailMessage } from "cloudflare:email";
 import { createMimeMessage, Mailbox } from "mimetext";
 import { SCORECARD } from "../src/lib/scorecard";
+import { SYSTEM_PROMPT } from "./lib/knowledge";
 import { applySecurityHeaders } from "./lib/security-headers";
 import {
   filterCommitmentIds,
@@ -57,6 +58,15 @@ function methodNotAllowed(): Response {
   return new Response("Method not allowed", { status: 405, headers });
 }
 
+// JSON response with the standard security headers (the chat endpoint's reply
+// shape; the form endpoints redirect instead). Built by hand for the same reason
+// redirect() is: so the security headers attach to a mutable Headers.
+function jsonResponse(body: unknown, status = 200): Response {
+  const headers = new Headers({ "Content-Type": "application/json; charset=utf-8" });
+  applySecurityHeaders(headers);
+  return new Response(JSON.stringify(body), { status, headers });
+}
+
 // CSP violation sink. While the policy ships in Report-Only mode the browser
 // POSTs any violation here; we log a compact summary to observability (so we
 // can confirm the policy is clean before enforcing) and store nothing.
@@ -73,16 +83,25 @@ async function handleCspReport(request: Request): Promise<Response> {
   return new Response(null, { status: 204, headers });
 }
 
-// Per-visitor throttle on the form endpoints, keyed on the visitor IP and the
-// specific form so the three forms have independent budgets. Returns true when
-// the visitor is over the limit. Fails OPEN: any limiter error is logged and
-// treated as "allowed", because a rate-limiter hiccup must never block a real
-// supporter (Turnstile remains the authoritative bot gate). The binding is only
-// enforced on Cloudflare's network, not in local dev.
-async function isRateLimited(request: Request, env: Env, path: string): Promise<boolean> {
+// Per-visitor throttle, keyed on the visitor IP and the specific path so each
+// endpoint has an independent budget. Returns true when the visitor is over the
+// limit. Defaults to the form limiter (10/60s); callers can pass another binding
+// (the chat endpoint uses a more generous CHAT_RATE_LIMIT). Fails OPEN: any
+// limiter error (or a missing binding) is logged and treated as "allowed",
+// because a rate-limiter hiccup must never block a real supporter (Turnstile
+// remains the authoritative bot gate). Enforced on Cloudflare's network and the
+// local test pool, not in `wrangler dev`.
+async function isRateLimited(
+  request: Request,
+  env: Env,
+  path: string,
+  limiter?: RateLimit,
+): Promise<boolean> {
+  const lim = limiter ?? env.FORM_RATE_LIMIT;
+  if (!lim) return false;
   try {
     const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
-    const { success } = await env.FORM_RATE_LIMIT.limit({ key: `${ip}:${path}` });
+    const { success } = await lim.limit({ key: `${ip}:${path}` });
     return !success;
   } catch (err) {
     console.error("rate-limit check failed (allowing):", err instanceof Error ? err.message : err);
@@ -171,6 +190,35 @@ async function sendJoinEmail(
       "",
       "Note:",
       fields.note || "(none given)",
+    ].join("\n"),
+  });
+
+  const message = new EmailMessage(SENDER, DESTINATION, msg.asRaw());
+  await env.JOIN_EMAIL.send(message);
+}
+
+// Notify on a new contact who shared their email through ColorAIdo. Reuses the
+// JOIN_EMAIL routing binding but with a distinct subject and body, so a chat
+// contact is easy to triage apart from a join-form submission.
+async function sendChatContactEmail(
+  env: Env,
+  fields: { name: string; email: string; question: string },
+): Promise<void> {
+  const msg = createMimeMessage();
+  msg.setSender({ name: "Colorado AI website", addr: SENDER });
+  msg.setRecipient(DESTINATION);
+  msg.setSubject(`ColorAIdo chat, new contact: ${fields.name}`);
+  msg.setHeader("Reply-To", new Mailbox(fields.email));
+  msg.addMessage({
+    contentType: "text/plain",
+    data: [
+      "A visitor shared their contact through the ColorAIdo chat assistant on coloradoai.us.",
+      "",
+      `Name: ${fields.name}`,
+      `Email: ${fields.email}`,
+      "",
+      "Their latest question:",
+      fields.question || "(none)",
     ].join("\n"),
   });
 
@@ -492,9 +540,277 @@ async function handleFeedback(request: Request, env: Env): Promise<Response> {
   return redirect(url, "/feedback/thanks/");
 }
 
+// ---- ColorAIdo: the front-page assistant (/api/chat) ----------------------
+
+// The model is a single swappable constant. Default is OpenAI gpt-oss-20b
+// (US-origin, free tier), chosen 2026-06-21 for instruction-following and
+// US-origin optics. Levers: "@cf/meta/llama-3.1-8b-instruct" for more free-tier
+// headroom, "@cf/meta/llama-3.3-70b-instruct-fp8-fast" for tighter guardrails.
+const CHAT_MODEL = "@cf/openai/gpt-oss-20b";
+const CHAT_MAX_TURNS = 10; // most recent client turns kept as context
+const CHAT_MAX_CHARS = 1500; // per-message ceiling, blocks prompt-stuffing
+const CHAT_MAX_OUTPUT_TOKENS = 512; // cap on the answer length (Neuron budget)
+
+// The one contact-fallback reply. Used whenever the assistant cannot answer
+// (binding missing, inference error, empty output), so it never invents one.
+const CHAT_FALLBACK =
+  "The assistant is unavailable right now. Please reach us at paul@coloradoai.us or through the contact page at /contact/, and we will help.";
+
+// gpt-oss-20b is a reasoning model on Cloudflare's Responses-API shape: the
+// binding takes `instructions` + `input` and returns `output_text` (a
+// convenience field) plus an `output[]` array (a reasoning item, then a message
+// item). We read defensively, and also accept the legacy `response` field that
+// the dynamic-run path returns, so a model swap needs no parser change.
+interface AiResult {
+  output_text?: string;
+  output?: Array<{ type?: string; content?: Array<{ type?: string; text?: string }> }>;
+  response?: string;
+}
+interface AiBinding {
+  run(model: string, input: Record<string, unknown>): Promise<AiResult>;
+}
+
+function extractReply(result: AiResult): string {
+  if (typeof result.output_text === "string" && result.output_text.trim()) {
+    return result.output_text.trim();
+  }
+  if (Array.isArray(result.output)) {
+    for (const item of result.output) {
+      if (item && item.type === "message" && Array.isArray(item.content)) {
+        const text = item.content
+          .filter((c) => c && c.type === "output_text" && typeof c.text === "string")
+          .map((c) => c.text as string)
+          .join("")
+          .trim();
+        if (text) return text;
+      }
+    }
+  }
+  if (typeof result.response === "string") return result.response.trim();
+  return "";
+}
+
+// Clean the model reply for the plain-text bubble. Two jobs: (1) hard-enforce
+// the one voice non-negotiable, no em dashes ever (the system prompt asks for
+// it, but an LLM still slips, so we guarantee it server-side, which also
+// survives a CHAT_MODEL swap); (2) strip markdown the model sometimes emits, so
+// the visitor never sees literal **, #, or "- " in a reply rendered with
+// textContent. The widget keeps newlines (white-space: pre-wrap), so stripped
+// bullets stay on their own lines.
+function enforceVoice(text: string): string {
+  return text
+    .replace(/^[ \t]*#{1,6}[ \t]+/gm, "") // markdown headings
+    .replace(/^[ \t]*[-*+][ \t]+/gm, "") // bullet-list markers at line start
+    .replace(/\*\*/g, "") // bold **
+    .replace(/__/g, "") // bold __
+    .replace(/\*/g, "") // any remaining emphasis asterisk
+    .replace(/`+/g, "") // inline-code / code-fence backticks
+    .replace(/[\u202f\u00a0]/g, " ") // narrow / non-breaking space -> space
+    .replace(/\u2011/g, "-") // non-breaking hyphen -> hyphen
+    .replace(/\s*[\u2014\u2013]\s*/g, ", ") // em / en dash -> comma
+    .replace(/ +,/g, ",") // stray space before a comma
+    .replace(/,(?:\s*,)+/g, ",") // collapse repeated commas
+    .replace(/,\s*\./g, ".") // ", ." -> "."
+    .replace(/[ \t]{2,}/g, " ") // collapse runs of spaces
+    .replace(/\n{3,}/g, "\n\n") // cap blank-line runs
+    .trim();
+}
+
+// One chat turn (a question and its reply) per row, grouped by a client session
+// id. mode is 'share' or 'anonymous'; name/email are null unless the visitor
+// shared them in share mode. No IP is stored. Best-effort, like recordSubmission.
+async function recordChatLog(
+  env: Env,
+  row: {
+    sessionId: string;
+    mode: string;
+    name: string | null;
+    email: string | null;
+    question: string;
+    reply: string;
+  },
+): Promise<void> {
+  await env.DB.prepare(
+    `INSERT INTO chat_logs (created_at, session_id, mode, name, email, question, reply)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+  )
+    .bind(
+      new Date().toISOString(),
+      row.sessionId,
+      row.mode,
+      row.name,
+      row.email,
+      row.question,
+      row.reply,
+    )
+    .run();
+}
+
+// True if an email is already on the movement list, so a shared chat contact is
+// added (and pinged) at most once.
+async function emailAlreadyJoined(env: Env, email: string): Promise<boolean> {
+  const row = await env.DB.prepare("SELECT 1 AS hit FROM join_submissions WHERE email = ? LIMIT 1")
+    .bind(email)
+    .first<{ hit: number }>();
+  return row !== null;
+}
+
+// True if this conversation already has a row carrying a name or email, so we
+// store the identity once per conversation (PII minimization): later turns keep
+// only the session_id. Deletion by email still removes every row for a person.
+async function sessionHasIdentity(env: Env, sessionId: string): Promise<boolean> {
+  const row = await env.DB.prepare(
+    "SELECT 1 AS hit FROM chat_logs WHERE session_id = ? AND (email IS NOT NULL OR name IS NOT NULL) LIMIT 1",
+  )
+    .bind(sessionId)
+    .first<{ hit: number }>();
+  return row !== null;
+}
+
+async function handleChat(request: Request, env: Env): Promise<Response> {
+  const chatLimiter =
+    (env as unknown as { CHAT_RATE_LIMIT?: RateLimit }).CHAT_RATE_LIMIT ?? env.FORM_RATE_LIMIT;
+  if (await isRateLimited(request, env, "/api/chat", chatLimiter)) {
+    return jsonResponse(
+      {
+        fallback: true,
+        reply:
+          "You are sending messages quickly. Please pause a moment, or reach us at paul@coloradoai.us.",
+      },
+      429,
+    );
+  }
+
+  let payload: unknown;
+  try {
+    payload = await request.json();
+  } catch {
+    return jsonResponse(
+      { fallback: true, reply: "Sorry, I could not read that. Please try again." },
+      400,
+    );
+  }
+  const body =
+    payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {};
+
+  // Keep only well-formed user/assistant turns (a client system role is ignored,
+  // so a visitor cannot overwrite the guardrails), cap each one, and keep the
+  // most recent few. The last turn must be a user message.
+  const history: { role: string; content: string }[] = [];
+  if (Array.isArray(body.messages)) {
+    for (const m of body.messages) {
+      if (!m || typeof m !== "object") continue;
+      const role = (m as Record<string, unknown>).role;
+      const content = (m as Record<string, unknown>).content;
+      if ((role === "user" || role === "assistant") && typeof content === "string") {
+        const trimmed = content.slice(0, CHAT_MAX_CHARS);
+        if (trimmed.trim().length > 0) history.push({ role, content: trimmed });
+      }
+    }
+  }
+  const recent = history.slice(-CHAT_MAX_TURNS);
+  if (recent.length === 0 || recent[recent.length - 1].role !== "user") {
+    return jsonResponse(
+      { fallback: true, reply: "Please type a question to get started." },
+      400,
+    );
+  }
+  const question = recent[recent.length - 1].content;
+
+  // Logging identity. Default is share (the widget's default); anonymous must be
+  // explicit, and forces identity off regardless of what the client sent.
+  const mode = body.mode === "anonymous" ? "anonymous" : "share";
+  const sessionId =
+    singleLine(typeof body.sessionId === "string" ? body.sessionId : "").slice(0, 100) ||
+    "unknown";
+  let name: string | null = null;
+  let email: string | null = null;
+  if (mode === "share") {
+    const nameRaw = singleLine(typeof body.name === "string" ? body.name : "").slice(
+      0,
+      FIELD_LIMITS.name,
+    );
+    const emailRaw = singleLine(typeof body.email === "string" ? body.email : "").slice(
+      0,
+      FIELD_LIMITS.email,
+    );
+    if (nameRaw.length > 0) name = nameRaw;
+    if (isPlausibleEmail(emailRaw)) email = emailRaw;
+  }
+
+  // Generate the reply, or degrade to the contact fallback. Never invent one.
+  const AI = (env as unknown as { AI?: AiBinding }).AI;
+  let reply = "";
+  let answered = false;
+  if (AI) {
+    try {
+      const result = await AI.run(CHAT_MODEL, {
+        instructions: SYSTEM_PROMPT, // server-owned; client never sets the system prompt
+        input: recent,
+        reasoning: { effort: "low" }, // low effort for speed
+        max_output_tokens: CHAT_MAX_OUTPUT_TOKENS,
+      });
+      reply = enforceVoice(extractReply(result));
+      answered = reply.length > 0;
+    } catch (err) {
+      console.error("chat inference failed:", err instanceof Error ? err.message : err);
+    }
+  } else {
+    console.error("chat: AI binding missing; serving fallback");
+  }
+  if (!answered) reply = CHAT_FALLBACK;
+
+  // Log the turn (best-effort: a DB hiccup must never break the reply). Store the
+  // name/email once per conversation: if this session already captured an
+  // identity, this turn's row keeps only the session_id.
+  try {
+    let rowName = name;
+    let rowEmail = email;
+    if ((rowName || rowEmail) && (await sessionHasIdentity(env, sessionId))) {
+      rowName = null;
+      rowEmail = null;
+    }
+    await recordChatLog(env, { sessionId, mode, name: rowName, email: rowEmail, question, reply });
+  } catch (err) {
+    console.error("chat log insert failed:", err instanceof Error ? err.message : err);
+  }
+
+  // Share mode with a new email adds the contact to the movement list once, and
+  // sends the one join-notification email. Already-listed emails are skipped, so
+  // a repeat chatter is neither re-added nor re-pinged.
+  if (mode === "share" && email) {
+    try {
+      if (!(await emailAlreadyJoined(env, email))) {
+        const contactName = name || "(from ColorAIdo chat)";
+        await recordSubmission(env, {
+          name: contactName,
+          email,
+          organization: "",
+          linkedin: "",
+          note: "(joined via ColorAIdo chat)",
+          commitmentIds: [],
+        });
+        try {
+          await sendChatContactEmail(env, { name: contactName, email, question });
+        } catch (err) {
+          console.error("chat join email failed:", err instanceof Error ? err.message : err);
+        }
+      }
+    } catch (err) {
+      console.error("chat join add failed:", err instanceof Error ? err.message : err);
+    }
+  }
+
+  return answered ? jsonResponse({ reply }) : jsonResponse({ fallback: true, reply }, 503);
+}
+
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/api/chat") {
+      if (request.method !== "POST") return methodNotAllowed();
+      return handleChat(request, env);
+    }
     if (url.pathname === "/api/join") {
       if (request.method !== "POST") return methodNotAllowed();
       return handleJoin(request, env);

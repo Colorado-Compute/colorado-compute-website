@@ -46,15 +46,40 @@
       "name": "FORM_RATE_LIMIT",
       "namespace_id": "1001",
       "simple": { "limit": 10, "period": 60 }
+    },
+    {
+      // More headroom for the chat assistant than the forms: a visitor in an
+      // engaged conversation sends more turns than someone filling a form once.
+      // Keyed on CF-Connecting-IP + "/api/chat"; over the limit degrades to the
+      // contact fallback. Fails open if the limiter errors.
+      "name": "CHAT_RATE_LIMIT",
+      "namespace_id": "1002",
+      "simple": { "limit": 30, "period": 60 }
     }
   ],
+  // Workers AI binding for the front-page assistant (ColorAIdo, /api/chat). Runs
+  // on the Workers Free Neuron allocation (10,000 Neurons/day, resets 00:00
+  // UTC). On the Free plan, once the daily allocation is spent inference fails
+  // with an error (no billing, no auto-upgrade), and /api/chat degrades to its
+  // contact-form fallback. Model is the swappable CHAT_MODEL in worker/index.ts.
+  // Grounded by worker/lib/knowledge.ts. One AI binding per Worker.
+  "ai": {
+    "binding": "AI"
+  },
   "observability": {
     "enabled": true
   },
   // Attaches the production domain on deploy (zone registered 2026-06-10).
   "routes": [{ "pattern": "coloradoai.us", "custom_domain": true }],
   // The production domain serves the site; the workers.dev subdomain stays off.
-  "workers_dev": false
+  "workers_dev": false,
+  // Enable per-branch preview URLs so a PR gets a shareable preview deployment
+  // (posted as a PR comment) without exposing production on workers.dev. Needed
+  // because preview URLs otherwise follow workers_dev (off). Requires
+  // non-production branch builds enabled in Workers Builds. Production keeps
+  // serving only coloradoai.us. Preview URLs can be locked behind Cloudflare
+  // Access in the Worker's settings if desired.
+  "preview_urls": true
   // TURNSTILE_SECRET_KEY is a Worker secret, never a var here.
   // The colorado-ai.com redirect is a dashboard redirect rule once that
   // domain is registered.

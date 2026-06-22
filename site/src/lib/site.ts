@@ -29,6 +29,19 @@ export const PRIMARY_DATE = "June 30, 2026";
 // records the election-law compliance read; flipping this adds the nav link.
 export const TRACKER_LIVE = false;
 
+// Gates whether the ColorAIdo assistant widget renders on the home page.
+// Default true (Paul, 2026-06-22): merging this branch makes ColorAIdo live on
+// the home page (do the compliance read first). Flip CHAT_LIVE_DEFAULT to false
+// (one line) and redeploy to pull the widget while keeping the code, e.g. if it
+// ever needs to be taken down; the home hero falls back to single-column and the
+// /api/chat endpoint stays live regardless. Override per build without touching
+// the default: `PUBLIC_CHAT_LIVE=false npm run build`.
+const CHAT_LIVE_DEFAULT = true; // <- flip to false to hide ColorAIdo on the home page
+export const CHAT_LIVE =
+  import.meta.env.PUBLIC_CHAT_LIVE != null && import.meta.env.PUBLIC_CHAT_LIVE !== ""
+    ? import.meta.env.PUBLIC_CHAT_LIVE === "true"
+    : CHAT_LIVE_DEFAULT;
+
 // Top-bar content links. Trimmed to a movement-lean set (research 2026-06-18):
 // the logo is the home link, the join action is the CTA below, and the
 // secondary/utility links (Invite, Feedback, Press, Contact) live in the

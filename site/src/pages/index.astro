@@ -3,7 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import JoinForm from "../components/JoinForm.astro";
 import CloseCard from "../components/CloseCard.astro";
 import CommunityLinks from "../components/CommunityLinks.astro";
-import { SITE_NAME } from "../lib/site";
+import ChatBox from "../components/ChatBox.astro";
+import { SITE_NAME, CHAT_LIVE } from "../lib/site";
 
 const description =
   "Colorado AI is a movement so the AI era makes life better for every Coloradan. Join the community building the future of AI in Colorado.";
@@ -17,15 +18,20 @@ const beliefs = [
 
 <BaseLayout title={SITE_NAME} description={description}>
   <section class="section container hero">
-    <p class="eyebrow hero-eyebrow">A movement of Coloradans</p>
-    <h1>Make Colorado the capital of AI.</h1>
-    <p class="hero-standfirst">
-      <strong>Colorado AI</strong> is a movement so the AI era makes life better for every Coloradan.
-    </p>
-    <p class="hero-ctas">
-      <a class="btn btn-primary" href="#join">Join the movement</a>
-      <a class="btn" href="/framework/">Read the framework</a>
-    </p>
+    <div class:list={["hero-row", { "hero-row--solo": !CHAT_LIVE }]}>
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">A movement of Coloradans</p>
+        <h1>Make Colorado the capital of AI.</h1>
+        <p class="hero-standfirst">
+          <strong>Colorado AI</strong> is a movement so the AI era makes life better for every Coloradan.
+        </p>
+        <p class="hero-ctas">
+          <a class="btn btn-primary" href="#join">Join the movement</a>
+          <a class="btn" href="/framework/">Read the framework</a>
+        </p>
+      </div>
+      {CHAT_LIVE && <ChatBox />}
+    </div>
     <div class="hero-ridge" aria-hidden="true">
       <svg viewBox="0 0 640 120" preserveAspectRatio="xMidYMax meet">
         <circle class="ridge-sun" cx="430" cy="86" r="42" />
@@ -74,6 +80,23 @@ const beliefs = [
 
 <style>
   .hero { padding-block-start: var(--space-8); }
+  /* Two-column hero: copy left, the ColorAIdo card right. Stacks below ~60rem
+     (copy, then card), with the full-bleed ridge beneath the row either way. */
+  .hero-row {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 60rem) {
+    .hero-row:not(.hero-row--solo) {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-7);
+      align-items: start;
+    }
+    .hero-row:not(.hero-row--solo) .hero-copy { padding-block-start: var(--space-5); }
+  }
+  /* Flag off (CHAT_LIVE false): no card, so the copy flows full-width like the
+     original single-column hero. */
+  .hero-row--solo { display: block; }
   .hero h1 { max-width: 18ch; }
   .hero-eyebrow { margin-block-end: var(--space-3); }
   .hero-standfirst {
@@ -84,11 +107,12 @@ const beliefs = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-block: var(--space-5) var(--space-6);
+    margin-block: var(--space-5) 0;
   }
   .hero-ridge {
     width: 100vw;
     margin-inline: calc(50% - 50vw);
+    margin-block-start: var(--space-7);
   }
   .hero-ridge svg {
     width: 100%;
