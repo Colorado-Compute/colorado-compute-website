@@ -29,6 +29,15 @@ const beliefs = [
           <a class="btn btn-primary" href="#join">Join the movement</a>
           <a class="btn" href="/framework/">Read the framework</a>
         </p>
+        <section class="hero-believe" aria-labelledby="believe-heading">
+          <p class="eyebrow">What we believe</p>
+          <hr class="page-title-rule" />
+          <h2 id="believe-heading" class="visually-hidden">What we believe</h2>
+          <p class="believe-intro">We believe a few simple things.</p>
+          <ul class="believe-list">
+            {beliefs.map((b) => <li>{b}</li>)}
+          </ul>
+        </section>
       </div>
       {CHAT_LIVE && <ChatBox />}
     </div>
@@ -49,16 +58,6 @@ const beliefs = [
         />
       </svg>
     </div>
-  </section>
-
-  <section class="section container" aria-labelledby="believe-heading">
-    <p class="eyebrow">What we believe</p>
-    <hr class="page-title-rule" />
-    <h2 id="believe-heading" class="visually-hidden">What we believe</h2>
-    <p class="container-text believe-intro">We believe a few simple things.</p>
-    <ul class="believe-list">
-      {beliefs.map((b) => <li>{b}</li>)}
-    </ul>
   </section>
 
   <section class="section container container-text" id="join" aria-labelledby="join-heading">
@@ -124,6 +123,7 @@ const beliefs = [
   @media (max-width: 44rem) {
     .hero-ridge svg { min-height: 88px; }
   }
+  .hero-believe { margin-block-start: var(--space-6); }
   .believe-intro {
     font-weight: 700;
     margin-block-end: var(--space-4);
