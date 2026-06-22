@@ -7,19 +7,6 @@ import { FRAMEWORK_FEDERAL_LINE } from "../lib/site";
 
 const description =
   "The Colorado AI three-pillar framework: lead the AI economy, govern with AI, and protect Coloradans, plus the ten pledges we are asking every candidate to make. Join the movement.";
-
-// Short, scannable summaries (writing_guide.md 8.9 "Web copy"): each card front-loads
-// the point and the "The [pillar] plan" link below carries the full detail to the deep
-// pillar page (progressive disclosure). These replaced the dense PILLAR_DETAIL blocks
-// (2026-06-22); the deep pages in lib/pillar_pages.ts hold every supporting figure.
-const PILLAR_DETAIL: Record<string, string> = {
-  protect:
-    "It is the standard Colorado already applies to people, with no new compliance regime.",
-  govern:
-    "Pennsylvania already cut license processing from 8 weeks to 2 days with AI.",
-  lead:
-    "Colorado already draws about $5 billion a year in federal research funding to build on.",
-};
 ---
 
 <BaseLayout title="Framework" description={description}>
@@ -29,9 +16,8 @@ const PILLAR_DETAIL: Record<string, string> = {
       <h1>A framework for Colorado's next elected officials</h1>
       <hr class="ink-rule" />
       <p class="ink-standfirst">
-        Colorado AI is a movement working to make the AI era work for us. The opportunity is
-        prosperity that reaches people, more time, security, and the freedom to pursue purpose,
-        creativity, community, and contribution.
+        Colorado AI is a movement to make the AI era work for you. The payoff is real: more money,
+        more time, more security, and the freedom to live the life you choose.
       </p>
     </div>
   </section>
@@ -45,7 +31,6 @@ const PILLAR_DETAIL: Record<string, string> = {
       {
         PILLARS.map((p) => (
           <PillarColumn icon={p.icon} eyebrow={p.eyebrow} pillarClass={p.pillarClass} text={p.text}>
-            <p class="pillar-body">{PILLAR_DETAIL[p.pillarClass]}</p>
             <p class="pillar-link">
               <a href={`/${p.pillarClass}/`}>The {p.eyebrow} plan</a>
             </p>
@@ -65,9 +50,13 @@ const PILLAR_DETAIL: Record<string, string> = {
         <h3 id="council-foundation-heading">The Council for the Advancement of AI</h3>
         <p class="container-text council-foundation-text">
           The governor convenes the Council in the first 90 days, bringing industry, government, and AI
-          experts to one table and hearing Coloradans. It publishes the Coloradan Benefit Scorecard and
-          the Colorado Competitiveness Scorecard and sets the Company Safe-Harbor Framework.
+          experts to one table to hear Coloradans. It owns three things:
         </p>
+        <ul class="council-foundation-list">
+          <li>The Coloradan Benefit Scorecard</li>
+          <li>The Colorado Competitiveness Scorecard</li>
+          <li>The Company Safe-Harbor Framework</li>
+        </ul>
         <p class="pillar-link">
           <a href="/council/">What is the Council?</a>
         </p>
@@ -88,8 +77,8 @@ const PILLAR_DETAIL: Record<string, string> = {
     </p>
     <JoinForm returnTo="/framework/" />
     <p class="tagline closing-line">
-      Leaders who endorse all three pillars make Colorado the capital of AI in the country, and
-      build the next great American industry with us.
+      Leaders who endorse all three pillars make Colorado the capital of AI in the country.
+      Together we build the next great American industry.
     </p>
   </section>
 </BaseLayout>
@@ -129,11 +118,6 @@ const PILLAR_DETAIL: Record<string, string> = {
     gap: var(--space-5);
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   }
-  .pillar-body {
-    position: relative;
-    font-size: var(--text-caption);
-    line-height: 1.55;
-  }
   .pillar-link {
     position: relative;
     margin-block-start: auto;
@@ -167,6 +151,18 @@ const PILLAR_DETAIL: Record<string, string> = {
   }
   .council-foundation-text {
     color: var(--color-stone);
+    margin-block-end: var(--space-2);
+  }
+  .council-foundation-list {
+    color: var(--color-stone);
+    margin: 0;
+    padding-inline-start: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .council-foundation-list li {
+    list-style: disc;
   }
   .council-foundation .pillar-link {
     margin-block-start: var(--space-3);
@@ -179,6 +175,5 @@ const PILLAR_DETAIL: Record<string, string> = {
     color: var(--color-stone);
     margin-block: var(--space-2) var(--space-4);
   }
-  .council-note { margin-block-start: var(--space-4); }
   .closing-line { margin-block-start: var(--space-6); }
 </style>
