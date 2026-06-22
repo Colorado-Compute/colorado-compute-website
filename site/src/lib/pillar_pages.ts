@@ -112,14 +112,14 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "droplets",
-        claim: "Colorado already protects its water and clean energy, and can hold AI data centers to the same standard",
+        claim: "Colorado already protects its water and renewable energy, and can hold AI data centers to the same standard",
         prose:
-          "There is no statewide rule today, so cities are banning data centers one at a time, and a builder cannot plan a multibillion-dollar project against a moving patchwork of local bans. One clear standard answers both questions at once, where you can build and what you must meet, which is the certainty the build actually needs. Colorado should set three plain rules: bring your own new clean power, no potable water for cooling, and report energy and water use publicly every year. As electricity demand climbs more than 40% by 2035 (Xcel), bringing new power online means AI growth eases the load on the grid families rely on instead of straining it.",
+          "There is no statewide rule today, so cities are banning data centers one at a time, and a builder cannot plan a multibillion-dollar project against a moving patchwork of local bans. One clear standard answers both questions at once, where you can build and what you must meet, which is the certainty the build actually needs. Colorado should set three plain rules: bring your own new renewable power, no potable water for cooling, and report energy and water use publicly every year. As electricity demand climbs more than 40% by 2035 (Xcel), bringing new power online means AI growth eases the load on the grid families rely on instead of straining it.",
         visuals: [
           {
             kind: "safeguards",
             items: [
-              { icon: "wind", text: "Bring your own new clean power" },
+              { icon: "wind", text: "Bring your own new renewable power" },
               { icon: "droplets", text: "No potable water for cooling" },
               { icon: "eye", text: "Public reporting of energy and water use" },
             ],
@@ -239,7 +239,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityLabel:
       "new good-paying jobs Colorado can add across these industries by 2035, a state goal.",
     opportunityIntro:
-      "The point of building the AI economy here is what it does for Coloradans, durable jobs, a share of the wealth it creates, and a lower cost of living as AI makes essentials cheaper. The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. Colorado already draws about $5 billion a year in federal research funding, part of a broader federal footprint of about $38 billion a year, and the next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030. The opportunity runs in three parts. Colorado can make the photonic chips AI runs on, power them with the cleanest grid in the country and in time with fusion, and invent what comes next, because the nation's largest quantum cluster is here to design the materials the next chips and the next grid will be made of.",
+      "The point of building the AI economy here is what it does for Coloradans, durable jobs, a share of the wealth it creates, and a lower cost of living as AI makes essentials cheaper. The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. Colorado already draws about $5 billion a year in federal research funding, part of a broader federal footprint of about $38 billion a year, and the next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030. The opportunity runs in three parts. Colorado can make the photonic chips AI runs on, power them with renewable energy now and unlimited fusion on the horizon, and invent what comes next, because the nation's largest quantum cluster is here to design the materials the next chips and the next grid will be made of.",
     claims: [
       {
         icon: "factory",
@@ -272,9 +272,9 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "wind",
-        claim: "Colorado already builds clean energy, and can power the AI era with the cleanest grid in the country",
+        claim: "Colorado already builds renewable energy, and can power the AI era with it now, and unlimited fusion next",
         prose:
-          "AI's real limit is power, and Colorado can make that its advantage. Pairing new data centers with new wind, sun, and storage turns AI's appetite for power into the largest clean-energy build the state has ever done, adding clean supply to the grid rather than draining it, and in time into fusion. Colorado already manufactures wind, solar, and batteries, anchors the nation's clean-energy lab, and is building the ATLAS laser-fusion research facility at CSU.",
+          "AI's real limit is power, and Colorado can make that its advantage. Pairing new data centers with new wind, sun, geothermal, and storage turns AI's appetite for power into the largest renewable-energy build the state has ever done, adding renewable supply to the grid rather than draining it, and in time into unlimited fusion. Geothermal, the renewable that runs around the clock, is the always-on power a data center needs. Colorado already manufactures wind, solar, and batteries, runs a nation-leading geothermal program, anchors the nation's renewable-energy lab, and is building the ATLAS laser-fusion research facility at CSU.",
         visuals: [
           {
             kind: "roster",
@@ -284,18 +284,19 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               { label: "Peak Energy · sodium-ion grid storage for data centers", type: "corp" },
               { label: "Vestas · wind turbine manufacturing", type: "corp" },
               { label: "VSK Energy · solar module manufacturing", type: "corp" },
+              { label: "ZGEO Energy · Colorado utility-scale geothermal", type: "corp" },
               { label: "Solid Power · solid-state battery manufacturing", type: "corp" },
               { label: "In-Situ · water monitoring instruments", type: "corp" },
               { label: "National Laboratory of the Rockies (formerly NREL) · federal energy research", type: "research" },
               { label: "CSU ATLAS Fusion Hub · laser fusion research", type: "research" },
               { label: "Colorado School of Mines WE2ST · water and energy research", type: "research" },
-              { label: "Colorado Energy Office · state clean-energy programs", type: "org" },
+              { label: "Colorado Energy Office · state renewable-energy programs", type: "org" },
             ],
           },
           {
             kind: "stat",
             stat: "13,000+",
-            caption: "clean-energy jobs Colorado can add by 2035, a state goal (Colorado Energy Office)",
+            caption: "renewable-energy jobs Colorado can add by 2035, a state goal (Colorado Energy Office)",
           },
         ],
       },
@@ -345,7 +346,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     askStatLabel: "jobs created across Colorado for every AI and tech job (Colorado Technology Association).",
     askHeadline: "Built in Colorado, these industries create jobs and a stronger economy for every Coloradan",
     askEfficacy:
-      "Every chip fab, clean-energy plant, and quantum lab built here multiplies into work across the state. The next leaders can keep that growth in Colorado by backing the industries building it.",
+      "Every chip fab, renewable-energy plant, and quantum lab built here multiplies into work across the state. The next leaders can keep that growth in Colorado by backing the industries building it.",
     commitmentsIntro:
       "We ask Colorado's next leaders to back these industries as they grow here, and to endorse the movement.",
     closerPre: "Colorado can be the manufacturing",
@@ -355,9 +356,9 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     sources: [
       "Colorado chip jobs, about 2,900 today: SIA. Semiconductor expansion (Microchip, Entegris): CHIPS Program Office / OEDIT.",
       "Quantum workforce about 3,000 today to 30,000 by 2035: OEDIT / Elevate Quantum.",
-      "Clean-energy workforce need, about 13,000 by 2030: Colorado Energy Office. Tech job multiplier: Colorado Technology Association, 2024.",
+      "Renewable-energy workforce need, about 13,000 by 2030: Colorado Energy Office. Tech job multiplier: Colorado Technology Association, 2024.",
     ],
     description:
-      "The Lead pillar: Colorado makes the chips AI runs on, powers them with the cleanest grid in the country, and invents what comes next with the nation's largest quantum cluster.",
+      "The Lead pillar: Colorado makes the chips AI runs on, powers them with renewable energy now and unlimited fusion on the horizon, and invents what comes next with the nation's largest quantum cluster.",
   },
 ];

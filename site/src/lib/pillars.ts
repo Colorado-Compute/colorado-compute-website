@@ -18,7 +18,7 @@ export const PILLARS: Pillar[] = [
     icon: "cpu",
     eyebrow: "Lead",
     pillarClass: "lead",
-    text: "Colorado already builds what AI runs on, the chips, the clean power behind them, and the quantum cluster that invents what comes next, and can turn that build into lasting jobs, a real ownership stake, and a lower cost of living for Coloradans.",
+    text: "Colorado already builds what AI runs on, the chips, the renewable power behind them, and the quantum cluster that invents what comes next, and can turn that build into lasting jobs, a real ownership stake, and a lower cost of living for Coloradans.",
   },
   {
     icon: "file-check",

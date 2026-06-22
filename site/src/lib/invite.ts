@@ -55,7 +55,7 @@ Would love to have you with us.`,
 
 I joined Colorado AI because it holds together three things that usually get split apart:
 
-Lead. Build the AI economy here at home, the chips, the clean power, and the companies.
+Lead. Build the AI economy here at home, the chips, the renewable power, and the companies.
 Govern. Run the state on AI so licenses, permits, and services actually move.
 Protect. Give Coloradans real recourse when an AI product causes harm.
 
@@ -77,7 +77,7 @@ If that is the Colorado you want, add your name: ${JOIN_URL}`,
     icon: "cpu",
     body: `Hey [name],
 
-You are building in Colorado, so you should know about Colorado AI. It is a movement to make this state the place where the AI economy gets built end to end, the chips, the data centers, and the clean power, with rules clear enough to actually build against.
+You are building in Colorado, so you should know about Colorado AI. It is a movement to make this state the place where the AI economy gets built end to end, the chips, the data centers, and the renewable power, with rules clear enough to actually build against.
 
 It also takes protecting people seriously, which is what earns the public trust this industry needs to grow.
 
