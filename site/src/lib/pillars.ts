@@ -16,7 +16,7 @@ export const PILLARS: Pillar[] = [
     icon: "cpu",
     eyebrow: "Lead",
     pillarClass: "lead",
-    text: "Colorado builds the AI economy at home, the photonic chips, quantum systems, and clean power, with the jobs and prosperity that follow.",
+    text: "Colorado builds the AI economy at home, the chips AI runs on, the clean power behind them, and the quantum cluster that invents what comes next, with the jobs and prosperity that follow.",
   },
   {
     icon: "file-check",

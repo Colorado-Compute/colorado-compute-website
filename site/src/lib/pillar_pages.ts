@@ -41,6 +41,11 @@ export interface PillarPageContent {
   opportunityLabel: string;
   opportunityIntro: string;
   claims: ClaimCard[];
+  // Optional supporting-enabler + abundance sections, rendered between the claim
+  // cards and the ask. Lead populates both (the startup-first environment under
+  // all three cards, and the abundance "why"); Govern/Protect omit them.
+  enabler?: { eyebrow: string; heading: string; prose: string };
+  abundance?: { eyebrow: string; heading: string; prose: string };
   askStat: string;
   askStatLabel: string;
   askHeadline: string;
@@ -234,13 +239,13 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityLabel:
       "new good-paying jobs Colorado can add across these industries by 2035, a state goal.",
     opportunityIntro:
-      "The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. Colorado already draws about $5 billion a year in federal research funding, part of a broader federal footprint of about $38 billion a year, and the next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030. The opportunity runs in three parts. Colorado can make the photonic chips AI runs on, research and build the quantum systems that come next, and create the clean energy and water this future will demand.",
+      "The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. Colorado already draws about $5 billion a year in federal research funding, part of a broader federal footprint of about $38 billion a year, and the next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030. The opportunity runs in three parts. Colorado can make the photonic chips AI runs on, power them with the cleanest grid in the country and in time with fusion, and invent what comes next, because the nation's largest quantum cluster is here to design the materials the next chips and the next grid will be made of.",
     claims: [
       {
         icon: "factory",
         claim: "Colorado already makes the chips AI runs on, and can double the jobs by 2035",
         prose:
-          "Colorado already builds across the chip stack, from materials to design to the only flexible-substrate foundry outside Asia. The full value chain is here.",
+          "The next leap in chips is photonic, computing and moving data with light at a fraction of the energy, heat, and cooling water of the electronics they replace. That cooler compute is the direct answer to the fear behind Denver's data-center moratorium. Colorado can make these chips on the mature manufacturing nodes it already runs, no bleeding-edge fab required, and the full value chain is here, from materials to design to the only flexible-substrate foundry outside Asia.",
         visuals: [
           {
             kind: "roster",
@@ -266,39 +271,10 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         ],
       },
       {
-        icon: "atom",
-        claim: "Colorado runs the nation's largest quantum cluster, and can grow it tenfold by 2035",
-        prose:
-          "Colorado runs the nation's largest quantum cluster and anchors federal quantum and photonics research in Boulder. Continuing to fund the research and the build keeps Colorado at the frontier of what comes after today's chips.",
-        visuals: [
-          {
-            kind: "roster",
-            items: [
-              { label: "Quantinuum · trapped-ion quantum computers", type: "corp" },
-              { label: "Infleqtion · neutral-atom quantum computing and sensing", type: "corp" },
-              { label: "IonQ · trapped-ion quantum R&D", type: "corp" },
-              { label: "Atom Computing · neutral-atom quantum computers", type: "corp" },
-              { label: "Maybell Quantum · quantum cryogenics systems", type: "corp" },
-              { label: "Vescent · photonics and laser systems", type: "corp" },
-              { label: "KMLabs · ultrafast lasers and photonics", type: "corp" },
-              { label: "JILA · NIST and CU Boulder quantum institute", type: "research" },
-              { label: "CU Boulder · CUbit Quantum Initiative", type: "research" },
-              { label: "CSU · atomic and quantum optics research", type: "research" },
-              { label: "Elevate Quantum · federal quantum tech hub consortium", type: "org" },
-            ],
-          },
-          {
-            kind: "stat",
-            stat: "30,000+",
-            caption: "Coloradans building quantum by 2035, up from ~3,000 today (Elevate Quantum)",
-          },
-        ],
-      },
-      {
         icon: "wind",
-        claim: "Colorado already builds clean energy, and can power the entire AI economy",
+        claim: "Colorado already builds clean energy, and can power the AI era with the cleanest grid in the country",
         prose:
-          "The AI economy runs on power and water, and Colorado can lead by building that infrastructure out. The state already manufactures wind, solar, and batteries, anchors federal renewable-energy research, and holds deep water expertise, the foundation everything depends on, from data centers to family homes.",
+          "AI's real limit is power, and Colorado can make that its advantage. Pairing new data centers with new wind, sun, and storage turns AI's appetite for power into the largest clean-energy build the state has ever done, adding clean supply to the grid rather than draining it, and in time into fusion. Colorado already manufactures wind, solar, and batteries, anchors the nation's clean-energy lab, and is building the ATLAS laser-fusion research facility at CSU.",
         visuals: [
           {
             kind: "roster",
@@ -323,24 +299,65 @@ export const PILLAR_PAGES: PillarPageContent[] = [
           },
         ],
       },
+      {
+        icon: "atom",
+        claim: "Colorado runs the nation's largest quantum cluster, and can invent what comes next",
+        prose:
+          "Quantum computing is the discovery engine. Designing better materials, the cheaper chips, the better batteries and superconductors, the next generation of fusion magnets the first two cards depend on, is a quantum problem ordinary computers cannot solve. Colorado holds the strongest hand in the country, the nation's largest quantum cluster and the deep science behind it, and Quantinuum, which in 2025 measured the electron-pairing behind superconductivity on its Helios machine. No material designed by a quantum computer is in use yet, and that is exactly the race Colorado intends to win.",
+        visuals: [
+          {
+            kind: "roster",
+            items: [
+              { label: "Quantinuum · trapped-ion quantum computers", type: "corp" },
+              { label: "Infleqtion · neutral-atom quantum computing and sensing", type: "corp" },
+              { label: "IonQ · trapped-ion quantum R&D", type: "corp" },
+              { label: "Atom Computing · neutral-atom quantum computers", type: "corp" },
+              { label: "Maybell Quantum · quantum cryogenics systems", type: "corp" },
+              { label: "Vescent · photonics and laser systems", type: "corp" },
+              { label: "KMLabs · ultrafast lasers and photonics", type: "corp" },
+              { label: "JILA · NIST and CU Boulder quantum institute", type: "research" },
+              { label: "CU Boulder · CUbit Quantum Initiative", type: "research" },
+              { label: "CSU · atomic and quantum optics research", type: "research" },
+              { label: "Elevate Quantum · federal quantum tech hub consortium", type: "org" },
+            ],
+          },
+          {
+            kind: "stat",
+            stat: "30,000+",
+            caption: "Coloradans building quantum by 2035, up from ~3,000 today (Elevate Quantum)",
+          },
+        ],
+      },
     ],
+    enabler: {
+      eyebrow: "The foundation",
+      heading: "The environment that lets builders build",
+      prose:
+        "None of this happens without builders, so the environment underneath all three is part of the pillar. Colorado ranks third in the nation by tech-economy concentration, about 10% of employment and 20% of GDP, and the framework's thresholds never touch a Colorado startup. The universities and the Boulder national labs are the research engine, and the workforce build runs on apprenticeships, the model the top innovation economies use. Fast-track permitting, university commercialization support, and a startup-accessible Colorado Responsible AI designation keep the chips, the energy, and the quantum work being done here.",
+    },
+    abundance: {
+      eyebrow: "What it is all for",
+      heading: "Abundance is the point",
+      prose:
+        "Chips, energy, and quantum are what Colorado builds. Abundance is what they are for. The build creates durable, hard-to-automate jobs. Coloradans share in the wealth it creates as owners. And as AI drives down the cost of essentials, a Coloradan's dollar buys more. The pillar is judged by one thing, whether the AI era leaves a normal Coloradan better off.",
+    },
     askStat: "2.67x",
     askStatLabel: "jobs created across Colorado for every AI and tech job (Colorado Technology Association).",
     askHeadline: "Built in Colorado, these industries create jobs and a stronger economy for every Coloradan",
     askEfficacy:
-      "Every chip fab, quantum lab, and clean-energy plant built here multiplies into work across the state. The next leaders can keep that growth in Colorado by backing the industries building it.",
+      "Every chip fab, clean-energy plant, and quantum lab built here multiplies into work across the state. The next leaders can keep that growth in Colorado by backing the industries building it.",
     commitmentsIntro:
       "We ask Colorado's next leaders to back these industries as they grow here, and to endorse the movement.",
     closerPre: "Colorado can be the manufacturing",
     closerWord: "leader",
     closerPost:
-      "for chips, quantum, photonics, and energy, the capital of AI in the country.",
+      "for chips, energy, and quantum, made and invented in one state, the capital of AI in the country.",
     sources: [
       "Colorado chip jobs, about 2,900 today: SIA. Semiconductor expansion (Microchip, Entegris): CHIPS Program Office / OEDIT.",
       "Quantum workforce about 3,000 today to 30,000 by 2035: OEDIT / Elevate Quantum.",
       "Clean-energy workforce need, about 13,000 by 2030: Colorado Energy Office. Tech job multiplier: Colorado Technology Association, 2024.",
     ],
     description:
-      "The Lead pillar: Colorado makes the chips, runs the nation's largest quantum cluster, and builds the clean energy and water the AI economy needs.",
+      "The Lead pillar: Colorado makes the chips AI runs on, powers them with the cleanest grid in the country, and invents what comes next with the nation's largest quantum cluster.",
   },
 ];

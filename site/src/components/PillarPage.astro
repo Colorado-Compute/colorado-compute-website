@@ -132,6 +132,24 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
     </div>
   </section>
 
+  {content.enabler && (
+    <section class="section container container-text" aria-labelledby="enabler-heading">
+      <p class="eyebrow pillar-colored">{content.enabler.eyebrow}</p>
+      <h2 id="enabler-heading">{content.enabler.heading}</h2>
+      <p class="opp-intro">{content.enabler.prose}</p>
+      <hr class="pillar-rule-full" />
+    </section>
+  )}
+
+  {content.abundance && (
+    <section class="section container container-text" aria-labelledby="abundance-heading">
+      <p class="eyebrow pillar-colored">{content.abundance.eyebrow}</p>
+      <h2 id="abundance-heading">{content.abundance.heading}</h2>
+      <p class="opp-intro">{content.abundance.prose}</p>
+      <hr class="pillar-rule-full" />
+    </section>
+  )}
+
   <section class="section container container-text" aria-labelledby="creates-heading">
     <p class="eyebrow pillar-colored">What this creates</p>
     <div class="opp-stat-row">
