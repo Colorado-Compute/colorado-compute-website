@@ -33,7 +33,6 @@ const beliefs = [
           <p class="eyebrow">What we believe</p>
           <hr class="page-title-rule" />
           <h2 id="believe-heading" class="visually-hidden">What we believe</h2>
-          <p class="believe-intro">We believe a few simple things.</p>
           <ul class="believe-list">
             {beliefs.map((b) => <li>{b}</li>)}
           </ul>
@@ -86,12 +85,22 @@ const beliefs = [
     gap: var(--space-6);
   }
   @media (min-width: 60rem) {
+    /* Intentionally asymmetric (not 50/50): the ColorAIdo card is content-tall,
+       so it gets the wider track and its greeting/chips/fields reflow to fewer
+       lines, which shortens it toward the copy column's height. The minmax(0,...)
+       floors keep a long unbreakable chat string from blowing out the track. */
     .hero-row:not(.hero-row--solo) {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: var(--space-7);
       align-items: start;
     }
-    .hero-row:not(.hero-row--solo) .hero-copy { padding-block-start: var(--space-5); }
+    /* Both columns top-align so the eyebrows sit on the same line. The ColorAIdo
+       card still runs a little taller; the copy column ends naturally above it,
+       with a calm, bounded separation between the pitch and the beliefs (not a
+       stranding void). */
+    .hero-row:not(.hero-row--solo) .hero-believe {
+      margin-block-start: var(--space-8);
+    }
   }
   /* Flag off (CHAT_LIVE false): no card, so the copy flows full-width like the
      original single-column hero. */
@@ -124,9 +133,8 @@ const beliefs = [
     .hero-ridge svg { min-height: 88px; }
   }
   .hero-believe { margin-block-start: var(--space-6); }
-  .believe-intro {
-    font-weight: 700;
-    margin-block-end: var(--space-4);
+  .hero-believe .page-title-rule {
+    margin-block: var(--space-2) var(--space-4);
   }
   .believe-list {
     list-style: none;
