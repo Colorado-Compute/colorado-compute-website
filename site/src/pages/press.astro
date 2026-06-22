@@ -33,18 +33,29 @@ const marks = [
 
     <h2>Boilerplate</h2>
     <p>
-      <strong>Colorado AI</strong> is a movement behind a three-pillar AI policy framework to
-      make Colorado the capital of AI in the country. <strong>Lead:</strong> build the AI compute
-      economy in Colorado, end to end, the photonic chips AI runs on, the renewable power behind them,
-      and the quantum cluster that invents what comes next. <strong>Govern:</strong> deploy AI across state government
-      on a public timeline, with faster permits, less paperwork, and fraud caught before the dollar
-      leaves the treasury. <strong>Protect:</strong> hold AI to the same standard we hold ourselves,
-      so when an AI product causes one of the named harms, both the person who misused it and the
-      company that built it answer, the company through a new private right of action and attorney
-      general enforcement limited to those harms, with a harm-to-persons standard and revenue-scaled
-      penalties. Colorado AI asks every candidate for
-      governor, attorney general, and United States Senate to commit to all three pillars. The motto
-      is "{MOTTO}"
+      <strong>Colorado AI</strong> is a movement behind a three-pillar AI policy framework to make
+      Colorado the capital of AI in the country.
+    </p>
+    <ul class="boilerplate-pillars">
+      <li>
+        <strong>Lead:</strong> build the AI compute economy in Colorado, end to end, the photonic
+        chips AI runs on, the renewable power behind them, and the quantum cluster that invents what
+        comes next.
+      </li>
+      <li>
+        <strong>Govern:</strong> deploy AI across state government on a public timeline, with faster
+        permits, less paperwork, and fraud caught before the dollar leaves the treasury.
+      </li>
+      <li>
+        <strong>Protect:</strong> hold AI to the same standard we hold ourselves, so when an AI
+        product causes a named harm, both the person who misused it and the company that built it
+        answer, through a new private right of action and attorney general enforcement with a
+        harm-to-persons standard and revenue-scaled penalties.
+      </li>
+    </ul>
+    <p>
+      Colorado AI asks every candidate for governor, attorney general, and United States Senate to
+      commit to all three pillars. The motto is "{MOTTO}"
     </p>
   </section>
 
@@ -98,4 +109,30 @@ const marks = [
   }
   .mark-card img { flex-shrink: 0; }
   h2 { margin-block: var(--space-5) var(--space-3); }
+
+  /* Boilerplate pillars: one gold-ink bullet per pillar, scannable but still
+     lift-and-quote friendly for press. */
+  .boilerplate-pillars {
+    list-style: none;
+    padding: 0;
+    margin-block: var(--space-3);
+    display: grid;
+    gap: var(--space-3);
+    max-width: 60ch;
+  }
+  .boilerplate-pillars li {
+    position: relative;
+    padding-inline-start: var(--space-5);
+    line-height: 1.5;
+  }
+  .boilerplate-pillars li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.6em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-gold-ink);
+  }
 </style>

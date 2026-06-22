@@ -18,7 +18,7 @@ const FOUNDER = {
   slug: "paul-foley",
   linkedin: "https://www.linkedin.com/in/paulnfoley/",
   bio:
-    "Paul Foley is the founder of Colorado AI. A Boulder-born founder and investor, he co-founded Augur in 2014, the machine-learning and deep learning AdTech company that is now Wunderkind, and has invested in more than 30 startups across Colorado. He started Colorado AI so the AI era delivers a better life for every Coloradan, and so Colorado leads the AI economy.",
+    "Paul Foley founded Colorado AI so the AI era leaves every Coloradan better off. A Boulder-born founder and investor, he co-founded the machine-learning company Augur in 2014 (now Wunderkind) and has backed more than 30 Colorado startups.",
 };
 
 const MEMBERS = [
@@ -77,17 +77,22 @@ const members = MEMBERS.map((m) => ({ ...m, src: photo(m.slug), initials: initia
     <h1>One movement, one framework</h1>
     <hr class="page-title-rule" />
     <p>
-      <strong>Colorado AI</strong> began with a single conviction: the AI era should make
-      life better for every Coloradan, and Colorado should be the capital of AI in the country.
-      The economic opportunity and the protection of Coloradans belong in one framework, not at
-      odds. That is the opening no one else is taking.
+      <strong>Colorado AI</strong> began with one conviction: the AI era should make life better for
+      every Coloradan, with Colorado the capital of AI in the country. Opportunity and protection
+      belong in one framework, not at odds.
     </p>
+    <p>So Colorado AI built its framework around three pillars.</p>
+    <ul class="pillar-list">
+      <li>
+        <strong>Lead</strong> the AI compute economy, end to end, so Colorado becomes the capital of
+        AI in the country.
+      </li>
+      <li><strong>Govern</strong> with AI, first in the nation.</li>
+      <li><strong>Protect</strong> Coloradans when AI products hurt real people.</li>
+    </ul>
     <p>
-      So Colorado AI built its framework around three pillars. <strong>Lead</strong> the AI compute
-      economy, end to end, so Colorado becomes the capital of AI in the country.
-      <strong>Govern</strong> with AI, first in the nation. <strong>Protect</strong> Coloradans when
-      AI products hurt real people. The movement asks every candidate for governor, attorney
-      general, and United States Senate to commit to all three before the June 30, 2026 primary.
+      The movement asks every candidate for governor, attorney general, and United States Senate to
+      commit to all three before the June 30, 2026 primary.
     </p>
   </section>
 
@@ -158,6 +163,14 @@ const members = MEMBERS.map((m) => ({ ...m, src: photo(m.slug), initials: initia
 
 <style>
   h2 { margin-block-end: var(--space-5); }
+
+  .pillar-list {
+    margin-block: var(--space-3);
+    padding-inline-start: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+    max-width: 44rem;
+  }
 
   /* Founder: avatar beside the bio, stacking on narrow screens. */
   .founder {

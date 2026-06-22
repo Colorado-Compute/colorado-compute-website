@@ -95,6 +95,13 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
                     ))}
                   </ol>
                 )}
+                {v.kind === "list" && (
+                  <ul class="bullets">
+                    {v.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
                 {v.kind === "roster" && (
                   <div class="roster">
                     <ul class="roster-items">
@@ -319,6 +326,29 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
     font-size: 0.6875rem;
     font-weight: 700;
     flex-shrink: 0;
+  }
+
+  .bullets {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .bullets li {
+    position: relative;
+    padding-inline-start: var(--space-4);
+    font-size: var(--text-caption);
+    line-height: 1.5;
+  }
+  .bullets li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.6em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--pillar-color);
   }
 
   .roster-items {

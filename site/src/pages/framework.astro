@@ -8,13 +8,17 @@ import { FRAMEWORK_FEDERAL_LINE } from "../lib/site";
 const description =
   "The Colorado AI three-pillar framework: lead the AI economy, govern with AI, and protect Coloradans, plus the ten pledges we are asking every candidate to make. Join the movement.";
 
+// Short, scannable summaries (writing_guide.md 8.9 "Web copy"): each card front-loads
+// the point and the "The [pillar] plan" link below carries the full detail to the deep
+// pillar page (progressive disclosure). These replaced the dense PILLAR_DETAIL blocks
+// (2026-06-22); the deep pages in lib/pillar_pages.ts hold every supporting figure.
 const PILLAR_DETAIL: Record<string, string> = {
   protect:
-    "Strong protection is what lets Coloradans trust the AI era, and it holds AI to the same standard Colorado already applies to people. When an AI product causes one of the named harms, both the person and the company answer: the person who misused the AI is already liable under existing law, and a new private right of action adds the missing claim against the company that built the system, alongside attorney general injunctive relief, both limited to the named harms, with a harm-to-persons standard, revenue-scaled penalties, and renewable-energy and water rules for AI data centers. This is not a compliance regime. There is no licensing, no pre-approval, and no upfront paperwork. You answer only if you cause a named harm, and the safe harbor for responsible builders is optional. Naming the harms is deliberate. It limits the consequences to those harms, which keeps the law specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later. That law protects Coloradans.",
+    "It is the standard Colorado already applies to people, with no new compliance regime.",
   govern:
-    "Governing with AI gives Coloradans their time and money back, and lets the state do more without spending more. Pennsylvania cut license processing from 8 weeks to 2 days using AI document review, and its GenAI pilot freed about 8 hours per employee per week before expanding to 3,000 or more employees. Colorado serves about 886,000 licensees and about 65,000 businesses through DORA alone. AI handles intake and screening, humans approve, and Coloradans get answers in days.",
+    "Pennsylvania already cut license processing from 8 weeks to 2 days with AI.",
   lead:
-    "This build is what makes the AI era pay off for a normal Coloradan, in durable jobs that are hard to automate, a share of the wealth it creates, and a lower cost of living as AI drives down the price of essentials. Colorado can make the photonic chips AI runs on, power them with renewable energy now and unlimited fusion on the horizon, and invent what comes next, because the nation's largest quantum cluster is here to design the materials the next chips and the next grid will be made of. Colorado already draws about $5 billion a year in federal research funding, across its 33 federal labs and its universities, part of a broader federal footprint of about $38 billion a year. The next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030, with wins like the Elevate Quantum Tech Hub as the start.",
+    "Colorado already draws about $5 billion a year in federal research funding to build on.",
 };
 ---
 
@@ -25,9 +29,8 @@ const PILLAR_DETAIL: Record<string, string> = {
       <h1>A framework for Colorado's next elected officials</h1>
       <hr class="ink-rule" />
       <p class="ink-standfirst">
-        Colorado AI is a movement of Coloradans working to make the AI era work for us. Colorado
-        has the opportunity to be the capital of AI in the country. The opportunity for the AI era
-        is prosperity that reaches people, more time, security, and the freedom to pursue purpose,
+        Colorado AI is a movement working to make the AI era work for us. The opportunity is
+        prosperity that reaches people, more time, security, and the freedom to pursue purpose,
         creativity, community, and contribution.
       </p>
     </div>
@@ -61,10 +64,9 @@ const PILLAR_DETAIL: Record<string, string> = {
         <p class="eyebrow">The foundation under all three</p>
         <h3 id="council-foundation-heading">The Council for the Advancement of AI</h3>
         <p class="container-text council-foundation-text">
-          The governor convenes the Council in the first 90 days. It brings industry, government, and
-          AI experts to one table and hears the Coloradans the AI era affects. It shapes the state's
-          AI direction in the open, publishing the Coloradan Benefit Scorecard and the Colorado
-          Competitiveness Scorecard and setting the Company Safe-Harbor Framework.
+          The governor convenes the Council in the first 90 days, bringing industry, government, and AI
+          experts to one table and hearing Coloradans. It publishes the Coloradan Benefit Scorecard and
+          the Colorado Competitiveness Scorecard and sets the Company Safe-Harbor Framework.
         </p>
         <p class="pillar-link">
           <a href="/council/">What is the Council?</a>
@@ -77,10 +79,8 @@ const PILLAR_DETAIL: Record<string, string> = {
     <p class="eyebrow">The platform</p>
     <h2 id="ask-heading">This is what we are asking every candidate to commit to.</h2>
     <p class="scorecard-lede">
-      Our working group has identified 10 of the highest leverage items the next administration can
-      do immediately upon arrival in office. Each one shows where Colorado is today and where we can
-      go together by a date. The candidates most aligned with leading Colorado into the AI era are
-      the ones we will support.
+      Our working group identified the 10 highest-leverage items the next administration can do on
+      arrival. Each shows where Colorado is today and where we can go together by a date.
     </p>
     <p class="tagline ask-sub">
       Check the ones you want your next governor, attorney general, and senator to deliver, then

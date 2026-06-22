@@ -21,6 +21,7 @@ export type Visual =
   | { kind: "stat"; stat: string; caption: string }
   | { kind: "bars"; rows: { label: string; valueLabel: string; value: number; emphasis?: boolean }[] }
   | { kind: "enum"; items: string[] }
+  | { kind: "list"; items: string[] }
   | { kind: "roster"; items: { label: string; type: "corp" | "research" | "org" }[] }
   | { kind: "safeguards"; items: { icon: string; text: string }[] };
 
@@ -64,13 +65,13 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityLabel:
       "of voters, Republican and Democrat alike, prefer a candidate who protects consumers and kids from AI harms (Transparency Coalition, 2026).",
     opportunityIntro:
-      "Coloradans want the confidence that AI is on their side, and protection is how they get it. Certain AI providers are already hurting people, from chatbots and deepfakes that target kids to systems that deny care and rig the rent, and a leader who holds the companies behind those harms accountable earns Coloradans' trust, and their vote.",
+      "Coloradans want the confidence that AI is on their side, and protection is how they get it. A leader who holds companies accountable when their AI harms people earns Coloradans' trust, and their vote.",
     claims: [
       {
         icon: "scale",
         claim: "Colorado already holds people accountable for these harms, and can hold AI to the same standard",
         prose:
-          "Each of the harms below is documented in AI products today, and each is already a wrong the law addresses when a person causes it. When AI causes one of these harms, both the person and the company answer: the person who misused the AI is already liable under existing law, and a new private right of action adds the missing claim against the company that built the system. The framework names the harms so the protection is specific: the private right of action and the attorney general's enforcement power both attach to these named harms, and only these. Naming them is what limits the consequences. The law reaches these harms and no further, which keeps it specific and prosecutable, and the legislature can add a new harm to the list if one is identified and documented later.",
+          "Each harm below is already a wrong the law addresses when a person causes it. When AI causes one, both the person who misused it and the company that built it answer.",
         visuals: [
           {
             kind: "enum",
@@ -81,6 +82,15 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               "AI companions exploiting emotional dependency for commercial gain",
               "Automated denial of essential care or benefits",
               "Algorithmic price-fixing that raises what people pay",
+            ],
+          },
+          {
+            kind: "list",
+            items: [
+              "A new private right of action adds the missing claim against the company that built the system.",
+              "The attorney general can enforce too, both powers limited to these named harms and no further.",
+              "Naming the harms keeps the law specific and prosecutable.",
+              "The legislature can add a new harm later if one is documented.",
             ],
           },
           {
@@ -95,8 +105,18 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "file-check",
         claim: "Colorado already gives good businesses clear rules, and can give AI builders the same",
         prose:
-          "A builder that adopts the NIST AI Risk Management Framework, the closest thing to a recognized national AI safety standard, publishes its safety practices, and reports harms is protected from the named-harm lawsuits when it did it right, an affirmative defense earned by showing good-faith compliance, plus a right to cure a first-time, fixable problem before any penalty. The two intentional harms, child sexual abuse material and non-consensual sexual deepfakes, sit outside this shield, but a builder whose state-of-the-art safeguards are defeated by someone breaking the rules has still met the standard of care.",
+          "Good actors get clear protection. A builder who adopts the NIST AI Risk Management Framework, publishes its safety practices, and reports harms earns an affirmative defense against the named-harm lawsuits.",
         visuals: [
+          {
+            kind: "list",
+            items: [
+              "The NIST framework is the closest thing to a recognized national AI safety standard.",
+              "This is not a compliance regime: no licensing, no pre-approval, no upfront paperwork.",
+              "A right to cure fixes a first-time, fixable problem before any penalty.",
+              "The two intentional harms, CSAM and non-consensual sexual deepfakes, sit outside the shield.",
+              "A builder whose state-of-the-art safeguards are defeated by a rule-breaker has still met the standard of care.",
+            ],
+          },
           {
             kind: "stat",
             stat: "80%",
@@ -109,7 +129,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "droplets",
         claim: "Colorado already protects its water and renewable energy, and can hold AI data centers to the same standard",
         prose:
-          "There is no statewide rule today, so cities are banning data centers one at a time, and a builder cannot plan a multibillion-dollar project against a moving patchwork of local bans. One clear standard answers both questions at once, where you can build and what you must meet, which is the certainty the build actually needs. Colorado should set three plain rules: bring your own new renewable power, no potable water for cooling, and report energy and water use publicly every year. As electricity demand climbs more than 40% by 2035 (Xcel), bringing new power online means AI growth eases the load on the grid families rely on instead of straining it.",
+          "There is no statewide rule today, so cities are banning data centers one at a time. One clear standard gives builders certainty: where they can build and what they must meet.",
         visuals: [
           {
             kind: "safeguards",
@@ -117,6 +137,12 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               { icon: "wind", text: "Bring your own new renewable power" },
               { icon: "droplets", text: "No potable water for cooling" },
               { icon: "eye", text: "Public reporting of energy and water use" },
+            ],
+          },
+          {
+            kind: "list",
+            items: [
+              "As electricity demand climbs more than 40% by 2035 (Xcel), builders that bring their own new power add supply to the grid instead of straining it.",
             ],
           },
           {
@@ -160,7 +186,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityStat: "$1B+",
     opportunityLabel: "a year in operational cost savings Colorado can capture by the end of 2030, a state goal.",
     opportunityIntro:
-      "The chance is to give Coloradans their time and money back, and make government work the way people deserve. Colorado can stop waste and fraud, process routine licenses and permits in a day instead of weeks, and use AI to clear outdated rules. Other states have proven the pieces. Colorado can be the first to do all three.",
+      "The chance is to give Coloradans their time and money back, and make government work the way people deserve. Other states have proven the pieces, and Colorado can be the first to do all three.",
     claims: [
       {
         icon: "banknote",
@@ -187,6 +213,12 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               { label: "Colorado today", valueLabel: "weeks", value: 42 },
               { label: "Colorado by the end of 2030, a state goal", valueLabel: "1 day", value: 1, emphasis: true },
             ],
+          },
+          {
+            kind: "stat",
+            stat: "~8 hrs/wk",
+            caption:
+              "freed per state employee in Pennsylvania's GenAI pilot, before it scaled to 3,000 or more employees",
           },
         ],
       },
@@ -234,14 +266,21 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityLabel:
       "new good-paying jobs Colorado can add across these industries by 2035, a state goal.",
     opportunityIntro:
-      "The point of building the AI economy here is what it does for Coloradans, durable jobs, a share of the wealth it creates, and a lower cost of living as AI makes essentials cheaper. The AI economy will be one of the largest in history, and Colorado can make itself the capital of it in the country. Colorado already draws about $5 billion a year in federal research funding, part of a broader federal footprint of about $38 billion a year, and the next administration can grow that research base by $2.5 billion a year in new AI-economy investment by the end of 2030. The opportunity runs in three parts. Colorado can make the photonic chips AI runs on, power them with renewable energy now and unlimited fusion on the horizon, and invent what comes next, because the nation's largest quantum cluster is here to design the materials the next chips and the next grid will be made of.",
+      "Building the AI economy here means durable jobs, a share of the wealth, and a lower cost of living. The opportunity runs in three parts: make the chips, power them, and invent what comes next.",
     claims: [
       {
         icon: "factory",
         claim: "Colorado already makes the chips AI runs on, and can double the jobs by 2035",
         prose:
-          "The next leap in chips is photonic, computing and moving data with light at a fraction of the energy, heat, and cooling water of the electronics they replace. That cooler compute is the direct answer to the fear behind Denver's data-center moratorium. Colorado can make these chips on the mature manufacturing nodes it already runs, no bleeding-edge fab required, and the full value chain is here, from materials to design to the only flexible-substrate foundry outside Asia.",
+          "The next leap in chips is photonic: computing and moving data with light at a fraction of the energy, heat, and cooling water. That cooler compute is the direct answer to Denver's data-center moratorium.",
         visuals: [
+          {
+            kind: "list",
+            items: [
+              "Colorado can make these chips on the mature manufacturing nodes it already runs, no bleeding-edge fab required.",
+              "The full value chain is here, from materials to design to the only flexible-substrate foundry outside Asia.",
+            ],
+          },
           {
             kind: "roster",
             items: [
@@ -269,8 +308,17 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "wind",
         claim: "Colorado already builds renewable energy, and can power the AI era with it now, and unlimited fusion next",
         prose:
-          "AI's real limit is power, and Colorado can make that its advantage. Pairing new data centers with new wind, sun, geothermal, and storage turns AI's appetite for power into the largest renewable-energy build the state has ever done, adding renewable supply to the grid rather than draining it, and in time into unlimited fusion. Geothermal, the renewable that runs around the clock, is the always-on power a data center needs. Colorado already manufactures wind, solar, and batteries, runs a nation-leading geothermal program, anchors the nation's renewable-energy lab, and is building the ATLAS laser-fusion research facility at CSU.",
+          "AI's real limit is power, and Colorado can make that its advantage. Pairing new data centers with new wind, sun, geothermal, and storage adds renewable supply to the grid instead of draining it.",
         visuals: [
+          {
+            kind: "list",
+            items: [
+              "This turns AI's appetite for power into the largest renewable-energy build the state has ever done, and in time into unlimited fusion.",
+              "Geothermal, the renewable that runs around the clock, is the always-on power a data center needs.",
+              "Colorado already manufactures wind, solar, and batteries, runs a nation-leading geothermal program, and anchors the nation's renewable-energy lab.",
+              "It is building the ATLAS laser-fusion research facility at CSU.",
+            ],
+          },
           {
             kind: "roster",
             items: [
@@ -299,8 +347,16 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         icon: "atom",
         claim: "Colorado runs the nation's largest quantum cluster, and can invent what comes next",
         prose:
-          "Quantum computing is the discovery engine. Designing better materials, the cheaper chips, the better batteries and superconductors, the next generation of fusion magnets the first two cards depend on, is a quantum problem ordinary computers cannot solve. Colorado holds the strongest hand in the country, the nation's largest quantum cluster and the deep science behind it, and Quantinuum, which in 2025 measured the electron-pairing behind superconductivity on its Helios machine. No material designed by a quantum computer is in use yet, and that is exactly the race Colorado intends to win.",
+          "Quantum computing is the discovery engine. Designing the cheaper chips, better batteries, and fusion magnets the first two cards depend on is a quantum problem ordinary computers cannot solve.",
         visuals: [
+          {
+            kind: "list",
+            items: [
+              "Colorado holds the strongest hand in the country: the nation's largest quantum cluster and the deep science behind it.",
+              "Quantinuum measured the electron-pairing behind superconductivity on its Helios machine in 2025.",
+              "No material designed by a quantum computer is in use yet, and that is exactly the race Colorado intends to win.",
+            ],
+          },
           {
             kind: "roster",
             items: [

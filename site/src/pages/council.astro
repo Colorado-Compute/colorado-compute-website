@@ -19,7 +19,7 @@ const COUNCIL_DOES = [
   "Deliberates and shapes Colorado's direction on AI in the open, hearing directly from Coloradans through public forums and input",
   "Creates and publishes the annual Coloradan Benefit Scorecard, tracking whether the AI era is benefiting all Coloradans",
   "Creates and publishes the annual Colorado Competitiveness Scorecard, tracking how Colorado's AI economy is doing",
-  "Sets and keeps current the Company Safe-Harbor Framework that Colorado's law creates, a good-actor standard such as the NIST AI Risk Management Framework, so responsible AI companies have clear rules",
+  "Sets the Company Safe-Harbor Framework, a good-actor standard such as the NIST AI Risk Management Framework, so responsible AI companies have clear rules",
 ];
 const COUNCIL_SEATS = [
   "Heads of the governor's office departments",
@@ -44,10 +44,8 @@ const COUNCIL_STRUCTURE = [
       <h1>The Council for the Advancement of AI</h1>
       <hr class="ink-rule" />
       <p class="ink-standfirst">
-        The Council for the Advancement of AI is a public body that Colorado's next governor
-        convenes in the first 90 days. It brings industry, government, and AI experts to one table,
-        and hears the people the AI era affects, with one charge: make the AI era serve all
-        Coloradans. Colorado has done this before, and it worked.
+        The Council is a public body Colorado's next governor convenes in the first 90 days. It brings
+        industry, government, and AI experts to one table to make the AI era serve all Coloradans.
       </p>
     </div>
   </section>
@@ -57,10 +55,7 @@ const COUNCIL_STRUCTURE = [
     <h2 id="what-heading">A standing table where Coloradans shape how AI serves them.</h2>
     <p>
       Most states are letting the AI era happen to them. The Council is how Coloradans shape it
-      together, on purpose, so the technology serves everyone. It is not a regulator and not a
-      lobby. It is a public, time-bound body where Colorado's leaders and AI experts deliberate and
-      shape the state's direction in the open, and where the people AI affects are heard through
-      public forums and input.
+      together, on purpose, so the technology serves everyone, and it is not a regulator or a lobby.
     </p>
     <p class="define">
       In plain terms, the Council is where Coloradans come together, in public, to make sure the AI
@@ -72,11 +67,9 @@ const COUNCIL_STRUCTURE = [
     <p class="eyebrow">The precedent</p>
     <h2 id="precedent-heading">Colorado has done this before.</h2>
     <p>
-      In 2018, Governor John Hickenlooper and the Colorado Office of Economic Development and
-      International Trade convened the Council for the Advancement of Blockchain Technology Use. It
-      ran on a public, 90-day mandate and put industry and government at the same table to position
-      Colorado for an emerging technology. The Council for the Advancement of AI follows that proven
-      model, scaled to the stakes of AI.
+      In 2018, Governor John Hickenlooper convened the Council for the Advancement of Blockchain
+      Technology Use on a public, 90-day mandate. The Council for the Advancement of AI follows that
+      proven model, scaled to the stakes of AI.
     </p>
   </section>
 
@@ -108,9 +101,8 @@ const COUNCIL_STRUCTURE = [
     <div class="scorecard-callout card">
       <p class="eyebrow">The Coloradan Benefit Scorecard</p>
       <p>
-        Once a year, the Council reports back to the people: is the AI era making life better in
-        Colorado? It looks at the cost of living, the opportunities opening up, the time freed from
-        drudgery, and the harms held at bay. It is how Coloradans hold the promise to account.
+        Once a year, the Council reports back: is the AI era making life better in Colorado? It looks
+        at the cost of living, opportunities, time freed from drudgery, and harms held at bay.
       </p>
     </div>
 
@@ -129,11 +121,19 @@ const COUNCIL_STRUCTURE = [
     <h2 id="groundwork-heading">The groundwork is already underway.</h2>
     <p>
       The next governor convenes the Council, but Colorado AI is making sure it can move on day one.
-      We are gathering the leaders, founders, and experts who would serve, drafting the scorecards
-      and the safe-harbor framework the Council could adopt as starting points, and framing the
-      first questions it should take up. When Colorado's next leader is ready to lead on AI, the
-      Council will not start from a blank page. And if the Council is not convened, Colorado AI will
-      carry these forward with the governor, the attorney general, and the legislature.
+      We are already doing the groundwork:
+    </p>
+    <ul class="flow-list">
+      <li>Gathering the leaders, founders, and experts who would serve.</li>
+      <li>
+        Drafting the scorecards and the safe-harbor framework the Council could adopt as starting
+        points.
+      </li>
+      <li>Framing the first questions it should take up.</li>
+    </ul>
+    <p>
+      So Colorado's next leader will not start from a blank page. If the Council is not convened,
+      Colorado AI carries these forward with the governor, the attorney general, and the legislature.
     </p>
   </section>
 
@@ -204,6 +204,32 @@ const COUNCIL_STRUCTURE = [
   }
 
   h2 { margin-block-end: var(--space-3); }
+
+  /* Inline flow list (the groundwork steps), gold-ink square bullet to match the
+     council-col and structure lists. */
+  .flow-list {
+    list-style: none;
+    padding: 0;
+    margin-block: var(--space-3);
+    display: grid;
+    gap: var(--space-2);
+    max-width: 60ch;
+  }
+  .flow-list li {
+    position: relative;
+    padding-inline-start: var(--space-5);
+    line-height: 1.45;
+  }
+  .flow-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-gold-ink);
+  }
 
   /* Plain-terms definition line. */
   .define {
