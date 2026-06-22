@@ -59,12 +59,12 @@ const beliefs = [
     <p class="eyebrow">Join us</p>
     <h2 id="join-heading">Will you join us?</h2>
     <p class="join-lead">We are building a community that moves AI forward in Colorado.</p>
-    <CommunityLinks eyebrow={null} heading={null} lead="" />
-    <h3 class="add-name-heading">Or add your name</h3>
-    <p class="add-name-lead">
+    <p class="join-lead">
       Leave your email and we will keep you posted on how to help make Colorado the capital of AI.
     </p>
     <JoinForm compact returnTo="/" />
+    <h3 class="join-subhead">Or join the conversation</h3>
+    <CommunityLinks eyebrow={null} heading={null} lead="" />
   </section>
 
   <section class="section container">
@@ -120,9 +120,5 @@ const beliefs = [
     max-width: 52ch;
     margin-block: var(--space-2) var(--space-4);
   }
-  .add-name-heading { margin-block-start: var(--space-6); margin-block-end: var(--space-2); }
-  .add-name-lead {
-    max-width: 52ch;
-    margin-block-end: var(--space-4);
-  }
+  .join-subhead { margin-block-start: var(--space-6); margin-block-end: var(--space-2); }
 </style>
