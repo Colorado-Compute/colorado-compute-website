@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import JoinForm from "../components/JoinForm.astro";
 import PillarColumn from "../components/PillarColumn.astro";
 import { PILLARS, PILLAR_INTRO } from "../lib/pillars";
+import { FRAMEWORK_FEDERAL_LINE } from "../lib/site";
 
 const description =
   "The Colorado AI three-pillar framework: lead the AI economy, govern with AI, and protect Coloradans, plus the ten pledges we are asking every candidate to make. Join the movement.";
@@ -36,6 +37,7 @@ const PILLAR_DETAIL: Record<string, string> = {
     <p class="eyebrow">The framework, three pillars</p>
     <h2 id="pillars-heading" class="visually-hidden">The framework's three pillars</h2>
     <p class="container-text pillar-intro">{PILLAR_INTRO}</p>
+    <p class="caption framework-federal container-text">{FRAMEWORK_FEDERAL_LINE}</p>
     <div class="pillar-grid">
       {
         PILLARS.map((p) => (
@@ -125,6 +127,7 @@ const PILLAR_DETAIL: Record<string, string> = {
     max-width: 60ch;
   }
   .pillar-intro { margin-block-end: var(--space-4); }
+  .framework-federal { margin-block-end: var(--space-4); }
   .pillar-grid {
     display: grid;
     gap: var(--space-5);

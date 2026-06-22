@@ -1,10 +1,10 @@
 ---
-// Footer, three stacked bands inside one .container:
+// Footer, two stacked bands inside one .container:
 //   1. brand rail (mark, motto, spine, repeated Join CTA) + four labeled link
 //      columns sourced from FOOTER_GROUPS (site.ts);
-//   2. the dated federal-reassurance policy line;
-//   3. a quiet meta bar: computed-year copyright, the form-data reassurance,
+//   2. a quiet meta bar: computed-year copyright, the form-data reassurance,
 //      and the mono founder credit.
+// The federal-reassurance policy line moved to the Framework page (2026-06-22).
 // The community-group links (LinkedIn/WhatsApp) carry the safe-link rel + a
 // new-tab affordance; content.test.ts requires both on every page.
 import {
@@ -14,7 +14,6 @@ import {
   JOIN_CTA,
   TRACKER_LIVE,
   FOOTER_GROUPS,
-  FOOTER_FEDERAL_LINE,
   FOOTER_DATA_NOTE,
 } from "../lib/site";
 import Icon from "./Icon.astro";
@@ -77,8 +76,6 @@ const groupId = (eyebrow: string) => `footer-${eyebrow.toLowerCase().replace(/\s
         }
       </nav>
     </div>
-
-    <p class="footer-federal">{FOOTER_FEDERAL_LINE}</p>
 
     <div class="footer-meta">
       <div class="footer-meta-text">
@@ -166,17 +163,7 @@ const groupId = (eyebrow: string) => `footer-${eyebrow.toLowerCase().replace(/\s
   .footer-nav .icon { color: var(--color-stone); }
   .footer-soon { color: var(--color-stone); }
 
-  /* Band 2: the dated federal-reassurance policy line. */
-  .footer-federal {
-    font-size: var(--text-caption);
-    color: var(--color-ink);
-    max-width: var(--container-text);
-    margin-block-start: var(--space-6);
-    padding-block-start: var(--space-5);
-    border-top: var(--rule-hairline) solid var(--color-mist);
-  }
-
-  /* Band 3: the quiet meta bar. */
+  /* Band 2: the quiet meta bar. */
   .footer-meta {
     display: flex;
     flex-wrap: wrap;

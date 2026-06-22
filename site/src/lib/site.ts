@@ -129,10 +129,12 @@ export const FOOTER_GROUPS: FooterGroup[] = [
   },
 ];
 
-// Footer prose that is not a link. The federal-reassurance sentence is a dated,
-// load-bearing policy claim; the data note is the global form-data reassurance
-// (Paul, 2026-06-19). Both stay single strings, not part of FOOTER_GROUPS.
-export const FOOTER_FEDERAL_LINE =
+// The federal-reassurance sentence is a dated, load-bearing policy claim. It
+// renders on the Framework page (under the three-pillar intro), not the footer
+// (Paul, 2026-06-22; moved off the footer). FOOTER_DATA_NOTE is the global
+// form-data reassurance still shown in the footer meta bar (Paul, 2026-06-19).
+// Both stay single strings, not part of FOOTER_GROUPS.
+export const FRAMEWORK_FEDERAL_LINE =
   "This framework works with the national AI framework released March 20, 2026, and keeps child safety, fraud, and consumer protection in the state's hands.";
 export const FOOTER_DATA_NOTE =
   "We use your information only to organize the movement, and we never sell it.";
