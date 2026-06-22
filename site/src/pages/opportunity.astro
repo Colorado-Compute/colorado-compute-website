@@ -86,6 +86,28 @@ const NUMBERS = [
     </div>
   </section>
 
+  <section class="section container builders" aria-labelledby="builders-heading">
+    <p class="eyebrow">The environment that lets builders build</p>
+    <hr class="page-title-rule" />
+    <h2 id="builders-heading" class="visually-hidden">The environment that lets builders build</h2>
+    <p class="container-text">
+      None of this happens without builders, so the state's job is to keep them here. Colorado is
+      already the third most concentrated tech economy in the nation, about 10% of its jobs and 20%
+      of its GDP.
+    </p>
+    <p class="container-text">
+      The universities and the Boulder national labs are the research engine, and an
+      apprenticeship-led workforce is the model the top innovation economies run on.
+    </p>
+    <p class="container-text">
+      Fast-track permitting, university commercialization support, and a startup-accessible Colorado
+      Responsible AI designation keep the chips, the energy, and the quantum work being done here.
+    </p>
+    <p class="container-text">
+      Colorado's AI rules stay light, with a safe harbor for responsible builders.
+    </p>
+  </section>
+
   <section class="section container container-text">
     <p class="tagline closing-line">
       We're forming a movement to lead Colorado into the AI era.
@@ -127,6 +149,10 @@ const NUMBERS = [
   }
 
   .opp-lead { margin-block-end: var(--space-5); }
+
+  /* Builder-environment section: space the stacked prose blocks so each scans as
+     its own unit (the page's other sections use a single paragraph). */
+  .builders p.container-text + p.container-text { margin-block-start: var(--space-4); }
 
   /* Capability strip: one Pine Green band, Paper-cream icons and labels, with
      Evergreen hairline dividers (both on-palette, no raw hex). Wraps on narrow

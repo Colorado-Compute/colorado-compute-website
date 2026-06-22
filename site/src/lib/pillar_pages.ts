@@ -41,11 +41,6 @@ export interface PillarPageContent {
   opportunityLabel: string;
   opportunityIntro: string;
   claims: ClaimCard[];
-  // Optional supporting-enabler + abundance sections, rendered between the claim
-  // cards and the ask. Lead populates both (the startup-first environment under
-  // all three cards, and the abundance "why"); Govern/Protect omit them.
-  enabler?: { eyebrow: string; heading: string; prose: string };
-  abundance?: { eyebrow: string; heading: string; prose: string };
   askStat: string;
   askStatLabel: string;
   askHeadline: string;
@@ -330,18 +325,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
         ],
       },
     ],
-    enabler: {
-      eyebrow: "The foundation",
-      heading: "The environment that lets builders build",
-      prose:
-        "None of this happens without builders, so the environment underneath all three is part of the pillar. Colorado ranks third in the nation by tech-economy concentration, about 10% of employment and 20% of GDP, and the framework's thresholds never touch a Colorado startup. The universities and the Boulder national labs are the research engine, and the workforce build runs on apprenticeships, the model the top innovation economies use. Fast-track permitting, university commercialization support, and a startup-accessible Colorado Responsible AI designation keep the chips, the energy, and the quantum work being done here.",
-    },
-    abundance: {
-      eyebrow: "What it is all for",
-      heading: "Abundance is the point",
-      prose:
-        "Chips, energy, and quantum are what Colorado builds. Abundance is what they are for. The build creates durable, hard-to-automate jobs. Coloradans share in the wealth it creates as owners. And as AI drives down the cost of essentials, a Coloradan's dollar buys more. The pillar is judged by one thing, whether the AI era leaves a normal Coloradan better off.",
-    },
     askStat: "2.67x",
     askStatLabel: "jobs created across Colorado for every AI and tech job (Colorado Technology Association).",
     askHeadline: "Built in Colorado, these industries create jobs and a stronger economy for every Coloradan",
