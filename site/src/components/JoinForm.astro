@@ -31,6 +31,16 @@ const { returnTo, compact = false } = Astro.props;
   </div>
 
   <form method="post" action="/api/join" novalidate={false}>
+    {!compact && (
+    <fieldset class="pillar-checks">
+      <legend class="visually-hidden">Which pledges are you looking for?</legend>
+      <p class="commit-tally">
+        <span data-commit-count>0</span> of <span data-commit-total>10</span> selected
+      </p>
+      <PledgeChecks groups={SCORECARD} />
+    </fieldset>
+    )}
+
     <div class="form-field">
       <label for="join-name">Name (required)</label>
       <input id="join-name" name="name" type="text" required maxlength="120" autocomplete="name" />
@@ -57,15 +67,6 @@ const { returnTo, compact = false } = Astro.props;
           autocomplete="url"
         />
       </div>
-    )}
-    {!compact && (
-    <fieldset class="pillar-checks">
-      <legend>Which pledges are you looking for? (optional)</legend>
-      <p class="commit-tally">
-        <span data-commit-count>0</span> of <span data-commit-total>10</span> selected
-      </p>
-      <PledgeChecks groups={SCORECARD} />
-    </fieldset>
     )}
 
     {!compact && (
