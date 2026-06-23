@@ -28,7 +28,7 @@ describe("readability core", () => {
 
   it("exempts an anaphora triad from the length fail", () => {
     const triad =
-      "Colorado can make the chips that the whole AI era will run on. Colorado can power those chips with the cleanest grid in the country. Colorado can invent the materials that the next chips will be made of.";
+      "Colorado can make the chips that the whole AI era will run on. Colorado can power those chips with renewable energy now, and unlimited fusion next. Colorado can invent the materials that the next chips will be made of.";
     const f = analyzeText(triad);
     expect(f.anaphora).toBe(true);
     expect(f.verdict).not.toBe("FAIL");
