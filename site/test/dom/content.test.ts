@@ -66,10 +66,12 @@ describe("every built page", () => {
     // Greeting carries persona only; topics are not re-listed here.
     expect(home!.html).toContain("Ask me anything");
     expect(home!.html).not.toContain("I was built to help answer questions");
-    // Identity trade-off lives in the consent line.
-    expect(home!.html).toContain("to get a reply and movement updates");
-    // Privacy note owns saving + IP; the old doubled lines are gone.
-    expect(home!.html).toContain("We save chats to improve them, and never store your");
+    // Consent line discloses the sign-up plainly (compliance 2.1/2.6).
+    expect(home!.html).toContain("add you to movement updates");
+    // Privacy note discloses retention (2.5) and a removal path (2.6); the old
+    // doubled lines are gone.
+    expect(home!.html).toContain("we clear them, and never store your IP");
+    expect(home!.html).toContain("to see or remove yours");
     expect(home!.html).not.toContain("Chats are saved to improve our answers");
     expect(home!.html).not.toContain("to keep you posted");
     // The identity-gate prompt ships in the DOM (revealed after the first answer).

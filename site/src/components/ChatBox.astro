@@ -31,9 +31,10 @@ const SUGGESTIONS = [
 const GREETING =
   "Hi, I'm ColorAIdo. Ask me anything and I'll answer directly. If I don't know, I'll point you to the right person.";
 
-// Identity trade-off lives here only; the privacy note below owns "saved + no IP".
+// The consent line discloses the sign-up (email adds you to the list); the
+// privacy note below owns saving, retention, no-IP, and the removal path.
 const CONSENT_SHARE =
-  "Add your name and email to get a reply and movement updates, or check 'Chat anonymously' to continue without sharing them.";
+  "Share your name and email, and we'll reply and add you to movement updates. Or check 'Chat anonymously' to continue without sharing them.";
 const CONSENT_ANON = "You're chatting anonymously. Nothing that identifies you is saved.";
 ---
 
@@ -117,9 +118,9 @@ const CONSENT_ANON = "You're chatting anonymously. Nothing that identifies you i
   </div>
 
   <p class="caption assistant-note">
-    Answers are AI-generated and may be imperfect. We save chats to improve them, and never store your
-    IP. For anything specific, email <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a> or use the
-    <a href="/contact/">contact page</a>.
+    Answers are AI-generated and may be imperfect. We save chats to improve our answers, keep them until
+    we clear them, and never store your IP. Email <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a> or use
+    the <a href="/contact/">contact page</a> to see or remove yours, or for anything specific.
   </p>
 </div>
 
