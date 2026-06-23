@@ -1,7 +1,7 @@
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 
-import { builtPages } from "./pages";
+import { contentPages } from "./pages";
 
 // Structural accessibility over the built HTML. jsdom has no layout, so
 // rendering-dependent rules (color-contrast) can't run here and are disabled;
@@ -26,7 +26,7 @@ function loadDocument(html: string): void {
 }
 
 describe("accessibility (axe-core, structural)", () => {
-  it.each(builtPages().map((p) => [p.route, p.html] as const))(
+  it.each(contentPages().map((p) => [p.route, p.html] as const))(
     "%s has no axe violations",
     async (_route, html) => {
       loadDocument(html);

@@ -14,6 +14,12 @@ export interface BuiltPage {
   file: string;
   /** Raw file contents. */
   html: string;
+  /**
+   * True for Astro redirect stubs (e.g. /pledges/ -> /framework/): a minimal
+   * meta-refresh page, not a BaseLayout page, so it is exempt from the per-page
+   * structural/a11y/footer contracts. Use contentPages() to skip them.
+   */
+  isRedirect: boolean;
 }
 
 function walkHtml(dir: string): string[] {
@@ -39,9 +45,16 @@ export function builtPages(): BuiltPage[] {
       if (rel === "index.html") route = "/";
       else if (rel.endsWith("/index.html")) route = "/" + rel.slice(0, -"index.html".length);
       else route = "/" + rel; // e.g. /404.html
-      return { route, file, html: readFileSync(file, "utf8") };
+      const html = readFileSync(file, "utf8");
+      const isRedirect = /<meta[^>]+http-equiv=["']?refresh["']?/i.test(html);
+      return { route, file, html, isRedirect };
     })
     .sort((a, b) => a.route.localeCompare(b.route));
+}
+
+/** Built pages minus redirect stubs: the full BaseLayout pages tests assert on. */
+export function contentPages(): BuiltPage[] {
+  return builtPages().filter((p) => !p.isRedirect);
 }
 
 export function readDist(relativePath: string): string {

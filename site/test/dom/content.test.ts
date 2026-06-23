@@ -8,6 +8,9 @@ import { SCORECARD } from "../../src/lib/scorecard";
 import { WHATSAPP_LIVE } from "../../src/lib/site";
 
 const pages = builtPages();
+// Redirect stubs (e.g. /pledges/) are minimal meta-refresh pages, not BaseLayout
+// pages, so they are exempt from the per-page structural/footer/a11y contracts.
+const contentPages = pages.filter((p) => !p.isRedirect);
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
 
 const commitmentValues = (doc: Document) =>
@@ -78,7 +81,14 @@ describe("every built page", () => {
     expect(doc.querySelector("[data-gate-msg]")).not.toBeNull();
   });
 
-  it.each(pages.map((p) => [p.route, p] as const))(
+  it("/pledges/ is a redirect to /framework/ (where ColorAIdo points pledge questions)", () => {
+    const p = pages.find((x) => x.route === "/pledges/");
+    expect(p, "/pledges/ should be built as a redirect stub").toBeTruthy();
+    expect(p!.isRedirect, "/pledges/ should be a meta-refresh redirect").toBe(true);
+    expect(p!.html).toContain("url=/framework/");
+  });
+
+  it.each(contentPages.map((p) => [p.route, p] as const))(
     "%s has the SEO + structural contract from BaseLayout",
     (_route, page) => {
       const doc = parse(page.html);
@@ -125,7 +135,7 @@ describe("voice/brand discipline in rendered text", () => {
     ].join("\n");
   }
 
-  it.each(pages.map((p) => [p.route, p] as const))("%s is clean", (_route, page) => {
+  it.each(contentPages.map((p) => [p.route, p] as const))("%s is clean", (_route, page) => {
     const text = publicText(parse(page.html));
     const hits = banned.filter(([, re]) => re.test(text)).map(([label]) => label);
     expect(hits).toEqual([]);
@@ -213,7 +223,7 @@ describe("community group links", () => {
   const liveGroups = WHATSAPP_LIVE ? [LINKEDIN, WHATSAPP] : [LINKEDIN];
 
   it("every page links to its live groups (footer at minimum), opened safely", () => {
-    for (const page of pages) {
+    for (const page of contentPages) {
       const doc = parse(page.html);
       for (const url of liveGroups) {
         const matches = anchorsTo(doc, url);
@@ -241,7 +251,7 @@ describe("community group links", () => {
 
   it("does not surface WhatsApp anywhere while it is paused", () => {
     if (WHATSAPP_LIVE) return; // the live-groups assertions cover the enabled case
-    for (const page of pages) {
+    for (const page of contentPages) {
       const doc = parse(page.html);
       expect(anchorsTo(doc, WHATSAPP).length, `${page.route} must not link WhatsApp`).toBe(0);
     }

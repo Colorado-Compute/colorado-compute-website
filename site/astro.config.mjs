@@ -39,6 +39,10 @@ const SITEMAP_EXCLUDE = [
 export default defineConfig({
   site: "https://coloradoai.us",
   output: "static",
+  // /pledges/ is not its own page; the pledges live on the framework page. The
+  // redirect gives the path a real destination so ColorAIdo can point visitors
+  // there (and anyone who types it lands somewhere) instead of a 404.
+  redirects: { "/pledges": "/framework/" },
   trailingSlash: "always",
   vite: {
     build: { assetsInlineLimit },
