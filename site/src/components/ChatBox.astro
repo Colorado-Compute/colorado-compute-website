@@ -25,12 +25,12 @@ const SUGGESTIONS = [
 ];
 
 const GREETING =
-  "Hello, I am ColorAIdo. I was built to help answer questions about the Colorado AI movement and framework. Let me know what questions you have and I will answer them directly. If I don't know the answer, I will direct you to email paul@coloradoai.us.";
+  "Hi, I'm ColorAIdo. Ask me anything and I'll answer directly. If I don't know, I'll point you to the right person.";
 
+// Identity trade-off lives here only; the privacy note below owns "saved + no IP".
 const CONSENT_SHARE =
-  "Your chat is saved to improve our answers. Add your name and email (optional) to get a reply and movement updates, or switch to anonymous to save nothing that identifies you.";
-const CONSENT_ANON =
-  "You are chatting anonymously. We save the questions to improve answers, nothing that identifies you.";
+  "Add your name and email to get a reply and movement updates, or check 'Chat anonymously' to continue without sharing them.";
+const CONSENT_ANON = "You're chatting anonymously. Nothing that identifies you is saved.";
 ---
 
 <div class="assistant-col">
@@ -102,6 +102,9 @@ const CONSENT_ANON =
         <span data-consent-share>{CONSENT_SHARE}</span>
         <span data-consent-anon hidden>{CONSENT_ANON}</span>
       </p>
+      <p class="assistant-gate" data-gate-msg hidden role="alert">
+        Add your name and email, or check 'Chat anonymously' to continue.
+      </p>
       <label class="assistant-anon">
         <input type="checkbox" data-anon />
         <span>Chat anonymously</span>
@@ -110,9 +113,9 @@ const CONSENT_ANON =
   </div>
 
   <p class="caption assistant-note">
-    Answers are AI-generated and may be imperfect. Chats are saved to improve our answers, and if you
-    share your email, to keep you posted. We never store your IP. For anything specific, message us at
-    <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a> or the <a href="/contact/">contact page</a>.
+    Answers are AI-generated and may be imperfect. We save chats to improve them, and never store your
+    IP. For anything specific, email <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a> or use the
+    <a href="/contact/">contact page</a>.
   </p>
 </div>
 
@@ -132,6 +135,8 @@ const CONSENT_ANON =
     const anon = root.querySelector<HTMLInputElement>("[data-anon]");
     const consentShare = root.querySelector<HTMLElement>("[data-consent-share]");
     const consentAnon = root.querySelector<HTMLElement>("[data-consent-anon]");
+    const sharePanel = root.querySelector<HTMLElement>(".assistant-share");
+    const gateMsg = root.querySelector<HTMLElement>("[data-gate-msg]");
 
     // Groups all turns of this visit. Not personal; only used to reconstruct a
     // conversation in the log table.
@@ -146,8 +151,47 @@ const CONSENT_ANON =
     const history: { role: "user" | "assistant"; content: string }[] = [];
     let busy = false;
 
+    // Identity gate: the first question is free; after the first answer the
+    // visitor must give a name + email or check anonymous to continue.
+    let firstAnswerDone = false;
+    let identityResolved = false;
+
+    // Mirror of isPlausibleEmail in worker/lib/validate.ts.
+    const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v || "").trim());
+
     function anonymous(): boolean {
       return !!anon && anon.checked;
+    }
+    function identityProvided(): boolean {
+      return !!nameInput?.value.trim() && !!emailInput && emailOk(emailInput.value);
+    }
+    function choiceMade(): boolean {
+      return anonymous() || identityProvided();
+    }
+
+    function dropOptionalPlaceholders() {
+      if (nameInput) nameInput.placeholder = "Your name";
+      if (emailInput) emailInput.placeholder = "Your email";
+    }
+    // Proactive, calm: highlight the choice after the first answer.
+    function emphasizeChoice() {
+      sharePanel?.classList.add("needs-choice");
+      dropOptionalPlaceholders();
+      sharePanel?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    // Active block: a turn-2 send was attempted without a choice. Swap the calm
+    // consent line for the imperative so only one line shows, never both.
+    function blockForChoice() {
+      emphasizeChoice();
+      if (consentShare) consentShare.hidden = true;
+      if (gateMsg) gateMsg.hidden = false;
+      nameInput?.focus();
+    }
+    function clearGate() {
+      sharePanel?.classList.remove("needs-choice");
+      if (gateMsg) gateMsg.hidden = true;
+      // Restore the consent line (share mode) or leave it hidden (anonymous).
+      if (consentShare) consentShare.hidden = anonymous();
     }
 
     // Reflect the share/anonymous state: hide the identity fields and swap the
@@ -182,6 +226,11 @@ const CONSENT_ANON =
     async function ask(question: string) {
       const q = question.trim();
       if (!q || busy) return;
+      // Past the first answer, an unresolved visitor must choose before sending.
+      if (firstAnswerDone && !identityResolved && !choiceMade()) {
+        blockForChoice();
+        return;
+      }
       if (suggestions) suggestions.hidden = true;
 
       addMessage("user", q);
@@ -200,6 +249,11 @@ const CONSENT_ANON =
         name: isAnon ? "" : (nameInput?.value ?? ""),
         email: isAnon ? "" : (emailInput?.value ?? ""),
       };
+      // This send carries a clear choice (anonymous or a valid name + email).
+      if (choiceMade()) {
+        identityResolved = true;
+        clearGate();
+      }
 
       try {
         const res = await fetch(endpoint, {
@@ -222,6 +276,11 @@ const CONSENT_ANON =
         setBusy(false);
         log.scrollTop = log.scrollHeight;
         input.focus();
+        // First answer is in: prompt for the identity choice if still unresolved.
+        if (!firstAnswerDone) {
+          firstAnswerDone = true;
+          if (!identityResolved) emphasizeChoice();
+        }
       }
     }
 
@@ -230,7 +289,31 @@ const CONSENT_ANON =
       ask(input.value);
     });
 
-    if (anon) anon.addEventListener("change", syncMode);
+    function onAnonChange() {
+      syncMode();
+      if (anonymous()) {
+        // Anonymous is a complete choice: stop gating, clear any prompt.
+        identityResolved = true;
+        clearGate();
+      } else {
+        // Back to share: re-derive, and re-emphasize if past the first answer.
+        identityResolved = identityProvided();
+        if (firstAnswerDone && !identityResolved) emphasizeChoice();
+      }
+    }
+    if (anon) anon.addEventListener("change", onAnonChange);
+
+    // As soon as a valid name + email is present, drop the alert and bring the
+    // consent line back, so the slot is never empty and never doubled.
+    function maybeClearAlert() {
+      if (gateMsg && !gateMsg.hidden && identityProvided()) {
+        gateMsg.hidden = true;
+        if (consentShare) consentShare.hidden = anonymous();
+      }
+    }
+    nameInput?.addEventListener("input", maybeClearAlert);
+    emailInput?.addEventListener("input", maybeClearAlert);
+
     syncMode();
 
     if (suggestions) {
@@ -386,6 +469,25 @@ const CONSENT_ANON =
     height: 18px;
     accent-color: var(--color-pine-green);
     cursor: pointer;
+  }
+
+  /* The .hidden toggles (suggestions after the first ask; identity fields in
+     anonymous mode) must beat the `display: flex` above, which otherwise wins. */
+  .suggestions[hidden],
+  .share-fields[hidden] {
+    display: none;
+  }
+
+  /* After the first answer, draw the eye to the identity choice. */
+  .assistant-share.needs-choice {
+    border-top-color: var(--color-gold-ink);
+  }
+  .assistant-gate {
+    margin: 0;
+    font-size: var(--text-caption);
+    font-weight: 700;
+    color: var(--color-gold-ink);
+    line-height: 1.5;
   }
 
   .assistant-note {

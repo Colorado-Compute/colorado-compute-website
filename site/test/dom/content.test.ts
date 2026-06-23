@@ -56,6 +56,26 @@ describe("every built page", () => {
     expect(home!.html).toContain("Ask ColorAIdo");
   });
 
+  it("says each ColorAIdo key point once (de-dup regression guard)", () => {
+    // Each point has one owner: persona -> greeting, topics -> the lead, the
+    // identity trade-off -> the consent line, saving + IP -> the privacy note.
+    // Guards against the doubled phrasing creeping back into the card.
+    const home = pages.find((p) => p.route === "/");
+    expect(home, "home page should be built").toBeTruthy();
+    const doc = parse(home!.html);
+    // Greeting carries persona only; topics are not re-listed here.
+    expect(home!.html).toContain("Ask me anything");
+    expect(home!.html).not.toContain("I was built to help answer questions");
+    // Identity trade-off lives in the consent line.
+    expect(home!.html).toContain("to get a reply and movement updates");
+    // Privacy note owns saving + IP; the old doubled lines are gone.
+    expect(home!.html).toContain("We save chats to improve them, and never store your");
+    expect(home!.html).not.toContain("Chats are saved to improve our answers");
+    expect(home!.html).not.toContain("to keep you posted");
+    // The identity-gate prompt ships in the DOM (revealed after the first answer).
+    expect(doc.querySelector("[data-gate-msg]")).not.toBeNull();
+  });
+
   it.each(pages.map((p) => [p.route, p] as const))(
     "%s has the SEO + structural contract from BaseLayout",
     (_route, page) => {
