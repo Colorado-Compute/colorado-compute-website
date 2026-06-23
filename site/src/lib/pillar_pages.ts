@@ -113,8 +113,9 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               "The NIST framework is the closest thing to a recognized national AI safety standard.",
               "This is not a compliance regime: no licensing, no pre-approval, no upfront paperwork.",
               "A right to cure fixes a first-time, fixable problem before any penalty.",
-              "The two intentional harms, CSAM and non-consensual sexual deepfakes, sit outside the shield.",
-              "A builder whose state-of-the-art safeguards are defeated by a rule-breaker has still met the standard of care.",
+              "The affirmative defense covers every named harm, CSAM and non-consensual deepfakes included.",
+              "The defense is earned, not automatic: a builder has to plead and prove it followed the framework in good faith.",
+              "A builder that ignored the framework gets no shield: it can be sued, and a court decides liability.",
             ],
           },
           {
@@ -171,7 +172,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       "Support for holding AI companies accountable for harms (87%): Fathom national survey, fielded by Forbes Tate Partners, 2026.",
       "Voter preference for enforceable AI safety standards over industry self-regulation (80%): AI Policy Institute national poll, June 2024 (76% of Republicans, 84% of Democrats; only 24% prefer industry self-regulation).",
       "Projected peak electricity demand, 2021 to 2035: Xcel Energy. Concern that new data centers will raise energy bills (78%): Consumer Reports, 2025.",
-      "Legal basis for the named harms: federal PROTECT Act (CSAM), TAKE IT DOWN Act (deepfakes), tort and consumer-protection law (chatbot and companion harms), insurance bad-faith law (claim denial), and the Sherman Act (price-fixing). The named harms are Colorado AI framework proposals. Colorado is one of only a few states that has not yet updated its own child-exploitation statute to include AI-generated images, and the framework recommends adding AI-generated CSAM to the state definition, a clean child-safety fix that aligns Colorado law with federal law.",
+      "Legal basis for the named harms: federal PROTECT Act (CSAM), TAKE IT DOWN Act (deepfakes), tort and consumer-protection law (chatbot and companion harms), insurance bad-faith law (claim denial), and the Sherman Act (price-fixing). The named harms are Colorado AI framework proposals. Colorado's SB 25-288 (2025) added AI-generated CSAM to state law for an identifiable child, and the framework recommends aligning Colorado's definition to the federal PROTECT Act standard so it also reaches fully synthetic CSAM, a clean child-safety fix.",
       "Federal framework: EO 14365 (Dec 11, 2025) and the March 20, 2026 National AI Policy Framework, which preserves state police powers over child safety, fraud, and consumer protection.",
     ],
     description:
