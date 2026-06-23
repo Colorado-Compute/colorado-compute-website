@@ -4,8 +4,8 @@
 // Env and runtime types come from the generated worker-configuration.d.ts.
 
 import { EmailMessage } from "cloudflare:email";
-import { createMimeMessage, Mailbox } from "mimetext";
 import { SCORECARD } from "../src/lib/scorecard";
+import { buildEmailRaw } from "./lib/email";
 import { SYSTEM_PROMPT } from "./lib/knowledge";
 import { applySecurityHeaders } from "./lib/security-headers";
 import {
@@ -170,14 +170,13 @@ async function sendJoinEmail(
     commitments: string[];
   },
 ): Promise<void> {
-  const msg = createMimeMessage();
-  msg.setSender({ name: "Colorado AI website", addr: SENDER });
-  msg.setRecipient(DESTINATION);
-  msg.setSubject(`Movement join request: ${fields.name}`);
-  msg.setHeader("Reply-To", new Mailbox(fields.email));
-  msg.addMessage({
-    contentType: "text/plain",
-    data: [
+  const raw = buildEmailRaw({
+    senderName: "Colorado AI website",
+    senderAddr: SENDER,
+    to: DESTINATION,
+    subject: `Movement join request: ${fields.name}`,
+    replyTo: fields.email,
+    bodyText: [
       "New join request from coloradoai.us.",
       "",
       `Name: ${fields.name}`,
@@ -193,9 +192,7 @@ async function sendJoinEmail(
       fields.note || "(none given)",
     ].join("\n"),
   });
-
-  const message = new EmailMessage(SENDER, DESTINATION, msg.asRaw());
-  await env.JOIN_EMAIL.send(message);
+  await env.JOIN_EMAIL.send(new EmailMessage(SENDER, DESTINATION, raw));
 }
 
 // Notify on a new contact who shared their email through ColorAIdo. Reuses the
@@ -205,14 +202,13 @@ async function sendChatContactEmail(
   env: Env,
   fields: { name: string; email: string; question: string },
 ): Promise<void> {
-  const msg = createMimeMessage();
-  msg.setSender({ name: "Colorado AI website", addr: SENDER });
-  msg.setRecipient(DESTINATION);
-  msg.setSubject(`ColorAIdo chat, new contact: ${fields.name}`);
-  msg.setHeader("Reply-To", new Mailbox(fields.email));
-  msg.addMessage({
-    contentType: "text/plain",
-    data: [
+  const raw = buildEmailRaw({
+    senderName: "Colorado AI website",
+    senderAddr: SENDER,
+    to: DESTINATION,
+    subject: `ColorAIdo chat, new contact: ${fields.name}`,
+    replyTo: fields.email,
+    bodyText: [
       "A visitor shared their contact through the ColorAIdo chat assistant on coloradoai.us.",
       "",
       `Name: ${fields.name}`,
@@ -222,9 +218,7 @@ async function sendChatContactEmail(
       fields.question || "(none)",
     ].join("\n"),
   });
-
-  const message = new EmailMessage(SENDER, DESTINATION, msg.asRaw());
-  await env.JOIN_EMAIL.send(message);
+  await env.JOIN_EMAIL.send(new EmailMessage(SENDER, DESTINATION, raw));
 }
 
 // return_to is attacker-controllable form input, so it is only ever reflected
@@ -321,14 +315,15 @@ async function sendContactEmail(
   env: Env,
   fields: { name: string; email: string; subject: string; message: string },
 ): Promise<void> {
-  const msg = createMimeMessage();
-  msg.setSender({ name: "Colorado AI website", addr: SENDER });
-  msg.setRecipient(DESTINATION);
-  msg.setSubject(`Website contact: ${fields.subject}`);
-  msg.setHeader("Reply-To", new Mailbox(fields.email));
-  msg.addMessage({
-    contentType: "text/plain",
-    data: [
+  // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
+  // Routing send to DESTINATION, shared by the join and contact forms.
+  const raw = buildEmailRaw({
+    senderName: "Colorado AI website",
+    senderAddr: SENDER,
+    to: DESTINATION,
+    subject: `Website contact: ${fields.subject}`,
+    replyTo: fields.email,
+    bodyText: [
       "New contact message from coloradoai.us.",
       "",
       `Name: ${fields.name}`,
@@ -339,11 +334,7 @@ async function sendContactEmail(
       fields.message,
     ].join("\n"),
   });
-
-  // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
-  // Routing send to DESTINATION, shared by the join and contact forms.
-  const message = new EmailMessage(SENDER, DESTINATION, msg.asRaw());
-  await env.JOIN_EMAIL.send(message);
+  await env.JOIN_EMAIL.send(new EmailMessage(SENDER, DESTINATION, raw));
 }
 
 async function handleContact(request: Request, env: Env): Promise<Response> {
@@ -396,14 +387,15 @@ async function sendPressEmail(
   env: Env,
   fields: { name: string; email: string; outlet: string; message: string },
 ): Promise<void> {
-  const msg = createMimeMessage();
-  msg.setSender({ name: "Colorado AI website", addr: SENDER });
-  msg.setRecipient(DESTINATION);
-  msg.setSubject(`Press inquiry: ${fields.name}`);
-  msg.setHeader("Reply-To", new Mailbox(fields.email));
-  msg.addMessage({
-    contentType: "text/plain",
-    data: [
+  // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
+  // Routing send to DESTINATION, shared by the join, contact, and press forms.
+  const raw = buildEmailRaw({
+    senderName: "Colorado AI website",
+    senderAddr: SENDER,
+    to: DESTINATION,
+    subject: `Press inquiry: ${fields.name}`,
+    replyTo: fields.email,
+    bodyText: [
       "New press inquiry from coloradoai.us.",
       "",
       `Name: ${fields.name}`,
@@ -414,11 +406,7 @@ async function sendPressEmail(
       fields.message,
     ].join("\n"),
   });
-
-  // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
-  // Routing send to DESTINATION, shared by the join, contact, and press forms.
-  const message = new EmailMessage(SENDER, DESTINATION, msg.asRaw());
-  await env.JOIN_EMAIL.send(message);
+  await env.JOIN_EMAIL.send(new EmailMessage(SENDER, DESTINATION, raw));
 }
 
 async function handlePress(request: Request, env: Env): Promise<Response> {
@@ -471,14 +459,16 @@ async function sendFeedbackEmail(
   env: Env,
   fields: { name: string; email: string; feedback: string },
 ): Promise<void> {
-  const msg = createMimeMessage();
-  msg.setSender({ name: "Colorado AI website", addr: SENDER });
-  msg.setRecipient(DESTINATION);
-  msg.setSubject(`Movement feedback from ${fields.name}`);
-  msg.setHeader("Reply-To", new Mailbox(fields.email));
-  msg.addMessage({
-    contentType: "text/plain",
-    data: [
+  // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
+  // Routing send to DESTINATION, shared by the join, contact, press, and
+  // feedback forms.
+  const raw = buildEmailRaw({
+    senderName: "Colorado AI website",
+    senderAddr: SENDER,
+    to: DESTINATION,
+    subject: `Movement feedback from ${fields.name}`,
+    replyTo: fields.email,
+    bodyText: [
       "New feedback from coloradoai.us.",
       "",
       `Name: ${fields.name}`,
@@ -488,12 +478,7 @@ async function sendFeedbackEmail(
       fields.feedback,
     ].join("\n"),
   });
-
-  // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
-  // Routing send to DESTINATION, shared by the join, contact, press, and
-  // feedback forms.
-  const message = new EmailMessage(SENDER, DESTINATION, msg.asRaw());
-  await env.JOIN_EMAIL.send(message);
+  await env.JOIN_EMAIL.send(new EmailMessage(SENDER, DESTINATION, raw));
 }
 
 async function handleFeedback(request: Request, env: Env): Promise<Response> {
