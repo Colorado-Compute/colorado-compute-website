@@ -32,8 +32,8 @@ function parseHeadersFile(text: string): Record<string, string> {
 }
 
 describe("security-headers module", () => {
-  it("ships the CSP in Report-Only mode (rollout, not yet enforcing)", () => {
-    expect(CSP_HEADER_NAME).toBe("Content-Security-Policy-Report-Only");
+  it("enforces the CSP (Content-Security-Policy, not Report-Only)", () => {
+    expect(CSP_HEADER_NAME).toBe("Content-Security-Policy");
   });
 
   it("keeps script-src strict (no 'unsafe-inline')", () => {

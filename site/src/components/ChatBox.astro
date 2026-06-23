@@ -4,8 +4,12 @@
 // movement, the three pillars, the ten pledges, the Council, how to get
 // involved). It posts to the same-origin /api/chat Worker route, which runs the
 // answer on Workers AI (gpt-oss-20b) and degrades to a "message us" fallback on
-// any error. The script is a bundled module (no is:inline), so it satisfies the
-// strict script-src 'self' CSP, and same-origin fetch satisfies connect-src.
+// any error. The <script> below is a processed (hoisted) module. Astro would
+// inline a small, import-free hoisted script like this one into the page HTML,
+// which the site's strict script-src 'self' CSP blocks; astro.config.mjs sets
+// assetsInlineLimit so hoisted scripts emit as an external /_astro/*.js instead,
+// satisfying script-src 'self'. The same-origin fetch to /api/chat satisfies
+// connect-src.
 //
 // Renders as a self-contained block (no own <section>/container) so the home
 // page can drop it into the right column of the two-column hero.

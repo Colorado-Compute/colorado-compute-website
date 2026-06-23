@@ -67,9 +67,10 @@ function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers });
 }
 
-// CSP violation sink. While the policy ships in Report-Only mode the browser
-// POSTs any violation here; we log a compact summary to observability (so we
-// can confirm the policy is clean before enforcing) and store nothing.
+// CSP violation sink. The enforcing policy still POSTs any blocked violation
+// here (the report-uri directive fires in enforcing mode too); we log a compact
+// summary to observability so a regression surfaces in production, and store
+// nothing.
 async function handleCspReport(request: Request): Promise<Response> {
   if (request.method !== "POST") return methodNotAllowed();
   try {

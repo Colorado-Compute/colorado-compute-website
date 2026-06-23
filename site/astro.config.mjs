@@ -10,6 +10,20 @@ const httpsConfig =
     ? { cert: readFileSync("./.certs/localhost.pem"), key: readFileSync("./.certs/localhost-key.pem") }
     : undefined;
 
+// Force every Astro-hoisted <script> to emit as an external /_astro/*.js file
+// instead of being inlined into the page HTML. By default Astro inlines a
+// hoisted script when its bundled chunk is import-free and small (under Vite's
+// 4096-byte assetsInlineLimit), which is most of our island scripts (the header
+// nav toggle, ColorAIdo, the form helpers). An inline <script> would be
+// silently blocked in the browser by the site's strict, enforced
+// Content-Security-Policy `script-src 'self'` (no 'unsafe-inline'; see
+// worker/lib/security-headers.ts).
+// assetsInlineLimit accepts a predicate: returning false for the .js script
+// chunks keeps them external, while returning undefined for everything else
+// preserves Vite's default data-URI inlining for small non-script assets.
+const assetsInlineLimit = (/** @type {string} */ filePath) =>
+  filePath.endsWith(".js") ? false : undefined;
+
 // Stub routes stay out of the sitemap until their tasks ship
 // (tracker additionally waits on the election-law compliance read).
 const SITEMAP_EXCLUDE = [
@@ -26,7 +40,10 @@ export default defineConfig({
   site: "https://coloradoai.us",
   output: "static",
   trailingSlash: "always",
-  vite: httpsConfig ? { server: { https: httpsConfig } } : {},
+  vite: {
+    build: { assetsInlineLimit },
+    ...(httpsConfig ? { server: { https: httpsConfig } } : {}),
+  },
   integrations: [
     sitemap({
       filter: (page) => !SITEMAP_EXCLUDE.includes(page),

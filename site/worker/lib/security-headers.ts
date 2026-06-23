@@ -16,7 +16,14 @@
 // (static.cloudflareinsights.com for the script, cloudflareinsights.com for the
 // RUM endpoint it posts to). Everything else (scripts, fonts, styles) is
 // same-origin. script-src is strict: no 'unsafe-inline', because every page
-// script is either a same-origin bundled module or one of the two named hosts.
+// script is either a same-origin external module or one of the two named hosts.
+// That invariant is enforced at build time: astro.config.mjs sets
+// assetsInlineLimit so Astro emits hoisted island scripts as external
+// /_astro/*.js files rather than inlining them (an inline <script> would be
+// blocked by the enforcing policy set in CSP_HEADER_NAME below). A dist
+// regression test (test/dom/no-inline-scripts.test.ts) asserts no inline script
+// bodies survive a build, so this directive can never silently start blocking
+// a script we ship.
 // style-src keeps 'unsafe-inline' because Astro inlines small stylesheets and
 // Turnstile injects inline styles; style injection is far lower risk than
 // script injection. See SECURITY.md for the full rationale.
@@ -38,11 +45,15 @@ export const CSP_DIRECTIVES: readonly string[] = [
 
 export const CSP_VALUE = CSP_DIRECTIVES.join("; ");
 
-// The CSP rolls out in Report-Only mode first: violations are reported to
-// /api/csp-report but nothing is blocked. Once Cloudflare observability shows
-// no legitimate violations, flip this to "Content-Security-Policy" (the one-line
-// change documented in SECURITY.md) to begin enforcing.
-export const CSP_HEADER_NAME = "Content-Security-Policy-Report-Only";
+// The CSP is enforced: violations are blocked, and still reported to
+// /api/csp-report (the report-uri directive fires in enforcing mode too), so the
+// observability sink keeps logging anything blocked in production. Enforcing was
+// made safe by externalizing every page script (no inline <script>, guaranteed
+// by astro.config.mjs assetsInlineLimit and test/dom/no-inline-scripts.test.ts).
+// To roll back to non-blocking observation, set this to
+// "Content-Security-Policy-Report-Only" and the matching name in public/_headers
+// (see SECURITY.md).
+export const CSP_HEADER_NAME = "Content-Security-Policy";
 
 // Non-CSP security headers, ordered. HSTS is apex-only (no includeSubDomains)
 // and carries no preload directive: both are deliberate, conservative choices
