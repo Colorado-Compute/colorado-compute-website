@@ -8,6 +8,7 @@
 import Icon from "./Icon.astro";
 import PledgeChecks from "./PledgeChecks.astro";
 import { SCORECARD } from "../lib/scorecard";
+import { ecoLayer, groupByCategory } from "../lib/ecosystem";
 import type { PillarPageContent, Visual } from "../lib/pillar_pages";
 
 interface Props {
@@ -19,12 +20,6 @@ const { content } = Astro.props;
 // in-site source (scorecard.ts, itself synced from 02_framework/pledges.md) so
 // they cannot drift from the register again.
 const askGroup = SCORECARD.find((g) => g.pillarClass === content.pillarClass);
-
-const ROSTER_LEGEND = [
-  { type: "corp", text: "Company" },
-  { type: "research", text: "Research" },
-  { type: "org", text: "Organization" },
-];
 
 const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
   Math.max(...v.rows.map((r) => r.value));
@@ -104,21 +99,22 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
                 )}
                 {v.kind === "roster" && (
                   <div class="roster">
-                    <ul class="roster-items">
-                      {v.items.map((it) => (
-                        <li class={`roster-chip ${it.type}`}>
-                          <span class="roster-dot" aria-hidden="true" />
-                          {it.label}
-                        </li>
-                      ))}
-                    </ul>
-                    <p class="roster-legend">
-                      {ROSTER_LEGEND.map((l) => (
-                        <span class={`legend-item ${l.type}`}>
-                          <span class="roster-dot" aria-hidden="true" /> {l.text}
-                        </span>
-                      ))}
-                    </p>
+                    {groupByCategory(ecoLayer(v.layer)?.entries ?? []).map((g) => (
+                      <div class={`roster-group ${g.type}`}>
+                        <p class="roster-group-head">
+                          <Icon name={g.icon} size={14} />
+                          <span>{g.label}</span>
+                        </p>
+                        <ul class="roster-items" aria-label={g.label}>
+                          {g.entries.map((e) => (
+                            <li class="roster-chip">
+                              <span class="roster-name">{e.name}</span>
+                              <span class="roster-desc">{e.descriptor}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
                 )}
                 {v.kind === "safeguards" && (
@@ -351,6 +347,33 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
     background: var(--pillar-color);
   }
 
+  /* Roster, grouped by category. The flat dot-coded chip wall (a port of the
+     Movement PDF) is replaced by labeled sub-groups: the category is named, so
+     the bottom legend is gone. Category color is an accent (icon + left border);
+     the label text stays high-contrast ink. */
+  .roster { display: grid; gap: var(--space-4); }
+  .roster-group {
+    padding-inline-start: var(--space-3);
+    border-inline-start: 2px solid var(--cat-color, var(--color-stone));
+  }
+  .roster-group.corp { --cat-color: var(--color-pine-green); }
+  .roster-group.research { --cat-color: var(--color-flag-gold); }
+  .roster-group.org { --cat-color: var(--color-stone); }
+  .roster-group-head {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cat-color);
+    margin-block-end: var(--space-2);
+  }
+  /* Color is set on the head so the icon (a child-component element this scoped
+     selector cannot reach) inherits it; the label span IS in this template, so
+     it is pulled back to high-contrast ink. */
+  .roster-group-head span { color: var(--color-ink); }
   .roster-items {
     list-style: none;
     padding: 0;
@@ -360,39 +383,16 @@ const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
   }
   .roster-chip {
     display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
+    align-items: baseline;
+    gap: var(--space-1);
     background: var(--color-mist);
     border-radius: 4px;
     padding: var(--space-2) var(--space-3);
     font-size: 0.75rem;
-    font-weight: 700;
+    line-height: 1.3;
   }
-  .roster-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .roster-chip.corp .roster-dot, .legend-item.corp .roster-dot { background: var(--color-pine-green); }
-  .roster-chip.research .roster-dot, .legend-item.research .roster-dot { background: var(--color-flag-gold); }
-  .roster-chip.org .roster-dot, .legend-item.org .roster-dot { background: var(--color-stone); }
-  .roster-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-    margin-block-start: var(--space-3);
-  }
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-size: 0.625rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-stone);
-  }
+  .roster-name { font-weight: 700; color: var(--color-ink); }
+  .roster-desc { font-weight: 400; color: var(--color-stone); }
 
   .safeguards {
     list-style: none;

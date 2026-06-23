@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import EcosystemShowcase from "../components/EcosystemShowcase.astro";
 
 const description =
   "The AI era is the biggest economic opportunity in a generation. See the scale of the AI economy, and how Colorado can build the whole AI stack at home and turn it into a better life for every Coloradan.";
@@ -80,6 +81,17 @@ const NUMBERS = [
         ))
       }
     </div>
+  </section>
+
+  <section class="section container" aria-labelledby="ecosystem-heading">
+    <p class="eyebrow">Colorado is already building it</p>
+    <hr class="page-title-rule" />
+    <h2 id="ecosystem-heading" class="visually-hidden">Colorado is already building it</h2>
+    <p class="container-text opp-lead">
+      Colorado is already building every layer of the AI stack. These are some of the
+      companies, labs, and institutions doing it.
+    </p>
+    <EcosystemShowcase />
   </section>
 
   <section class="section container builders" aria-labelledby="builders-heading">

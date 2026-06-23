@@ -9,8 +9,9 @@
 // it there FIRST, then mirror it here. Sync sources, do not re-key:
 //   - the ten pledges (text + detail) come verbatim from src/lib/scorecard.ts
 //     (itself synced from 02_framework/pledges.md);
-//   - the pillar facts (rosters, figures, the named harms) come from
-//     src/lib/pillar_pages.ts;
+//   - the ecosystem rosters (companies, research, organizations) come from
+//     src/lib/ecosystem.ts; the other pillar facts (figures, named harms) come
+//     from src/lib/pillar_pages.ts;
 //   - the founder/founding-member facts mirror src/pages/about.astro;
 //   - the Council facts mirror src/pages/council.astro.
 

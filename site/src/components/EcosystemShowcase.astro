@@ -1,0 +1,146 @@
+---
+// The Colorado AI ecosystem showcase for /opportunity/: the scale-of-Colorado
+// story. Reads the shared source of truth (lib/ecosystem.ts, the same data the
+// Lead pillar rosters use) and renders it as the three stack layers, "make the
+// chips, power them, invent what's next", each split into Company / Research /
+// Organization sub-groups as a rich, accessible card grid.
+//
+// "Rich via CSS, not SVG": semantic markup (h3 layer titles, aria-labelled
+// lists) styled to read like a designed ecosystem landscape, so it passes axe
+// and needs no client JS. Category color is an accent (icon + card border); the
+// label text stays high-contrast. Placed under the section's h2 in opportunity.astro,
+// so layer titles are h3 (no skipped heading levels).
+import Icon from "./Icon.astro";
+import { ECOSYSTEM, groupByCategory } from "../lib/ecosystem";
+---
+
+<div class="ecosystem">
+  {
+    ECOSYSTEM.map((layer) => (
+      <div class="eco-layer">
+        <div class="eco-layer-head">
+          <span class="eco-layer-icon">
+            <Icon name={layer.icon} size={24} />
+          </span>
+          <h3 class="eco-layer-title">{layer.title}</h3>
+        </div>
+        <p class="eco-blurb">{layer.blurb}</p>
+        <div class="eco-cats">
+          {groupByCategory(layer.entries).map((g) => (
+            <div class={`eco-cat ${g.type}`}>
+              <p class="eco-cat-head">
+                <Icon name={g.icon} size={14} />
+                <span>{g.label}</span>
+              </p>
+              <ul class="eco-cards" aria-label={`${layer.title}: ${g.label}`}>
+                {g.entries.map((e) => (
+                  <li class="eco-card">
+                    <span class="eco-card-name">{e.name}</span>
+                    <span class="eco-card-desc">{e.descriptor}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .ecosystem {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .eco-layer-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-end: var(--space-2);
+  }
+  .eco-layer-icon {
+    display: inline-flex;
+    color: var(--color-pine-green);
+  }
+  .eco-layer-title {
+    font-family: var(--font-display);
+    font-size: var(--text-section);
+    color: var(--color-ink);
+  }
+  .eco-blurb {
+    color: var(--color-stone);
+    max-width: 62ch;
+    margin-block-end: var(--space-4);
+  }
+
+  .eco-cats {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .eco-cat.corp {
+    --cat-color: var(--color-pine-green);
+  }
+  .eco-cat.research {
+    --cat-color: var(--color-flag-gold);
+  }
+  .eco-cat.org {
+    --cat-color: var(--color-stone);
+  }
+  /* Category label: text high-contrast, color carried by the icon. */
+  .eco-cat-head {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cat-color);
+    margin-block-end: var(--space-2);
+  }
+  /* Color set on the head so the icon inherits the category color; the label
+     span is pulled back to high-contrast ink. */
+  .eco-cat-head span {
+    color: var(--color-ink);
+  }
+
+  .eco-cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-3);
+  }
+  .eco-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-mist);
+    border-inline-start: 3px solid var(--cat-color);
+    border-radius: var(--radius-card);
+    padding: var(--space-3) var(--space-4);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .eco-card:hover {
+    border-color: var(--cat-color);
+    background: var(--color-mist);
+  }
+  .eco-card-name {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .eco-card-desc {
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    line-height: 1.4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eco-card {
+      transition: none;
+    }
+  }
+</style>

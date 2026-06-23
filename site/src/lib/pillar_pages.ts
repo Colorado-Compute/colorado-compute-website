@@ -22,7 +22,11 @@ export type Visual =
   | { kind: "bars"; rows: { label: string; valueLabel: string; value: number; emphasis?: boolean }[] }
   | { kind: "enum"; items: string[] }
   | { kind: "list"; items: string[] }
-  | { kind: "roster"; items: { label: string; type: "corp" | "research" | "org" }[] }
+  // Roster entries live in lib/ecosystem.ts (the single source of truth shared
+  // with the /opportunity/ showcase); the visual references a layer by key and
+  // PillarPage.astro resolves and groups the entries. Kept import-free here so
+  // the readability linter's dynamic import of this module stays self-contained.
+  | { kind: "roster"; layer: "chips" | "energy" | "quantum" }
   | { kind: "safeguards"; items: { icon: string; text: string }[] };
 
 export interface ClaimCard {
@@ -278,22 +282,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               "The full value chain is here, from materials to design to the only flexible-substrate foundry outside Asia.",
             ],
           },
-          {
-            kind: "roster",
-            items: [
-              { label: "Microchip · microcontrollers and chip fabrication", type: "corp" },
-              { label: "Broadcom · networking and custom AI chips", type: "corp" },
-              { label: "Entegris · semiconductor materials", type: "corp" },
-              { label: "NVIDIA · AI GPU design", type: "corp" },
-              { label: "AMD · AI processor design", type: "corp" },
-              { label: "Micron · memory chips for AI", type: "corp" },
-              { label: "InnovaFlex · flexible-substrate chip foundry", type: "corp" },
-              { label: "NIST Boulder · CHIPS metrology research", type: "research" },
-              { label: "Colorado School of Mines · semiconductor research and engineering", type: "research" },
-              { label: "UCCS · microelectronics research lab", type: "research" },
-              { label: "Colorado OEDIT · CHIPS and semiconductor ecosystem program", type: "org" },
-            ],
-          },
+          { kind: "roster", layer: "chips" },
           {
             kind: "stat",
             stat: "6,000+",
@@ -315,23 +304,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               "Colorado already manufactures wind, solar, and batteries, runs a nation-leading geothermal program, and anchors the nation's renewable-energy lab.",
             ],
           },
-          {
-            kind: "roster",
-            items: [
-              { label: "Marvel Fusion · laser fusion facility in Fort Collins", type: "corp" },
-              { label: "Xcimer Energy · laser fusion energy", type: "corp" },
-              { label: "Peak Energy · sodium-ion grid storage for data centers", type: "corp" },
-              { label: "Vestas · wind turbine manufacturing", type: "corp" },
-              { label: "VSK Energy · solar module manufacturing", type: "corp" },
-              { label: "ZGEO Energy · Colorado utility-scale geothermal", type: "corp" },
-              { label: "Solid Power · solid-state battery manufacturing", type: "corp" },
-              { label: "In-Situ · water monitoring instruments", type: "corp" },
-              { label: "National Laboratory of the Rockies (formerly NREL) · federal energy research", type: "research" },
-              { label: "CSU ATLAS Fusion Hub · laser fusion research", type: "research" },
-              { label: "Colorado School of Mines WE2ST · water and energy research", type: "research" },
-              { label: "Colorado Energy Office · state renewable-energy programs", type: "org" },
-            ],
-          },
+          { kind: "roster", layer: "energy" },
           {
             kind: "stat",
             stat: "13,000+",
@@ -353,22 +326,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               "No material designed by a quantum computer is in use yet, and that is exactly the race Colorado intends to win.",
             ],
           },
-          {
-            kind: "roster",
-            items: [
-              { label: "Quantinuum · trapped-ion quantum computers", type: "corp" },
-              { label: "Infleqtion · neutral-atom quantum computing and sensing", type: "corp" },
-              { label: "IonQ · trapped-ion quantum R&D", type: "corp" },
-              { label: "Atom Computing · neutral-atom quantum computers", type: "corp" },
-              { label: "Maybell Quantum · quantum cryogenics systems", type: "corp" },
-              { label: "Vescent · photonics and laser systems", type: "corp" },
-              { label: "KMLabs · ultrafast lasers and photonics", type: "corp" },
-              { label: "JILA · NIST and CU Boulder quantum institute", type: "research" },
-              { label: "CU Boulder · CUbit Quantum Initiative", type: "research" },
-              { label: "CSU · atomic and quantum optics research", type: "research" },
-              { label: "Elevate Quantum · federal quantum tech hub consortium", type: "org" },
-            ],
-          },
+          { kind: "roster", layer: "quantum" },
           {
             kind: "stat",
             stat: "30,000+",
