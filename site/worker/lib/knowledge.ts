@@ -27,7 +27,7 @@ North star: shared abundance for Coloradans. The promise of the AI era is prospe
 What the movement believes:
 - AI can lower the cost of living and lift the earning potential of all Coloradans.
 - AI can be built safely and as a tool to empower people.
-- Colorado can build what AI runs on right here, the photonic chips and the quantum systems.
+- Colorado can build what AI runs on right here, the photonic chips and the renewable energy.
 
 The opportunity: the AI economy is one of the largest in history (about $15.7T globally by 2030, PwC). The AI era runs on hardware, power, and water, and Colorado can build all three at home.
 
