@@ -19,7 +19,10 @@
     "test:watch": "vitest",
     "test:content": "npm run build && vitest run --project dom",
     "test:full": "npm run check && npm run test && npm run test:content",
+    "test:security": "vitest run --project unit --project worker security",
     "test:e2e": "playwright test",
+    "test:live:headers": "node test/live/headers-smoke.mjs",
+    "test:live:redteam": "node test/live/coloradoai-redteam.mjs",
     "preview:dist": "astro preview --port 4321",
     "setup:https": "bash scripts/setup-https.sh"
   },
