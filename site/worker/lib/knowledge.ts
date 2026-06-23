@@ -70,7 +70,7 @@ Protect:
 - Set renewable-energy and water-recycling standards for AI data centers, so builders know the rules and can build. No such standards exist today, so create them by the end of 2028.
 
 Council:
-- Convene the Council for the Advancement of AI within 90 days. Bring together 5 heads of governor's office departments, 2 state senators, 2 state representatives, 4 AI entrepreneurs, and 4 AI research leads.
+- Convene the Council for the Advancement of AI within 90 days of taking office. Bring together 5 heads of governor's office departments, 2 state senators, 2 state representatives, 3 AI entrepreneurs, 3 AI research leads, and the attorney general's office.
 
 # The Council for the Advancement of AI
 
