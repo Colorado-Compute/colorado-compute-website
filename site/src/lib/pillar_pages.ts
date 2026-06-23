@@ -90,7 +90,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               "A new private right of action adds the missing claim against the company that built the system.",
               "The attorney general can enforce too, both powers limited to these named harms and no further.",
               "Naming the harms keeps the law specific and prosecutable.",
-              "The legislature can add a new harm later if one is documented.",
             ],
           },
           {
@@ -110,12 +109,9 @@ export const PILLAR_PAGES: PillarPageContent[] = [
           {
             kind: "list",
             items: [
-              "The NIST framework is the closest thing to a recognized national AI safety standard.",
-              "This is not a compliance regime: no licensing, no pre-approval, no upfront paperwork.",
-              "A right to cure fixes a first-time, fixable problem before any penalty.",
-              "The affirmative defense covers every named harm, CSAM and non-consensual deepfakes included.",
-              "The defense is earned, not automatic: a builder has to plead and prove it followed the framework in good faith.",
-              "A builder that ignored the framework gets no shield: it can be sued, and a court decides liability.",
+              "Built on the NIST AI Risk Management Framework, the closest thing the country has to a recognized AI safety standard, with no licensing, pre-approval, or upfront paperwork.",
+              "The affirmative defense covers every named harm, CSAM and non-consensual deepfakes included, and is earned by proving good-faith adherence.",
+              "A first-time slip can be cured before any penalty, but a builder that ignores the framework gets no shield and can be sued, with the court deciding liability.",
             ],
           },
           {
@@ -317,7 +313,6 @@ export const PILLAR_PAGES: PillarPageContent[] = [
               "This turns AI's appetite for power into the largest renewable-energy build the state has ever done, and in time into unlimited fusion.",
               "Geothermal, the renewable that runs around the clock, is the always-on power a data center needs.",
               "Colorado already manufactures wind, solar, and batteries, runs a nation-leading geothermal program, and anchors the nation's renewable-energy lab.",
-              "It is building the ATLAS laser-fusion research facility at CSU.",
             ],
           },
           {
