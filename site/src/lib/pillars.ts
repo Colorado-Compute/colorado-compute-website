@@ -30,7 +30,7 @@ export const PILLARS: Pillar[] = [
     icon: "shield-check",
     eyebrow: "Protect",
     pillarClass: "protect",
-    text: "Colorado already holds people accountable for causing serious harm, and can hold AI to the same standard, so both the person who misused an AI product and the company that built it answer, and Coloradans have real recourse.",
+    text: "Colorado already holds people accountable for causing serious harm, and can hold AI to the same standard, not a new compliance regime. Both the person who misused an AI product and the company that built it answer, and Coloradans have real recourse.",
   },
 ];
 

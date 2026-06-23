@@ -55,7 +55,7 @@ Would love to have you with us.`,
 
 I joined Colorado AI because it holds together three things that usually get split apart:
 
-Lead. Build the AI economy here at home, the chips, the renewable power, and the companies.
+Lead. Build the AI economy here at home, the chips, the renewable power, and the quantum that invents what comes next.
 Govern. Run the state on AI so licenses, permits, and services actually move.
 Protect. Give Coloradans real recourse when an AI product causes harm.
 

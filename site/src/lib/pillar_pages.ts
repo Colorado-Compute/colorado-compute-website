@@ -187,7 +187,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     opportunityStat: "$1B+",
     opportunityLabel: "a year in operational cost savings Colorado can capture by the end of 2030, a state goal.",
     opportunityIntro:
-      "The chance is to give Coloradans their time and money back, and make government work the way people deserve. Other states have proven the pieces, and Colorado can be the first to do all three.",
+      "The chance is to give Coloradans their time and money back. Colorado can stop fraud, clear outdated rules, and issue permits in a day, and be the first state to do all three.",
     claims: [
       {
         icon: "banknote",
