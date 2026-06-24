@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "astro": "^6.4.7",
+    "astro": "^7.0.2",
     "lucide-static": "^1.21.0",
     "mimetext": "^3.0.28"
   },
