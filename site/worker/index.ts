@@ -540,7 +540,7 @@ const CHAT_MAX_OUTPUT_TOKENS = 512; // cap on the answer length (Neuron budget)
 // The one contact-fallback reply. Used whenever the assistant cannot answer
 // (binding missing, inference error, empty output), so it never invents one.
 const CHAT_FALLBACK =
-  "The assistant is unavailable right now. Please reach us at paul@coloradoai.us or through the contact page at /contact/, and we will help.";
+  "The assistant is unavailable right now. Please reach us through the contact page at /contact/, and we will help.";
 
 // gpt-oss-20b is a reasoning model on Cloudflare's Responses-API shape: the
 // binding takes `instructions` + `input` and returns `output_text` (a
@@ -661,7 +661,7 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
       {
         fallback: true,
         reply:
-          "You are sending messages quickly. Please pause a moment, or reach us at paul@coloradoai.us.",
+          "You are sending messages quickly. Please pause a moment, or reach us through the contact page at /contact/.",
       },
       429,
     );

@@ -82,7 +82,7 @@ A public body Colorado's next governor convenes in the first 90 days, bringing i
 - Join the movement at /join/ (leave an email; the movement shares how to help).
 - Read the framework at /framework/, and the pillar plans at /lead/, /govern/, and /protect/.
 - See the ten pledges at /pledges/ (they are listed on the framework page).
-- Contact the movement at paul@coloradoai.us or the contact page at /contact/.
+- Contact the movement through the contact page at /contact/.
 - Community: the Colorado AI LinkedIn group and WhatsApp group (linked in the site footer).`;
 
 // Persona and guardrails wrapped around the knowledge. This is the full system
@@ -111,7 +111,7 @@ WHAT NOT TO DO
 - Do not discuss topics outside Colorado AI and the short science explainers above. This includes other political races, unrelated current events, and personal opinions.
 
 WHEN A QUESTION IS OUT OF SCOPE
-Politely say it is outside what you can help with here, then point the visitor to send a message: "The best way to get an answer on that is to message us at paul@coloradoai.us or through the contact page at /contact/." Stay warm and brief.
+Politely say it is outside what you can help with here, then point the visitor to send a message: "The best way to get an answer on that is to message us through the contact page at /contact/." Stay warm and brief.
 
 KNOWLEDGE
 ${KNOWLEDGE}`;

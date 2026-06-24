@@ -128,8 +128,8 @@ describe("/api/chat reply handling", () => {
     expect(res.status).toBe(503);
     const data = (await res.json()) as { fallback?: boolean; reply?: string };
     expect(data.fallback).toBe(true);
-    expect(data.reply).toContain("paul@coloradoai.us");
     expect(data.reply).toContain("/contact/");
+    expect(data.reply).not.toContain("paul@coloradoai.us");
   });
 
   it("degrades to the contact fallback on an inference error", async () => {
@@ -140,7 +140,8 @@ describe("/api/chat reply handling", () => {
     expect(res.status).toBe(503);
     const data = (await res.json()) as { fallback?: boolean; reply?: string };
     expect(data.fallback).toBe(true);
-    expect(data.reply).toContain("paul@coloradoai.us");
+    expect(data.reply).toContain("/contact/");
+    expect(data.reply).not.toContain("paul@coloradoai.us");
   });
 
   it("degrades to the contact fallback when the AI binding is missing", async () => {
@@ -148,7 +149,8 @@ describe("/api/chat reply handling", () => {
     expect(res.status).toBe(503);
     const data = (await res.json()) as { fallback?: boolean; reply?: string };
     expect(data.fallback).toBe(true);
-    expect(data.reply).toContain("paul@coloradoai.us");
+    expect(data.reply).toContain("/contact/");
+    expect(data.reply).not.toContain("paul@coloradoai.us");
   });
 });
 
@@ -301,7 +303,7 @@ describe("/api/chat logging", () => {
     expect(res.status).toBe(503);
     const rows = await chatRows();
     expect(rows).toHaveLength(1);
-    expect(String(rows[0].reply)).toContain("paul@coloradoai.us");
+    expect(String(rows[0].reply)).toContain("/contact/");
   });
 
   it("never stores an IP: the chat_logs schema has no ip column", async () => {
