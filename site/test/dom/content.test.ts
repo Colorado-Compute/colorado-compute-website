@@ -74,7 +74,9 @@ describe("every built page", () => {
     // Privacy note discloses retention (2.5) and a removal path (2.6); the old
     // doubled lines are gone.
     expect(home!.html).toContain("we clear them, and never store your IP");
-    expect(home!.html).toContain("to see or remove yours");
+    // Collapse whitespace: the source line-wraps this phrase, so the rendered
+    // HTML carries a newline between "remove" and "yours" (see ChatBox.astro).
+    expect(home!.html.replace(/\s+/g, " ")).toContain("to see or remove yours");
     expect(home!.html).not.toContain("Chats are saved to improve our answers");
     expect(home!.html).not.toContain("to keep you posted");
     // The identity-gate prompt ships in the DOM (revealed after the first answer).

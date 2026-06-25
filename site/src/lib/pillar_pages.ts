@@ -211,7 +211,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
           {
             kind: "bars",
             rows: [
-              { label: "Colorado today", valueLabel: "weeks", value: 42 },
+              { label: "Colorado today", valueLabel: "up to 90 days", value: 90 },
               { label: "Colorado by the end of 2030, a state goal", valueLabel: "1 day", value: 1, emphasis: true },
             ],
           },
@@ -225,13 +225,13 @@ export const PILLAR_PAGES: PillarPageContent[] = [
       },
       {
         icon: "book-open",
-        claim: "Colorado carries 166,000 rules today, and can clear what no longer serves",
+        claim: "Colorado carries 154,964 rules today, and can clear what no longer serves",
         prose:
           "AI can read all of Colorado statute and regulation in days, flagging conflicts, redundancies, and outdated rules for repeal. The next administration can finally keep the rulebook current.",
         visuals: [
           {
             kind: "stat",
-            stat: "166,000",
+            stat: "154,964",
             caption: "Colorado rules and requirements AI can review for repeal by the end of 2030, a state goal",
           },
         ],
@@ -251,7 +251,7 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     sources: [
       "Government productivity opportunity (~15% of budget; $233-521B fraud and waste): McKinsey and US GAO, applied to Colorado's ~$38-44B budget. The $1B+ taxpayer-savings figure is a state goal.",
       "License processing, 8 weeks to 2 days with AI document review: Commonwealth of Pennsylvania. Colorado licensees (about 886,000) and businesses (about 65,000): Colorado DORA.",
-      "Colorado regulatory requirements, about 166,000: Mercatus Center State RegData. Statute review by the end of 2030 is a state goal.",
+      "Colorado regulatory restrictions, about 154,964 (the 12th-largest state code): Mercatus State RegData, 2024. Statute review by the end of 2030 is a state goal.",
       "Improper-payment and waste figures: US Treasury ($4B+, FY2024), HHS OIG, and Colorado Dept. of Health Care Policy & Financing. Waste-reduction figures are state goals.",
     ],
     description:
