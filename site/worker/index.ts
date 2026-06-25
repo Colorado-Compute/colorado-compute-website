@@ -5,6 +5,12 @@
 
 import { EmailMessage } from "cloudflare:email";
 import { SCORECARD } from "../src/lib/scorecard";
+import {
+  buildCspDigestEmail,
+  type CspDigestRow,
+  type CspViolation,
+  parseCspReport,
+} from "./lib/csp";
 import { buildEmailRaw } from "./lib/email";
 import { SYSTEM_PROMPT } from "./lib/knowledge";
 import { applySecurityHeaders } from "./lib/security-headers";
@@ -68,20 +74,86 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 // CSP violation sink. The enforcing policy still POSTs any blocked violation
-// here (the report-uri directive fires in enforcing mode too); we log a compact
-// summary to observability so a regression surfaces in production, and store
-// nothing.
-async function handleCspReport(request: Request): Promise<Response> {
+// here (the report-uri directive fires in enforcing mode too). We log a compact
+// summary to observability AND persist a normalized, deduplicated row to D1, so
+// the weekly scheduled() digest can surface a new violation type by email
+// instead of it sitting unnoticed in the logs.
+async function handleCspReport(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return methodNotAllowed();
   try {
     const body = await request.text();
-    if (body) console.warn("csp-report:", body.slice(0, 2000));
+    if (body) {
+      console.warn("csp-report:", body.slice(0, 2000));
+      // Persist best-effort, and only when not rate-limited: CSP reports are
+      // sent automatically by browsers (many per page), we only need signal, so
+      // dropping excess from one IP keeps a flood off the D1 write quota. The
+      // limiter fails open, so a hiccup never loses a report.
+      if (!(await isRateLimited(request, env, "/api/csp-report"))) {
+        try {
+          const violation = parseCspReport(JSON.parse(body));
+          if (violation) await recordCspViolation(env, violation);
+        } catch (err) {
+          console.error("csp persist failed:", err instanceof Error ? err.message : err);
+        }
+      }
+    }
   } catch {
     // A malformed or empty report is not worth failing over.
   }
   const headers = new Headers();
   applySecurityHeaders(headers);
   return new Response(null, { status: 204, headers });
+}
+
+// Upsert a violation by signature: a new type inserts with count 1, a repeat
+// bumps the count and last_seen. Parameterized like every other D1 write here,
+// so a crafted report URL is stored as inert data.
+async function recordCspViolation(env: Env, v: CspViolation): Promise<void> {
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `INSERT INTO csp_reports
+       (signature, directive, blocked_uri, document_uri, count, first_seen, last_seen)
+     VALUES (?, ?, ?, ?, 1, ?, ?)
+     ON CONFLICT(signature) DO UPDATE SET count = count + 1, last_seen = excluded.last_seen`,
+  )
+    .bind(v.signature, v.directive, v.blockedUri, v.documentUri, now, now)
+    .run();
+}
+
+// Query the CSP table and build the weekly digest, or null when nothing new
+// appeared in the window (so the caller stays silent). Exported for tests, which
+// drive the window/SQL logic directly against an in-memory D1.
+export async function buildCspDigest(
+  env: Env,
+  sinceIso: string,
+): Promise<{ subject: string; body: string } | null> {
+  const newRows = await env.DB.prepare(
+    `SELECT directive, blocked_uri, document_uri, count, first_seen, last_seen
+       FROM csp_reports WHERE first_seen >= ? ORDER BY count DESC, signature ASC LIMIT 50`,
+  )
+    .bind(sinceIso)
+    .all<CspDigestRow>();
+  const rows = newRows.results ?? [];
+  if (rows.length === 0) return null;
+  const totalsRow = await env.DB.prepare(
+    "SELECT COUNT(*) AS signatures, COALESCE(SUM(count), 0) AS reports FROM csp_reports",
+  ).first<{ signatures: number; reports: number }>();
+  return buildCspDigestEmail(rows, {
+    signatures: totalsRow?.signatures ?? rows.length,
+    reports: totalsRow?.reports ?? 0,
+  });
+}
+
+async function sendCspDigestEmail(env: Env, subject: string, body: string): Promise<void> {
+  const raw = buildEmailRaw({
+    senderName: "Colorado AI website",
+    senderAddr: SENDER,
+    to: DESTINATION,
+    subject,
+    replyTo: SENDER,
+    bodyText: body,
+  });
+  await env.JOIN_EMAIL.send(new EmailMessage(SENDER, DESTINATION, raw));
 }
 
 // Per-visitor throttle, keyed on the visitor IP and the specific path so each
@@ -814,7 +886,7 @@ export default {
       return handleFeedback(request, env);
     }
     if (url.pathname === "/api/csp-report") {
-      return handleCspReport(request);
+      return handleCspReport(request, env);
     }
     // Any other request that reaches the Worker falls through to assets. Copy
     // the asset response into a mutable one so the security headers attach
@@ -823,5 +895,19 @@ export default {
     const out = new Response(assetRes.body, assetRes);
     applySecurityHeaders(out.headers);
     return out;
+  },
+
+  // Weekly CSP digest (cron in wrangler.jsonc). Emails the maintainer only when
+  // a NEW violation type appeared in the last 7 days, so a quiet week stays
+  // silent. Uses the existing DB + JOIN_EMAIL bindings, so it stores no new
+  // credential. Best-effort: a failure is logged, never thrown.
+  async scheduled(_event, env): Promise<void> {
+    const sinceIso = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    try {
+      const digest = await buildCspDigest(env, sinceIso);
+      if (digest) await sendCspDigestEmail(env, digest.subject, digest.body);
+    } catch (err) {
+      console.error("csp digest failed:", err instanceof Error ? err.message : err);
+    }
   },
 } satisfies ExportedHandler<Env>;

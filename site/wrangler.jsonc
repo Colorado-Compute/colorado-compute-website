@@ -66,6 +66,13 @@
   "ai": {
     "binding": "AI"
   },
+  // Weekly cron: the scheduled() handler in worker/index.ts emails a CSP
+  // violation digest, but only when a new violation type appeared in the last 7
+  // days. It reads the csp_reports D1 table and sends through the existing
+  // JOIN_EMAIL binding, so it stores no new credential. Mondays 15:00 UTC.
+  "triggers": {
+    "crons": ["0 15 * * 1"]
+  },
   "observability": {
     "enabled": true
   },
