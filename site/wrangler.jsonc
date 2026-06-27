@@ -24,6 +24,16 @@
       // Delivers to this already-verified Email Routing destination, so the
       // form works on deploy. Must match DESTINATION in worker/index.ts.
       "destination_address": "paul@coloradostartups.org"
+    },
+    {
+      // Subscriber-campaign sender (the scorecard email and any later sends).
+      // Sends to arbitrary opted-in recipients, which requires the sending
+      // domain email.coloradoai.us to be onboarded in Cloudflare Email Service
+      // on Workers Paid; until then the binding only reaches verified
+      // destinations. allowed_sender_addresses pins the From to the campaign
+      // address (must match CAMPAIGN_FROM in worker/lib/campaign.ts).
+      "name": "CAMPAIGN_EMAIL",
+      "allowed_sender_addresses": ["updates@email.coloradoai.us"]
     }
   ],
   // Stores join submissions (best-effort, alongside the email). The Worker

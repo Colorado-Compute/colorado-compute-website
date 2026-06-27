@@ -10,4 +10,9 @@
 // generated `interface Env`. Keep the key name in sync with the secret.
 interface Env {
   TURNSTILE_SECRET_KEY: string;
+  // Bearer token guarding POST /api/campaign/send (set with
+  // `wrangler secret put CAMPAIGN_ADMIN_TOKEN`). A secret, never a var, so it is
+  // declaration-merged here like TURNSTILE_SECRET_KEY rather than emitted by
+  // `wrangler types`.
+  CAMPAIGN_ADMIN_TOKEN: string;
 }

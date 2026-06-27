@@ -10,7 +10,14 @@ async function get(path: string): Promise<Response> {
 }
 
 describe("Worker routing", () => {
-  it.each(["/api/join", "/api/contact", "/api/press", "/api/feedback", "/api/chat"])(
+  it.each([
+    "/api/join",
+    "/api/contact",
+    "/api/press",
+    "/api/feedback",
+    "/api/chat",
+    "/api/campaign/send",
+  ])(
     "returns 405 with Allow: POST for GET %s",
     async (path) => {
       const res = await get(path);
@@ -21,7 +28,7 @@ describe("Worker routing", () => {
 
   it("falls through to assets for a non-API path (no method guard)", async () => {
     // With no built dist/ the assets binding 404s, but the point is the Worker
-    // did not method-guard it (405) — it handed off to ASSETS.
+    // did not method-guard it (405), it handed off to ASSETS.
     const res = await get("/some-unknown-page/");
     expect(res.status).not.toBe(405);
   });

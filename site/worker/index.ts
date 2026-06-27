@@ -11,6 +11,18 @@ import {
   type CspViolation,
   parseCspReport,
 } from "./lib/csp";
+import {
+  CAMPAIGN_FROM,
+  CAMPAIGN_REPLY_TO,
+  listUnsubscribeHeaders,
+  unsubscribeUrl,
+} from "./lib/campaign";
+import {
+  buildScorecardHtml,
+  buildScorecardText,
+  SCORECARD_CAMPAIGN_ID,
+  SCORECARD_SUBJECT,
+} from "./lib/campaigns/scorecard";
 import { buildEmailRaw } from "./lib/email";
 import { SYSTEM_PROMPT } from "./lib/knowledge";
 import { applySecurityHeaders } from "./lib/security-headers";
@@ -598,6 +610,200 @@ async function handleFeedback(request: Request, env: Env): Promise<Response> {
   return redirect(url, "/feedback/thanks/");
 }
 
+// ---- Email campaigns: bulk subscriber sends + one-click unsubscribe --------
+
+// Hard ceiling on emails sent per /api/campaign/send call, independent of the
+// requested limit, so one Worker invocation stays well inside the subrequest and
+// CPU budget. The driver loops, calling the endpoint repeatedly, to send more.
+const CAMPAIGN_MAX_BATCH = 200;
+
+// Record (or update) one recipient's send result. The composite PK
+// (campaign_id, email) makes this idempotent: a recipient already recorded for a
+// campaign is never reselected, so batches are resumable and a double-send is
+// impossible.
+async function recordCampaignSend(
+  env: Env,
+  campaign: string,
+  email: string,
+  status: "sent" | "failed",
+): Promise<void> {
+  await env.DB.prepare(
+    `INSERT INTO campaign_sends (campaign_id, email, status, sent_at)
+       VALUES (?, ?, ?, datetime('now'))
+     ON CONFLICT(campaign_id, email) DO UPDATE SET status = excluded.status, sent_at = excluded.sent_at`,
+  )
+    .bind(campaign, email, status)
+    .run();
+}
+
+// Flip a subscriber to unsubscribed by their one-click token. A no-op when the
+// token is unknown or already unsubscribed (the end state is identical), so the
+// caller can always report success without leaking whether a token was valid.
+async function unsubscribeByToken(env: Env, token: string): Promise<void> {
+  await env.DB.prepare(
+    `UPDATE subscribers SET status = 'unsubscribed', unsubscribed_at = datetime('now')
+       WHERE unsub_token = ? AND status != 'unsubscribed'`,
+  )
+    .bind(token)
+    .run();
+}
+
+// Self-contained confirmation page. Inline styles only (the site CSP allows
+// 'unsafe-inline' for styles but blocks scripts, and font-src is 'self'), so this
+// ships no script and no external asset and uses system fonts.
+function unsubscribePage(heading: string, body: string): Response {
+  const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading}</title></head>
+<body style="margin:0;background:#F7F3EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#15191F;">
+<div style="max-width:520px;margin:64px auto;padding:32px;background:#FFFFFF;border-radius:10px;">
+<div style="color:#20543C;font-weight:700;font-size:14px;letter-spacing:0.4px;">COLORADO AI</div>
+<h1 style="font-size:22px;margin:12px 0 10px 0;">${heading}</h1>
+<p style="font-size:16px;line-height:1.6;color:#5A6068;margin:0 0 18px 0;">${body}</p>
+<p style="font-size:14px;margin:0;"><a href="https://coloradoai.us/" style="color:#0F5E55;font-weight:600;">Return to coloradoai.us</a></p>
+</div></body></html>`;
+  const headers = new Headers({ "Content-Type": "text/html; charset=utf-8" });
+  applySecurityHeaders(headers);
+  return new Response(html, { status: 200, headers });
+}
+
+// Unsubscribe endpoint. POST is the RFC 8058 one-click path (mail clients POST
+// List-Unsubscribe=One-Click to the List-Unsubscribe URL); GET is a human
+// clicking the visible link. Both flip the subscriber by token and must always
+// succeed for compliance, so there is no Turnstile and no blocking rate limit
+// here. POST returns an empty 200; GET renders the confirmation page.
+async function handleUnsubscribe(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const token = singleLine(url.searchParams.get("token") ?? "").slice(0, 100);
+  if (token) {
+    try {
+      await unsubscribeByToken(env, token);
+    } catch (err) {
+      console.error("unsubscribe failed:", err instanceof Error ? err.message : err);
+    }
+  }
+  if (request.method === "POST") {
+    const headers = new Headers();
+    applySecurityHeaders(headers);
+    return new Response(null, { status: 200, headers });
+  }
+  if (!token) {
+    return unsubscribePage(
+      "Unsubscribe link incomplete",
+      `This link is missing its code. Email ${CAMPAIGN_REPLY_TO} and we will remove you right away.`,
+    );
+  }
+  return unsubscribePage(
+    "You have been unsubscribed",
+    "You will not receive any more campaign emails from Colorado AI. We are sorry to see you go.",
+  );
+}
+
+function bearerToken(request: Request): string {
+  const header = request.headers.get("Authorization") ?? "";
+  const match = header.match(/^Bearer\s+(.+)$/i);
+  return match ? match[1].trim() : "";
+}
+
+interface CampaignSendBody {
+  campaign?: unknown;
+  limit?: unknown;
+  dryRun?: unknown;
+}
+
+// Send one bounded batch of a campaign. Bearer-auth via CAMPAIGN_ADMIN_TOKEN.
+// Selects subscribed recipients not yet recorded for this campaign, sends each
+// through CAMPAIGN_EMAIL with personalized one-click-unsubscribe headers, and
+// records successes. Idempotent and resumable: re-calling continues where it left
+// off, returning { sent, failed, remaining } so a driver can loop until
+// remaining is 0. A fully-failing batch (sent 0, some failed) is treated as
+// systemic (for example, the sending domain is not onboarded yet, or the daily
+// cap is hit): those failures are NOT recorded, so the recipients are retried
+// cleanly on a later call once the cause is fixed.
+async function handleCampaignSend(request: Request, env: Env): Promise<Response> {
+  const expected = env.CAMPAIGN_ADMIN_TOKEN;
+  const provided = bearerToken(request);
+  if (!expected || provided.length === 0 || provided !== expected) {
+    return jsonResponse({ error: "unauthorized" }, 401);
+  }
+
+  let body: CampaignSendBody = {};
+  try {
+    body = (await request.json()) as CampaignSendBody;
+  } catch {
+    return jsonResponse({ error: "invalid JSON body" }, 400);
+  }
+
+  const campaign =
+    singleLine(typeof body.campaign === "string" ? body.campaign : "").slice(0, 80) ||
+    SCORECARD_CAMPAIGN_ID;
+  const requested =
+    typeof body.limit === "number" && Number.isFinite(body.limit)
+      ? Math.floor(body.limit)
+      : CAMPAIGN_MAX_BATCH;
+  const limit = Math.max(0, Math.min(requested, CAMPAIGN_MAX_BATCH));
+  const dryRun = body.dryRun === true;
+
+  const selectRemaining = `SELECT COUNT(*) AS n FROM subscribers s
+       LEFT JOIN campaign_sends cs ON cs.campaign_id = ? AND cs.email = s.email
+      WHERE s.status = 'subscribed' AND cs.email IS NULL`;
+
+  if (dryRun || limit === 0) {
+    const row = await env.DB.prepare(selectRemaining).bind(campaign).first<{ n: number }>();
+    return jsonResponse({ campaign, dryRun: true, remaining: row?.n ?? 0, limit });
+  }
+
+  const rows = await env.DB.prepare(
+    `SELECT s.email AS email, s.first_name AS first_name, s.unsub_token AS unsub_token
+       FROM subscribers s
+       LEFT JOIN campaign_sends cs ON cs.campaign_id = ? AND cs.email = s.email
+      WHERE s.status = 'subscribed' AND cs.email IS NULL
+      ORDER BY s.email
+      LIMIT ?`,
+  )
+    .bind(campaign, limit)
+    .all<{ email: string; first_name: string; unsub_token: string }>();
+  const recipients = rows.results ?? [];
+
+  let sent = 0;
+  const failedEmails: string[] = [];
+  for (const r of recipients) {
+    const unsubUrl = unsubscribeUrl(r.unsub_token);
+    const ctx = { firstName: r.first_name ?? "", unsubUrl };
+    try {
+      await env.CAMPAIGN_EMAIL.send({
+        from: CAMPAIGN_FROM,
+        to: r.email,
+        replyTo: CAMPAIGN_REPLY_TO,
+        subject: SCORECARD_SUBJECT,
+        text: buildScorecardText(ctx),
+        html: buildScorecardHtml(ctx),
+        headers: listUnsubscribeHeaders(unsubUrl),
+      });
+      await recordCampaignSend(env, campaign, r.email, "sent");
+      sent++;
+    } catch (err) {
+      console.error("campaign send failed:", r.email, err instanceof Error ? err.message : err);
+      failedEmails.push(r.email);
+    }
+  }
+
+  // Record per-recipient failures only when the batch was not a total failure, so
+  // a systemic outage never burns the list (those recipients stay eligible).
+  const systemic = sent === 0 && failedEmails.length > 0;
+  if (!systemic) {
+    for (const email of failedEmails) await recordCampaignSend(env, campaign, email, "failed");
+  }
+
+  const remainingRow = await env.DB.prepare(selectRemaining).bind(campaign).first<{ n: number }>();
+  return jsonResponse({
+    campaign,
+    sent,
+    failed: failedEmails.length,
+    systemic,
+    remaining: remainingRow?.n ?? 0,
+  });
+}
+
 // ---- ColorAIdo: the front-page assistant (/api/chat) ----------------------
 
 // The model is a single swappable constant. Default is OpenAI gpt-oss-20b
@@ -887,6 +1093,14 @@ export default {
     }
     if (url.pathname === "/api/csp-report") {
       return handleCspReport(request, env);
+    }
+    if (url.pathname === "/api/unsubscribe") {
+      if (request.method !== "GET" && request.method !== "POST") return methodNotAllowed();
+      return handleUnsubscribe(request, env);
+    }
+    if (url.pathname === "/api/campaign/send") {
+      if (request.method !== "POST") return methodNotAllowed();
+      return handleCampaignSend(request, env);
     }
     // Any other request that reaches the Worker falls through to assets. Copy
     // the asset response into a mutable one so the security headers attach

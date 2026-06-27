@@ -43,6 +43,8 @@ export default defineConfig(async () => {
                   // Turnstile siteverify is mocked in tests (test/worker/msw.ts),
                   // so the secret value is arbitrary; it just must be present.
                   TURNSTILE_SECRET_KEY: "test-secret",
+                  // Bearer token the campaign-send tests authenticate with.
+                  CAMPAIGN_ADMIN_TOKEN: "test-admin-token",
                 },
               },
             }),
