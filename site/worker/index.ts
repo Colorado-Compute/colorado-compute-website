@@ -33,12 +33,13 @@ import {
   singleLine,
 } from "./lib/validate";
 
-// Form notifications go to this already-verified Email Routing destination, so
-// delivery works on deploy. The public site contact is paul@coloradoai.us
-// (EMAIL_PAUL in src/lib/site.ts). Must match destination_address in wrangler.jsonc.
-const DESTINATION = "paul@coloradostartups.org";
-// Sender must live on the Email Routing zone (coloradoai.us).
-const SENDER = "join@coloradoai.us";
+// Form notifications are sent via Cloudflare Email Sending: from the onboarded
+// email.coloradoai.us subdomain (SENDER) to paul@coloradoai.us (DESTINATION), the
+// native iCloud mailbox and public site contact (EMAIL_PAUL in src/lib/site.ts).
+const DESTINATION = "paul@coloradoai.us";
+// Sender must be on the onboarded Email Sending domain (email.coloradoai.us) and
+// match allowed_sender_addresses for JOIN_EMAIL in wrangler.jsonc.
+const SENDER = "forms@email.coloradoai.us";
 const MIN_SUBMIT_MS = 3000;
 
 const FIELD_LIMITS: Record<string, number> = {
