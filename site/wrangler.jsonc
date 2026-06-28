@@ -2,7 +2,12 @@
   // Colorado AI public website: static assets + the /api/join Worker.
   // Workers Builds dashboard settings (not stored here): root directory site/,
   // build command "npm run build", deploy command "npx wrangler deploy",
-  // build watch paths site/*, build var NODE_VERSION=26.
+  // build watch paths site/*. Build vars: NODE_VERSION=26 and
+  // PUBLIC_TURNSTILE_SITE_KEY (public Turnstile sitekey, baked into the Astro
+  // build); the sitekey value lives in local/business-account-reference.md.
+  // Web Analytics runs via Cloudflare automatic edge injection, so the optional
+  // manual beacon var PUBLIC_CF_BEACON_TOKEN (read by BaseLayout.astro) is left
+  // unset to avoid double-counting. CI runs on the business account (2026-06-28).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "coloradoai-us",
   "main": "worker/index.ts",
