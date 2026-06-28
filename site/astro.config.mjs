@@ -24,10 +24,9 @@ const httpsConfig =
 const assetsInlineLimit = (/** @type {string} */ filePath) =>
   filePath.endsWith(".js") ? false : undefined;
 
-// Stub routes stay out of the sitemap until their tasks ship
-// (tracker additionally waits on the election-law compliance read).
+// Stub routes stay out of the sitemap until their tasks ship. The tracker went
+// live 2026-06-28 (pre-primary scorecard publish), so it is now indexed.
 const SITEMAP_EXCLUDE = [
-  "https://coloradoai.us/tracker/",
   "https://coloradoai.us/news/",
   "https://coloradoai.us/downloads/",
   "https://coloradoai.us/join/thanks/",
@@ -45,6 +44,9 @@ export default defineConfig({
   redirects: { "/pledges": "/framework/" },
   trailingSlash: "always",
   vite: {
+    // Default cache location (node_modules/.vite). VITE_CACHE_DIR overrides it
+    // for environments where that path is not writable; unset in normal use.
+    ...(process.env.VITE_CACHE_DIR ? { cacheDir: process.env.VITE_CACHE_DIR } : {}),
     build: { assetsInlineLimit },
     ...(httpsConfig ? { server: { https: httpsConfig } } : {}),
   },

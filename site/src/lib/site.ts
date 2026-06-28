@@ -25,9 +25,11 @@ export const WHATSAPP_LIVE = false;
 
 export const PRIMARY_DATE = "June 30, 2026";
 
-// Gate for the candidate tracker route (Task #80). Stays false until Paul
-// records the election-law compliance read; flipping this adds the nav link.
-export const TRACKER_LIVE = false;
+// Gate for the candidate tracker route (Task #80). Turned on 2026-06-28 for the
+// pre-primary scorecard publish (Paul: publish today, election-law read in
+// parallel). Flipping this adds the footer "Candidate tracker" link
+// (SiteFooter.astro). Set back to false to withhold the page sitewide.
+export const TRACKER_LIVE = true;
 
 // Gates whether the ColorAIdo assistant widget renders on the home page.
 // Default true (Paul, 2026-06-22): merging this branch makes ColorAIdo live on

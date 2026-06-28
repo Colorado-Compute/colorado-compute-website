@@ -1,16 +1,524 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ComingSoon from "../components/ComingSoon.astro";
+import { SCORECARD } from "../lib/scorecard";
+import {
+  RATED,
+  PENDING,
+  RECOMMENDATIONS,
+  STATUS_META,
+  type Office,
+  type Party,
+  type PendingCandidate,
+} from "../lib/scorecard_results";
+import { PRIMARY_DATE, EMAIL_PAUL } from "../lib/site";
+
+const description =
+  "Where the 2026 Colorado primary candidates for Governor, Attorney General, and U.S. Senate stand on the ten Colorado AI pledges, with Colorado AI's recommendation.";
+
+// Pledges in display order (Lead, Govern, Protect, Council), tagged with pillar.
+const pledgeRows = SCORECARD.flatMap((g) =>
+  g.items.map((it) => ({ ...it, pillar: g.label, pillarClass: g.pillarClass })),
+);
+
+const governors = RATED.filter((c) => c.office === "Governor");
+const attorneysGeneral = RATED.filter((c) => c.office === "Attorney General");
+
+const statusKeys = ["committed", "qualified", "agreed", "set_aside", "declined"] as const;
+
+// Pending candidates for an office, split by party (Democratic listed first).
+const partyOrder: Party[] = ["Democratic", "Republican"];
+function pendingByParty(office: Office): { party: Party; candidates: PendingCandidate[] }[] {
+  const race = PENDING.find((r) => r.office === office);
+  if (!race) return [];
+  return partyOrder
+    .map((party) => ({
+      party,
+      candidates: race.candidates.filter((c) => c.party === party),
+    }))
+    .filter((g) => g.candidates.length > 0);
+}
+
+const govPending = pendingByParty("Governor");
+const agPending = pendingByParty("Attorney General");
+const senatePending = pendingByParty("U.S. Senate");
 ---
 
-<BaseLayout
-  title="Candidate tracker"
-  description="A public tracker of where every candidate stands on the three pillars."
-  noindex
->
-  <ComingSoon
-    eyebrow="Candidate tracker"
-    heading="The candidate tracker is coming soon"
-    body="A public, evenhanded view of where every candidate for governor, attorney general, and United States Senate stands on the three pillars, sourced from public statements."
-  />
+<BaseLayout title="Where the candidates stand" description={description}>
+  <section class="section container">
+    <p class="eyebrow">Candidate scorecard</p>
+    <h1>Where the candidates stand</h1>
+    <hr class="page-title-rule" />
+    <p class="lede">
+      Colorado AI asked every candidate for Governor, Attorney General, and U.S. Senate to take the
+      same ten pledges. The pledges: build the AI economy, run the state on AI, and protect
+      Coloradans from real harm.
+    </p>
+    <p class="lede-sub">
+      Three candidates sent their positions for the {PRIMARY_DATE} primary. For the rest, we
+      summarize where they stand on AI from the public record, and update it as they respond.
+    </p>
+  </section>
+
+  <!-- Recommendation -->
+  <section class="section container" aria-labelledby="rec-heading">
+    <div class="rec-band">
+      <p class="eyebrow rec-eyebrow">Who we recommend</p>
+      <h2 id="rec-heading" class="rec-title">Colorado AI backs the candidates who committed to the most.</h2>
+      <div class="rec-grid">
+        {
+          RECOMMENDATIONS.map((r) => (
+            <div class="rec-card">
+              <p class="rec-office">{r.office}</p>
+              <p class="rec-name">{r.name}</p>
+              <p class="rec-reason">{r.reason}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Governor -->
+  <section class="section container" aria-labelledby="gov-heading">
+    <p class="eyebrow">Governor</p>
+    <h2 id="gov-heading">The race for Governor</h2>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th scope="col" class="matrix-corner">Pledge</th>
+            {
+              governors.map((c) => (
+                <th scope="col" class="matrix-cand">
+                  <span class="matrix-cand-name">{c.name}</span>
+                  <span class="matrix-cand-tally">{c.summary}</span>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            pledgeRows.map((p, i) => {
+              const firstOfPillar = i === 0 || pledgeRows[i - 1].pillar !== p.pillar;
+              return (
+                <>
+                  {firstOfPillar && (
+                    <tr class:list={["matrix-pillar-row", p.pillarClass]}>
+                      <th scope="colgroup" colspan={governors.length + 1}>
+                        {p.pillar}
+                      </th>
+                    </tr>
+                  )}
+                  <tr>
+                    <th scope="row" class="matrix-pledge">
+                      {p.short}
+                    </th>
+                    {governors.map((c) => {
+                      const rated = c.pledges[p.id];
+                      const meta = STATUS_META[rated.status];
+                      return (
+                        <td class="matrix-cell">
+                          <span class:list={["status-pill", meta.className]}>{meta.cell}</span>
+                          {rated.note && <span class="matrix-note">{rated.note}</span>}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                </>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+    <ul class="basis-list">
+      {
+        governors.map((c) => (
+          <li>
+            <strong>{c.name}:</strong> {c.basis}
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      govPending.map((group) => (
+        <div class="pending-block">
+          <p class="pending-group-label">
+            {group.party} candidates: where they stand publicly
+          </p>
+          <div class="pending-grid">
+            {group.candidates.map((c) => (
+              <article class="pending-card">
+                <div class="pending-card-head">
+                  <p class="pending-card-name">{c.name}</p>
+                  <span class="status-pill is-pending">Pending</span>
+                </div>
+                <p class="pending-card-note">{c.note}</p>
+                <p class="pending-card-source">
+                  <a href={c.source.url} target="_blank" rel="noopener">
+                    Source: {c.source.label}
+                  </a>
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Attorney General -->
+  <section class="section container" aria-labelledby="ag-heading">
+    <p class="eyebrow">Attorney General</p>
+    <h2 id="ag-heading">The race for Attorney General</h2>
+    {
+      attorneysGeneral.map((c) => (
+        <div class="ag-card">
+          <div class="ag-head">
+            <p class="ag-name">{c.name}</p>
+            <p class="ag-tally">{c.summary}</p>
+          </div>
+          {c.caveat && <p class="ag-caveat">{c.caveat}</p>}
+          <p class="ag-basis">{c.basis}</p>
+          <ul class="ag-pledges">
+            {pledgeRows.map((p) => {
+              const rated = c.pledges[p.id];
+              const meta = STATUS_META[rated.status];
+              return (
+                <li class="ag-pledge">
+                  <span class:list={["status-pill", meta.className]}>{meta.cell}</span>
+                  <span class="ag-pledge-body">
+                    <span class="ag-pledge-text">{p.text}</span>
+                    {rated.note && <span class="ag-pledge-note">{rated.note}</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))
+    }
+
+    {
+      agPending.map((group) => (
+        <div class="pending-block">
+          <p class="pending-group-label">
+            {group.party} candidates: where they stand publicly
+          </p>
+          <div class="pending-grid">
+            {group.candidates.map((c) => (
+              <article class="pending-card">
+                <div class="pending-card-head">
+                  <p class="pending-card-name">{c.name}</p>
+                  <span class="status-pill is-pending">Pending</span>
+                </div>
+                <p class="pending-card-note">{c.note}</p>
+                <p class="pending-card-source">
+                  <a href={c.source.url} target="_blank" rel="noopener">
+                    Source: {c.source.label}
+                  </a>
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- U.S. Senate -->
+  <section class="section container" aria-labelledby="senate-heading">
+    <p class="eyebrow">U.S. Senate</p>
+    <h2 id="senate-heading">The race for U.S. Senate</h2>
+    <p class="lede senate-lede">
+      No Senate candidate has sent positions yet. Here is where each stands on AI, from the public
+      record.
+    </p>
+    {
+      senatePending.map((group) => (
+        <div class="pending-block">
+          <p class="pending-group-label">
+            {group.party} candidates: where they stand publicly
+          </p>
+          <div class="pending-grid">
+            {group.candidates.map((c) => (
+              <article class="pending-card">
+                <div class="pending-card-head">
+                  <p class="pending-card-name">{c.name}</p>
+                  <span class="status-pill is-pending">Pending</span>
+                </div>
+                <p class="pending-card-note">{c.note}</p>
+                <p class="pending-card-source">
+                  <a href={c.source.url} target="_blank" rel="noopener">
+                    Source: {c.source.label}
+                  </a>
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Legend + method -->
+  <section class="section container" aria-labelledby="legend-heading">
+    <h2 id="legend-heading" class="method-title">How to read this</h2>
+    <ul class="legend">
+      {
+        statusKeys.map((k) => (
+          <li class="legend-item">
+            <span class:list={["status-pill", STATUS_META[k].className]}>{STATUS_META[k].cell}</span>
+            <span class="legend-label">{STATUS_META[k].label}</span>
+          </li>
+        ))
+      }
+      <li class="legend-item">
+        <span class="status-pill is-pending">Pending</span>
+        <span class="legend-label">No direct response; public position shown</span>
+      </li>
+    </ul>
+    <p class="method-note">
+      Two kinds of entries appear here. Rated candidates sent positions to Colorado AI, shown pledge
+      by pledge.
+    </p>
+    <p class="method-note">
+      Pending candidates have not responded, so we summarize what they have said publicly about AI,
+      sourced and never inferred. Both parties are held to the same bar.
+    </p>
+    <p class="method-note">
+      The pledge wording comes from the Colorado AI framework, and candidate rosters are the Colorado
+      Secretary of State certified list. The pledges are a recommendation to each candidate, never a
+      mandate.
+    </p>
+    <p class="method-note disclaimer">
+      Colorado AI is a nonpartisan AI policy and advocacy movement. This page is published by
+      Colorado AI and is not authorized by, or coordinated with, any candidate or committee.
+      Questions: <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
+    </p>
+  </section>
 </BaseLayout>
+
+<style>
+  h1 { max-width: 18ch; }
+  .lede {
+    max-width: 64ch;
+    margin-block: var(--space-4) 0;
+    font-size: var(--text-lede, 1.125rem);
+    line-height: 1.6;
+  }
+  .lede-sub {
+    max-width: 64ch;
+    margin-block: var(--space-3) 0;
+    line-height: 1.6;
+    color: var(--color-stone);
+  }
+  .senate-lede { font-size: 1rem; color: var(--color-stone); }
+
+  /* Recommendation band */
+  .rec-band {
+    border: var(--rule-accent) solid var(--color-mist);
+    border-left: var(--rule-voice-up) solid var(--color-gold-ink);
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    padding: var(--space-6);
+  }
+  .rec-eyebrow { color: var(--color-gold-ink); }
+  .rec-title { max-width: 40ch; margin-block: var(--space-2) var(--space-5); }
+  .rec-grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 40rem) {
+    .rec-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .rec-card {
+    border-top: 3px solid var(--color-gold-ink);
+    padding-block-start: var(--space-3);
+  }
+  .rec-office {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+    margin: 0;
+  }
+  .rec-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-block: var(--space-1) var(--space-2);
+  }
+  .rec-reason { margin: 0; max-width: 52ch; line-height: 1.55; }
+
+  /* Status pills, palette only, never color alone (each carries a word). */
+  .status-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-caption, 0.8125rem);
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.35em 0.6em;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    color: #FFFFFF;
+  }
+  .status-pill.is-committed { background: var(--color-pine-green); }
+  .status-pill.is-agreed { background: var(--color-teal-ink); }
+  .status-pill.is-qualified { background: var(--color-continental-gold); color: var(--color-ink); }
+  .status-pill.is-set-aside { background: var(--color-granite); }
+  .status-pill.is-declined { background: var(--color-sandstone); }
+  .status-pill.is-pending {
+    background: var(--color-mist);
+    color: var(--color-stone);
+  }
+
+  /* Matrix */
+  .matrix-wrap { overflow-x: auto; margin-block-start: var(--space-4); }
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 32rem;
+  }
+  .matrix th,
+  .matrix td {
+    text-align: left;
+    vertical-align: top;
+    padding: var(--space-3);
+    border-bottom: var(--rule-hairline) solid var(--color-mist);
+  }
+  .matrix-corner {
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+  .matrix-cand { width: 30%; }
+  .matrix-cand-name {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .matrix-cand-tally {
+    display: block;
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    margin-block-start: var(--space-1);
+  }
+  .matrix-pillar-row th {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-block: var(--space-4) var(--space-2);
+    border-bottom: none;
+  }
+  .matrix-pillar-row.lead th { color: var(--color-gold-ink); }
+  .matrix-pillar-row.govern th { color: var(--color-teal-ink); }
+  .matrix-pillar-row.protect th { color: var(--color-sandstone); }
+  .matrix-pillar-row.council th { color: var(--color-gold-ink); }
+  .matrix-pledge { font-weight: 600; max-width: 22ch; }
+  .matrix-note {
+    display: block;
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    line-height: 1.45;
+    margin-block-start: var(--space-2);
+    max-width: 26ch;
+  }
+
+  /* Attorney General card */
+  .ag-card {
+    border: var(--rule-accent) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    padding: var(--space-5);
+    margin-block-start: var(--space-4);
+  }
+  .ag-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3);
+    justify-content: space-between;
+  }
+  .ag-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin: 0;
+  }
+  .ag-tally { color: var(--color-stone); margin: 0; font-weight: 600; }
+  .ag-caveat {
+    margin-block: var(--space-3) 0;
+    padding: var(--space-2) var(--space-3);
+    border-left: 3px solid var(--color-continental-gold);
+    background: var(--color-paper);
+    font-size: 0.95rem;
+  }
+  .ag-basis { color: var(--color-stone); font-size: var(--text-caption); margin-block: var(--space-2) var(--space-4); }
+  .ag-pledges { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+  .ag-pledge { display: flex; gap: var(--space-3); align-items: flex-start; }
+  .ag-pledge .status-pill { margin-block-start: 0.15em; flex-shrink: 0; }
+  .ag-pledge-body { display: flex; flex-direction: column; gap: var(--space-1); }
+  .ag-pledge-text { line-height: 1.5; }
+  .ag-pledge-note { font-size: var(--text-caption); color: var(--color-stone); }
+
+  .basis-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); color: var(--color-stone); font-size: var(--text-caption); }
+
+  /* Pending (researched public positions) */
+  .pending-block { margin-block-start: var(--space-5); }
+  .pending-group-label {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+    margin-block: 0 var(--space-3);
+  }
+  .pending-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 48rem) {
+    .pending-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .pending-card {
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    padding: var(--space-4);
+  }
+  .pending-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    justify-content: space-between;
+    margin-block-end: var(--space-2);
+  }
+  .pending-card-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .pending-card-note { margin: 0; line-height: 1.55; }
+  .pending-card-source {
+    margin-block: var(--space-3) 0;
+    font-size: var(--text-caption);
+  }
+  .pending-card-source a { color: var(--color-teal-ink); }
+
+  /* Legend + method */
+  .method-title { margin-block-end: var(--space-3); }
+  .legend { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+  .legend-item { display: flex; align-items: center; gap: var(--space-2); }
+  .legend-label { font-size: 0.95rem; }
+  .method-note { color: var(--color-stone); font-size: var(--text-caption); max-width: 70ch; line-height: 1.55; }
+  .method-note.disclaimer { margin-block-start: var(--space-3); }
+</style>

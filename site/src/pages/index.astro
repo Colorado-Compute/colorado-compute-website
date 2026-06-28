@@ -59,6 +59,18 @@ const beliefs = [
     </div>
   </section>
 
+  <section class="section container">
+    <a class="tracker-banner" href="/tracker/">
+      <span class="tracker-banner-eyebrow">New, before the June 30 primary</span>
+      <span class="tracker-banner-heading">See where the candidates stand</span>
+      <span class="tracker-banner-text">
+        Every Democratic primary candidate was asked to take the same ten pledges. See who
+        committed, who declined, and who we recommend.
+      </span>
+      <span class="tracker-banner-cta">View the scorecard</span>
+    </a>
+  </section>
+
   <section class="section container container-text" id="join" aria-labelledby="join-heading">
     <p class="eyebrow">Join us</p>
     <h2 id="join-heading">Will you join us?</h2>
@@ -153,4 +165,48 @@ const beliefs = [
     margin-block: var(--space-2) var(--space-4);
   }
   .join-subhead { margin-block-start: var(--space-6); margin-block-end: var(--space-2); }
+
+  /* Scorecard banner: a single tappable card linking to /tracker/. Primary-week
+     surfacing without touching the seven-link nav (IA guide). */
+  .tracker-banner {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: var(--rule-accent) solid var(--color-mist);
+    border-left: var(--rule-voice-up) solid var(--color-gold-ink);
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    padding: var(--space-5);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .tracker-banner:hover { border-left-color: var(--color-continental-gold); }
+  .tracker-banner:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  .tracker-banner-eyebrow {
+    display: block;
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold-ink);
+  }
+  .tracker-banner-heading {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-block: var(--space-2) var(--space-2);
+  }
+  .tracker-banner-text {
+    display: block;
+    max-width: 60ch;
+    line-height: 1.55;
+    color: var(--color-ink);
+  }
+  .tracker-banner-cta {
+    display: inline-block;
+    margin-block-start: var(--space-3);
+    font-weight: 700;
+    color: var(--color-gold-ink);
+  }
+  .tracker-banner:hover .tracker-banner-cta { text-decoration: underline; }
 </style>
