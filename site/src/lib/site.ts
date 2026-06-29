@@ -31,6 +31,17 @@ export const PRIMARY_DATE = "June 30, 2026";
 // (SiteFooter.astro). Set back to false to withhold the page sitewide.
 export const PRIMARY_LIVE = true;
 
+// Promotes the /primary/ scorecard to the TOP NAV for the primary window
+// (primary: Jun 30, 2026), as the highlighted "Candidates" link in SiteHeader.
+// Auto-expires: the highlight shows through the window, then the FIRST DEPLOY
+// AFTER the cutoff drops it. This is a build-time check (re-evaluates on each
+// build, like the footer's © year), so it does NOT vanish on its own without a
+// rebuild; trigger a deploy after the cutoff to guarantee it comes down. Gated
+// on PRIMARY_LIVE so an unpublished page can never leave an orphaned nav link.
+// To take it down sooner, move PRIMARY_NAV_UNTIL earlier and redeploy.
+const PRIMARY_NAV_UNTIL = new Date("2026-07-02T00:00:00-06:00"); // through Jul 1, Mountain Time
+export const PRIMARY_IN_NAV = PRIMARY_LIVE && new Date() < PRIMARY_NAV_UNTIL;
+
 // Gates whether the ColorAIdo assistant widget renders on the home page.
 // Default true (Paul, 2026-06-22): merging this branch makes ColorAIdo live on
 // the home page (do the compliance read first). Flip CHAT_LIVE_DEFAULT to false
@@ -49,7 +60,13 @@ export const CHAT_LIVE =
 // secondary/utility links (Invite, Feedback, Press, Contact) live in the
 // footer. The three pillars carry a `pillar` tag so the header can mark them
 // as one group under Framework using the LOCKED pillar colors (global.css).
-export const NAV: { href: string; label: string; pillar?: "lead" | "govern" | "protect" }[] = [
+export const NAV: {
+  href: string;
+  label: string;
+  pillar?: "lead" | "govern" | "protect";
+  /** Time-boxed accent (the primary-window "Candidates" link). See PRIMARY_IN_NAV. */
+  highlight?: boolean;
+}[] = [
   { href: "/opportunity/", label: "Opportunity" },
   { href: "/framework/", label: "Framework" },
   { href: "/lead/", label: "Lead", pillar: "lead" },

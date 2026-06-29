@@ -5,11 +5,19 @@
 // a distinct CTA button, the three pillars marked as one group, and a
 // collapsible "Menu" disclosure on small screens (progressive enhancement:
 // links stay visible with JS off).
-import { NAV, JOIN_CTA, SITE_NAME, MOTTO } from "../lib/site";
+import { NAV, JOIN_CTA, SITE_NAME, MOTTO, PRIMARY_IN_NAV } from "../lib/site";
 
 const current = Astro.url.pathname;
 const isCurrent = (href: string) =>
   href === "/" ? current === "/" : current.startsWith(href);
+
+// During the primary window the scorecard is promoted to the nav as a
+// highlighted "Candidates" link (PRIMARY_IN_NAV auto-expires by date). Injected
+// here, mirroring the footer's conditional pattern, so it feeds both the
+// desktop row and the collapsed mobile menu from one array.
+const navLinks = PRIMARY_IN_NAV
+  ? [...NAV, { href: "/primary/", label: "Candidates", highlight: true }]
+  : NAV;
 ---
 
 <header class="site-header">
@@ -24,11 +32,11 @@ const isCurrent = (href: string) =>
     <nav id="primary-nav" aria-label="Main">
       <ul>
         {
-          NAV.map((item) => (
+          navLinks.map((item) => (
             <li>
               <a
                 href={item.href}
-                class:list={["nav-link", item.pillar]}
+                class:list={["nav-link", item.pillar, item.highlight && "highlight"]}
                 aria-current={isCurrent(item.href) ? "page" : undefined}
               >
                 {item.label}
@@ -125,7 +133,11 @@ const isCurrent = (href: string) =>
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--space-2) var(--space-4);
+    /* Column gap tightened from space-4 to space-2 so the 8th primary-window
+       link ("Candidates") fits inside the capped container at desktop without
+       wrapping (8 links need ~640px in the ~668px nav column; at 12px they were
+       flush against the edge and wrapped). Still legible for the base 7 links. */
+    gap: var(--space-2);
     list-style: none;
     padding: 0;
     margin: 0;
@@ -158,6 +170,29 @@ const isCurrent = (href: string) =>
     margin-inline-end: 0.4rem;
     vertical-align: 0.08em;
   }
+  /* Time-boxed primary-window accent (PRIMARY_IN_NAV): a quiet Gold-Ink outline
+     pill. It reads as the urgent item without competing with the solid
+     Flag-Gold Join button beside it. Gold Ink is the on-light gold token (AA on
+     Paper); Flag Gold is graphic-only, reserved for the Join fill. */
+  .nav-link.highlight {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-gold-ink);
+    border: 2px solid var(--color-gold-ink);
+    border-radius: var(--radius-pill);
+    padding-inline: var(--space-2);
+  }
+  .nav-link.highlight:hover {
+    color: var(--color-gold-ink);
+    background: var(--color-mist);
+  }
+  /* On /primary/ the link is also aria-current; the full pill border already
+     supersedes the active underline, so just add the mist fill to show "you are
+     here" without a doubled border. */
+  .nav-link.highlight[aria-current="page"] {
+    background: var(--color-mist);
+  }
   .header-actions {
     grid-area: actions;
     display: flex;
@@ -186,10 +221,13 @@ const isCurrent = (href: string) =>
     .brand-motto { display: none; }
   }
 
-  /* Below ~992px the seven links no longer fit on one row beside the brand and
-     CTA, so the nav collapses behind the "Menu" disclosure rather than wrapping
-     to two lines. */
-  @media (max-width: 62rem) {
+  /* Below this width the inline nav no longer fits on one row beside the brand
+     and CTA, so it collapses behind the "Menu" disclosure rather than wrapping
+     to two lines. Raised from 62rem to 66rem to cover the 8th primary-window
+     link ("Candidates"): with the tightened gap the 8 links wrap at ~65rem, so
+     66rem collapses them just before that, keeping "Candidates" visible as wide
+     as possible. Re-test the wrap width if the nav set changes. */
+  @media (max-width: 66rem) {
     /* Below the inline-nav fit width, switch to a wrapping flex row: brand on
        the left, the Menu + Join actions on the right (they drop to a second
        row on the narrowest phones rather than overlapping the brand), and the
