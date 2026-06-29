@@ -99,7 +99,7 @@ export function buildLaunchText(ctx: CampaignContext): string {
     "",
     "A quick word on why this is personal. I have been obsessed with AI for a long time, from studying the math and statistics behind it in college, to co-founding Augur in 2014, a machine-learning (early AI) company backed by Techstars and now Wunderkind. In 2015 we actually pitched Sam Altman at Y Combinator about Augur on a future of AI built from machine learning, deep learning, and natural language, nine months before he co-founded OpenAI.",
     "",
-    "For the last year I have built with AI every day and seen the results first hand from improving my own mental health, to increasing my cognition, to leveling the playing field in legal situations.",
+    "For the last year I have built with AI every day and seen the results first hand from improving my own mental health, to increasing my cognition, to allowing me to create whatever my heart desires.",
     "",
     "The future can be very very bright if built correctly.",
     "",
@@ -205,7 +205,7 @@ export function buildLaunchHtml(ctx: CampaignContext): string {
         ${p("Then we asked every candidate for governor and attorney general where they stand, and we are recommending the ones who are most aligned with the movement.")}
         <p style="font-family:${FONT_BODY};color:#15191F;font-size:16px;line-height:1.6;margin:0 0 14px 0;font-weight:600;">The primary is this Tuesday, June 30. <a href="${origin}/primary/" style="color:#0F5E55;">See where every candidate stands, and who we recommend, before you vote.</a></p>
         ${p("A quick word on why this is personal. I have been obsessed with AI for a long time, from studying the math and statistics behind it in college, to co-founding Augur in 2014, a machine-learning (early AI) company backed by Techstars and now Wunderkind. In 2015 we actually pitched Sam Altman at Y Combinator about Augur on a future of AI built from machine learning, deep learning, and natural language, nine months before he co-founded OpenAI.")}
-        ${p("For the last year I have built with AI every day and seen the results first hand from improving my own mental health, to increasing my cognition, to leveling the playing field in legal situations.")}
+        ${p("For the last year I have built with AI every day and seen the results first hand from improving my own mental health, to increasing my cognition, to allowing me to create whatever my heart desires.")}
         ${p("The future can be very very bright if built correctly.")}
       </td></tr>
       <tr><td align="center" style="padding:6px 28px 22px 28px;">${joinButton(origin)}</td></tr>

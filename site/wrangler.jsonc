@@ -84,12 +84,18 @@
   "ai": {
     "binding": "AI"
   },
-  // Weekly cron: the scheduled() handler in worker/index.ts emails a CSP
-  // violation digest, but only when a new violation type appeared in the last 7
-  // days. It reads the csp_reports D1 table and sends through the existing
-  // JOIN_EMAIL binding, so it stores no new credential. Mondays 15:00 UTC.
+  // Cron schedules for the scheduled() handler in worker/index.ts (UTC). Deploying
+  // REPLACES this whole array, so every live cron must be listed here.
+  //   - "0 15 * * 1": weekly CSP violation digest (Mondays 15:00 UTC). Emails the
+  //     maintainer only when a new violation type appeared in the last 7 days;
+  //     reads csp_reports and sends via JOIN_EMAIL, so it stores no new credential.
+  //   - the two below drive the one-off hands-off launch send (launch-2026-06) on
+  //     2026-06-29: a warm-up wave 10:00–10:14 MT (16:00 UTC, every 2 min, code-
+  //     capped at ~1,600), a ~45-min hold, then a per-minute drain from 11:00 MT
+  //     (17:00 UTC). A date guard in scheduled() makes them no-op after launch
+  //     day; remove them in a follow-up once the send is done (hygiene only).
   "triggers": {
-    "crons": ["0 15 * * 1"]
+    "crons": ["0 15 * * 1", "0,2,4,6,8,10,12,14 16 * * *", "* 17,18 * * *"]
   },
   "observability": {
     "enabled": true

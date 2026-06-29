@@ -18,6 +18,7 @@ import {
   unsubscribeUrl,
 } from "./lib/campaign";
 import { DEFAULT_CAMPAIGN_ID, getCampaign } from "./lib/campaigns";
+import { LAUNCH_CAMPAIGN_ID } from "./lib/campaigns/launch";
 import { ResendSendError, sendCampaignEmail } from "./lib/resend";
 import { buildEmailRaw } from "./lib/email";
 import { SYSTEM_PROMPT } from "./lib/knowledge";
@@ -707,55 +708,55 @@ interface CampaignSendBody {
   dryRun?: unknown;
 }
 
-// Send one bounded batch of a campaign. Bearer-auth via CAMPAIGN_ADMIN_TOKEN.
-// Selects subscribed recipients not yet recorded for this campaign, looks up the
-// campaign's content by id, and sends each through Resend (lib/resend.ts) with
-// personalized one-click-unsubscribe headers, recording successes. Idempotent
-// and resumable: re-calling continues where it left off, returning
-// { sent, failed, remaining } so a driver can loop until remaining is 0. A
-// fully-failing batch (sent 0) is treated as systemic (bad key, rate-limited
-// from the first call, outage): nothing is recorded, so the batch stays
-// eligible. On a partial batch, only permanent failures are recorded; retryable
-// failures (429, 5xx) are left eligible for a later call.
-async function handleCampaignSend(request: Request, env: Env): Promise<Response> {
-  const expected = env.CAMPAIGN_ADMIN_TOKEN;
-  const provided = bearerToken(request);
-  if (!expected || provided.length === 0 || provided !== expected) {
-    return jsonResponse({ error: "unauthorized" }, 401);
-  }
+// Subscribed recipients not yet recorded for this campaign. Shared by the dryRun
+// count, the send selection, and the cron remaining-guard.
+const SELECT_REMAINING = `SELECT COUNT(*) AS n FROM subscribers s
+     LEFT JOIN campaign_sends cs ON cs.campaign_id = ? AND cs.email = s.email
+    WHERE s.status = 'subscribed' AND cs.email IS NULL`;
 
-  let body: CampaignSendBody = {};
-  try {
-    body = (await request.json()) as CampaignSendBody;
-  } catch {
-    return jsonResponse({ error: "invalid JSON body" }, 400);
-  }
+// How many recipients are still eligible for a campaign (dryRun + cron guards).
+async function remainingFor(env: Env, campaign: string): Promise<number> {
+  const row = await env.DB.prepare(SELECT_REMAINING).bind(campaign).first<{ n: number }>();
+  return row?.n ?? 0;
+}
 
-  const campaign =
-    singleLine(typeof body.campaign === "string" ? body.campaign : "").slice(0, 80) ||
-    DEFAULT_CAMPAIGN_ID;
-  const requested =
-    typeof body.limit === "number" && Number.isFinite(body.limit)
-      ? Math.floor(body.limit)
-      : CAMPAIGN_MAX_BATCH;
-  const limit = Math.max(0, Math.min(requested, CAMPAIGN_MAX_BATCH));
-  const dryRun = body.dryRun === true;
+// How many were already sent (status='sent') for a campaign. Used by the launch
+// cron's warm-up cap to bound the first wave by ledger count, not by counting
+// fires (self-correcting if a fire is missed or a Resend 429 slips).
+async function countSentForCampaign(env: Env, campaign: string): Promise<number> {
+  const row = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM campaign_sends WHERE campaign_id = ? AND status = 'sent'`,
+  )
+    .bind(campaign)
+    .first<{ n: number }>();
+  return row?.n ?? 0;
+}
 
-  const selectRemaining = `SELECT COUNT(*) AS n FROM subscribers s
-       LEFT JOIN campaign_sends cs ON cs.campaign_id = ? AND cs.email = s.email
-      WHERE s.status = 'subscribed' AND cs.email IS NULL`;
+interface CampaignBatchResult {
+  campaign: string;
+  sent: number;
+  failed: number;
+  systemic: boolean;
+  remaining: number;
+}
 
-  if (dryRun || limit === 0) {
-    const row = await env.DB.prepare(selectRemaining).bind(campaign).first<{ n: number }>();
-    return jsonResponse({ campaign, dryRun: true, remaining: row?.n ?? 0, limit });
-  }
-
-  // A real send needs content for this campaign id; reject an unknown id rather
-  // than silently sending the default letter under the wrong ledger key.
+// Send one bounded batch of a campaign. Selects subscribed recipients not yet
+// recorded for this campaign, looks up the campaign's content by id, and sends
+// each through Resend (lib/resend.ts) with personalized one-click-unsubscribe
+// headers, recording successes. Idempotent and resumable: re-calling continues
+// where it left off, returning { sent, failed, remaining } so a driver (the HTTP
+// handler or the scheduled() cron) can loop until remaining is 0. Returns null
+// for an unknown campaign id. A fully-failing batch (sent 0) is treated as
+// systemic (bad key, rate-limited from the first call, outage): nothing is
+// recorded, so the batch stays eligible. On a partial batch, only permanent
+// failures are recorded; retryable failures (429, 5xx) are left eligible.
+async function sendCampaignBatch(
+  env: Env,
+  campaign: string,
+  limit: number,
+): Promise<CampaignBatchResult | null> {
   const content = getCampaign(campaign);
-  if (!content) {
-    return jsonResponse({ error: "unknown campaign", campaign }, 400);
-  }
+  if (!content) return null;
 
   const rows = await env.DB.prepare(
     `SELECT s.email AS email, s.first_name AS first_name, s.unsub_token AS unsub_token
@@ -808,14 +809,52 @@ async function handleCampaignSend(request: Request, env: Env): Promise<Response>
     }
   }
 
-  const remainingRow = await env.DB.prepare(selectRemaining).bind(campaign).first<{ n: number }>();
-  return jsonResponse({
+  return {
     campaign,
     sent,
     failed: failedCount,
     systemic,
-    remaining: remainingRow?.n ?? 0,
-  });
+    remaining: await remainingFor(env, campaign),
+  };
+}
+
+// POST /api/campaign/send. Bearer-auth via CAMPAIGN_ADMIN_TOKEN. Parses the body,
+// supports a dryRun count, and otherwise sends one bounded batch via
+// sendCampaignBatch, rejecting an unknown campaign id rather than sending the
+// default letter under the wrong ledger key.
+async function handleCampaignSend(request: Request, env: Env): Promise<Response> {
+  const expected = env.CAMPAIGN_ADMIN_TOKEN;
+  const provided = bearerToken(request);
+  if (!expected || provided.length === 0 || provided !== expected) {
+    return jsonResponse({ error: "unauthorized" }, 401);
+  }
+
+  let body: CampaignSendBody = {};
+  try {
+    body = (await request.json()) as CampaignSendBody;
+  } catch {
+    return jsonResponse({ error: "invalid JSON body" }, 400);
+  }
+
+  const campaign =
+    singleLine(typeof body.campaign === "string" ? body.campaign : "").slice(0, 80) ||
+    DEFAULT_CAMPAIGN_ID;
+  const requested =
+    typeof body.limit === "number" && Number.isFinite(body.limit)
+      ? Math.floor(body.limit)
+      : CAMPAIGN_MAX_BATCH;
+  const limit = Math.max(0, Math.min(requested, CAMPAIGN_MAX_BATCH));
+  const dryRun = body.dryRun === true;
+
+  if (dryRun || limit === 0) {
+    return jsonResponse({ campaign, dryRun: true, remaining: await remainingFor(env, campaign), limit });
+  }
+
+  const result = await sendCampaignBatch(env, campaign, limit);
+  if (!result) {
+    return jsonResponse({ error: "unknown campaign", campaign }, 400);
+  }
+  return jsonResponse(result);
 }
 
 // ---- ColorAIdo: the front-page assistant (/api/chat) ----------------------
@@ -1125,17 +1164,50 @@ export default {
     return out;
   },
 
-  // Weekly CSP digest (cron in wrangler.jsonc). Emails the maintainer only when
-  // a NEW violation type appeared in the last 7 days, so a quiet week stays
-  // silent. Uses the existing DB + JOIN_EMAIL bindings, so it stores no new
-  // credential. Best-effort: a failure is logged, never thrown.
-  async scheduled(_event, env): Promise<void> {
-    const sinceIso = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  // Cron-triggered work (schedules in wrangler.jsonc). Each trigger invokes this
+  // same handler; controller.cron distinguishes which one fired. Best-effort:
+  // every branch logs its own failure and never throws.
+  async scheduled(controller, env): Promise<void> {
+    // Weekly CSP digest. Emails the maintainer only when a NEW violation type
+    // appeared in the last 7 days, so a quiet week stays silent. Uses the existing
+    // DB + JOIN_EMAIL bindings, so it stores no new credential.
+    if (controller.cron === "0 15 * * 1") {
+      const sinceIso = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      try {
+        const digest = await buildCspDigest(env, sinceIso);
+        if (digest) await sendCspDigestEmail(env, digest.subject, digest.body);
+      } catch (err) {
+        console.error("csp digest failed:", err instanceof Error ? err.message : err);
+      }
+      return;
+    }
+
+    // Launch send (launch-2026-06). The other crons drive a hands-off light ramp:
+    // a warm-up wave capped at ~1,600 during the 16:00 UTC hour (10:00 MT), then a
+    // per-minute drain from 17:00 UTC (11:00 MT). Guarded so a hands-off send
+    // cannot misfire: it only runs on launch day (2026-06-29 UTC), can be killed
+    // in under a minute via the LAUNCH_PAUSED secret, and stops once the ledger is
+    // drained. sendCampaignBatch is idempotent, so a missed or extra fire never
+    // double-sends. The date guard makes the recurring crons self-terminating: on
+    // any later day this returns before touching D1.
     try {
-      const digest = await buildCspDigest(env, sinceIso);
-      if (digest) await sendCspDigestEmail(env, digest.subject, digest.body);
+      const t = new Date(controller.scheduledTime);
+      const launchDay =
+        t.getUTCFullYear() === 2026 && t.getUTCMonth() === 5 && t.getUTCDate() === 29;
+      if (!launchDay || env.LAUNCH_PAUSED === "1") return;
+      if ((await remainingFor(env, LAUNCH_CAMPAIGN_ID)) === 0) return;
+
+      let limit = CAMPAIGN_MAX_BATCH;
+      if (t.getUTCHours() === 16) {
+        // Warm-up wave: bound the first hour to ~1,600 sends by ledger count.
+        const WARMUP_CAP = 1600;
+        const alreadySent = await countSentForCampaign(env, LAUNCH_CAMPAIGN_ID);
+        if (alreadySent >= WARMUP_CAP) return;
+        limit = Math.min(CAMPAIGN_MAX_BATCH, WARMUP_CAP - alreadySent);
+      }
+      await sendCampaignBatch(env, LAUNCH_CAMPAIGN_ID, limit);
     } catch (err) {
-      console.error("csp digest failed:", err instanceof Error ? err.message : err);
+      console.error("launch send failed:", err instanceof Error ? err.message : err);
     }
   },
 } satisfies ExportedHandler<Env>;

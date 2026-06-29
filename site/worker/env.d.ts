@@ -20,4 +20,9 @@ interface Env {
   // is declaration-merged here. The form-notification path stays on the
   // Cloudflare JOIN_EMAIL binding and does not use this.
   RESEND_API_KEY: string;
+  // Kill-switch for the hands-off launch-send cron (scheduled() in index.ts).
+  // Unset normally; set to "1" with `wrangler secret put LAUNCH_PAUSED` to halt
+  // the send within a minute without a redeploy (clear it to resume; the ledger
+  // prevents double-sends). Optional, so a missing secret reads as not-paused.
+  LAUNCH_PAUSED?: string;
 }
