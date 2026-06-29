@@ -25,4 +25,10 @@ interface Env {
   // the send within a minute without a redeploy (clear it to resume; the ledger
   // prevents double-sends). Optional, so a missing secret reads as not-paused.
   LAUNCH_PAUSED?: string;
+  // Svix signing secret for the Resend webhook (POST /api/resend-webhook), set
+  // with `wrangler secret put RESEND_WEBHOOK_SECRET` to the value Resend shows
+  // when the webhook endpoint is created (a `whsec_...` string). A secret, never
+  // a var, so it is declaration-merged here. Optional: when unset, the webhook
+  // handler rejects every request (fails closed), so it is harmless until set.
+  RESEND_WEBHOOK_SECRET?: string;
 }

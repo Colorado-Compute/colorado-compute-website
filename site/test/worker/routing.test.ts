@@ -17,6 +17,7 @@ describe("Worker routing", () => {
     "/api/feedback",
     "/api/chat",
     "/api/campaign/send",
+    "/api/resend-webhook",
   ])(
     "returns 405 with Allow: POST for GET %s",
     async (path) => {

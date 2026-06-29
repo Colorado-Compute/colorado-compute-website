@@ -50,4 +50,14 @@ describe("toResendPayload", () => {
     expect(toResendPayload(base)).not.toHaveProperty("headers");
     expect(toResendPayload({ ...base, headers: {} })).not.toHaveProperty("headers");
   });
+
+  it("passes campaign tags through when present", () => {
+    const tags = [{ name: "campaign_id", value: "launch-2026-06" }];
+    expect(toResendPayload({ ...base, tags }).tags).toEqual(tags);
+  });
+
+  it("omits the tags key when there are none", () => {
+    expect(toResendPayload(base)).not.toHaveProperty("tags");
+    expect(toResendPayload({ ...base, tags: [] })).not.toHaveProperty("tags");
+  });
 });

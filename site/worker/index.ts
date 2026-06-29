@@ -20,6 +20,7 @@ import {
 import { DEFAULT_CAMPAIGN_ID, getCampaign } from "./lib/campaigns";
 import { LAUNCH_CAMPAIGN_ID } from "./lib/campaigns/launch";
 import { ResendSendError, sendCampaignEmail } from "./lib/resend";
+import { parseResendEvent, svixHeaders, verifyWebhookSignature } from "./lib/webhook";
 import { buildEmailRaw } from "./lib/email";
 import { SYSTEM_PROMPT } from "./lib/knowledge";
 import { applySecurityHeaders } from "./lib/security-headers";
@@ -634,6 +635,88 @@ async function recordCampaignSend(
     .run();
 }
 
+// Most recent campaign a recipient was sent, used to attribute a Resend webhook
+// event that carries no campaign_id tag (e.g. the launch, whose sends predate
+// tagging). An address is in at most a handful of campaigns and the latest send
+// is the right attribution.
+async function campaignForEmail(env: Env, email: string): Promise<string | null> {
+  const row = await env.DB.prepare(
+    `SELECT campaign_id FROM campaign_sends WHERE email = ? ORDER BY sent_at DESC LIMIT 1`,
+  )
+    .bind(email)
+    .first<{ campaign_id: string }>();
+  return row?.campaign_id ?? null;
+}
+
+// Record one Resend webhook event. Idempotent on event_id (the Svix message id),
+// so webhook retries collapse to a single row.
+async function recordCampaignEvent(
+  env: Env,
+  e: {
+    eventId: string;
+    campaignId: string;
+    email: string;
+    eventType: string;
+    occurredAt: string;
+    linkUrl: string | null;
+  },
+): Promise<void> {
+  await env.DB.prepare(
+    `INSERT INTO campaign_events (event_id, campaign_id, email, event_type, occurred_at, link_url)
+       VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(event_id) DO NOTHING`,
+  )
+    .bind(e.eventId, e.campaignId, e.email, e.eventType, e.occurredAt, e.linkUrl)
+    .run();
+}
+
+// POST /api/resend-webhook. PUBLIC (Resend posts here), gated by the Svix
+// signature rather than the admin token: the raw body is verified against
+// RESEND_WEBHOOK_SECRET before anything is trusted, and the handler fails closed
+// when that secret is unset. Records delivered/bounced/complained/opened/clicked
+// events into campaign_events for the analytics dashboard. Unknown event types
+// and unmappable recipients are acknowledged with 200 so Resend does not retry
+// them; a transient D1 error returns 500 so Resend does.
+async function handleResendWebhook(request: Request, env: Env): Promise<Response> {
+  const headers = svixHeaders(request);
+  const body = await request.text();
+  const verified = await verifyWebhookSignature(
+    env.RESEND_WEBHOOK_SECRET ?? "",
+    headers,
+    body,
+    Math.floor(Date.now() / 1000),
+  );
+  if (!verified) return jsonResponse({ error: "invalid signature" }, 401);
+
+  let payload: unknown;
+  try {
+    payload = JSON.parse(body);
+  } catch {
+    return jsonResponse({ error: "invalid JSON body" }, 400);
+  }
+
+  const event = parseResendEvent(payload);
+  if (!event) return jsonResponse({ ok: true, ignored: true });
+
+  const campaignId = event.campaignId ?? (await campaignForEmail(env, event.email));
+  if (!campaignId) return jsonResponse({ ok: true, unmapped: true });
+
+  try {
+    await recordCampaignEvent(env, {
+      eventId: headers.id,
+      campaignId,
+      email: event.email,
+      eventType: event.eventType,
+      occurredAt: event.occurredAt,
+      linkUrl: event.linkUrl,
+    });
+  } catch (err) {
+    console.error("campaign event record failed:", err instanceof Error ? err.message : err);
+    return jsonResponse({ error: "record failed" }, 500);
+  }
+  return jsonResponse({ ok: true });
+}
+
 // Flip a subscriber to unsubscribed by their one-click token. A no-op when the
 // token is unknown or already unsubscribed (the end state is identical), so the
 // caller can always report success without leaking whether a token was valid.
@@ -785,6 +868,7 @@ async function sendCampaignBatch(
         text: content.buildText(ctx),
         html: content.buildHtml(ctx),
         headers: listUnsubscribeHeaders(unsubUrl),
+        tags: [{ name: "campaign_id", value: campaign }],
       });
       await recordCampaignSend(env, campaign, r.email, "sent");
       sent++;
@@ -1154,6 +1238,10 @@ export default {
     if (url.pathname === "/api/campaign/send") {
       if (request.method !== "POST") return methodNotAllowed();
       return handleCampaignSend(request, env);
+    }
+    if (url.pathname === "/api/resend-webhook") {
+      if (request.method !== "POST") return methodNotAllowed();
+      return handleResendWebhook(request, env);
     }
     // Any other request that reaches the Worker falls through to assets. Copy
     // the asset response into a mutable one so the security headers attach

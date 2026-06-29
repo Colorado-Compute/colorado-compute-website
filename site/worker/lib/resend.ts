@@ -22,6 +22,12 @@ export interface CampaignMessage {
   text: string;
   html: string;
   headers?: Record<string, string>;
+  // Resend tags echoed back on every webhook event for this send. We set a
+  // { name: "campaign_id", value: <id> } tag so the webhook handler can map an
+  // event straight to its campaign without guessing from the recipient. Tag
+  // names/values are ASCII letters, numbers, underscores, and dashes only;
+  // campaign ids (e.g. "launch-2026-06") satisfy this.
+  tags?: { name: string; value: string }[];
 }
 
 // A send that failed. `retryable` separates transient failures (rate limit, 5xx,
@@ -64,6 +70,9 @@ export function toResendPayload(msg: CampaignMessage): Record<string, unknown> {
   };
   if (msg.headers && Object.keys(msg.headers).length > 0) {
     payload.headers = msg.headers;
+  }
+  if (msg.tags && msg.tags.length > 0) {
+    payload.tags = msg.tags;
   }
   return payload;
 }

@@ -48,6 +48,10 @@ export default defineConfig(async () => {
                   // Resend transport key; the campaign tests mock the Resend
                   // POST via MSW, so the value just needs to be present.
                   RESEND_API_KEY: "test-resend-key",
+                  // Svix signing secret for the resend-webhook tests. Base64 of
+                  // "testsecret" with the whsec_ prefix; the tests sign payloads
+                  // with the same decoded key.
+                  RESEND_WEBHOOK_SECRET: "whsec_dGVzdHNlY3JldA==",
                 },
               },
             }),
