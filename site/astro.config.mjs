@@ -28,7 +28,6 @@ const assetsInlineLimit = (/** @type {string} */ filePath) =>
 // scorecard went live 2026-06-28 at /primary/ (indexed, not excluded); its old
 // /tracker/ slug now redirects to /primary/, so that redirect stub is excluded.
 const SITEMAP_EXCLUDE = [
-  "https://coloradoai.us/tracker/",
   "https://coloradoai.us/news/",
   "https://coloradoai.us/downloads/",
   "https://coloradoai.us/join/thanks/",

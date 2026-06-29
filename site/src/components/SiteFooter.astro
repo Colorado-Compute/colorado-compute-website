@@ -23,7 +23,7 @@ import Icon from "./Icon.astro";
 // obvious place.
 const groups = FOOTER_GROUPS.map((group) =>
   group.eyebrow === "More" && PRIMARY_LIVE
-    ? { ...group, links: [...group.links, { href: "/primary/", label: "Candidate tracker" }] }
+    ? { ...group, links: [...group.links, { href: "/primary/", label: "Candidate scorecard" }] }
     : group,
 );
 
