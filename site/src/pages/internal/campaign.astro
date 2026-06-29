@@ -1,0 +1,198 @@
+---
+// Internal campaign analytics dashboard. Unlisted (noindex, and not in the NAV /
+// FOOTER constants in src/lib/site.ts) and gated by Cloudflare Access in front of
+// /internal* + /api/campaign/stats. The page is a static shell; the bundled
+// client script fetches /api/campaign/stats and renders into it. No data is in
+// the built HTML, so a crawler or an unauthenticated visitor sees only the shell.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Campaign analytics" description="Internal campaign dashboard" noindex>
+  <section class="dash">
+    <header class="dash-head">
+      <h1>Campaign analytics</h1>
+      <div class="controls">
+        <label for="campaign-select">Campaign</label>
+        <select id="campaign-select"></select>
+        <button id="detail-toggle" type="button">Show recipients</button>
+      </div>
+    </header>
+
+    <p id="dash-status" class="status">Loading...</p>
+
+    <div id="flags" class="flags"></div>
+    <div id="cards" class="cards"></div>
+
+    <h2>Sends over time (UTC)</h2>
+    <div id="sends-chart" class="chart"></div>
+
+    <h2>Top clicked links</h2>
+    <div id="top-links" class="links"></div>
+
+    <div id="recipients" class="recipients"></div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../../scripts/campaign-dashboard.ts";
+</script>
+
+<style>
+  .dash {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-4);
+    color: var(--color-ink);
+  }
+  .dash-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  h1 {
+    font-family: var(--font-display);
+    color: var(--color-pine-green);
+    margin: 0;
+  }
+  h2 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    margin: var(--space-6) 0 var(--space-2);
+    font-size: 1.1rem;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.9rem;
+  }
+  select,
+  button {
+    font: inherit;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-card);
+    background: #fff;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .status {
+    color: var(--color-stone);
+    font-size: 0.85rem;
+    margin: var(--space-2) 0 var(--space-4);
+  }
+  .flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  .flag {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-card);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .flag-ok {
+    background: color-mix(in srgb, var(--color-turquoise) 18%, #fff);
+    color: var(--color-pine-green);
+  }
+  .flag-bad {
+    background: color-mix(in srgb, var(--color-terracotta, #c4502e) 18%, #fff);
+    color: #8a2f17;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-3);
+  }
+  .card {
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--color-stone) 30%, #fff);
+    border-radius: var(--radius-card);
+    padding: var(--space-3);
+  }
+  .card-value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-pine-green);
+  }
+  .card-label {
+    font-size: 0.8rem;
+    color: var(--color-stone);
+    margin-top: var(--space-1);
+  }
+  .card-note {
+    font-size: 0.75rem;
+    color: var(--color-stone);
+    margin-top: var(--space-1);
+  }
+  .chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 130px 1fr 60px;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.8rem;
+  }
+  .bar-label {
+    color: var(--color-stone);
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-track {
+    background: color-mix(in srgb, var(--color-stone) 15%, #fff);
+    border-radius: 4px;
+    height: 14px;
+  }
+  .bar-fill {
+    display: block;
+    height: 14px;
+    background: var(--color-turquoise);
+    border-radius: 4px;
+    min-width: 2px;
+  }
+  .bar-val {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .links ul,
+  .email-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .links li {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  .link-count {
+    font-weight: 700;
+    color: var(--color-pine-green);
+    min-width: 3ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .recipients h3 {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    margin: var(--space-4) 0 var(--space-1);
+  }
+  .email-list {
+    columns: 2;
+    font-size: 0.8rem;
+    color: var(--color-stone);
+  }
+  .email-list li {
+    break-inside: avoid;
+    overflow-wrap: anywhere;
+  }
+</style>

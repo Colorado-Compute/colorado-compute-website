@@ -52,6 +52,11 @@ export default defineConfig(async () => {
                   // "testsecret" with the whsec_ prefix; the tests sign payloads
                   // with the same decoded key.
                   RESEND_WEBHOOK_SECRET: "whsec_dGVzdHNlY3JldA==",
+                  // Cloudflare Access config for the campaign-stats tests. The
+                  // JWKS at this team domain is mocked via MSW; ACCESS_AUD must
+                  // match the `aud` the test JWTs are signed with.
+                  ACCESS_TEAM_DOMAIN: "testteam.cloudflareaccess.com",
+                  ACCESS_AUD: "test-aud-tag",
                 },
               },
             }),

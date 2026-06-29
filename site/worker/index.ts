@@ -21,6 +21,7 @@ import { DEFAULT_CAMPAIGN_ID, getCampaign } from "./lib/campaigns";
 import { LAUNCH_CAMPAIGN_ID } from "./lib/campaigns/launch";
 import { ResendSendError, sendCampaignEmail } from "./lib/resend";
 import { parseResendEvent, svixHeaders, verifyWebhookSignature } from "./lib/webhook";
+import { verifyAccessJwt } from "./lib/access-jwt";
 import { buildEmailRaw } from "./lib/email";
 import { SYSTEM_PROMPT } from "./lib/knowledge";
 import { applySecurityHeaders } from "./lib/security-headers";
@@ -69,8 +70,8 @@ function redirect(url: URL, path: string, error?: string): Response {
   return new Response(null, { status: 303, headers });
 }
 
-function methodNotAllowed(): Response {
-  const headers = new Headers({ Allow: "POST" });
+function methodNotAllowed(allow = "POST"): Response {
+  const headers = new Headers({ Allow: allow });
   applySecurityHeaders(headers);
   return new Response("Method not allowed", { status: 405, headers });
 }
@@ -1205,6 +1206,208 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
   return answered ? jsonResponse({ reply }) : jsonResponse({ fallback: true, reply }, 503);
 }
 
+// ---- Campaign analytics (Access-gated dashboard) ---------------------------
+
+interface CampaignStats {
+  totals: {
+    subscribed: number;
+    sent: number;
+    failed: number;
+    remaining: number;
+    delivered: number;
+    bounced: number;
+    complained: number;
+    uniqueOpens: number;
+    totalOpens: number;
+    uniqueClicks: number;
+    totalClicks: number;
+    unsubscribed: number;
+  };
+  rates: {
+    deliveryRate: number;
+    openRate: number;
+    clickRate: number;
+    bounceRate: number;
+    complaintRate: number;
+    unsubRate: number;
+  };
+  flags: { bounceHigh: boolean; complaintHigh: boolean };
+  topLinks: { url: string; clicks: number }[];
+  sendsByHour: { hour: string; sent: number }[];
+  recipients?: { opened: string[]; clicked: string[]; bounced: string[]; unsubscribed: string[] };
+}
+
+// Per-recipient detail lists are capped so a large campaign cannot return an
+// unbounded body; the dashboard notes when a list is truncated.
+const STATS_RECIPIENT_CAP = 2000;
+
+// Aggregate one campaign's analytics from campaign_sends (our send ledger),
+// subscribers (unsubscribe state), and campaign_events (Resend's delivery and
+// engagement events). Unique opens/clicks use COUNT(DISTINCT email) so repeat
+// events do not inflate the rate; rates use delivered as the denominator where
+// Resend reports it, falling back to sent.
+async function campaignStats(env: Env, campaign: string, detail: boolean): Promise<CampaignStats> {
+  const toN = (row: { n: number } | null): number => row?.n ?? 0;
+  const count = (sql: string, ...binds: string[]): Promise<number> =>
+    env.DB.prepare(sql)
+      .bind(...binds)
+      .first<{ n: number }>()
+      .then(toN);
+
+  const sent = await count(
+    `SELECT COUNT(*) AS n FROM campaign_sends WHERE campaign_id=? AND status='sent'`,
+    campaign,
+  );
+  const failed = await count(
+    `SELECT COUNT(*) AS n FROM campaign_sends WHERE campaign_id=? AND status='failed'`,
+    campaign,
+  );
+  const remaining = await remainingFor(env, campaign);
+  const subscribed = toN(
+    await env.DB.prepare(`SELECT COUNT(*) AS n FROM subscribers WHERE status='subscribed'`).first<{
+      n: number;
+    }>(),
+  );
+  const unsubscribed = await count(
+    `SELECT COUNT(*) AS n FROM subscribers s WHERE s.status='unsubscribed'
+       AND EXISTS (SELECT 1 FROM campaign_sends cs WHERE cs.campaign_id=? AND cs.email=s.email)`,
+    campaign,
+  );
+
+  const uniqueEvent = (type: string): Promise<number> =>
+    count(
+      `SELECT COUNT(DISTINCT email) AS n FROM campaign_events WHERE campaign_id=? AND event_type=?`,
+      campaign,
+      type,
+    );
+  const totalEvent = (type: string): Promise<number> =>
+    count(
+      `SELECT COUNT(*) AS n FROM campaign_events WHERE campaign_id=? AND event_type=?`,
+      campaign,
+      type,
+    );
+
+  const delivered = await uniqueEvent("delivered");
+  const bounced = await uniqueEvent("bounced");
+  const complained = await uniqueEvent("complained");
+  const uniqueOpens = await uniqueEvent("opened");
+  const totalOpens = await totalEvent("opened");
+  const uniqueClicks = await uniqueEvent("clicked");
+  const totalClicks = await totalEvent("clicked");
+
+  const topLinks =
+    (
+      await env.DB.prepare(
+        `SELECT link_url AS url, COUNT(*) AS clicks FROM campaign_events
+           WHERE campaign_id=? AND event_type='clicked' AND link_url IS NOT NULL
+           GROUP BY link_url ORDER BY clicks DESC, url ASC LIMIT 10`,
+      )
+        .bind(campaign)
+        .all<{ url: string; clicks: number }>()
+    ).results ?? [];
+
+  // Sent volume per UTC hour for the ramp/drain chart. substr(sent_at,1,13)
+  // buckets the "YYYY-MM-DD HH" prefix.
+  const sendsByHour =
+    (
+      await env.DB.prepare(
+        `SELECT substr(sent_at, 1, 13) AS hour, COUNT(*) AS sent FROM campaign_sends
+           WHERE campaign_id=? AND status='sent' GROUP BY hour ORDER BY hour ASC`,
+      )
+        .bind(campaign)
+        .all<{ hour: string; sent: number }>()
+    ).results ?? [];
+
+  const rate = (a: number, b: number): number => (b > 0 ? a / b : 0);
+  const base = delivered > 0 ? delivered : sent;
+  const rates = {
+    deliveryRate: rate(delivered, sent),
+    openRate: rate(uniqueOpens, base),
+    clickRate: rate(uniqueClicks, base),
+    bounceRate: rate(bounced, sent),
+    complaintRate: rate(complained, sent),
+    unsubRate: rate(unsubscribed, sent),
+  };
+
+  const stats: CampaignStats = {
+    totals: {
+      subscribed,
+      sent,
+      failed,
+      remaining,
+      delivered,
+      bounced,
+      complained,
+      uniqueOpens,
+      totalOpens,
+      uniqueClicks,
+      totalClicks,
+      unsubscribed,
+    },
+    rates,
+    flags: { bounceHigh: rates.bounceRate >= 0.02, complaintHigh: rates.complaintRate >= 0.001 },
+    topLinks,
+    sendsByHour,
+  };
+
+  if (detail) {
+    const emailsByEvent = async (type: string): Promise<string[]> =>
+      (
+        (
+          await env.DB.prepare(
+            `SELECT DISTINCT email FROM campaign_events WHERE campaign_id=? AND event_type=?
+               ORDER BY email LIMIT ?`,
+          )
+            .bind(campaign, type, STATS_RECIPIENT_CAP)
+            .all<{ email: string }>()
+        ).results ?? []
+      ).map((r) => r.email);
+    const unsubscribedEmails = (
+      (
+        await env.DB.prepare(
+          `SELECT s.email AS email FROM subscribers s WHERE s.status='unsubscribed'
+             AND EXISTS (SELECT 1 FROM campaign_sends cs WHERE cs.campaign_id=? AND cs.email=s.email)
+           ORDER BY s.email LIMIT ?`,
+        )
+          .bind(campaign, STATS_RECIPIENT_CAP)
+          .all<{ email: string }>()
+      ).results ?? []
+    ).map((r) => r.email);
+    stats.recipients = {
+      opened: await emailsByEvent("opened"),
+      clicked: await emailsByEvent("clicked"),
+      bounced: await emailsByEvent("bounced"),
+      unsubscribed: unsubscribedEmails,
+    };
+  }
+
+  return stats;
+}
+
+// GET /api/campaign/stats?campaign=<id>[&detail=1]. ACCESS-gated: verifies the
+// Cloudflare Access JWT (lib/access-jwt.ts) that Access injects on the gated
+// route, NOT the admin token. Returns the campaign's analytics; detail=1 adds the
+// per-recipient open/click/bounce/unsub lists (PII, Access-gated only). Fails
+// closed (401) when Access is unconfigured or the JWT is missing/invalid.
+async function handleCampaignStats(request: Request, env: Env): Promise<Response> {
+  const identity =
+    env.ACCESS_TEAM_DOMAIN && env.ACCESS_AUD
+      ? await verifyAccessJwt(
+          request.headers.get("Cf-Access-Jwt-Assertion") ?? "",
+          { teamDomain: env.ACCESS_TEAM_DOMAIN, aud: env.ACCESS_AUD },
+          Math.floor(Date.now() / 1000),
+        )
+      : null;
+  if (!identity) return jsonResponse({ error: "unauthorized" }, 401);
+
+  const url = new URL(request.url);
+  const campaign = singleLine(url.searchParams.get("campaign") ?? "").slice(0, 100);
+  if (!getCampaign(campaign)) return jsonResponse({ error: "unknown campaign" }, 400);
+
+  const stats = await campaignStats(env, campaign, url.searchParams.get("detail") === "1");
+  return jsonResponse({ campaign, viewer: identity.email, ...stats });
+}
+
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
@@ -1242,6 +1445,10 @@ export default {
     if (url.pathname === "/api/resend-webhook") {
       if (request.method !== "POST") return methodNotAllowed();
       return handleResendWebhook(request, env);
+    }
+    if (url.pathname === "/api/campaign/stats") {
+      if (request.method !== "GET") return methodNotAllowed("GET");
+      return handleCampaignStats(request, env);
     }
     // Any other request that reaches the Worker falls through to assets. Copy
     // the asset response into a mutable one so the security headers attach

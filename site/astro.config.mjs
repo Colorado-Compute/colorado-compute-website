@@ -34,6 +34,8 @@ const SITEMAP_EXCLUDE = [
   "https://coloradoai.us/contact/thanks/",
   "https://coloradoai.us/press/thanks/",
   "https://coloradoai.us/feedback/thanks/",
+  // Internal, Cloudflare-Access-gated, noindex dashboard: keep it out of the sitemap.
+  "https://coloradoai.us/internal/campaign/",
 ];
 
 export default defineConfig({

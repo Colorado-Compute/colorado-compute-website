@@ -31,4 +31,12 @@ interface Env {
   // a var, so it is declaration-merged here. Optional: when unset, the webhook
   // handler rejects every request (fails closed), so it is harmless until set.
   RESEND_WEBHOOK_SECRET?: string;
+  // Cloudflare Access config for the dashboard endpoints (verified in
+  // lib/access-jwt.ts). ACCESS_TEAM_DOMAIN is the bare team host
+  // ("<team>.cloudflareaccess.com", no scheme); ACCESS_AUD is the Access
+  // application's AUD tag. Set both with `wrangler secret put` once the Access
+  // app is created. Optional: when either is unset, the stats endpoint fails
+  // closed (401), so this is harmless until set.
+  ACCESS_TEAM_DOMAIN?: string;
+  ACCESS_AUD?: string;
 }
