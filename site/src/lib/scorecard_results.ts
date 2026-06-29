@@ -1,4 +1,4 @@
-// Candidate results layer for the /tracker/ page. The ten pledges themselves
+// Candidate results layer for the /primary/ page. The ten pledges themselves
 // live in scorecard.ts (single source, synced from 02_framework/pledges.md);
 // this file only records where each candidate landed, keyed by the same pledge
 // `id`s. Public, evenhanded, sourced from campaign responses and the public
@@ -36,7 +36,7 @@ export interface StatusMeta {
   className: string;
 }
 
-// Status meaning, glyph, and the brand color each maps to (set in tracker.astro
+// Status meaning, glyph, and the brand color each maps to (set in primary.astro
 // CSS, palette only). Color is paired with a glyph and a label so the status is
 // never carried by color alone (accessibility).
 export const STATUS_META: Record<PledgeStatus, StatusMeta> = {

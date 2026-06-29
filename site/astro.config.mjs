@@ -24,9 +24,11 @@ const httpsConfig =
 const assetsInlineLimit = (/** @type {string} */ filePath) =>
   filePath.endsWith(".js") ? false : undefined;
 
-// Stub routes stay out of the sitemap until their tasks ship. The tracker went
-// live 2026-06-28 (pre-primary scorecard publish), so it is now indexed.
+// Stub routes and redirect aliases stay out of the sitemap. The candidate
+// scorecard went live 2026-06-28 at /primary/ (indexed, not excluded); its old
+// /tracker/ slug now redirects to /primary/, so that redirect stub is excluded.
 const SITEMAP_EXCLUDE = [
+  "https://coloradoai.us/tracker/",
   "https://coloradoai.us/news/",
   "https://coloradoai.us/downloads/",
   "https://coloradoai.us/join/thanks/",
@@ -40,8 +42,10 @@ export default defineConfig({
   output: "static",
   // /pledges/ is not its own page; the pledges live on the framework page. The
   // redirect gives the path a real destination so ColorAIdo can point visitors
-  // there (and anyone who types it lands somewhere) instead of a 404.
-  redirects: { "/pledges": "/framework/" },
+  // there (and anyone who types it lands somewhere) instead of a 404. /tracker/
+  // is the candidate scorecard's old slug (renamed to /primary/ 2026-06-28); its
+  // redirect keeps already-shared links working.
+  redirects: { "/pledges": "/framework/", "/tracker": "/primary/" },
   trailingSlash: "always",
   vite: {
     // Default cache location (node_modules/.vite). VITE_CACHE_DIR overrides it

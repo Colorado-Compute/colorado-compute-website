@@ -60,14 +60,14 @@ const beliefs = [
   </section>
 
   <section class="section container">
-    <a class="tracker-banner" href="/tracker/">
-      <span class="tracker-banner-eyebrow">New, before the June 30 primary</span>
-      <span class="tracker-banner-heading">See where the candidates stand</span>
-      <span class="tracker-banner-text">
+    <a class="primary-banner" href="/primary/">
+      <span class="primary-banner-eyebrow">New, before the June 30 primary</span>
+      <span class="primary-banner-heading">See where the candidates stand</span>
+      <span class="primary-banner-text">
         Every Democratic primary candidate was asked to take the same ten pledges. See who
         committed, who declined, and who we recommend.
       </span>
-      <span class="tracker-banner-cta">View the scorecard</span>
+      <span class="primary-banner-cta">View the scorecard</span>
     </a>
   </section>
 
@@ -166,9 +166,9 @@ const beliefs = [
   }
   .join-subhead { margin-block-start: var(--space-6); margin-block-end: var(--space-2); }
 
-  /* Scorecard banner: a single tappable card linking to /tracker/. Primary-week
+  /* Scorecard banner: a single tappable card linking to /primary/. Primary-week
      surfacing without touching the seven-link nav (IA guide). */
-  .tracker-banner {
+  .primary-banner {
     display: block;
     text-decoration: none;
     color: inherit;
@@ -179,9 +179,9 @@ const beliefs = [
     padding: var(--space-5);
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
-  .tracker-banner:hover { border-left-color: var(--color-continental-gold); }
-  .tracker-banner:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
-  .tracker-banner-eyebrow {
+  .primary-banner:hover { border-left-color: var(--color-continental-gold); }
+  .primary-banner:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  .primary-banner-eyebrow {
     display: block;
     font-size: var(--text-eyebrow);
     font-weight: 700;
@@ -189,24 +189,24 @@ const beliefs = [
     text-transform: uppercase;
     color: var(--color-gold-ink);
   }
-  .tracker-banner-heading {
+  .primary-banner-heading {
     display: block;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.5rem;
     margin-block: var(--space-2) var(--space-2);
   }
-  .tracker-banner-text {
+  .primary-banner-text {
     display: block;
     max-width: 60ch;
     line-height: 1.55;
     color: var(--color-ink);
   }
-  .tracker-banner-cta {
+  .primary-banner-cta {
     display: inline-block;
     margin-block-start: var(--space-3);
     font-weight: 700;
     color: var(--color-gold-ink);
   }
-  .tracker-banner:hover .tracker-banner-cta { text-decoration: underline; }
+  .primary-banner:hover .primary-banner-cta { text-decoration: underline; }
 </style>

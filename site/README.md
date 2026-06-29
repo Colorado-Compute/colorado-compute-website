@@ -47,6 +47,6 @@ A full pyramid, weighted toward the Worker (where the real logic lives) and the 
 - **E2E** runs against the built static site served by `astro preview`; it never submits the forms, so it needs no Turnstile, D1, or email. After `npx playwright install`, run `npm run test:e2e`.
 - Tooling is verified-current as of the testing-suite PRs (#37, #39, #40); see those for the rationale behind each choice.
 
-## The tracker gate
+## The candidate scorecard
 
-`/tracker/` exists but is linked from nowhere and noindexed until the election-law compliance read clears. Flip `TRACKER_LIVE` in `src/lib/site.ts` to add it to the nav (Task #80).
+The candidate scorecard lives at `/primary/` (Task #80), live and indexed since 2026-06-28. It is gated by `PRIMARY_LIVE` in `src/lib/site.ts`: when true, the footer carries the "Candidate tracker" link and the home page shows a banner. Set it to false to withhold the page sitewide. The old `/tracker/` slug redirects to `/primary/`.

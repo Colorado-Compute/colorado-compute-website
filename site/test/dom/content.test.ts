@@ -41,8 +41,8 @@ describe("every built page", () => {
       "/opportunity/",
       "/partners/",
       "/press/",
+      "/primary/",
       "/protect/",
-      "/tracker/",
       "/404.html",
     ]) {
       expect(routes).toContain(expected);

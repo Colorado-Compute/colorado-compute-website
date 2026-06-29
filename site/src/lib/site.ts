@@ -19,17 +19,17 @@ export const GROUP_WHATSAPP = "https://chat.whatsapp.com/HSeIq4sjA5oK47l35JSRpZ?
 // The WhatsApp group is built but not launched yet (Paul, 2026-06-21). While
 // this is false, the WhatsApp card and footer link are withheld everywhere and
 // LinkedIn is the only community group shown. Flip to true to restore WhatsApp
-// across the site in one move. Mirrors TRACKER_LIVE below; GROUP_WHATSAPP stays
+// across the site in one move. Mirrors PRIMARY_LIVE below; GROUP_WHATSAPP stays
 // defined above so re-enabling is just this flip (plus the two skill files).
 export const WHATSAPP_LIVE = false;
 
 export const PRIMARY_DATE = "June 30, 2026";
 
-// Gate for the candidate tracker route (Task #80). Turned on 2026-06-28 for the
+// Gate for the candidate scorecard at /primary/ (Task #80). Turned on 2026-06-28 for the
 // pre-primary scorecard publish (Paul: publish today, election-law read in
 // parallel). Flipping this adds the footer "Candidate tracker" link
 // (SiteFooter.astro). Set back to false to withhold the page sitewide.
-export const TRACKER_LIVE = true;
+export const PRIMARY_LIVE = true;
 
 // Gates whether the ColorAIdo assistant widget renders on the home page.
 // Default true (Paul, 2026-06-22): merging this branch makes ColorAIdo live on
@@ -68,7 +68,7 @@ export const JOIN_CTA = { href: "/join/", label: "Join" };
 // orientation (NAV) and the Join CTA; the footer carries the secondary/utility
 // set plus a compact "Explore" subset (Framework + the three pillars) for
 // bottom-of-page orientation. News/Downloads are real noindex "coming soon"
-// routes; the TRACKER_LIVE-gated tracker link is appended in SiteFooter.astro.
+// routes; the PRIMARY_LIVE-gated tracker link is appended in SiteFooter.astro.
 // Order here is render order, left to right across the columns.
 export type FooterLink = {
   href: string;

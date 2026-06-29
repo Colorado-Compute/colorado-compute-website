@@ -12,7 +12,7 @@ import {
   SPINE,
   SITE_NAME,
   JOIN_CTA,
-  TRACKER_LIVE,
+  PRIMARY_LIVE,
   FOOTER_GROUPS,
   FOOTER_DATA_NOTE,
 } from "../lib/site";
@@ -22,8 +22,8 @@ import Icon from "./Icon.astro";
 // the gate here (not in the FOOTER_GROUPS data) keeps the conditional in one
 // obvious place.
 const groups = FOOTER_GROUPS.map((group) =>
-  group.eyebrow === "More" && TRACKER_LIVE
-    ? { ...group, links: [...group.links, { href: "/tracker/", label: "Candidate tracker" }] }
+  group.eyebrow === "More" && PRIMARY_LIVE
+    ? { ...group, links: [...group.links, { href: "/primary/", label: "Candidate tracker" }] }
     : group,
 );
 

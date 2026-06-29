@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // Deep accessibility in a real browser, so the layout-dependent rules that
 // jsdom can't run (notably color-contrast) are exercised here. Complements the
 // fast structural axe pass in test/dom/a11y.test.ts.
-const PAGES = ["/", "/opportunity/", "/framework/", "/lead/", "/govern/", "/protect/", "/council/", "/partners/", "/tracker/", "/join/", "/invite/", "/feedback/", "/contact/", "/press/", "/about/"];
+const PAGES = ["/", "/opportunity/", "/framework/", "/lead/", "/govern/", "/protect/", "/council/", "/partners/", "/primary/", "/join/", "/invite/", "/feedback/", "/contact/", "/press/", "/about/"];
 
 for (const path of PAGES) {
   test(`a11y: ${path} has no WCAG A/AA violations`, async ({ page }) => {
