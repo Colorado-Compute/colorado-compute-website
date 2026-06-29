@@ -1,6 +1,7 @@
-// Join-form Worker. With assets.run_worker_first set to ["/api/*"], static
-// pages are served directly from assets and this Worker only runs for the
-// form endpoint (plus any non-GET request that has no matching asset).
+// Site Worker. With assets.run_worker_first set to true, this Worker runs first
+// for every request: it handles the /api/* endpoints below, and for everything
+// else falls through to env.ASSETS.fetch() and applies the security headers to
+// the asset response (see the end of fetch()), so static pages carry them too.
 // Env and runtime types come from the generated worker-configuration.d.ts.
 
 import { EmailMessage } from "cloudflare:email";
@@ -1103,9 +1104,10 @@ export default {
       if (request.method !== "POST") return methodNotAllowed();
       return handleCampaignSend(request, env);
     }
-    // Any other request that reaches the Worker falls through to assets. Copy
-    // the asset response into a mutable one so the security headers attach
-    // (responses returned by fetch() have immutable headers).
+    // Every non-API request falls through to static assets here (run_worker_first
+    // is true, so the Worker runs first for all routes). Copy the asset response
+    // into a mutable one so the security headers attach (responses returned by
+    // fetch() have immutable headers).
     const assetRes = await env.ASSETS.fetch(request);
     const out = new Response(assetRes.body, assetRes);
     applySecurityHeaders(out.headers);

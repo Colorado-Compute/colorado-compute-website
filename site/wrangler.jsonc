@@ -19,9 +19,16 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    // Static pages are served straight from assets (free and uncapped);
-    // only the form endpoint invokes the Worker.
-    "run_worker_first": ["/api/*"]
+    // Run the Worker first for ALL routes, not just /api/*. The fetch handler
+    // applies applySecurityHeaders() to the response it returns from
+    // env.ASSETS.fetch(), so static pages (/, /primary/, ...) carry the full
+    // header set (HSTS, CSP, X-Content-Type-Options, Permissions-Policy, etc.).
+    // public/_headers alone did not deliver these on the apex in production (only
+    // a zone-level X-Frame-Options/Referrer-Policy default appeared; the other
+    // four were absent), so routing through the Worker is the reliable source.
+    // Trade-off: one Worker invocation per request instead of free static
+    // serving, negligible at this site's volume on the Workers Paid plan.
+    "run_worker_first": true
   },
   "send_email": [
     {
