@@ -1,8 +1,8 @@
 // Configuration-invariant guard for the Cloudflare Worker. The hosting posture
-// (no public workers.dev surface, rate limits in place, the Worker runs first
-// for all routes, no secrets in the committed config) lives in wrangler.jsonc,
-// which no runtime test can see. This reads the file and pins those invariants,
-// so a future edit that, say, flips workers_dev on or drops a rate-limit binding
+// (no public workers.dev surface, rate limits in place, the Worker only runs for
+// /api/*, no secrets in the committed config) lives in wrangler.jsonc, which no
+// runtime test can see. This reads the file and pins those invariants, so a
+// future edit that, say, flips workers_dev on or drops a rate-limit binding
 // fails CI instead of silently widening the attack surface.
 
 import { readFileSync } from "node:fs";
@@ -31,10 +31,10 @@ describe("wrangler.jsonc hosting invariants", () => {
     expect(config.workers_dev).toBe(false);
   });
 
-  it("runs the Worker first for all routes (so security headers apply to static pages too)", () => {
+  it("runs the Worker only for /api/* (static pages are served straight from assets)", () => {
     const assets = config.assets as Record<string, unknown>;
     expect(assets).toBeDefined();
-    expect(assets.run_worker_first).toBe(true);
+    expect(assets.run_worker_first).toEqual(["/api/*"]);
   });
 
   it("enables nodejs_compat and pins a compatibility date", () => {

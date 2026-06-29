@@ -100,7 +100,26 @@ async function main() {
 
   try {
     const res = await fetch(TARGET, { redirect: "follow" });
-    checkHeaders(res.headers);
+    // Cloudflare bot management can intercept an automated or flagged client with
+    // a managed-challenge or block page BEFORE the request reaches the site. That
+    // interstitial is served by Cloudflare with its own headers (notably
+    // X-Frame-Options: SAMEORIGIN and Referrer-Policy: same-origin, and no HSTS or
+    // CSP), so reading headers off it produces a confident but FALSE "header gap."
+    // Detect it (HTTP 403/503, or a cf-mitigated header) and report one clear
+    // failure instead of misattributing the challenge page's headers to the site.
+    const mitigated = res.headers.get("cf-mitigated");
+    if (res.status === 403 || res.status === 503 || mitigated) {
+      bad(
+        "page fetch",
+        `Cloudflare challenge/block page (HTTP ${res.status}${mitigated ? `, cf-mitigated: ${mitigated}` : ""}); ` +
+          "the headers here are the interstitial's, not the site's. Re-run from a non-flagged machine.",
+      );
+    } else if (!res.ok) {
+      bad("page fetch", `HTTP ${res.status} (expected 2xx)`);
+    } else {
+      ok("page fetch", `HTTP ${res.status}`);
+      checkHeaders(res.headers);
+    }
   } catch (err) {
     bad("fetch", `could not reach ${TARGET}: ${err.message}`);
   }

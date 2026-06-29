@@ -1,10 +1,9 @@
 // Single source of truth for the site's HTTP security headers. Two consumers
 // read this module so the headers can never disagree:
-//   1. worker/index.ts applies them to every response, including the static
-//      pages it now serves via env.ASSETS.fetch() (wrangler.jsonc sets
-//      run_worker_first: true, so the Worker runs first for all routes).
-//   2. public/_headers declares the same set, kept as a redundant fallback for
-//      any asset served outside the Worker path.
+//   1. worker/index.ts applies them to every Worker response.
+//   2. public/_headers declares the same set for static pages (which are served
+//      straight from Cloudflare assets and never run the Worker, because
+//      wrangler.jsonc sets run_worker_first: ["/api/*"]).
 // A parity test (test/unit/security-headers.test.ts) asserts public/_headers
 // matches renderHeadersFile() below, so the two sources cannot silently drift.
 //
