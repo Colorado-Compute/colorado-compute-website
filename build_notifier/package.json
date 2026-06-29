@@ -1,0 +1,28 @@
+{
+  "name": "coloradoai-builds-notify",
+  "version": "0.1.0",
+  "description": "Emails paul@coloradoai.us when a Cloudflare Workers build fails or is canceled. Consumes Workers Builds events via Queue Event Subscriptions.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "tail": "wrangler tail",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "mimetext": "^3.0.28"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260507.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.104.0"
+  }
+}

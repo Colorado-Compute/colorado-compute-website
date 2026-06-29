@@ -1,0 +1,5 @@
+# Local-only secrets for `wrangler dev`. Copy to .dev.vars (gitignored) and fill in.
+#
+# Read-only Cloudflare API token, used to fetch a failed build's logs.
+# Permissions: Workers Builds Configuration: Read + Workers Scripts: Read.
+CLOUDFLARE_API_TOKEN="your-cloudflare-api-token"

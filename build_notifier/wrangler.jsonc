@@ -1,0 +1,51 @@
+{
+  // Colorado AI build notifier: a queue consumer that emails on failed and
+  // canceled Workers Builds. Standalone by design, so a broken coloradoai-us
+  // deploy cannot also silence its own alert. Deployed by hand with
+  // `npx wrangler deploy` (see README), not connected to Workers Builds.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "coloradoai-builds-notify",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  // mimetext depends on Node's "path" builtin, same as the site Worker.
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  // Queue-only: no routes, no workers.dev URL. The consumer is invoked by the
+  // queue, not over HTTP, so it needs no public surface.
+  "workers_dev": false,
+  "vars": {
+    // Where alerts go, and the From identity. Plain vars so they change without
+    // a code edit. NOTIFY_FROM must stay within an onboarded sending domain
+    // (email.coloradoai.us) and match allowed_sender_addresses below.
+    "NOTIFY_EMAIL": "paul@coloradoai.us",
+    "NOTIFY_FROM": "builds@email.coloradoai.us",
+    "NOTIFY_FROM_NAME": "Colorado AI Builds"
+  },
+  // Cloudflare Email Sending binding. Same mechanism as the site Worker's
+  // JOIN_EMAIL path: a cloudflare:email EmailMessage built from raw MIME. The
+  // sending domain email.coloradoai.us is already onboarded; allowed_sender_
+  // addresses pins the From (must match NOTIFY_FROM).
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["builds@email.coloradoai.us"]
+    }
+  ],
+  // Consumes the queue that Workers Builds Event Subscriptions publishes to.
+  // The queue name must match the one created in the runbook (README step 1)
+  // and the subscription (README step 5). max_retries gives a transient Email
+  // Sending blip a few more attempts before the alert is dropped.
+  "queues": {
+    "consumers": [
+      {
+        "queue": "coloradoai-builds-events",
+        "max_batch_size": 10,
+        "max_batch_timeout": 30,
+        "max_retries": 3
+      }
+    ]
+  }
+  // CLOUDFLARE_API_TOKEN is a Worker secret (wrangler secret put), never a var.
+}
