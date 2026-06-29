@@ -21,6 +21,11 @@ import {
   buildScorecardText,
   SCORECARD_SUBJECT,
 } from "../../worker/lib/campaigns/scorecard";
+import {
+  buildLaunchHtml,
+  buildLaunchText,
+  LAUNCH_SUBJECT,
+} from "../../worker/lib/campaigns/launch";
 
 // Built from a char code so the em-dash literal never appears in this source
 // (the voice hook blocks the literal character in a prose file).
@@ -119,5 +124,61 @@ describe("scorecard campaign content", () => {
 
   it("has a non-empty subject", () => {
     expect(SCORECARD_SUBJECT.length).toBeGreaterThan(0);
+  });
+});
+
+describe("launch campaign content", () => {
+  const text = buildLaunchText(ctx);
+  const html = buildLaunchHtml(ctx);
+  // ctx omits origin, so the builder falls back to SITE_ORIGIN (the same path a
+  // real send takes, since the handler never sets origin).
+  const logoUrl = "https://coloradoai.us/brand/colorado-ai-mark-256.png";
+
+  it("greets by the capitalized first name", () => {
+    expect(text).toContain("Hi Ada,");
+    expect(html).toContain("Hi Ada,");
+  });
+
+  it("carries the motto with its terminal period", () => {
+    expect(text).toContain("AI to serve all Coloradans.");
+    expect(html).toContain("AI to serve all Coloradans.");
+  });
+
+  it("carries the CAN-SPAM postal address and the one-click unsubscribe URL", () => {
+    expect(html).toContain(POSTAL_ADDRESS);
+    expect(html).toContain(ctx.unsubUrl);
+  });
+
+  it("renders the brand mark in the header and footer (and only there)", () => {
+    expect(html.split(logoUrl).length - 1).toBe(2);
+  });
+
+  it("links the header mark to home with descriptive alt text", () => {
+    expect(html).toContain(
+      `<a href="https://coloradoai.us/" style="text-decoration:none;"><img src="${logoUrl}" alt="Colorado AI" width="44" height="44"`,
+    );
+  });
+
+  it("renders the footer mark as a decorative (empty-alt) image", () => {
+    expect(html).toContain(`<img src="${logoUrl}" alt="" width="32" height="32"`);
+  });
+
+  it("keeps the plain-text version image-free", () => {
+    expect(text).not.toContain(logoUrl);
+  });
+
+  it("never contains an em dash (voice non-negotiable)", () => {
+    expect(text).not.toContain(EM_DASH);
+    expect(html).not.toContain(EM_DASH);
+  });
+
+  it("escapes a hostile recipient name in the HTML", () => {
+    const evil = buildLaunchHtml({ firstName: "<script>", unsubUrl: ctx.unsubUrl });
+    expect(evil).not.toContain("<script>");
+    expect(evil).toContain("&lt;script&gt;");
+  });
+
+  it("has a non-empty subject", () => {
+    expect(LAUNCH_SUBJECT.length).toBeGreaterThan(0);
   });
 });

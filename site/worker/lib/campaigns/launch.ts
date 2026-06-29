@@ -132,6 +132,12 @@ const FONT_BODY =
 const FONT_HEAD = "'IBM Plex Serif',Georgia,'Times New Roman',serif";
 const FONT_MONO = "'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace";
 
+// The brand mark as a hosted PNG (site root, served at coloradoai.us). Email
+// clients strip SVG, so the simplified mark (C + gold disc, no network) is used:
+// it stays crisp at the 32-44px sizes here, where the full network would blur.
+// It is a self-contained color tile, so it survives dark-mode auto-inversion.
+const LOGO_PATH = "/brand/colorado-ai-mark-256.png";
+
 // A paragraph in the body voice, used for the founder-letter prose blocks.
 function p(text: string): string {
   return `<p style="font-family:${FONT_BODY};color:#15191F;font-size:16px;line-height:1.6;margin:0 0 14px 0;">${text}</p>`;
@@ -171,8 +177,13 @@ export function buildLaunchHtml(ctx: CampaignContext): string {
   <tr><td align="center" style="padding:24px 12px;">
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:#FFFFFF;border-radius:10px;overflow:hidden;">
       <tr><td style="background:#20543C;padding:22px 28px;">
-        <div style="font-family:${FONT_HEAD};color:#FFFFFF;font-size:22px;font-weight:600;letter-spacing:-0.2px;">Colorado AI</div>
-        <div style="font-family:${FONT_BODY};color:#7FD8CC;font-size:12px;font-weight:600;letter-spacing:0.4px;margin-top:4px;">AI to serve all Coloradans.</div>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td valign="middle" style="padding-right:14px;vertical-align:middle;"><a href="${origin}/" style="text-decoration:none;"><img src="${origin}${LOGO_PATH}" alt="Colorado AI" width="44" height="44" style="display:block;width:44px;height:44px;border:0;"></a></td>
+          <td valign="middle" style="vertical-align:middle;">
+            <div style="font-family:${FONT_HEAD};color:#FFFFFF;font-size:22px;font-weight:600;letter-spacing:-0.2px;">Colorado AI</div>
+            <div style="font-family:${FONT_BODY};color:#7FD8CC;font-size:12px;font-weight:600;letter-spacing:0.4px;margin-top:4px;">AI to serve all Coloradans.</div>
+          </td>
+        </tr></table>
       </td></tr>
       <tr><td style="padding:28px 28px 8px 28px;">
         ${p(`Hi ${hello},`)}
@@ -207,6 +218,7 @@ export function buildLaunchHtml(ctx: CampaignContext): string {
         <div style="font-family:${FONT_MONO};color:#15191F;font-size:12px;line-height:1.55;background:#F7F3EB;border:1px solid #D5D0C5;border-radius:8px;padding:14px 16px;">${escapeHtml(AI_PROMPT)}</div>
       </td></tr>
       <tr><td style="background:#F7F3EB;padding:18px 28px;border-top:1px solid #D5D0C5;">
+        <img src="${origin}${LOGO_PATH}" alt="" width="32" height="32" style="display:block;width:32px;height:32px;border:0;margin:0 0 12px 0;">
         <p style="font-family:${FONT_BODY};color:#5A6068;font-size:12px;line-height:1.6;margin:0 0 8px 0;">We want to hear from you. Share an idea or just say hello at <a href="${origin}/feedback/" style="color:#0F5E55;">coloradoai.us/feedback</a>. Know a Coloradan who should be part of this? Forward them this email.</p>
         <p style="font-family:${FONT_BODY};color:#5A6068;font-size:12px;line-height:1.6;margin:0 0 8px 0;">You are receiving this because you opted in to updates from Colorado Startups, Colorado AI is a new movement forming from that community.</p>
         <p style="font-family:${FONT_BODY};color:#5A6068;font-size:12px;line-height:1.6;margin:0 0 8px 0;">${POSTAL_ADDRESS}</p>
