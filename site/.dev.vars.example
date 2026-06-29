@@ -1,3 +1,8 @@
 # Copy to .dev.vars for local wrangler dev (gitignored).
 # This is Cloudflare's documented Turnstile TEST secret (always passes).
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Bearer token guarding POST /api/campaign/send (any value for local dev).
+# CAMPAIGN_ADMIN_TOKEN=local-dev-token
+# Resend API key for the bulk campaign transport (lib/resend.ts). Set a real key
+# only in the gitignored .dev.vars to seed-test a send locally; never commit it.
+# RESEND_API_KEY=re_your_key_here

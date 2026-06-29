@@ -15,4 +15,9 @@ interface Env {
   // declaration-merged here like TURNSTILE_SECRET_KEY rather than emitted by
   // `wrangler types`.
   CAMPAIGN_ADMIN_TOKEN: string;
+  // Resend API key for the bulk subscriber campaign transport (lib/resend.ts),
+  // set with `wrangler secret put RESEND_API_KEY`. A secret, never a var, so it
+  // is declaration-merged here. The form-notification path stays on the
+  // Cloudflare JOIN_EMAIL binding and does not use this.
+  RESEND_API_KEY: string;
 }

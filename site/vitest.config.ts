@@ -45,6 +45,9 @@ export default defineConfig(async () => {
                   TURNSTILE_SECRET_KEY: "test-secret",
                   // Bearer token the campaign-send tests authenticate with.
                   CAMPAIGN_ADMIN_TOKEN: "test-admin-token",
+                  // Resend transport key; the campaign tests mock the Resend
+                  // POST via MSW, so the value just needs to be present.
+                  RESEND_API_KEY: "test-resend-key",
                 },
               },
             }),

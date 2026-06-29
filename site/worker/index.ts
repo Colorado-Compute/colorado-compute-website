@@ -17,12 +17,8 @@ import {
   listUnsubscribeHeaders,
   unsubscribeUrl,
 } from "./lib/campaign";
-import {
-  buildScorecardHtml,
-  buildScorecardText,
-  SCORECARD_CAMPAIGN_ID,
-  SCORECARD_SUBJECT,
-} from "./lib/campaigns/scorecard";
+import { DEFAULT_CAMPAIGN_ID, getCampaign } from "./lib/campaigns";
+import { ResendSendError, sendCampaignEmail } from "./lib/resend";
 import { buildEmailRaw } from "./lib/email";
 import { SYSTEM_PROMPT } from "./lib/knowledge";
 import { applySecurityHeaders } from "./lib/security-headers";
@@ -712,14 +708,15 @@ interface CampaignSendBody {
 }
 
 // Send one bounded batch of a campaign. Bearer-auth via CAMPAIGN_ADMIN_TOKEN.
-// Selects subscribed recipients not yet recorded for this campaign, sends each
-// through CAMPAIGN_EMAIL with personalized one-click-unsubscribe headers, and
-// records successes. Idempotent and resumable: re-calling continues where it left
-// off, returning { sent, failed, remaining } so a driver can loop until
-// remaining is 0. A fully-failing batch (sent 0, some failed) is treated as
-// systemic (for example, the sending domain is not onboarded yet, or the daily
-// cap is hit): those failures are NOT recorded, so the recipients are retried
-// cleanly on a later call once the cause is fixed.
+// Selects subscribed recipients not yet recorded for this campaign, looks up the
+// campaign's content by id, and sends each through Resend (lib/resend.ts) with
+// personalized one-click-unsubscribe headers, recording successes. Idempotent
+// and resumable: re-calling continues where it left off, returning
+// { sent, failed, remaining } so a driver can loop until remaining is 0. A
+// fully-failing batch (sent 0) is treated as systemic (bad key, rate-limited
+// from the first call, outage): nothing is recorded, so the batch stays
+// eligible. On a partial batch, only permanent failures are recorded; retryable
+// failures (429, 5xx) are left eligible for a later call.
 async function handleCampaignSend(request: Request, env: Env): Promise<Response> {
   const expected = env.CAMPAIGN_ADMIN_TOKEN;
   const provided = bearerToken(request);
@@ -736,7 +733,7 @@ async function handleCampaignSend(request: Request, env: Env): Promise<Response>
 
   const campaign =
     singleLine(typeof body.campaign === "string" ? body.campaign : "").slice(0, 80) ||
-    SCORECARD_CAMPAIGN_ID;
+    DEFAULT_CAMPAIGN_ID;
   const requested =
     typeof body.limit === "number" && Number.isFinite(body.limit)
       ? Math.floor(body.limit)
@@ -753,6 +750,13 @@ async function handleCampaignSend(request: Request, env: Env): Promise<Response>
     return jsonResponse({ campaign, dryRun: true, remaining: row?.n ?? 0, limit });
   }
 
+  // A real send needs content for this campaign id; reject an unknown id rather
+  // than silently sending the default letter under the wrong ledger key.
+  const content = getCampaign(campaign);
+  if (!content) {
+    return jsonResponse({ error: "unknown campaign", campaign }, 400);
+  }
+
   const rows = await env.DB.prepare(
     `SELECT s.email AS email, s.first_name AS first_name, s.unsub_token AS unsub_token
        FROM subscribers s
@@ -766,40 +770,49 @@ async function handleCampaignSend(request: Request, env: Env): Promise<Response>
   const recipients = rows.results ?? [];
 
   let sent = 0;
-  const failedEmails: string[] = [];
+  const permanentFailures: string[] = [];
+  const retryableFailures: string[] = [];
   for (const r of recipients) {
     const unsubUrl = unsubscribeUrl(r.unsub_token);
     const ctx = { firstName: r.first_name ?? "", unsubUrl };
     try {
-      await env.CAMPAIGN_EMAIL.send({
+      await sendCampaignEmail(env.RESEND_API_KEY, {
         from: CAMPAIGN_FROM,
         to: r.email,
         replyTo: CAMPAIGN_REPLY_TO,
-        subject: SCORECARD_SUBJECT,
-        text: buildScorecardText(ctx),
-        html: buildScorecardHtml(ctx),
+        subject: content.subject,
+        text: content.buildText(ctx),
+        html: content.buildHtml(ctx),
         headers: listUnsubscribeHeaders(unsubUrl),
       });
       await recordCampaignSend(env, campaign, r.email, "sent");
       sent++;
     } catch (err) {
       console.error("campaign send failed:", r.email, err instanceof Error ? err.message : err);
-      failedEmails.push(r.email);
+      // Unknown errors default to retryable so a surprise never burns a recipient.
+      const retryable = err instanceof ResendSendError ? err.retryable : true;
+      (retryable ? retryableFailures : permanentFailures).push(r.email);
     }
   }
 
-  // Record per-recipient failures only when the batch was not a total failure, so
-  // a systemic outage never burns the list (those recipients stay eligible).
-  const systemic = sent === 0 && failedEmails.length > 0;
+  const failedCount = permanentFailures.length + retryableFailures.length;
+  // A batch where nothing sent is treated as systemic (bad key, rate-limited from
+  // the first call, outage): record nothing, so the whole batch stays eligible.
+  // Otherwise record only PERMANENT per-recipient failures (e.g. an invalid
+  // address) so they are skipped next time; retryable failures (429, 5xx) are
+  // left unrecorded so the resumable driver loop picks them up again.
+  const systemic = sent === 0 && failedCount > 0;
   if (!systemic) {
-    for (const email of failedEmails) await recordCampaignSend(env, campaign, email, "failed");
+    for (const email of permanentFailures) {
+      await recordCampaignSend(env, campaign, email, "failed");
+    }
   }
 
   const remainingRow = await env.DB.prepare(selectRemaining).bind(campaign).first<{ n: number }>();
   return jsonResponse({
     campaign,
     sent,
-    failed: failedEmails.length,
+    failed: failedCount,
     systemic,
     remaining: remainingRow?.n ?? 0,
   });
