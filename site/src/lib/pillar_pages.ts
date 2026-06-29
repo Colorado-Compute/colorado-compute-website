@@ -339,9 +339,9 @@ export const PILLAR_PAGES: PillarPageContent[] = [
     askStatLabel: "jobs created across Colorado for every AI and tech job (Colorado Technology Association).",
     askHeadline: "Built in Colorado, these industries create jobs and a stronger economy for every Coloradan",
     askEfficacy:
-      "Every chip fab, renewable-energy plant, and quantum lab built here multiplies into work across the state. The next leaders can keep that growth in Colorado by backing the industries building it.",
+      "Every chip fab, renewable-energy plant, and quantum lab built here multiplies into work across the state. The next leaders can keep that growth in Colorado by supporting the industries building it.",
     commitmentsIntro:
-      "We ask Colorado's next leaders to back these industries as they grow here, and to endorse the movement.",
+      "We ask Colorado's next leaders to support these industries as they grow here, and to endorse the movement.",
     closerPre: "Colorado can be the manufacturing",
     closerWord: "leader",
     closerPost:

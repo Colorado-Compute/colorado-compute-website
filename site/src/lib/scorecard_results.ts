@@ -79,9 +79,9 @@ export interface Candidate {
   basis: string;
   /** Public source for a platform-scored candidate. */
   source?: PledgeSource;
-  /** Headline caveat shown once (Dougherty: agreed in principle, pending confirmation). */
+  /** Headline caveat shown once (e.g. a withdrawn candidate). */
   caveat?: string;
-  /** Optional tally label override (Dougherty), else the page computes the tally. */
+  /** Optional tally label override; else the page computes the tally. */
   tallyLabel?: string;
   recommended?: boolean;
   /** Per-pledge score keyed by the pledge id from scorecard.ts. Every pledge is present. */
@@ -142,7 +142,7 @@ export const CANDIDATES: Candidate[] = [
     office: "Governor",
     party: "Republican",
     responseType: "platform",
-    basis: "Platform: lead in AI through innovation and economic growth, AI literacy and career readiness in schools, cut licenses and permits, broad deregulation; backs light, local data-center rules.",
+    basis: "Platform: lead in AI through innovation and economic growth, AI literacy and career readiness in schools, cut licenses and permits, broad deregulation; supports light, local data-center rules.",
     source: {
       label: "The Sum and Substance, June 16, 2026",
       url: "https://tsscolorado.com/where-colorados-republican-gubernatorial-candidates-stand-on-business-issues/",
@@ -195,8 +195,8 @@ export const CANDIDATES: Candidate[] = [
     },
     pledges: {
       "federal-investment": { status: "unknown" },
-      "apprenticeship-workforce": { status: "yes_qualified", note: "Backs apprenticeships and workforce pipelines in technology and the trades; AI training not specified." },
-      "clean-energy-water": { status: "yes_qualified", note: "Backs renewables (wind, solar, geothermal) within an all-of-the-above energy strategy, plus clean-water stewardship." },
+      "apprenticeship-workforce": { status: "yes_qualified", note: "Supports apprenticeships and workforce pipelines in technology and the trades; AI training not specified." },
+      "clean-energy-water": { status: "yes_qualified", note: "Supports renewables (wind, solar, geothermal) within an all-of-the-above energy strategy, plus clean-water stewardship." },
       "ai-state-agencies": { status: "unknown" },
       "one-day-permits": { status: "yes" },
       "rulebook-halved": { status: "yes" },
@@ -214,20 +214,18 @@ export const CANDIDATES: Candidate[] = [
     party: "Democratic",
     responseType: "direct",
     basis: "Positions from the candidate, June 25, 2026.",
-    caveat: "Agreed in principle on all ten, confirming specifics after the primary, so every pledge is marked Yes*.",
-    tallyLabel: "Agreed in principle · all 10",
     recommended: true,
     pledges: {
-      "federal-investment": { status: "yes_qualified" },
-      "apprenticeship-workforce": { status: "yes_qualified" },
-      "clean-energy-water": { status: "yes_qualified" },
-      "ai-state-agencies": { status: "yes_qualified" },
-      "one-day-permits": { status: "yes_qualified" },
-      "rulebook-halved": { status: "yes_qualified" },
-      "private-action-ag-enforcement": { status: "yes_qualified" },
-      "safe-harbor-nist": { status: "yes_qualified" },
-      "data-center-standards": { status: "yes_qualified" },
-      "council-90-days": { status: "yes_qualified" },
+      "federal-investment": { status: "yes" },
+      "apprenticeship-workforce": { status: "yes" },
+      "clean-energy-water": { status: "yes" },
+      "ai-state-agencies": { status: "yes" },
+      "one-day-permits": { status: "yes" },
+      "rulebook-halved": { status: "yes" },
+      "private-action-ag-enforcement": { status: "yes_qualified", note: "Supports it, pending a review of current law." },
+      "safe-harbor-nist": { status: "yes" },
+      "data-center-standards": { status: "yes" },
+      "council-90-days": { status: "yes" },
     },
   },
   {
@@ -247,7 +245,7 @@ export const CANDIDATES: Candidate[] = [
       "ai-state-agencies": { status: "unknown" },
       "one-day-permits": { status: "unknown" },
       "rulebook-halved": { status: "unknown" },
-      "private-action-ag-enforcement": { status: "yes_qualified", note: "Backs enforcement against unlawful AI use and algorithmic price-fixing. Has not endorsed a new private right of action." },
+      "private-action-ag-enforcement": { status: "yes_qualified", note: "Supports enforcement against unlawful AI use and algorithmic price-fixing. Has not endorsed a new private right of action." },
       "safe-harbor-nist": { status: "unknown" },
       "data-center-standards": { status: "yes_qualified", note: "Would make data centers protect water and pay their own way. Has not named a renewable or recycling standard." },
       "council-90-days": { status: "unknown" },
@@ -272,7 +270,7 @@ export const CANDIDATES: Candidate[] = [
       "rulebook-halved": { status: "unknown" },
       "private-action-ag-enforcement": { status: "yes" },
       "safe-harbor-nist": { status: "unknown" },
-      "data-center-standards": { status: "yes_qualified", note: "Backs holding AI data centers accountable for water use and pollution, framed as confronting the biggest AI companies rather than setting build rules." },
+      "data-center-standards": { status: "yes_qualified", note: "Supports holding AI data centers accountable for water use and pollution, framed as confronting the biggest AI companies rather than setting build rules." },
       "council-90-days": { status: "unknown" },
     },
   },
@@ -354,7 +352,7 @@ export const CANDIDATES: Candidate[] = [
     office: "U.S. Senate",
     party: "Democratic",
     responseType: "platform",
-    basis: "Record: U.S. senator who helped write the CHIPS and Science Act that funded Colorado's quantum hub, leads bipartisan NIST-based AI standards bills, and backs holding AI companies liable when their products harm children.",
+    basis: "Record: U.S. senator who helped write the CHIPS and Science Act that funded Colorado's quantum hub, leads bipartisan NIST-based AI standards bills, and supports holding AI companies liable when their products harm children.",
     source: {
       label: "The Colorado Sun, June 1, 2026",
       url: "https://coloradosun.com/2026/06/01/john-hickenlooper-julie-gonzales-us-senate-colorado-primary-issue-guide/",
@@ -366,7 +364,7 @@ export const CANDIDATES: Candidate[] = [
       "ai-state-agencies": { status: "unknown" },
       "one-day-permits": { status: "unknown" },
       "rulebook-halved": { status: "unknown" },
-      "private-action-ag-enforcement": { status: "yes_qualified", note: "Backs federal AI regulation and making companies liable when their products harm children." },
+      "private-action-ag-enforcement": { status: "yes_qualified", note: "Supports federal AI regulation and making companies liable when their products harm children." },
       "safe-harbor-nist": { status: "yes_qualified", note: "Leads NIST-based AI standards and third-party evaluation bills, the foundation of a good-actor safe harbor." },
       "data-center-standards": { status: "unknown" },
       "council-90-days": { status: "unknown" },
@@ -377,21 +375,21 @@ export const CANDIDATES: Candidate[] = [
     office: "U.S. Senate",
     party: "Democratic",
     responseType: "platform",
-    basis: "Record: state senator who backs strong federal AI regulation, worker protections, accountability for discriminatory and price-fixing systems, and a data-center moratorium until strong rules exist.",
+    basis: "Record: state senator who supports strong federal AI regulation, worker protections, accountability for discriminatory and price-fixing systems, and a data-center moratorium until strong rules exist.",
     source: {
       label: "Colorado Newsline, June 9, 2026",
       url: "https://coloradonewsline.com/2026/06/09/candidate-qa-u-s-senate/",
     },
     pledges: {
       "federal-investment": { status: "unknown" },
-      "apprenticeship-workforce": { status: "yes_qualified", note: "Backs retraining for workers displaced by AI and apprenticeships in renewable energy." },
+      "apprenticeship-workforce": { status: "yes_qualified", note: "Supports retraining for workers displaced by AI and apprenticeships in renewable energy." },
       "clean-energy-water": { status: "yes" },
       "ai-state-agencies": { status: "unknown" },
       "one-day-permits": { status: "unknown" },
       "rulebook-halved": { status: "unknown" },
-      "private-action-ag-enforcement": { status: "yes_qualified", note: "Backs AI accountability and fought algorithmic price-fixing that raised rents." },
+      "private-action-ag-enforcement": { status: "yes_qualified", note: "Supports AI accountability and fought algorithmic price-fixing that raised rents." },
       "safe-harbor-nist": { status: "unknown" },
-      "data-center-standards": { status: "no", note: "Backs a moratorium on data centers until strong AI rules exist, rather than standards that let builders proceed." },
+      "data-center-standards": { status: "no", note: "Supports a moratorium on data centers until strong AI rules exist, rather than standards that let builders proceed." },
       "council-90-days": { status: "unknown" },
     },
   },
@@ -484,7 +482,7 @@ export const CANDIDATES: Candidate[] = [
     source: { label: "Wanda James campaign, Issues", url: "https://wanda4congress.com/issues" },
     pledges: {
       "federal-investment": { status: "unknown" },
-      "apprenticeship-workforce": { status: "yes_qualified", note: "Backs apprenticeships, STEM, and workforce training for the next economy." },
+      "apprenticeship-workforce": { status: "yes_qualified", note: "Supports apprenticeships, STEM, and workforce training for the next economy." },
       "clean-energy-water": { status: "yes_qualified", note: "Would accelerate renewable energy and storage investment and protect clean water and public lands." },
       "ai-state-agencies": { status: "unknown" },
       "one-day-permits": { status: "unknown" },
@@ -595,7 +593,7 @@ export const CANDIDATES: Candidate[] = [
     district: "CD3",
     party: "Democratic",
     responseType: "platform",
-    basis: "Platform: affordability and rule of law. Backs data centers only where renewable power, water, and local support exist. Thoughtful but unspecified on AI regulation.",
+    basis: "Platform: affordability and rule of law. Supports data centers only where renewable power, water, and local approval exist. Thoughtful but unspecified on AI regulation.",
     source: { label: "The Colorado Sun, CD3 Democratic issue guide, June 8, 2026", url: "https://coloradosun.com/2026/06/08/alex-kelloff-dwayne-romero-cd3-colorado-primary-election-issue-guide/" },
     pledges: {
       "federal-investment": { status: "unknown" },
@@ -606,7 +604,7 @@ export const CANDIDATES: Candidate[] = [
       "rulebook-halved": { status: "unknown" },
       "private-action-ag-enforcement": { status: "unknown" },
       "safe-harbor-nist": { status: "unknown" },
-      "data-center-standards": { status: "yes_qualified", note: "Backs data centers only where renewable power, adequate water, and local support exist." },
+      "data-center-standards": { status: "yes_qualified", note: "Supports data centers only where renewable power, adequate water, and local approval exist." },
       "council-90-days": { status: "unknown" },
     },
   },
@@ -616,7 +614,7 @@ export const CANDIDATES: Candidate[] = [
     district: "CD3",
     party: "Democratic",
     responseType: "platform",
-    basis: "Platform: data centers allowed only after water and energy analysis and local review. Backs light federal AI guardrails to limit harm.",
+    basis: "Platform: data centers allowed only after water and energy analysis and local review. Supports light federal AI guardrails to limit harm.",
     source: { label: "The Colorado Sun, CD3 Democratic issue guide, June 8, 2026", url: "https://coloradosun.com/2026/06/08/alex-kelloff-dwayne-romero-cd3-colorado-primary-election-issue-guide/" },
     pledges: {
       "federal-investment": { status: "unknown" },
@@ -625,9 +623,9 @@ export const CANDIDATES: Candidate[] = [
       "ai-state-agencies": { status: "unknown" },
       "one-day-permits": { status: "unknown" },
       "rulebook-halved": { status: "unknown" },
-      "private-action-ag-enforcement": { status: "yes_qualified", note: "Backs light federal AI guardrails to limit harm, short of heavy regulation." },
+      "private-action-ag-enforcement": { status: "yes_qualified", note: "Supports light federal AI guardrails to limit harm, short of heavy regulation." },
       "safe-harbor-nist": { status: "unknown" },
-      "data-center-standards": { status: "yes_qualified", note: "Backs data centers only after water and energy analysis and local land-use review." },
+      "data-center-standards": { status: "yes_qualified", note: "Supports data centers only after water and energy analysis and local land-use review." },
       "council-90-days": { status: "unknown" },
     },
   },
@@ -665,7 +663,7 @@ export const CANDIDATES: Candidate[] = [
     pledges: {
       "federal-investment": { status: "unknown" },
       "apprenticeship-workforce": { status: "unknown" },
-      "clean-energy-water": { status: "yes_qualified", note: "Backs an all-of-the-above energy mix including renewables and geothermal, and would introduce a geothermal bill." },
+      "clean-energy-water": { status: "yes_qualified", note: "Supports an all-of-the-above energy mix including renewables and geothermal, and would introduce a geothermal bill." },
       "ai-state-agencies": { status: "unknown" },
       "one-day-permits": { status: "unknown" },
       "rulebook-halved": { status: "unknown" },
@@ -738,7 +736,7 @@ export const CANDIDATES: Candidate[] = [
       "ai-state-agencies": { status: "unknown" },
       "one-day-permits": { status: "unknown" },
       "rulebook-halved": { status: "unknown" },
-      "private-action-ag-enforcement": { status: "yes_qualified", note: "Backs clear AI rules and oversight to protect consumers and workers while letting industry grow." },
+      "private-action-ag-enforcement": { status: "yes_qualified", note: "Supports clear AI rules and oversight to protect consumers and workers while letting industry grow." },
       "safe-harbor-nist": { status: "unknown" },
       "data-center-standards": { status: "unknown" },
       "council-90-days": { status: "unknown" },
@@ -911,7 +909,7 @@ export const CANDIDATES: Candidate[] = [
     district: "CD8",
     party: "Democratic",
     responseType: "platform",
-    basis: "Record: lead sponsor of Colorado's 2024 first-in-the-nation AI consumer-protection law. Backs data-center safeguards for water, public lands, and ratepayers.",
+    basis: "Record: lead sponsor of Colorado's 2024 first-in-the-nation AI consumer-protection law. Supports data-center safeguards for water, public lands, and ratepayers.",
     source: { label: "The Colorado Sun, CD8 Democratic issue guide, May 28, 2026", url: "https://coloradosun.com/2026/05/28/manny-rutinel-shannon-bird-colorado-primary-issue-guide/" },
     pledges: {
       "federal-investment": { status: "unknown" },
@@ -922,7 +920,7 @@ export const CANDIDATES: Candidate[] = [
       "rulebook-halved": { status: "unknown" },
       "private-action-ag-enforcement": { status: "yes" },
       "safe-harbor-nist": { status: "unknown" },
-      "data-center-standards": { status: "yes_qualified", note: "Backs data-center safeguards to protect water and public lands and keep ratepayer prices down." },
+      "data-center-standards": { status: "yes_qualified", note: "Supports data-center safeguards to protect water and public lands and keep ratepayer prices down." },
       "council-90-days": { status: "unknown" },
     },
   },
@@ -932,7 +930,7 @@ export const CANDIDATES: Candidate[] = [
     district: "CD8",
     party: "Democratic",
     responseType: "platform",
-    basis: "Record: backs AI rules so it cannot hurt kids, violate privacy, or jeopardize jobs. Data centers must build their own energy and use closed-loop water recycling without raising costs.",
+    basis: "Record: supports AI rules so it cannot hurt kids, violate privacy, or jeopardize jobs. Data centers must build their own energy and use closed-loop water recycling without raising costs.",
     source: { label: "The Colorado Sun, CD8 Democratic issue guide, May 28, 2026", url: "https://coloradosun.com/2026/05/28/manny-rutinel-shannon-bird-colorado-primary-issue-guide/" },
     pledges: {
       "federal-investment": { status: "unknown" },
@@ -941,7 +939,7 @@ export const CANDIDATES: Candidate[] = [
       "ai-state-agencies": { status: "unknown" },
       "one-day-permits": { status: "unknown" },
       "rulebook-halved": { status: "unknown" },
-      "private-action-ag-enforcement": { status: "yes_qualified", note: "Backs AI rules so it cannot hurt kids, violate privacy, or jeopardize jobs." },
+      "private-action-ag-enforcement": { status: "yes_qualified", note: "Supports AI rules so it cannot hurt kids, violate privacy, or jeopardize jobs." },
       "safe-harbor-nist": { status: "unknown" },
       "data-center-standards": { status: "yes_qualified", note: "Says data centers must build their own energy and use closed-loop water recycling, and not raise energy costs." },
       "council-90-days": { status: "unknown" },
@@ -1173,12 +1171,12 @@ export const RECOMMENDATIONS: Recommendation[] = [
     office: "Governor",
     name: "Phil Weiser",
     reason:
-      "He committed to nine of the ten pledges, the most in the race, backing Colorado's path to lead the AI economy, run the state on AI, and protect Coloradans from real harm.",
+      "He aligned with nine of the ten pledges, the most in the race, supporting Colorado's path to lead the AI economy, run the state on AI, and protect Coloradans from real harm.",
   },
   {
     office: "Attorney General",
     name: "Michael Dougherty",
     reason:
-      "He is the only attorney general candidate to respond, and he agreed in principle with all ten pledges, including the enforcement tools the next attorney general would carry.",
+      "He is the only attorney general candidate to respond, and he aligned with all ten pledges, asking only for a review of current law before the private-enforcement tool the next attorney general would carry.",
   },
 ];

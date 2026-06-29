@@ -44,13 +44,13 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
       same ten pledges. The pledges: build the AI economy, run the state on AI, and protect
       Coloradans from real harm.
     </p>
-    <p class="lede-sub">
-      Each race is scored below, by party. A direct response means the candidate sent positions to
-      Colorado AI.
+    <p class="hero-context">
+      Colorado is fortunate, as our candidates understand AI better than leaders in almost any other
+      state, and Colorado AI will work with whoever wins each race.
     </p>
-    <p class="lede-sub">
-      Where a candidate did not respond, each pledge is scored from their public record. We mark Yes
-      or No only on a clear position, and Unknown otherwise.
+    <p class="hero-context">
+      Through the election cycle, we support the candidates we trust most on vision and current policy.
+      Below is where every candidate stands, and who we recommend.
     </p>
   </section>
 
@@ -58,7 +58,7 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
   <section class="section container" aria-labelledby="rec-heading">
     <div class="rec-band">
       <p class="eyebrow rec-eyebrow">Who we recommend</p>
-      <h2 id="rec-heading" class="rec-title">Colorado AI backs the candidates who committed to the most.</h2>
+      <h2 id="rec-heading" class="rec-title">Colorado AI supports the candidates who are most aligned with the movement.</h2>
       <div class="rec-grid">
         {
           RECOMMENDATIONS.map((r) => (
@@ -71,6 +71,25 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
         }
       </div>
     </div>
+  </section>
+
+  <!-- How to read this: the key, surfaced before the first matrix -->
+  <section class="section container" aria-labelledby="key-heading">
+    <h2 id="key-heading" class="key-title">How to read this</h2>
+    <ul class="legend">
+      {
+        legendKeys.map((k) => (
+          <li class="legend-item">
+            <span class:list={["cell-pill", STATUS_META[k].className]}>{cellLabel(k)}</span>
+            <span class="legend-label">{STATUS_META[k].label}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="key-note">
+      A direct response means the candidate sent positions to Colorado AI. Otherwise each pledge is
+      scored from the public record, Yes or No only on a clear position.
+    </p>
   </section>
 
   <!-- One matrix per race and party -->
@@ -118,7 +137,10 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
                     </tr>
                     {group.items.map((item) => (
                       <tr>
-                        <th scope="row" class="matrix-pledge">{item.short}</th>
+                        <th scope="row" class="matrix-pledge">
+                          <span class="pledge-full">{item.text}</span>
+                          <span class="pledge-short">{item.short}</span>
+                        </th>
                         {cols.map((c) => {
                           const sp = c.pledges[item.id];
                           const meta = STATUS_META[sp.status];
@@ -177,19 +199,9 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
     })
   }
 
-  <!-- Legend + method -->
-  <section class="section container" aria-labelledby="legend-heading">
-    <h2 id="legend-heading" class="method-title">How to read this</h2>
-    <ul class="legend">
-      {
-        legendKeys.map((k) => (
-          <li class="legend-item">
-            <span class:list={["cell-pill", STATUS_META[k].className]}>{cellLabel(k)}</span>
-            <span class="legend-label">{STATUS_META[k].label}</span>
-          </li>
-        ))
-      }
-    </ul>
+  <!-- Method + sources -->
+  <section class="section container" aria-labelledby="method-heading">
+    <h2 id="method-heading" class="method-title">Method and sources</h2>
     <p class="method-note">
       A direct response means the candidate sent positions to Colorado AI, scored pledge by pledge. A
       platform score means the candidate did not respond, so we read their public record and mark Yes
@@ -220,11 +232,10 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
     font-size: var(--text-lede, 1.125rem);
     line-height: 1.6;
   }
-  .lede-sub {
+  .hero-context {
     max-width: 66ch;
     margin-block: var(--space-3) 0;
     line-height: 1.6;
-    color: var(--color-stone);
   }
   .off-note {
     margin-block: var(--space-3) 0;
@@ -289,13 +300,22 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
 
   /* Matrix */
   .matrix-wrap { overflow-x: auto; margin-block-start: var(--space-4); }
-  .matrix { width: 100%; border-collapse: collapse; min-width: 32rem; }
+  .matrix { width: 100%; border-collapse: collapse; min-width: 44rem; }
   .matrix th,
   .matrix td {
     text-align: left;
     vertical-align: top;
     padding: var(--space-3);
     border-bottom: var(--rule-hairline) solid var(--color-mist);
+  }
+  /* Sticky pledge column so the row label stays visible during horizontal scroll. */
+  .matrix-corner,
+  .matrix-pledge {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-paper);
+    border-right: var(--rule-hairline) solid var(--color-mist);
   }
   .matrix-corner {
     font-size: var(--text-eyebrow);
@@ -339,7 +359,15 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
   .matrix-pillar-row.govern th { color: var(--color-teal-ink); }
   .matrix-pillar-row.protect th { color: var(--color-sandstone); }
   .matrix-pillar-row.council th { color: var(--color-gold-ink); }
-  .matrix-pledge { font-weight: 600; max-width: 20ch; }
+  .matrix-pledge { font-weight: 600; min-width: 14rem; max-width: 30ch; line-height: 1.4; }
+  .pledge-short { display: none; }
+  /* Narrow screens: show the short pledge label so candidate cells need less horizontal scroll. */
+  @media (max-width: 40rem) {
+    .matrix { min-width: 0; }
+    .matrix-pledge { min-width: 9rem; max-width: 18rem; }
+    .pledge-full { display: none; }
+    .pledge-short { display: inline; }
+  }
   /* Per-candidate write-ups under each race */
   .writeups-heading {
     font-size: var(--text-eyebrow);
@@ -384,7 +412,15 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
   .wu-src { margin-block: var(--space-3) 0; font-size: var(--text-caption); color: var(--color-stone); }
   .wu-src a { color: var(--color-teal-ink); }
 
-  /* Legend + method */
+  /* Key (top) + method (bottom) */
+  .key-title { margin-block-end: var(--space-3); }
+  .key-note {
+    color: var(--color-stone);
+    font-size: var(--text-caption);
+    max-width: 72ch;
+    line-height: 1.55;
+    margin-block-start: var(--space-3);
+  }
   .method-title { margin-block-end: var(--space-3); }
   .legend { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
   .legend-item { display: flex; align-items: center; gap: var(--space-2); }

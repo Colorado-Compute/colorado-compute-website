@@ -243,7 +243,7 @@ export const COLLABORATORS: Collaborator[] = [
     url: "https://www.endeavorcolorado.org/",
     logo: "/partners/endeavor-colorado.svg",
     blurb:
-      "The Colorado affiliate of the global Endeavor network, backing high-impact founders with mentorship, capital, and worldwide connections as they scale companies across energy, space, health, and technology.",
+      "The Colorado affiliate of the global Endeavor network, supporting high-impact founders with mentorship, capital, and worldwide connections as they scale companies across energy, space, health, and technology.",
   },
   {
     name: "Engage Colorado",
