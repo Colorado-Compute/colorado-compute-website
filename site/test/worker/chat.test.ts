@@ -187,14 +187,37 @@ describe("/api/chat input validation", () => {
   });
 
   it("rate-limits a hammering IP down to the contact fallback", async () => {
-    // CHAT_RATE_LIMIT is 30/60s, so exceed it from one IP within the window.
-    const ip = "198.51.100.111";
-    const statuses: number[] = [];
-    for (let i = 0; i < 34; i++) {
-      const res = await postChat({ ...userTurn(`q${i}`), mode: "anonymous" }, mockAI({ output_text: "ok" }), ip);
-      statuses.push(res.status);
-    }
-    expect(statuses).toContain(429);
+    // The pool's rate-limit binding is a fixed window keyed to wall-clock 60s
+    // boundaries (it counts per Math.floor(Date.now() / 60_000) and wipes the
+    // count when that ticks over). Racing real requests at it is therefore
+    // timing-dependent: a burst that straddles a :00 boundary splits across two
+    // windows and can leave fewer than the limit on each side, so NOTHING trips
+    // and the assertion sees all 200s. That is the flaky false failure this test
+    // caused on #202 under CI load.
+    //
+    // So drive the over-limit path through the limiter seam the form tests use
+    // (see ratelimit.test.ts): stub CHAT_RATE_LIMIT to report over the limit and
+    // assert the handler degrades to the contact fallback. This pins the part
+    // that is actually ours (the throttle response) with zero timing dependence.
+    // The binding's real budget (30 requests / 60s) is covered separately by
+    // wrangler-config.security.test.ts.
+    const overLimit = { limit: async () => ({ success: false }) };
+    const ctx = createExecutionContext();
+    const res = await worker.fetch(
+      new Request(`${ORIGIN}/api/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.111" },
+        body: JSON.stringify({ ...userTurn("q"), mode: "anonymous" }),
+      }),
+      { ...env, AI: mockAI({ output_text: "ok" }), CHAT_RATE_LIMIT: overLimit } as unknown as Env,
+      ctx,
+    );
+    await waitOnExecutionContext(ctx);
+    expect(res.status).toBe(429);
+    // The throttle degrades to the contact fallback, not a hard error.
+    const data = (await res.json()) as { fallback?: boolean; reply?: string };
+    expect(data.fallback).toBe(true);
+    expect(data.reply).toContain("/contact/");
   });
 });
 
