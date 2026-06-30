@@ -65,6 +65,17 @@ export const STATIC_SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> =
   ["Referrer-Policy", "strict-origin-when-cross-origin"],
   ["Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()"],
   ["Cross-Origin-Opener-Policy", "same-origin"],
+  // Cross-Origin-Resource-Policy is deliberately cross-origin, not same-origin.
+  // Every resource on this site is public, so there is nothing to isolate against
+  // a cross-origin reader; same-origin would instead block other sites from
+  // embedding the /og and /share preview images (the site keeps Cloudflare
+  // Hotlink Protection off for the same reason, to protect social previews). ZAP
+  // alert 90004 accepts cross-origin when resources are intended to be shared, so
+  // this resolves the finding without weakening anything real. Note: Cloudflare
+  // _headers joins duplicate header values with a comma across matching rules
+  // (no path-specificity override), so a single site-wide value is the only clean
+  // option here; full rationale in SECURITY.md.
+  ["Cross-Origin-Resource-Policy", "cross-origin"],
 ];
 
 // The full ordered set both consumers write: the CSP first, then the rest.

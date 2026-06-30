@@ -62,6 +62,7 @@ describe("security-headers module", () => {
     "Referrer-Policy",
     "Permissions-Policy",
     "Cross-Origin-Opener-Policy",
+    "Cross-Origin-Resource-Policy",
   ])("includes the %s header", (name) => {
     expect(ALL_SECURITY_HEADERS.some(([n]) => n === name)).toBe(true);
   });
