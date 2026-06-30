@@ -650,7 +650,9 @@ async function campaignForEmail(env: Env, email: string): Promise<string | null>
 }
 
 // Record one Resend webhook event. Idempotent on event_id (the Svix message id),
-// so webhook retries collapse to a single row.
+// so webhook retries collapse to a single row. bounce_type is stored for bounced
+// events (so soft bounces can be counted toward the suppression threshold), NULL
+// otherwise.
 async function recordCampaignEvent(
   env: Env,
   e: {
@@ -660,15 +662,54 @@ async function recordCampaignEvent(
     eventType: string;
     occurredAt: string;
     linkUrl: string | null;
+    bounceType: string | null;
   },
 ): Promise<void> {
   await env.DB.prepare(
-    `INSERT INTO campaign_events (event_id, campaign_id, email, event_type, occurred_at, link_url)
-       VALUES (?, ?, ?, ?, ?, ?)
+    `INSERT INTO campaign_events (event_id, campaign_id, email, event_type, occurred_at, link_url, bounce_type)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(event_id) DO NOTHING`,
   )
-    .bind(e.eventId, e.campaignId, e.email, e.eventType, e.occurredAt, e.linkUrl)
+    .bind(e.eventId, e.campaignId, e.email, e.eventType, e.occurredAt, e.linkUrl, e.bounceType)
     .run();
+}
+
+// Suppress a subscriber after the address proves undeliverable: flip them out of
+// 'subscribed' so the send selection (status='subscribed' only) can never re-mail
+// them in any future campaign. This is the enforcement the launch send lacked, the
+// missing brake that let the bounce rate run away. Scoped to currently-subscribed
+// rows, so it never overrides an 'unsubscribed' choice, and a no-op (zero rows)
+// when the address is not on the list.
+async function suppressSubscriber(
+  env: Env,
+  email: string,
+  status: "bounced" | "complained",
+  reason: string | null,
+): Promise<void> {
+  await env.DB.prepare(
+    `UPDATE subscribers SET status = ?, suppressed_at = datetime('now'), bounce_reason = ?
+       WHERE email = ? AND status = 'subscribed'`,
+  )
+    .bind(status, reason, email)
+    .run();
+}
+
+// A subscriber is suppressed after this many DISTINCT soft (Transient) bounces. A
+// hard bounce or complaint suppresses on the first event; soft bounces are often
+// transient (full mailbox, greylisting), so they get a few chances before removal.
+const SOFT_BOUNCE_THRESHOLD = 3;
+
+// Count an address's soft-bounce events across all campaigns. Reads the event log
+// (deduped by event_id), so the count is idempotent under webhook retries: a retried
+// soft-bounce event is the same row and never advances the threshold twice.
+async function countSoftBounces(env: Env, email: string): Promise<number> {
+  const row = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM campaign_events
+      WHERE email = ? AND event_type = 'bounced' AND bounce_type = 'Transient'`,
+  )
+    .bind(email)
+    .first<{ n: number }>();
+  return row?.n ?? 0;
 }
 
 // POST /api/resend-webhook. PUBLIC (Resend posts here), gated by the Svix
@@ -710,7 +751,25 @@ async function handleResendWebhook(request: Request, env: Env): Promise<Response
       eventType: event.eventType,
       occurredAt: event.occurredAt,
       linkUrl: event.linkUrl,
+      bounceType: event.bounceType,
     });
+    // Enforcement, not just logging: a known-bad address is suppressed so no future
+    // campaign re-sends to it. A hard (Permanent) bounce or spam complaint suppresses
+    // on the first event; a soft (Transient) bounce suppresses only after
+    // SOFT_BOUNCE_THRESHOLD distinct soft bounces (counted from the deduped event log,
+    // recorded just above, so the current one is included). Kept in this try so a D1
+    // failure returns 500 and Resend retries; the insert is ON CONFLICT DO NOTHING and
+    // every UPDATE here is idempotent, so a retry is safe.
+    if (event.eventType === "complained") {
+      await suppressSubscriber(env, event.email, "complained", "spam complaint");
+    } else if (event.eventType === "bounced" && event.bounceType === "Permanent") {
+      await suppressSubscriber(env, event.email, "bounced", event.bounceReason);
+    } else if (event.eventType === "bounced" && event.bounceType === "Transient") {
+      const softCount = await countSoftBounces(env, event.email);
+      if (softCount >= SOFT_BOUNCE_THRESHOLD) {
+        await suppressSubscriber(env, event.email, "bounced", `soft bounce x${softCount}`);
+      }
+    }
   } catch (err) {
     console.error("campaign event record failed:", err instanceof Error ? err.message : err);
     return jsonResponse({ error: "record failed" }, 500);

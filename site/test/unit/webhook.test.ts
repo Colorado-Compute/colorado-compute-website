@@ -109,7 +109,40 @@ describe("parseResendEvent", () => {
       occurredAt: "T1",
       campaignId: "launch-2026-06",
       linkUrl: null,
+      bounceType: null,
+      bounceReason: null,
     });
+  });
+
+  it("surfaces the bounce type and subType:message reason for a hard bounce", () => {
+    const e = parseResendEvent({
+      type: "email.bounced",
+      data: {
+        to: ["a@b.co"],
+        created_at: "T",
+        bounce: { type: "Permanent", subType: "NoEmail", message: "550 5.1.1 user unknown" },
+      },
+    });
+    expect(e?.bounceType).toBe("Permanent");
+    expect(e?.bounceReason).toBe("NoEmail: 550 5.1.1 user unknown");
+  });
+
+  it("reports a soft bounce as Transient so the handler leaves it subscribed", () => {
+    const e = parseResendEvent({
+      type: "email.bounced",
+      data: { to: ["a@b.co"], created_at: "T", bounce: { type: "Transient", subType: "MailboxFull" } },
+    });
+    expect(e?.bounceType).toBe("Transient");
+    expect(e?.bounceReason).toBe("MailboxFull");
+  });
+
+  it("leaves bounceType/bounceReason null for non-bounce events and bounces with no bounce object", () => {
+    const delivered = parseResendEvent({ type: "email.delivered", data: { to: ["a@b.co"], created_at: "T" } });
+    expect(delivered?.bounceType).toBeNull();
+    expect(delivered?.bounceReason).toBeNull();
+    const bareBounce = parseResendEvent({ type: "email.bounced", data: { to: ["a@b.co"], created_at: "T" } });
+    expect(bareBounce?.bounceType).toBeNull();
+    expect(bareBounce?.bounceReason).toBeNull();
   });
 
   it("reads a string recipient and an object-map tag", () => {

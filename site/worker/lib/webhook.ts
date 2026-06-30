@@ -107,6 +107,8 @@ export interface ResendWebhookEvent {
   occurredAt: string; // event time reported by Resend (ISO 8601)
   campaignId: string | null; // from the send's campaign_id tag, when present
   linkUrl: string | null; // clicked link, email.clicked only
+  bounceType: string | null; // email.bounced data.bounce.type ("Permanent" | "Transient" | "Undetermined"); null otherwise
+  bounceReason: string | null; // bounce subType[: message] for the audit column; null when absent
 }
 
 // Resend `to` can be a string or an array; take the first usable address.
@@ -153,5 +155,30 @@ export function parseResendEvent(raw: unknown): ResendWebhookEvent | null {
   const linkUrl =
     eventType === "clicked" && click && typeof click.link === "string" ? click.link : null;
 
-  return { eventType, email, occurredAt, campaignId: campaignTag(data.tags), linkUrl };
+  // Resend's email.bounced payload carries data.bounce = { type, subType, message }.
+  // type is "Permanent" (hard), "Transient" (soft), or "Undetermined"; only hard
+  // bounces suppress (see the handler). bounceReason is subType[: message] for audit.
+  const bounce =
+    eventType === "bounced" && data.bounce && typeof data.bounce === "object"
+      ? (data.bounce as { type?: unknown; subType?: unknown; message?: unknown })
+      : undefined;
+  const bounceType = bounce && typeof bounce.type === "string" ? bounce.type : null;
+  const bounceReason = bounce
+    ? [
+        typeof bounce.subType === "string" ? bounce.subType : null,
+        typeof bounce.message === "string" ? bounce.message : null,
+      ]
+        .filter(Boolean)
+        .join(": ") || null
+    : null;
+
+  return {
+    eventType,
+    email,
+    occurredAt,
+    campaignId: campaignTag(data.tags),
+    linkUrl,
+    bounceType,
+    bounceReason,
+  };
 }

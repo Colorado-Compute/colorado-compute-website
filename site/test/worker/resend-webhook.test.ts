@@ -89,14 +89,35 @@ async function eventCount(): Promise<number> {
   return row?.n ?? 0;
 }
 
+// Seed an opted-in subscriber so the suppression write-back has a row to flip.
+async function seedSubscriber(email: string, status = "subscribed"): Promise<void> {
+  await env.DB.prepare(
+    "INSERT INTO subscribers (email, status, unsub_token) VALUES (?, ?, ?)",
+  )
+    .bind(email, status, `tok_${email}`)
+    .run();
+}
+
+async function subscriberRow(
+  email: string,
+): Promise<{ status: string; suppressed_at: string | null; bounce_reason: string | null } | null> {
+  return env.DB.prepare(
+    "SELECT status, suppressed_at, bounce_reason FROM subscribers WHERE email = ?",
+  )
+    .bind(email)
+    .first<{ status: string; suppressed_at: string | null; bounce_reason: string | null }>();
+}
+
 describe("POST /api/resend-webhook", () => {
   beforeEach(async () => {
     await env.DB.prepare("DELETE FROM campaign_events").run();
     await env.DB.prepare("DELETE FROM campaign_sends").run();
+    await env.DB.prepare("DELETE FROM subscribers").run();
   });
   afterEach(async () => {
     await env.DB.prepare("DELETE FROM campaign_events").run();
     await env.DB.prepare("DELETE FROM campaign_sends").run();
+    await env.DB.prepare("DELETE FROM subscribers").run();
   });
 
   it("rejects a forged signature with 401 and records nothing", async () => {
@@ -176,5 +197,92 @@ describe("POST /api/resend-webhook", () => {
     const res = await post({ id: "msg_u", body: eventBody("email.delivered") });
     expect(res.status).toBe(200);
     expect(await eventCount()).toBe(0);
+  });
+
+  it("suppresses a subscriber on a Permanent (hard) bounce", async () => {
+    await seedSubscriber("c0@example.com");
+    const body = eventBody("email.bounced", {
+      tags: TAG,
+      bounce: { type: "Permanent", subType: "NoEmail", message: "550 5.1.1 user unknown" },
+    });
+    const res = await post({ id: "msg_hard", body });
+    expect(res.status).toBe(200);
+    const row = await subscriberRow("c0@example.com");
+    expect(row?.status).toBe("bounced");
+    expect(row?.suppressed_at).not.toBeNull();
+    expect(row?.bounce_reason).toBe("NoEmail: 550 5.1.1 user unknown");
+    // And it is thereby excluded from the send selection (status='subscribed' only).
+    const stillSubscribed = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM subscribers WHERE email='c0@example.com' AND status='subscribed'",
+    ).first<{ n: number }>();
+    expect(stillSubscribed?.n).toBe(0);
+  });
+
+  it("leaves a subscriber subscribed on a Transient (soft) bounce", async () => {
+    await seedSubscriber("c0@example.com");
+    const body = eventBody("email.bounced", {
+      tags: TAG,
+      bounce: { type: "Transient", subType: "MailboxFull" },
+    });
+    const res = await post({ id: "msg_soft", body });
+    expect(res.status).toBe(200);
+    const row = await subscriberRow("c0@example.com");
+    expect(row?.status).toBe("subscribed");
+    expect(row?.suppressed_at).toBeNull();
+  });
+
+  // Helper: one soft (Transient) bounce for c0@example.com with the given event id.
+  const softBounce = (id: string): Promise<Response> =>
+    post({ id, body: eventBody("email.bounced", { tags: TAG, bounce: { type: "Transient", subType: "MailboxFull" } }) });
+
+  it("suppresses a subscriber only after 3 distinct soft (Transient) bounces", async () => {
+    await seedSubscriber("c0@example.com");
+    await softBounce("soft_1");
+    expect((await subscriberRow("c0@example.com"))?.status).toBe("subscribed");
+    await softBounce("soft_2");
+    expect((await subscriberRow("c0@example.com"))?.status).toBe("subscribed");
+    await softBounce("soft_3");
+    const row = await subscriberRow("c0@example.com");
+    expect(row?.status).toBe("bounced");
+    expect(row?.suppressed_at).not.toBeNull();
+    expect(row?.bounce_reason).toBe("soft bounce x3");
+  });
+
+  it("does not advance the soft-bounce threshold on a retried event (idempotent count)", async () => {
+    await seedSubscriber("c0@example.com");
+    // The same event id delivered three times is one distinct soft bounce.
+    await softBounce("soft_same");
+    await softBounce("soft_same");
+    await softBounce("soft_same");
+    expect((await subscriberRow("c0@example.com"))?.status).toBe("subscribed");
+    expect(await eventCount()).toBe(1);
+  });
+
+  it("suppresses a subscriber on a spam complaint", async () => {
+    await seedSubscriber("c0@example.com");
+    const res = await post({ id: "msg_spam", body: eventBody("email.complained", { tags: TAG }) });
+    expect(res.status).toBe(200);
+    const row = await subscriberRow("c0@example.com");
+    expect(row?.status).toBe("complained");
+    expect(row?.suppressed_at).not.toBeNull();
+    expect(row?.bounce_reason).toBe("spam complaint");
+  });
+
+  it("does not override an already-unsubscribed subscriber on a hard bounce", async () => {
+    await seedSubscriber("c0@example.com", "unsubscribed");
+    const body = eventBody("email.bounced", { tags: TAG, bounce: { type: "Permanent" } });
+    const res = await post({ id: "msg_unsub", body });
+    expect(res.status).toBe(200);
+    const row = await subscriberRow("c0@example.com");
+    expect(row?.status).toBe("unsubscribed");
+    expect(row?.suppressed_at).toBeNull();
+  });
+
+  it("hard-bounces for an address not on the list still 200 and record the event", async () => {
+    // No subscriber row: the suppression UPDATE is a no-op, but the event is logged.
+    const body = eventBody("email.bounced", { tags: TAG, bounce: { type: "Permanent" } });
+    const res = await post({ id: "msg_nolist", body });
+    expect(res.status).toBe(200);
+    expect(await eventCount()).toBe(1);
   });
 });
