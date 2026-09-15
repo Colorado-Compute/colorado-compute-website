@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent it or buy it: the GPUs behind the demo · Colorado AI</title>
+<meta name="description" content="The NVIDIA GPUs that run the Colorado AI demo models: rent one by the hour at Crusoe or RunPod, or buy the card. Prices checked September 13, 2026.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://coloradoai.us/build/gpus/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Colorado AI">
+<meta property="og:title" content="Rent it or buy it: the GPUs behind the demo · Colorado AI">
+<meta property="og:description" content="The NVIDIA GPUs that run the Colorado AI demo models: rent one by the hour at Crusoe or RunPod, or buy the card. Prices checked September 13, 2026.">
+<meta property="og:url" content="https://coloradoai.us/build/gpus/">
+<meta property="og:image" content="https://coloradoai.us/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Self-hosted OFL fonts. The site CSP allows font-src 'self' only, so no Google Fonts here;
+   fonts/ sits next to this file, both in comfyui/crusoe/ and in the site copy under public/build/gpus/. */
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/Barlow-Regular.ttf") format("truetype")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/Barlow-Medium.ttf") format("truetype")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/Barlow-SemiBold.ttf") format("truetype")}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/BarlowSemiCondensed-Bold.ttf") format("truetype")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/IBMPlexMono-Regular.ttf") format("truetype")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/IBMPlexMono-SemiBold.ttf") format("truetype")}
+:root{
+  --bg:#1E1E1E; --surface:#262626; --surface-2:#2C2C2C; --ink:#FFFFFF; --muted:#A6A6A6; --faint:#7A7A7A; --line:#3F3F3F;
+  --green:#76B900; --green-ink:#0E1600; --paper:#E8E8E8; --paper-ink:#1E1E1E;
+  --shape:#353535; --shape-edge:#9C9C9C; --shape-dark:#C4C4C4; --shape-inner:#2A2A2A;
+  --display:"Barlow Semi Condensed","Avenir Next Condensed","Arial Narrow",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --body:"Barlow",-apple-system,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.4}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px 48px}
+.topbar{height:8px;background:var(--green);margin:0 -28px 30px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,6vw,84px);line-height:.9;letter-spacing:-.01em;margin:0;text-transform:uppercase}
+h1 span{color:var(--green)}
+.need{margin:16px 0 30px;font-size:20px;color:var(--muted);max-width:60ch}
+.need b{font-family:var(--mono);font-weight:600;color:var(--green);white-space:nowrap}
+
+/* who makes what */
+.who{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 30px}
+@media (max-width:1100px){.who{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.who{grid-template-columns:1fr 1fr}}
+.tile{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;color:inherit;text-decoration:none;transition:border-color .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--green);outline:2px solid var(--green);outline-offset:-1px}
+.tile .role{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:600}
+.tile .mark{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;text-transform:uppercase;margin:6px 0 10px}
+.tile .mark small{display:block;font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.tile p{margin:0;font-size:14px;line-height:1.4;color:var(--muted)}
+.tile p b{color:var(--ink);font-weight:500}
+.ico{height:64px;display:flex;align-items:center;margin-bottom:10px}
+/* original flat icons, not logos */
+.i-chip{width:54px;height:54px;border:2px solid var(--shape-dark);border-radius:6px;position:relative;background:var(--shape)}
+.i-chip::before{content:"";position:absolute;inset:12px;border:2px solid var(--green);border-radius:3px}
+.i-chip::after{content:"";position:absolute;left:-9px;right:-9px;top:10px;height:34px;border-left:4px dotted var(--shape-dark);border-right:4px dotted var(--shape-dark);z-index:-1}
+.i-cloud{width:70px;height:40px;position:relative}
+.i-cloud i{position:absolute;bottom:0;background:var(--shape-dark);border-radius:50%}
+.i-cloud i:nth-child(1){left:0;width:30px;height:30px}
+.i-cloud i:nth-child(2){left:18px;width:40px;height:40px}
+.i-cloud i:nth-child(3){left:42px;width:28px;height:28px}
+.i-cloud i:nth-child(4){left:6px;right:6px;height:16px;border-radius:8px}
+.i-cloud b{position:absolute;left:24px;bottom:8px;width:22px;height:14px;background:var(--green);border-radius:2px}
+.i-img{width:62px;height:48px;border:2px solid var(--shape-dark);border-radius:4px;position:relative;overflow:hidden;background:var(--shape)}
+.i-img::before{content:"";position:absolute;right:10px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--green)}
+.i-img::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-14px;height:34px;background:var(--shape-dark);clip-path:polygon(0 100%,35% 20%,55% 60%,70% 40%,100% 100%)}
+.i-vid{width:62px;height:44px;border:2px solid var(--shape-dark);border-radius:4px;position:relative;background:var(--shape)}
+.i-vid::before,.i-vid::after{content:"";position:absolute;top:4px;bottom:4px;width:0;border-left:5px dotted var(--shape-dark)}
+.i-vid::before{left:3px}.i-vid::after{right:3px}
+.i-vid b{position:absolute;left:24px;top:12px;width:0;height:0;border-left:16px solid var(--green);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ow{margin:0 0 12px;font-size:15px;color:var(--muted);max-width:70ch}
+.ow b{color:var(--ink);font-weight:500}
+
+/* how the demo works */
+.how{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin:0 0 22px}
+@media (max-width:900px){.how{grid-template-columns:1fr}.how .arrow{display:none}}
+.step{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.step b{display:block;font-family:var(--display);font-weight:700;font-size:20px;line-height:1;text-transform:uppercase;margin-bottom:5px}
+.step span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+.arrow{width:0;height:0;border-left:16px solid var(--green);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.i-dl{flex:0 0 auto;width:48px;height:48px;border:2px solid var(--shape-dark);border-radius:6px;position:relative;background:var(--shape)}
+.i-dl::before{content:"";position:absolute;left:21px;top:8px;width:4px;height:18px;background:var(--green)}
+.i-dl::after{content:"";position:absolute;left:14px;top:20px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:11px solid var(--green)}
+.i-dl i{position:absolute;left:10px;right:10px;bottom:8px;height:3px;background:var(--shape-dark)}
+.i-graph{flex:0 0 auto;width:52px;height:48px;position:relative}
+.i-graph i{position:absolute;width:16px;height:12px;border:2px solid var(--shape-dark);border-radius:3px;background:var(--shape)}
+.i-graph i:nth-child(1){left:0;top:4px}.i-graph i:nth-child(2){left:0;bottom:4px}.i-graph i:nth-child(3){right:0;top:16px;border-color:var(--green)}
+.i-graph::before,.i-graph::after{content:"";position:absolute;left:16px;width:20px;height:2px;background:var(--shape-dark);transform-origin:left center}
+.i-graph::before{top:10px;transform:rotate(30deg)}.i-graph::after{bottom:10px;transform:rotate(-30deg)}
+.i-chip2{flex:0 0 auto;width:48px;height:48px;border:2px solid var(--shape-dark);border-radius:6px;position:relative;background:var(--shape)}
+.i-chip2::before{content:"";position:absolute;inset:11px;border:2px solid var(--green);border-radius:3px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media (max-width:1180px){.cols{grid-template-columns:1fr}}  /* below this the Buy panel (330px drawing column plus the price) no longer fits half the width */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px 26px 10px;display:flex;flex-direction:column}
+.panel h2{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;margin:0 0 4px;text-transform:uppercase}
+.panel h2 span{color:var(--green)}
+.panel .where{font-size:15px;color:var(--muted);margin:0 0 18px}
+.hero{display:flex;align-items:flex-end;justify-content:center;padding:6px 0 0;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.hero figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero figcaption{font-size:14px;color:var(--muted)}
+.item{display:grid;grid-template-columns:180px 1fr;gap:12px 22px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.item:last-of-type{border-bottom:0}
+.item .draw{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-height:70px}
+.dim{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.item .name{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;text-transform:uppercase}
+.item .name small{display:block;font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:.08em;color:var(--green);text-transform:uppercase;margin-bottom:5px}
+.item .price{font-family:var(--mono);font-weight:600;font-size:30px;line-height:1.1;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.item .price small{font-size:14px;font-weight:400;color:var(--muted);margin-left:6px}
+.item .price small.pre{margin:0 6px 0 0}
+.item .line{font-size:16px;color:var(--muted);margin:0}
+.item a.t{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--faint)}
+.item a.t:hover,.item a.t:focus-visible{color:var(--green);border-bottom-color:var(--green);outline:none}
+.item.tall{grid-template-columns:330px 1fr}
+.item.tall .draw{min-height:260px}
+@media (max-width:560px){.item,.item.tall{grid-template-columns:1fr}.rack{transform:scale(.78);transform-origin:bottom center;margin:0 -50px}.mrow .axis span:nth-child(2){top:14px}.mrow .axis{height:34px}}
+
+/* every drawing is a link */
+a.pic{display:inline-block;text-decoration:none;color:inherit;border-radius:6px;outline-offset:6px}
+a.pic:hover .obj,a.pic:focus-visible .obj{border-color:var(--green);outline:2px solid var(--green);outline-offset:1px}
+a.pic:focus-visible{outline:2px solid var(--ink)}
+
+/* drawings, 14 px per inch */
+.obj{position:relative;background:var(--shape);border:1px solid var(--shape-edge);border-bottom-width:2px;border-bottom-color:var(--shape-dark);transition:border-color .15s}
+.card{border-radius:3px;display:flex;align-items:center;justify-content:space-evenly}
+.card::after{content:"";position:absolute;left:18px;bottom:-2px;height:4px;width:56%;background:var(--green)}
+.card .tag{position:absolute;left:12px;top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--shape-dark)}
+.c105{width:147px;height:62px}
+.c120{width:168px;height:76px}
+.fan{width:52px;height:52px;border:1.5px solid var(--shape-edge);border-radius:50%;background:var(--shape-inner);position:relative}
+.fan::before{content:"";position:absolute;inset:18px;border-radius:50%;background:var(--shape-edge);opacity:.7}
+.blower{width:44px;height:44px;margin-left:auto;margin-right:14px}
+.fins{display:flex;flex-direction:column;justify-content:space-evenly;height:100%;width:100%;padding:24px 14px 8px}
+.fins i{display:block;height:1px;background:var(--shape-edge);opacity:.8}
+.tower{width:304px;height:245px;border-radius:8px}
+.tower::before{content:"";position:absolute;left:0;top:0;bottom:0;width:31px;border-right:1px solid var(--shape-edge);background:var(--shape-inner);border-radius:8px 0 0 8px}
+.tower .slot{position:absolute;left:86px;top:84px;width:168px;height:76px;border:1.5px dashed var(--shape-edge);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);text-align:center;padding:0 10px}
+.rack{width:420px;height:238px;border-radius:3px}
+.rack .bays{position:absolute;right:30px;top:11px;display:flex;flex-direction:column;gap:6px}
+.rack .bays i{display:block;width:147px;height:22px;border:1px solid var(--shape-edge);background:var(--shape-inner);border-radius:1px}
+.rack .bays i.you{border-color:var(--green);background:var(--green);opacity:.85}
+.rack .note{position:absolute;left:0;top:0;bottom:0;width:230px;display:flex;align-items:center;justify-content:center;padding:0 18px}
+.rack .note span{display:block;text-align:center;font-size:15px;line-height:1.35;color:var(--muted)}
+.rack .note b{color:var(--green);font-weight:600}
+
+/* memory chart */
+.memchart{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 26px 18px}
+.memchart h2{font-family:var(--display);font-weight:700;font-size:28px;line-height:1;margin:0 0 14px;text-transform:uppercase}
+.memchart h2 span{color:var(--green)}
+.mrow{display:grid;grid-template-columns:230px 1fr;gap:10px 16px;align-items:center}
+.mrow .l{font-size:16px;text-align:right}
+.mrow .l small{display:block;font-size:12.5px;color:var(--muted)}
+.track{position:relative;height:30px;background:var(--surface-2);border-radius:3px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--faint)}
+.track i.hot{background:var(--green)}
+.track .v{position:absolute;top:0;line-height:30px;padding-left:10px;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.track .ln{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--paper)}
+.mrow .axis{grid-column:2;position:relative;height:22px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mrow .axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.mrow .axis span b{color:var(--ink);font-weight:600}
+
+.mathin{margin-top:6px;padding:18px 0 14px;border-top:1px solid var(--line)}
+.math{display:none}
+.mathin .eq{font-family:var(--mono);font-size:clamp(17px,1.6vw,22px);font-weight:600;line-height:1.35;margin-bottom:10px}
+.mathin .eq span{color:var(--green)}
+.mathin .say{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;text-transform:uppercase;color:var(--green)}
+.math .eq{font-family:var(--mono);font-size:clamp(18px,2.6vw,30px);font-weight:600;line-height:1.3}
+.math .eq span{color:var(--green)}
+.math .say{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;text-transform:uppercase;text-align:right;color:var(--green)}
+@media (max-width:980px){.math{grid-template-columns:1fr}.math .say{text-align:left}.mrow{grid-template-columns:1fr}.mrow .l{text-align:left}.mrow .axis{grid-column:1}}
+
+footer{margin-top:26px;font-size:13px;color:var(--muted);line-height:1.6}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover,footer a:focus-visible{color:var(--green);outline:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main id="main">
+<div class="topbar"></div>
+
+<h1>Rent it <span>or</span> buy it</h1>
+<p class="need">The demo runs two open weight models on one NVIDIA card. You can rent that card by the hour or buy it. Everything on this page runs both models. A gaming card tops out at 32 GB, so it can't, and neither can a laptop.</p>
+
+<div class="how">
+  <div class="step"><span class="i-dl"><i></i></span><div><b>1. Download the weights</b><span>Open weight means the company posted the model file. Get it from Hugging Face.</span></div></div>
+  <div class="arrow"></div>
+  <div class="step"><span class="i-graph"><i></i><i></i><i></i></span><div><b>2. Load it in ComfyUI</b><span>A free app where you wire models together into a workflow.</span></div></div>
+  <div class="arrow"></div>
+  <div class="step"><span class="i-chip2"></span><div><b>3. Run it on an NVIDIA GPU</b><span>Rented by the hour, or one you own. That's what this page is about.</span></div></div>
+</div>
+<div class="who">
+  <a class="tile" href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/" target="_blank" rel="noopener noreferrer">
+    <div class="ico"><span class="i-chip"></span></div>
+    <div class="role">The chip</div>
+    <div class="mark">NVIDIA<small>Santa Clara</small></div>
+    <p>Makes the GPUs everything here runs on. The demo cards are the <b>A100</b>, 80 GB, on Crusoe, and the <b>RTX PRO 6000 Blackwell</b>, 96 GB, on RunPod.</p>
+  </a>
+  <a class="tile" href="https://www.crusoe.ai/cloud" target="_blank" rel="noopener noreferrer">
+    <div class="ico"><span class="i-cloud"><i></i><i></i><i></i><i></i><b></b></span></div>
+    <div class="role">The cloud</div>
+    <div class="mark">Crusoe<small>Denver</small></div>
+    <p>Builds its own data centers and rents NVIDIA GPUs by the hour. <b>The demo runs here.</b></p>
+  </a>
+  <a class="tile" href="https://www.runpod.io/" target="_blank" rel="noopener noreferrer">
+    <div class="ico"><span class="i-cloud"><i></i><i></i><i></i><i></i><b></b></span></div>
+    <div class="role">The cloud</div>
+    <div class="mark">RunPod<small>San Francisco</small></div>
+    <p>Rents single GPUs by the second. Has the <b>RTX PRO 6000</b>.</p>
+  </a>
+  <a class="tile" href="https://huggingface.co/krea/Krea-2-Turbo" target="_blank" rel="noopener noreferrer">
+    <div class="ico"><span class="i-img"></span></div>
+    <div class="role">The image model</div>
+    <div class="mark">Krea 2<small>Open weight, June 22, 2026</small></div>
+    <p>Krea's text to image model, 12.9 billion parameters. Makes the still images in the demo. Needs <b>26 GB</b>.</p>
+  </a>
+  <a class="tile" href="https://blog.comfy.org/p/minimax-h3-day-0-support-in-comfyui" target="_blank" rel="noopener noreferrer">
+    <div class="ico"><span class="i-vid"><b></b></span></div>
+    <div class="role">The video model</div>
+    <div class="mark">MiniMax H3<small>Open weight, August 2, 2026</small></div>
+    <p>MiniMax's video model. 768p locally, with sound. Makes the video in the demo. Needs <b>42.5 GB</b>.</p>
+  </a>
+</div>
+
+<div class="cols">
+
+  <section class="panel">
+    <h2>Rent it <span>by the hour</span></h2>
+    <p class="where">One card, billed per second. The demo runs on Crusoe in Denver.</p>
+
+    <div class="hero">
+      <figure>
+        <a class="pic" href="https://docs.crusoecloud.com/compute/virtual-machines/overview" target="_blank" rel="noopener noreferrer" title="Crusoe's list of machines">
+          <div class="obj rack">
+            <div class="note"><span>You get <b>one card</b> in a server like this, in their data center</span></div>
+            <div class="bays"><i></i><i></i><i></i><i class="you"></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </a>
+        <figcaption class="dim">4U rack server, top view, 30 &times; 17 &times; 7 in</figcaption>
+      </figure>
+    </div>
+
+    <div class="item">
+      <div class="draw"><a class="pic" href="https://www.crusoe.ai/cloud/pricing" target="_blank" rel="noopener noreferrer" title="Crusoe pricing"><div class="obj card c105"><span class="tag">L40S</span><span class="fins"><i></i><i></i><i></i></span></div></a><span class="dim">10.5 &times; 4.4 in, 2 slots</span></div>
+      <div>
+        <div class="name"><small>Crusoe</small>L40S &middot; 48 GB</div>
+        <div class="price">$1.50<small>per hour</small></div>
+        <p class="line">Runs both. Cheapest way to run the demo. <a class="t" href="https://www.crusoe.ai/cloud/pricing" target="_blank" rel="noopener noreferrer">Crusoe pricing</a></p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="draw"><a class="pic" href="https://www.crusoe.ai/cloud/pricing" target="_blank" rel="noopener noreferrer" title="Crusoe pricing"><div class="obj card c105"><span class="tag">A100</span><span class="fins"><i></i><i></i><i></i></span></div></a><span class="dim">10.5 &times; 4.4 in, 2 slots</span></div>
+      <div>
+        <div class="name"><small>Crusoe</small>A100 &middot; 80 GB</div>
+        <div class="price">$2.00<small>per hour</small></div>
+        <p class="line">Runs both. 80 GB instead of 48. <a class="t" href="https://www.crusoe.ai/cloud/pricing" target="_blank" rel="noopener noreferrer">Crusoe pricing</a></p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="draw"><a class="pic" href="https://console.runpod.io/deploy?gpu=RTX+PRO+6000" target="_blank" rel="noopener noreferrer" title="Rent one on RunPod"><div class="obj card c105"><span class="tag">RTX PRO 6000</span><span class="fins"><i></i><i></i><i></i></span></div></a><span class="dim">10.5 &times; 4.4 in, 2 slots</span></div>
+      <div>
+        <div class="name"><small>RunPod</small>RTX PRO 6000 &middot; 96 GB</div>
+        <div class="price">$2.09<small>per hour</small></div>
+        <p class="line">Runs both. The newest chip, and the same card you can buy on the right. <a class="t" href="https://console.runpod.io/deploy?gpu=RTX+PRO+6000" target="_blank" rel="noopener noreferrer">RunPod page</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Buy it <span>and keep it</span></h2>
+    <p class="where">Same 96 GB chip either way. Pick the card or the whole machine.</p>
+
+    <div class="item">
+      <div class="draw"><a class="pic" href="https://www.newegg.com/nvidia-900-5g153-2200-000-rtx-pro-6000-96gb-graphics-card/p/N82E16814132105" target="_blank" rel="noopener noreferrer" title="Buy the Max-Q on Newegg"><div class="obj card c105"><span class="tag">MAX-Q</span><span class="fan blower"></span></div></a><span class="dim">10.5 &times; 4.4 in, 2 slots</span></div>
+      <div>
+        <div class="name"><small>Card</small>RTX PRO 6000 Max-Q</div>
+        <div class="price"><small class="pre">about</small> $16,000</div>
+        <p class="line">Goes in a tower you already have. 300 W. <a class="t" href="https://www.newegg.com/nvidia-900-5g153-2200-000-rtx-pro-6000-96gb-graphics-card/p/N82E16814132105" target="_blank" rel="noopener noreferrer">Newegg</a></p>
+      </div>
+    </div>
+
+    <div class="item tall">
+      <div class="draw"><a class="pic" href="https://www.hp.com/us-en/shop/pdp/hp-z8-fury-g5-tower-workstation-customizable-3f0p6av-mb" target="_blank" rel="noopener noreferrer" title="Build one at HP"><div class="obj tower"><div class="slot">Workstation Edition card in here</div></div></a><span class="dim">21.7 &times; 17.5 &times; 8.5 in</span></div>
+      <div>
+        <div class="name"><small>Workstation</small>RTX PRO 6000 in a tower</div>
+        <div class="price"><small class="pre">about</small> $16,000<small>+ the machine</small></div>
+        <p class="line">Built by <a class="t" href="https://www.hp.com/us-en/shop/pdp/hp-z8-fury-g5-tower-workstation-customizable-3f0p6av-mb" target="_blank" rel="noopener noreferrer">HP</a>, Dell, Lenovo or Puget. 600 W card.</p>
+      </div>
+    </div>
+
+
+    <div class="mathin">
+      <div class="eq">$16,000 &divide; $2.09 an hour = <span>7,656 hours</span> = 10.5 months running nonstop</div>
+      <div class="say">Rent it.</div>
+    </div>
+  </section>
+
+</div>
+
+<div class="memchart">
+  <h2>GPU memory <span>vs what the demo needs</span></h2>
+  <div class="mrow">
+    <div class="l">L40S<small>Crusoe, $1.50/hr</small></div>
+    <div class="track"><i style="width:50%"></i><span class="ln" style="left:27.1%"></span><span class="ln" style="left:44.3%"></span><span class="v" style="left:50%">48 GB</span></div>
+    <div class="l">A100<small>Crusoe, $2.00/hr</small></div>
+    <div class="track"><i style="width:83.3%"></i><span class="ln" style="left:27.1%"></span><span class="ln" style="left:44.3%"></span><span class="v" style="left:83.3%">80 GB</span></div>
+    <div class="l">RTX PRO 6000<small>RunPod $2.09/hr, or buy it</small></div>
+    <div class="track"><i class="hot" style="width:100%"></i><span class="ln" style="left:27.1%"></span><span class="ln" style="left:44.3%"></span><span class="v" style="left:100%;padding-left:10px">96 GB</span></div>
+    <div class="axis"><span style="left:27.1%"><b>26</b> Krea 2</span><span style="left:44.3%"><b>42.5</b> MiniMax H3</span></div>
+  </div>
+</div>
+
+
+</main>
+<footer>Drawings are to scale, 14 pixels per inch, with real sizes under them. Click any drawing to open the store or cloud page. Prices checked September 13, 2026: <a href="https://www.crusoe.ai/cloud/pricing" target="_blank" rel="noopener noreferrer">Crusoe</a>, <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener noreferrer">RunPod</a>, <a href="https://marketplace.nvidia.com/en-us/enterprise/laptops-workstations/nvidia-rtx-pro-6000-blackwell-workstation-edition/" target="_blank" rel="noopener noreferrer">NVIDIA</a>. Memory needs from <a href="https://blog.comfy.org/p/minimax-h3-day-0-support-in-comfyui" target="_blank" rel="noopener noreferrer">ComfyUI</a> and <a href="https://huggingface.co/krea/Krea-2-Turbo/discussions/2" target="_blank" rel="noopener noreferrer">Krea</a>. Join the <a href="https://www.linkedin.com/groups/31020007/" target="_blank" rel="noopener noreferrer">Colorado AI LinkedIn group</a>.</footer>
+</div>
+</body>
+</html>

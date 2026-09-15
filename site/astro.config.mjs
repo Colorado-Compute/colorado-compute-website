@@ -45,8 +45,10 @@ export default defineConfig({
   // redirect gives the path a real destination so ColorAIdo can point visitors
   // there (and anyone who types it lands somewhere) instead of a 404. /tracker/
   // is the candidate scorecard's old slug (renamed to /primary/ 2026-06-28); its
-  // redirect keeps already-shared links working.
-  redirects: { "/pledges": "/framework/", "/tracker": "/primary/" },
+  // redirect keeps already-shared links working. /gpus is the short link on the
+  // demo slide for the GPU poster, a static file in public/build/gpus/ (copied
+  // from comfyui/crusoe/ by scripts/sync-comfyui.mjs at prebuild).
+  redirects: { "/pledges": "/framework/", "/tracker": "/primary/", "/gpus": "/build/gpus/" },
   trailingSlash: "always",
   vite: {
     // Default cache location (node_modules/.vite). VITE_CACHE_DIR overrides it

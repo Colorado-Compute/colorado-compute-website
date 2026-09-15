@@ -30,6 +30,7 @@ describe("every built page", () => {
     for (const expected of [
       "/",
       "/about/",
+      "/build/gpus/",
       "/contact/",
       "/council/",
       "/feedback/",
@@ -89,6 +90,20 @@ describe("every built page", () => {
     expect(p, "/pledges/ should be built as a redirect stub").toBeTruthy();
     expect(p!.isRedirect, "/pledges/ should be a meta-refresh redirect").toBe(true);
     expect(p!.html).toContain("url=/framework/");
+  });
+
+  it("/gpus/ is a redirect to /build/gpus/ (the short link on the demo slide)", () => {
+    const p = pages.find((x) => x.route === "/gpus/");
+    expect(p, "/gpus/ should be built as a redirect stub").toBeTruthy();
+    expect(p!.isRedirect, "/gpus/ should be a meta-refresh redirect").toBe(true);
+    expect(p!.html).toContain("url=/build/gpus/");
+  });
+
+  it("/build/gpus/ (the GPU poster, a static file from public/) is built and noindex", () => {
+    const p = pages.find((x) => x.route === "/build/gpus/");
+    expect(p, "/build/gpus/ should be built").toBeTruthy();
+    expect(p!.isRedirect).toBe(false);
+    expect(isNoindex(parse(p!.html))).toBe(true);
   });
 
   it.each(contentPages.map((p) => [p.route, p] as const))(
