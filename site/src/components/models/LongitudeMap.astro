@@ -1,0 +1,105 @@
+---
+// Graphic 1: where the weights come from, on one line of longitude. West to
+// east, 135 W to 135 E, a dot per maker at its city's longitude and a gold dot
+// for Denver. Labels alternate above and below so Austin, Denver, and San
+// Francisco do not collide. Built at build time from DEMO_MODELS and HOME.
+import type { DemoModelView } from "./format";
+import { shortMaker } from "./format";
+
+interface Props {
+  models: DemoModelView[];
+  home: { city: string; lon: number };
+}
+
+const { models, home } = Astro.props;
+
+const minLon = -135;
+const maxLon = 135;
+const x0 = 40;
+const x1 = 960;
+const y = 110;
+const X = (lon: number) => x0 + ((lon - minLon) / (maxLon - minLon)) * (x1 - x0);
+
+const ticks = [-120, -90, -60, -30, 0, 30, 60, 90, 120].map((lon) => ({
+  x: X(lon),
+  label: lon < 0 ? `${Math.abs(lon)}° W` : lon === 0 ? "0°" : `${lon}° E`,
+}));
+
+type Point = {
+  lon: number;
+  city: string;
+  who: string;
+  home: boolean;
+  tile?: string;
+  unconfirmed?: boolean;
+};
+const raw: Point[] = [
+  ...models.map((m) => ({
+    lon: m.lon,
+    city: m.city,
+    who: shortMaker(m),
+    home: false,
+    tile: m.tile,
+    unconfirmed: m.cityUnconfirmed,
+  })),
+  { lon: home.lon, city: home.city, who: "the demo", home: true },
+];
+const points = raw
+  .sort((a, b) => a.lon - b.lon)
+  .map((p, i) => {
+    const up = i % 2 === 0;
+    return {
+      ...p,
+      x: X(p.lon),
+      cityY: up ? y - 52 : y + 44,
+      whoY: up ? y - 38 : y + 58,
+      stemY: up ? y - 30 : y + 30,
+    };
+  });
+---
+
+<svg class="lon-map" viewBox="0 0 1000 200" role="img" aria-labelledby="lon-title">
+  <title id="lon-title">The five makers and Denver, placed by longitude from west to east</title>
+  <line class="axis" x1={x0} y1={y} x2={x1} y2={y}></line>
+  {
+    ticks.map((t) => (
+      <>
+        <line class="tick" x1={t.x} y1={y - 6} x2={t.x} y2={y + 6} />
+        <text class="ticklbl" x={t.x} y={y + 22} text-anchor="middle">
+          {t.label}
+        </text>
+      </>
+    ))
+  }
+  {
+    points.map((p) => (
+      <>
+        <line class="tick" x1={p.x} y1={y} x2={p.x} y2={p.stemY} />
+        {p.home ? (
+          <circle class="home" cx={p.x} cy={y} r="9" />
+        ) : (
+          <circle cx={p.x} cy={y} r="7" style={`fill:${p.tile}`} />
+        )}
+        <text class:list={["city", p.home && "homelbl"]} x={p.x} y={p.cityY} text-anchor="middle">
+          {p.city}
+          {p.unconfirmed ? "*" : ""}
+        </text>
+        <text class="who" x={p.x} y={p.whoY} text-anchor="middle">
+          {p.who}
+        </text>
+      </>
+    ))
+  }
+</svg>
+
+<style>
+  .lon-map { display: block; width: 100%; height: auto; }
+  .lon-map text { font-family: var(--font-body); font-size: 12px; fill: var(--color-ink); }
+  .lon-map .city { font-weight: 700; }
+  .lon-map .who { fill: var(--color-stone); font-size: 11px; }
+  .lon-map .axis { stroke: var(--color-mist); stroke-width: 2; }
+  .lon-map .tick { stroke: var(--color-stone-light); stroke-width: 1; }
+  .lon-map .ticklbl { font-family: var(--font-mono); font-size: 10px; fill: var(--color-stone); }
+  .lon-map .home { fill: var(--color-flag-gold); stroke: var(--color-ink); stroke-width: 1.5; }
+  .lon-map .homelbl { font-weight: 700; fill: var(--color-gold-ink); }
+</style>

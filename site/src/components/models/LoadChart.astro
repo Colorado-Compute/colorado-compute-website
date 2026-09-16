@@ -1,0 +1,154 @@
+---
+// Graphic 2: what lands on the card, to scale against the demo card's memory.
+// One bar per model (engine, text encoder, the rest of the kit), a black tick
+// at the measured memory, the value at the right, then the dashed card row and
+// the legend. Percentages are computed at build time from DEMO_GPU_GB.
+import type { DemoModelView } from "./format";
+import { gb } from "./format";
+import Mark from "./Mark.astro";
+
+interface Props {
+  models: DemoModelView[];
+  gpuGb: number;
+}
+
+const { models, gpuGb } = Astro.props;
+const pct = (n: number) => (n / gpuGb) * 100;
+
+type Segment = { cls: string; left: number; width: number };
+const rows = models.map((m) => {
+  const total = m.engineGb + m.encGb + m.restGb;
+  const segments: Segment[] = [
+    { cls: "engine", left: 0, width: m.engineGb },
+    { cls: "enc", left: m.engineGb, width: m.encGb },
+    { cls: "rest", left: m.engineGb + m.encGb, width: m.restGb },
+  ].filter((s) => s.width > 0);
+  const label =
+    `${m.name}: ${gb(total)} gigabytes of model files` +
+    (m.measuredGb != null ? `, ${gb(m.measuredGb)} gigabytes measured in use` : "");
+  return { m, total, segments, label };
+});
+---
+
+<div class="load">
+  {
+    rows.map(({ m, total, segments, label }) => (
+      <div class="load-row">
+        <div class="who">
+          <Mark model={m} sm />
+          <b>{m.name}</b>
+        </div>
+        <div class="track" role="img" aria-label={label}>
+          {segments.map((s) => (
+            <i class:list={["seg", s.cls]} style={`left:${pct(s.left)}%;width:${pct(s.width)}%`} />
+          ))}
+          {m.measuredGb != null && (
+            <i
+              class="seg meas"
+              style={`left:calc(${pct(m.measuredGb)}% - 1px)`}
+              title={`measured ${gb(m.measuredGb)} GB`}
+            />
+          )}
+        </div>
+        <div class="val">
+          {m.measuredGb != null ? (
+            <>
+              {gb(m.measuredGb)}
+              <small>GB measured</small>
+            </>
+          ) : m.makerGb != null ? (
+            <>
+              <span class="est">{gb(m.makerGb)}</span>
+              <small>GB, maker's figure</small>
+            </>
+          ) : (
+            <>
+              {gb(total)}
+              <small>GB of files</small>
+            </>
+          )}
+        </div>
+      </div>
+    ))
+  }
+</div>
+<div class="load-card">
+  <span class="lbl">The demo card</span>
+  <div class="track" aria-hidden="true"></div>
+  <span class="val">{gpuGb}<small> GB</small></span>
+</div>
+<div class="load-legend" aria-hidden="true">
+  <span><i style="background:var(--color-pine-green)"></i> the engine</span>
+  <span><i style="background:var(--color-alpine-teal)"></i> the text encoder</span>
+  <span><i style="background:var(--color-spruce-light)"></i> the rest of the kit</span>
+  <span><i class="tick"></i> memory we measured while it ran</span>
+</div>
+
+<style>
+  .load { display: grid; gap: var(--space-3); }
+  .load-row {
+    display: grid;
+    grid-template-columns: 11rem 1fr 5.5rem;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .load-row .who { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+  .load-row .who b { font-family: var(--font-display); font-size: 0.95rem; line-height: 1.15; }
+  .load-row .track {
+    position: relative;
+    height: 26px;
+    background: var(--color-mist);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .load-row .seg { position: absolute; top: 0; bottom: 0; }
+  .load-row .seg.engine { background: var(--color-pine-green); }
+  .load-row .seg.enc { background: var(--color-alpine-teal); }
+  .load-row .seg.rest { background: var(--color-spruce-light); }
+  .load-row .seg.meas { top: -4px; bottom: -4px; width: 2px; background: var(--color-ink); }
+  .load-row .val {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .load-row .val .est { color: var(--color-stone); }
+  .load-row .val small {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--color-stone);
+  }
+  .load-card {
+    display: grid;
+    grid-template-columns: 11rem 1fr 5.5rem;
+    gap: var(--space-3);
+    align-items: center;
+    margin-block-start: var(--space-2);
+    padding-block-start: var(--space-3);
+    border-top: 2px dashed var(--color-stone-light);
+  }
+  .load-card .lbl { font-size: var(--text-caption); color: var(--color-stone); }
+  .load-card .track { height: 26px; border: 2px solid var(--color-ink); border-radius: 6px; }
+  .load-card .val { font-family: var(--font-mono); font-weight: 700; text-align: right; }
+  .load-card .val small { font-family: var(--font-body); font-size: 11px; font-weight: 700; }
+  .load-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-block-start: var(--space-4);
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+  }
+  .load-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .load-legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .load-legend i.tick { width: 3px; border-radius: 1px; background: var(--color-ink); }
+  @media (max-width: 47.9rem) {
+    .load-row,
+    .load-card { grid-template-columns: 1fr 4.5rem; }
+    .load-row .who { grid-column: 1 / -1; }
+    .load-card .lbl { grid-column: 1 / -1; }
+  }
+</style>

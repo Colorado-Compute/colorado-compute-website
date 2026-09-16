@@ -1,0 +1,105 @@
+---
+// The numbers, with dates and sources: a closed <details> holding the mono
+// table. This is the fact trail; it never runs the page. The table scrolls
+// sideways inside .fine-wrap on a phone; nothing else on the page does.
+import type { DemoModelView } from "./format";
+import { gb } from "./format";
+
+interface Props {
+  models: DemoModelView[];
+}
+
+const { models } = Astro.props;
+const hasUnconfirmed = models.some((m) => m.cityUnconfirmed);
+const inUse = (m: DemoModelView) =>
+  m.measuredGb != null
+    ? `${gb(m.measuredGb)} measured`
+    : m.makerGb != null
+      ? `${gb(m.makerGb)} maker's figure`
+      : "";
+---
+
+<details class="fine">
+  <summary>The numbers, with dates and sources</summary>
+  <div class="fine-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Maker, HQ</th>
+          <th>Files we load (GB)</th>
+          <th>In use (GB)</th>
+          <th>Licence</th>
+          <th>Package</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          models.map((m) => (
+            <tr>
+              <td>
+                {m.name} ({m.params})
+              </td>
+              <td>
+                {m.makerFull}, {m.city}{m.cityUnconfirmed ? "*" : ""}, {m.country}
+              </td>
+              <td>{m.files}</td>
+              <td>{inUse(m)}</td>
+              <td>
+                <a href={m.licenceUrl} target="_blank" rel="noopener noreferrer">
+                  {m.licence}<span class="visually-hidden"> (opens in a new tab)</span>
+                </a>. {m.licenceNote}
+              </td>
+              <td>{m.packaged ? m.packageFile : "demo workflow only"}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+      {
+        hasUnconfirmed && (
+          <tfoot>
+            <tr>
+              <td colspan="6">* Austin is from a third-party directory; the company publishes no address.</td>
+            </tr>
+          </tfoot>
+        )
+      }
+    </table>
+  </div>
+  <p class="note">
+    Sizes are decimal gigabytes from the Hugging Face API, read 2026-09-15 (Krea 2 rows 2026-09-04 to
+    2026-09-13, MiniMax H3 rows 2026-09-13).
+  </p>
+  <p class="note">
+    Parameter counts and licence terms are from each model card and licence text, read 2026-09-15.
+    The Krea 2 revenue line is from VentureBeat, June 2026.
+  </p>
+  <p class="note">
+    "Measured" figures are our own runs on the demo card, September 2026. "Maker's figure" is from
+    the model card, read 2026-09-15.
+  </p>
+  <p class="note">Blank means we have not run it there yet.</p>
+</details>
+
+<style>
+  .fine { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5; color: var(--color-stone); }
+  .fine summary {
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--text-subhead);
+    color: var(--color-gold-ink);
+  }
+  .fine table { width: 100%; border-collapse: collapse; margin-block-start: var(--space-3); }
+  .fine th,
+  .fine td {
+    text-align: left;
+    vertical-align: top;
+    padding: 6px 8px;
+    border-top: var(--rule-hairline) solid var(--color-mist);
+  }
+  .fine th { font-weight: 700; color: var(--color-ink); }
+  .fine-wrap { overflow-x: auto; }
+  .note { margin-block-start: var(--space-3); }
+  .note + .note { margin-block-start: var(--space-2); }
+</style>
