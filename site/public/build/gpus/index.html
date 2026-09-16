@@ -43,7 +43,10 @@ h1 span{color:var(--green)}
 .need b{font-family:var(--mono);font-weight:600;color:var(--green);white-space:nowrap}
 
 /* who makes what */
-.who{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 30px}
+.rowlabel{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px}
+.who{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 22px}
+.who-infra{grid-template-columns:repeat(3,1fr)}
+.who-models{margin-bottom:30px}
 @media (max-width:1100px){.who{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.who{grid-template-columns:1fr 1fr}}
 .tile{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;color:inherit;text-decoration:none;transition:border-color .15s}
@@ -117,7 +120,7 @@ h1 span{color:var(--green)}
 .item a.t:hover,.item a.t:focus-visible{color:var(--green);border-bottom-color:var(--green);outline:none}
 .item.tall{grid-template-columns:330px 1fr}
 .item.tall .draw{min-height:260px}
-@media (max-width:560px){.item,.item.tall{grid-template-columns:1fr}.rack{transform:scale(.78);transform-origin:bottom center;margin:0 -50px}.mrow .axis span:nth-child(2){top:14px}.mrow .axis{height:34px}}
+@media (max-width:560px){.item,.item.tall{grid-template-columns:1fr}.rack{transform:scale(.62);transform-origin:bottom center;margin:-90px -80px 0}.hero .dim{white-space:normal;text-align:center}.tower{transform:scale(.8);transform-origin:bottom center;margin:-49px -30px 0}.mrow .axis span:nth-child(2){top:14px}.mrow .axis{height:34px}}
 
 /* every drawing is a link */
 a.pic{display:inline-block;text-decoration:none;color:inherit;border-radius:6px;outline-offset:6px}
@@ -184,7 +187,7 @@ footer a:hover,footer a:focus-visible{color:var(--green);outline:none}
 <div class="topbar"></div>
 
 <h1>Rent it <span>or</span> buy it</h1>
-<p class="need">The demo runs two open weight models on one NVIDIA card. You can rent that card by the hour or buy it. Everything on this page runs both models. A gaming card tops out at 32 GB, so it can't, and neither can a laptop.</p>
+<p class="need">The demo runs five open weight models on one NVIDIA card. You can rent that card by the hour or buy it. Everything on this page runs the two we give away, Krea 2 and MiniMax H3. A gaming card tops out at 32 GB, so it can't, and neither can a laptop.</p>
 
 <div class="how">
   <div class="step"><span class="i-dl"><i></i></span><div><b>1. Download the weights</b><span>Open weight means the company posted the model file. Get it from Hugging Face.</span></div></div>
@@ -193,25 +196,29 @@ footer a:hover,footer a:focus-visible{color:var(--green);outline:none}
   <div class="arrow"></div>
   <div class="step"><span class="i-chip2"></span><div><b>3. Run it on an NVIDIA GPU</b><span>Rented by the hour, or one you own. That's what this page is about.</span></div></div>
 </div>
-<div class="who">
+<p class="rowlabel">The hardware</p>
+<div class="who who-infra">
   <a class="tile" href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/" target="_blank" rel="noopener noreferrer">
     <div class="ico"><span class="i-chip"></span></div>
     <div class="role">The chip</div>
     <div class="mark">NVIDIA<small>Santa Clara</small></div>
-    <p>Makes the GPUs everything here runs on. The demo cards are the <b>A100</b>, 80 GB, on Crusoe, and the <b>RTX PRO 6000 Blackwell</b>, 96 GB, on RunPod.</p>
+    <p>Makes the GPUs everything here runs on. The demo card is the <b>RTX PRO 6000 Blackwell</b>, 96 GB, rented by the hour.</p>
   </a>
   <a class="tile" href="https://www.crusoe.ai/cloud" target="_blank" rel="noopener noreferrer">
     <div class="ico"><span class="i-cloud"><i></i><i></i><i></i><i></i><b></b></span></div>
     <div class="role">The cloud</div>
     <div class="mark">Crusoe<small>Denver</small></div>
-    <p>Builds its own data centers and rents NVIDIA GPUs by the hour. <b>The demo runs here.</b></p>
+    <p>Builds its own data centers and rents NVIDIA GPUs by the hour. <b>The Colorado option.</b></p>
   </a>
   <a class="tile" href="https://www.runpod.io/" target="_blank" rel="noopener noreferrer">
     <div class="ico"><span class="i-cloud"><i></i><i></i><i></i><i></i><b></b></span></div>
     <div class="role">The cloud</div>
     <div class="mark">RunPod<small>San Francisco</small></div>
-    <p>Rents single GPUs by the second. Has the <b>RTX PRO 6000</b>.</p>
+    <p>Rents single GPUs by the second. Has the <b>RTX PRO 6000</b>. <b>The demo runs here.</b></p>
   </a>
+</div>
+<p class="rowlabel">The open weight models</p>
+<div class="who who-models">
   <a class="tile" href="https://huggingface.co/krea/Krea-2-Turbo" target="_blank" rel="noopener noreferrer">
     <div class="ico"><span class="i-img"></span></div>
     <div class="role">The image model</div>
@@ -224,13 +231,31 @@ footer a:hover,footer a:focus-visible{color:var(--green);outline:none}
     <div class="mark">MiniMax H3<small>Open weight, August 2, 2026</small></div>
     <p>MiniMax's video model. 768p locally, with sound. Makes the video in the demo. Needs <b>42.5 GB</b>.</p>
   </a>
+  <a class="tile" href="https://huggingface.co/Lightricks/LTX-2.5" target="_blank" rel="noopener noreferrer">
+    <div class="ico"><span class="i-vid"><b></b></span></div>
+    <div class="role">The video model</div>
+    <div class="mark">LTX-2.5<small>Open weight, Lightricks</small></div>
+    <p>Lightricks's video model, 22 billion parameters. Video with sound, several shots in one go. The distilled engine file is <b>21.5 GB</b>.</p>
+  </a>
+  <a class="tile" href="https://huggingface.co/black-forest-labs/FLUX.2-klein-9B" target="_blank" rel="noopener noreferrer">
+    <div class="ico"><span class="i-img"></span></div>
+    <div class="role">The image model</div>
+    <div class="mark">FLUX.2 Klein 9B<small>Open weight, Black Forest Labs</small></div>
+    <p>Black Forest Labs' image model, 9 billion parameters. Draws and edits in four steps. Needs about <b>29 GB</b>.</p>
+  </a>
+  <a class="tile" href="https://huggingface.co/circlestone-labs/Anima" target="_blank" rel="noopener noreferrer">
+    <div class="ico"><span class="i-img"></span></div>
+    <div class="role">The image model</div>
+    <div class="mark">Anima<small>Open weight, CircleStone Labs</small></div>
+    <p>CircleStone Labs' anime and illustration model, 2 billion parameters, built on NVIDIA Cosmos. Speaks the tag language artists use. The engine file is <b>4.2 GB</b>.</p>
+  </a>
 </div>
 
 <div class="cols">
 
   <section class="panel">
     <h2>Rent it <span>by the hour</span></h2>
-    <p class="where">One card, billed per second. The demo runs on Crusoe in Denver.</p>
+    <p class="where">One card, billed per second. The demo runs on RunPod.</p>
 
     <div class="hero">
       <figure>
