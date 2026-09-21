@@ -1,6 +1,6 @@
 # Colorado AI public website
 
-The source for coloradoai.us: an Astro 6 fully static site plus the `/api/join` Cloudflare Worker, deployed via Cloudflare Workers static assets (Workers Builds, root directory `site/`, build watch paths `site/*`).
+The source for coloradoai.us: an Astro 7 fully static site plus the `/api/join` Cloudflare Worker, deployed via Cloudflare Workers static assets (Workers Builds, root directory `site/`, build watch paths `site/*`).
 
 Built as Task #79 (2026-06-10). The candidate scorecard shipped as Task #80 and moved to the general election as Website #18 (2026-09-20); the news feed is still open.
 
