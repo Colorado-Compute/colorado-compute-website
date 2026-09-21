@@ -188,12 +188,14 @@ const navLinks = GENERAL_IN_NAV
     color: var(--color-gold-ink);
     background: var(--color-mist);
   }
-  /* On /election/ the link is also aria-current; the full pill border already
-     supersedes the active underline, so just add the mist fill to show "you are
-     here" without a doubled border. */
-  .nav-link.highlight[aria-current="page"] {
-    background: var(--color-mist);
-  }
+  /* On /election/ the link is also aria-current, and there is deliberately no
+     rule for that state. The pill carries no Mist fill to say "you are here",
+     because Gold Ink is 5.12:1 on Paper but only 4.47:1 on Mist, just under the
+     4.5:1 WCAG AA floor for 14px bold text. The restored e2e/a11y.spec.ts caught
+     exactly that on /election/. Nothing else is needed here: .nav-link.highlight
+     has the same specificity as .nav-link[aria-current="page"] and is declared
+     after it, so the full pill border already wins over the active underline.
+     Do not add a background to this state without re-checking the ratio. */
   .header-actions {
     grid-area: actions;
     display: flex;

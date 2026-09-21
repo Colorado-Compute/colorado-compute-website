@@ -23,7 +23,7 @@
     "test:e2e": "playwright test",
     "test:live:headers": "node test/live/headers-smoke.mjs",
     "test:live:redteam": "node test/live/coloradoai-redteam.mjs",
-    "preview:dist": "astro preview --port 4321",
+    "preview:dist": "node scripts/serve-dist.mjs --port 4321",
     "setup:https": "bash scripts/setup-https.sh"
   },
   "dependencies": {
