@@ -24,9 +24,10 @@ const httpsConfig =
 const assetsInlineLimit = (/** @type {string} */ filePath) =>
   filePath.endsWith(".js") ? false : undefined;
 
-// Stub routes and redirect aliases stay out of the sitemap. The candidate
-// scorecard went live 2026-06-28 at /primary/ (indexed, not excluded); its old
-// /tracker/ slug now redirects to /primary/, so that redirect stub is excluded.
+// Stub routes and redirect aliases stay out of the sitemap. The general-election
+// scorecard lives at /election/ (indexed, live 2026-09-20) and the June 30
+// primary scorecard stays indexed at /primary/ as the record; the /tracker/ and
+// /candidates/ aliases redirect to /election/, so those stubs are excluded.
 const SITEMAP_EXCLUDE = [
   "https://coloradoai.us/news/",
   "https://coloradoai.us/downloads/",
@@ -44,11 +45,17 @@ export default defineConfig({
   // /pledges/ is not its own page; the pledges live on the framework page. The
   // redirect gives the path a real destination so ColorAIdo can point visitors
   // there (and anyone who types it lands somewhere) instead of a 404. /tracker/
-  // is the candidate scorecard's old slug (renamed to /primary/ 2026-06-28); its
-  // redirect keeps already-shared links working. /gpus is the short link on the
-  // demo slide for the GPU poster, a static file in public/build/gpus/ (copied
-  // from comfyui/crusoe/ by scripts/sync-comfyui.mjs at prebuild).
-  redirects: { "/pledges": "/framework/", "/tracker": "/primary/", "/gpus": "/build/gpus/" },
+  // is the candidate scorecard's original slug and /candidates/ the plain-language
+  // alias; both point at the live general-election scorecard (/election/, since
+  // 2026-09-20; the primary record stays at /primary/). /gpus is the short link
+  // on the demo slide for the GPU poster, a static file in public/build/gpus/
+  // (copied from comfyui/crusoe/ by scripts/sync-comfyui.mjs at prebuild).
+  redirects: {
+    "/pledges": "/framework/",
+    "/tracker": "/election/",
+    "/candidates": "/election/",
+    "/gpus": "/build/gpus/",
+  },
   trailingSlash: "always",
   vite: {
     // Default cache location (node_modules/.vite). VITE_CACHE_DIR overrides it

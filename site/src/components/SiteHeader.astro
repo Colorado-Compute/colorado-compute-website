@@ -5,18 +5,19 @@
 // a distinct CTA button, the three pillars marked as one group, and a
 // collapsible "Menu" disclosure on small screens (progressive enhancement:
 // links stay visible with JS off).
-import { NAV, JOIN_CTA, SITE_NAME, MOTTO, PRIMARY_IN_NAV } from "../lib/site";
+import { NAV, JOIN_CTA, SITE_NAME, MOTTO, GENERAL_IN_NAV } from "../lib/site";
 
 const current = Astro.url.pathname;
 const isCurrent = (href: string) =>
   href === "/" ? current === "/" : current.startsWith(href);
 
-// During the primary window the scorecard is promoted to the nav as a
-// highlighted "Candidates" link (PRIMARY_IN_NAV auto-expires by date). Injected
-// here, mirroring the footer's conditional pattern, so it feeds both the
-// desktop row and the collapsed mobile menu from one array.
-const navLinks = PRIMARY_IN_NAV
-  ? [...NAV, { href: "/primary/", label: "Candidates", highlight: true }]
+// Through the general election the scorecard is promoted to the nav as a
+// highlighted "Candidates" link (GENERAL_IN_NAV auto-expires after Election
+// Day, November 3, 2026). Injected here, mirroring the footer's conditional
+// pattern, so it feeds both the desktop row and the collapsed mobile menu from
+// one array.
+const navLinks = GENERAL_IN_NAV
+  ? [...NAV, { href: "/election/", label: "Candidates", highlight: true }]
   : NAV;
 ---
 
@@ -170,7 +171,7 @@ const navLinks = PRIMARY_IN_NAV
     margin-inline-end: 0.4rem;
     vertical-align: 0.08em;
   }
-  /* Time-boxed primary-window accent (PRIMARY_IN_NAV): a quiet Gold-Ink outline
+  /* Time-boxed election-window accent (GENERAL_IN_NAV): a quiet Gold-Ink outline
      pill. It reads as the urgent item without competing with the solid
      Flag-Gold Join button beside it. Gold Ink is the on-light gold token (AA on
      Paper); Flag Gold is graphic-only, reserved for the Join fill. */
@@ -187,7 +188,7 @@ const navLinks = PRIMARY_IN_NAV
     color: var(--color-gold-ink);
     background: var(--color-mist);
   }
-  /* On /primary/ the link is also aria-current; the full pill border already
+  /* On /election/ the link is also aria-current; the full pill border already
      supersedes the active underline, so just add the mist fill to show "you are
      here" without a doubled border. */
   .nav-link.highlight[aria-current="page"] {

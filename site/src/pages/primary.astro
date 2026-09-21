@@ -36,7 +36,12 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
 
 <BaseLayout title="Where the candidates stand" description={description}>
   <section class="section container">
-    <p class="eyebrow">Pledge scorecard</p>
+    <p class="record-banner" role="note">
+      <strong>A record of the {PRIMARY_DATE} primary.</strong> This scorecard is kept as it was
+      published before the primary. For the November 3, 2026 general election, see where the
+      candidates stand at <a href="/election/">/election/</a>.
+    </p>
+    <p class="eyebrow">Pledge scorecard · {PRIMARY_DATE} primary</p>
     <h1>Where the candidates stand</h1>
     <hr class="page-title-rule" />
     <p class="lede">
@@ -226,6 +231,15 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
 
 <style>
   h1 { max-width: 18ch; }
+  .record-banner {
+    margin-block: 0 var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--color-stone);
+    background: var(--color-mist);
+    max-width: 76ch;
+    line-height: 1.55;
+  }
+  .record-banner a { color: var(--color-teal-ink); }
   .lede {
     max-width: 64ch;
     margin-block: var(--space-4) 0;

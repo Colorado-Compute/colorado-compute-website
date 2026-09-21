@@ -1,7 +1,13 @@
-// Candidate results layer for the /tracker/ page. The ten pledges themselves
-// live in scorecard.ts (single source, synced from 02_framework/pledges.md);
-// this file only records where each candidate landed, keyed by the same pledge
-// `id`s. Public, evenhanded, sourced.
+// Candidate results layer for the June 30, 2026 PRIMARY scorecard at /primary/.
+// The ten pledges themselves live in scorecard.ts (single source, synced from
+// 02_framework/pledges.md); this file only records where each candidate landed,
+// keyed by the same pledge `id`s. Public, evenhanded, sourced.
+//
+// STATUS (2026-09-20): this dataset is the frozen primary record. The site
+// transitioned to the November 3, 2026 general election; the live scorecard is
+// /election/, backed by scorecard_results_general.ts, which reuses the types
+// exported here. Do not re-score or reword entries in this file; scoring
+// corrections land only in the general dataset.
 //
 // Scope: the three statewide 2026 primary races the movement engaged power the
 // live /tracker/ page. Governor, Attorney General, and U.S. Senate, both parties.
@@ -35,7 +41,10 @@ export type Office =
   | "U.S. House"
   | "Secretary of State"
   | "Treasurer";
-export type Party = "Democratic" | "Republican";
+// "Forward" was added 2026-09-20 for the general election: Bob Chew runs for
+// U.S. Senate on the Forward Party ballot line and was added to the scorecard
+// at Paul's call as the independent candidate in that race.
+export type Party = "Democratic" | "Republican" | "Forward";
 export type ResponseType = "direct" | "platform";
 export type PledgeStatus = "yes" | "yes_qualified" | "no" | "unknown";
 
@@ -68,6 +77,25 @@ export interface PledgeSource {
   url: string;
 }
 
+/**
+ * Where a candidate's direct response stands (general election, 2026-09-20).
+ * "requested": the ask was sent and no reply has arrived; "received": the
+ * campaign sent positions AND authorized publication; "declined": the campaign
+ * said it would not respond; "no_response": the deadline passed with no reply.
+ * Rubric protection: `responseType` becomes "direct" only on "received" plus
+ * written authorization recorded in `basis`. Every other state leaves
+ * `responseType` at "platform" and moves no pledge cell.
+ */
+export type DirectResponseState = "requested" | "received" | "declined" | "no_response";
+
+export interface DirectResponse {
+  state: DirectResponseState;
+  /** ISO date the ask was sent (the logged send date). */
+  requestedOn: string;
+  /** ISO date the state resolved (received, declined, or the deadline passed). */
+  resolvedOn?: string;
+}
+
 export interface Candidate {
   name: string;
   office: Office;
@@ -84,6 +112,10 @@ export interface Candidate {
   /** Optional tally label override; else the page computes the tally. */
   tallyLabel?: string;
   recommended?: boolean;
+  /** ISO date the scores were last verified against the public record (general election only). */
+  verifiedAt?: string;
+  /** Direct-response state for the general election; undefined on the primary record. */
+  directResponse?: DirectResponse;
   /** Per-pledge score keyed by the pledge id from scorecard.ts. Every pledge is present. */
   pledges: Record<string, ScoredPledge>;
 }

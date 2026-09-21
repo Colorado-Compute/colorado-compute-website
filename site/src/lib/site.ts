@@ -31,16 +31,32 @@ export const PRIMARY_DATE = "June 30, 2026";
 // (SiteFooter.astro). Set back to false to withhold the page sitewide.
 export const PRIMARY_LIVE = true;
 
-// Promotes the /primary/ scorecard to the TOP NAV for the primary window
-// (primary: Jun 30, 2026), as the highlighted "Candidates" link in SiteHeader.
-// Auto-expires: the highlight shows through the window, then the FIRST DEPLOY
-// AFTER the cutoff drops it. This is a build-time check (re-evaluates on each
-// build, like the footer's © year), so it does NOT vanish on its own without a
-// rebuild; trigger a deploy after the cutoff to guarantee it comes down. Gated
-// on PRIMARY_LIVE so an unpublished page can never leave an orphaned nav link.
-// To take it down sooner, move PRIMARY_NAV_UNTIL earlier and redeploy.
-const PRIMARY_NAV_UNTIL = new Date("2026-07-02T00:00:00-06:00"); // through Jul 1, Mountain Time
-export const PRIMARY_IN_NAV = PRIMARY_LIVE && new Date() < PRIMARY_NAV_UNTIL;
+// The primary-window nav promotion (PRIMARY_IN_NAV) expired 2026-07-02 and was
+// retired 2026-09-20 when the site transitioned to the general election; the
+// same pattern now runs on GENERAL_IN_NAV below.
+
+// ---------------------------------------------------------------------------
+// General election (Website #18, 2026-09-20). The site transitioned from the
+// June 30 primary to the November 3, 2026 general election; /primary/ stays
+// live as the frozen record and /election/ carries the live scorecard.
+export const GENERAL_ELECTION_DATE = "November 3, 2026";
+
+// Gate for the general-election scorecard at /election/. When true the page is
+// indexed, the footer "Candidate scorecard" link and the home banner point to
+// it, and ColorAIdo may route candidate questions there. Set to false to
+// withhold the page sitewide (the footer then falls back to /primary/).
+export const GENERAL_LIVE = true;
+
+// Promotes /election/ to the TOP NAV as the highlighted "Candidates" link in
+// SiteHeader through Election Day. Auto-expires: the highlight shows through
+// the cutoff, then the FIRST DEPLOY AFTER the cutoff drops it. This is a
+// build-time check (re-evaluates on each build, like the footer's © year), so
+// it does NOT vanish on its own without a rebuild; trigger a deploy after
+// Election Day to guarantee it comes down. Gated on GENERAL_LIVE so an
+// unpublished page can never leave an orphaned nav link. Mountain Standard
+// Time applies after daylight saving ends on November 1, 2026.
+const GENERAL_NAV_UNTIL = new Date("2026-11-04T00:00:00-07:00"); // through Nov 3, Mountain Time
+export const GENERAL_IN_NAV = GENERAL_LIVE && new Date() < GENERAL_NAV_UNTIL;
 
 // Gates whether the ColorAIdo assistant widget renders on the home page.
 // Default true (Paul, 2026-06-22): merging this branch makes ColorAIdo live on
@@ -64,7 +80,7 @@ export const NAV: {
   href: string;
   label: string;
   pillar?: "lead" | "govern" | "protect";
-  /** Time-boxed accent (the primary-window "Candidates" link). See PRIMARY_IN_NAV. */
+  /** Time-boxed accent (the election-window "Candidates" link). See GENERAL_IN_NAV. */
   highlight?: boolean;
 }[] = [
   { href: "/opportunity/", label: "Opportunity" },
@@ -85,7 +101,8 @@ export const JOIN_CTA = { href: "/join/", label: "Join" };
 // orientation (NAV) and the Join CTA; the footer carries the secondary/utility
 // set plus a compact "Explore" subset (Framework + the three pillars) for
 // bottom-of-page orientation. News/Downloads are real noindex "coming soon"
-// routes; the PRIMARY_LIVE-gated tracker link is appended in SiteFooter.astro.
+// routes; the GENERAL_LIVE / PRIMARY_LIVE-gated scorecard link is appended in
+// SiteFooter.astro.
 // Order here is render order, left to right across the columns.
 export type FooterLink = {
   href: string;

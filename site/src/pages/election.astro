@@ -1,0 +1,565 @@
+---
+// The general-election candidate scorecard (Website #18, 2026-09-20). The
+// structure and styles are carried over from primary.astro, which is now the
+// frozen June 30 primary record; this page owns the November 3, 2026 general.
+// Each race renders either its candidates with a "responses coming soon" state
+// or, once every listed candidate is verified in scorecard_results_general.ts,
+// the cross-party pledge matrix (the candidates side by side).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SCORECARD } from "../lib/scorecard";
+import { STATUS_META, tallyOf, type PledgeStatus } from "../lib/scorecard_results";
+import {
+  GENERAL_RACES,
+  GENERAL_RECOMMENDATIONS,
+  RESPONSE_SENTENCE,
+  longDate,
+  raceKey,
+  raceResults,
+} from "../lib/scorecard_results_general";
+import { GENERAL_ELECTION_DATE, EMAIL_PAUL } from "../lib/site";
+
+const description = `Where the ${GENERAL_ELECTION_DATE} general-election candidates for Governor, Attorney General, U.S. Senate, and U.S. House stand on the ten Colorado AI pledges, published race by race as each one is verified.`;
+
+const legendKeys: PledgeStatus[] = ["yes", "yes_qualified", "no", "unknown"];
+
+// Every certified race, with its verified results once every listed candidate is in.
+const races = GENERAL_RACES.map((race) => ({ race, results: raceResults(race) }));
+
+const cellLabel = (status: PledgeStatus) => {
+  const m = STATUS_META[status];
+  return m.glyph ? `${m.glyph} ${m.cell}` : m.cell;
+};
+
+// Pledge id order and short labels, for the per-candidate write-ups below each matrix.
+const pledgeOrder = SCORECARD.flatMap((g) => g.items.map((it) => it.id));
+const pledgeLabel: Record<string, string> = Object.fromEntries(
+  SCORECARD.flatMap((g) => g.items.map((it) => [it.id, it.short])),
+);
+---
+
+<BaseLayout title={`Where the candidates stand, ${GENERAL_ELECTION_DATE}`} description={description}>
+  <section class="section container">
+    <p class="eyebrow">Pledge scorecard · {GENERAL_ELECTION_DATE}</p>
+    <h1>Where the candidates stand</h1>
+    <hr class="page-title-rule" />
+    <p class="lede">
+      Colorado AI is asking the candidates for Governor, Attorney General, U.S. Senate, and U.S.
+      House listed below to take the same ten pledges. The pledges: build the AI economy, run the
+      state on AI, and protect Coloradans from real harm.
+    </p>
+    <p class="hero-context">
+      Colorado is fortunate, as our candidates understand AI better than leaders in almost any other
+      state, and Colorado AI will work with whoever wins each race.
+    </p>
+    <p class="hero-context">
+      Every candidate starts this election on a clean slate, and nothing from the primary carries
+      over. Colorado AI is collecting responses now.
+    </p>
+    <p class="hero-context">
+      Each race below names its candidates, and the full pledge-by-pledge comparison appears as
+      soon as that race's positions are verified.
+    </p>
+  </section>
+
+  <!-- Recommendation: the band once Paul records the decision, a note until then -->
+  <section class="section container" aria-labelledby="rec-heading">
+    {
+      GENERAL_RECOMMENDATIONS.length > 0 ? (
+        <div class="rec-band">
+          <p class="eyebrow rec-eyebrow">Who we recommend</p>
+          <h2 id="rec-heading" class="rec-title">
+            Colorado AI supports the candidates who responded directly and took the most pledges in
+            their race.
+          </h2>
+          <div class="rec-grid">
+            {GENERAL_RECOMMENDATIONS.map((r) => (
+              <div class="rec-card">
+                <p class="rec-office">{r.office}</p>
+                <p class="rec-name">{r.name}</p>
+                <p class="rec-reason">{r.reason}</p>
+              </div>
+            ))}
+          </div>
+          <p class="rec-ask">
+            Ask your candidates to take the pledges, and <a href="/join/">join the movement</a>.
+          </p>
+        </div>
+      ) : (
+        <div class="rec-band rec-pending">
+          <p class="eyebrow rec-eyebrow">Who we recommend</p>
+          <h2 id="rec-heading" class="rec-title">Recommendations publish once responses are in.</h2>
+          <p class="rec-pending-text">
+            Colorado AI recommends only a candidate who responded directly and took the most pledges
+            in the race. A race where no candidate responds carries no recommendation.
+          </p>
+          <p class="rec-ask">
+            Ask your candidates to take the pledges, and <a href="/join/">join the movement</a>.
+          </p>
+        </div>
+      )
+    }
+  </section>
+
+  <!-- How to read this: the key, surfaced before the first race -->
+  <section class="section container" aria-labelledby="key-heading">
+    <h2 id="key-heading" class="key-title">How to read this</h2>
+    <ul class="legend">
+      {
+        legendKeys.map((k) => (
+          <li class="legend-item">
+            <span class:list={["cell-pill", STATUS_META[k].className]}>{cellLabel(k)}</span>
+            <span class="legend-label">{STATUS_META[k].label}</span>
+          </li>
+        ))
+      }
+      <li class="legend-item">
+        <span class="soon-pill">Responses coming soon</span>
+        <span class="legend-label">The race is not yet verified</span>
+      </li>
+    </ul>
+    <p class="key-note">
+      A direct response means the candidate sent positions to Colorado AI. Otherwise each pledge is
+      scored from the public record, Yes or No only on a clear position.
+    </p>
+    <p class="key-note">Until a race is verified it shows its candidates and nothing more.</p>
+  </section>
+
+  <!-- One section per race -->
+  {
+    races.map(({ race, results }) => {
+      const offNote = race.office !== "Governor";
+      return (
+        <section class="section container" aria-label={race.label} id={raceKey(race)}>
+          <p class="eyebrow">{race.office}</p>
+          <h2>{race.label}</h2>
+          {offNote && (
+            <p class="off-note">
+              Several pledges are actions a Governor would take, so they read as Unknown for a
+              candidate seeking a different office.
+            </p>
+          )}
+          {results ? (
+            <>
+              <div class="matrix-wrap">
+                <table class="matrix">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="matrix-corner">The ten pledges</th>
+                      {results.map((c) => (
+                        <th scope="col" class="matrix-cand">
+                          <span class="matrix-cand-name">{c.name}</span>
+                          <span class="matrix-cand-party">{c.party}</span>
+                          {c.recommended && <span class="matrix-rec">Recommended</span>}
+                          {c.responseType === "direct" ? (
+                            <span class="matrix-prov direct">Direct response</span>
+                          ) : (
+                            <span class="matrix-prov platform">
+                              <a href={c.source?.url} target="_blank" rel="noopener">From the record</a>
+                            </span>
+                          )}
+                          <span class="matrix-tally">{tallyOf(c)}</span>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {SCORECARD.map((group) => (
+                      <>
+                        <tr class:list={["matrix-pillar-row", group.pillarClass]}>
+                          <th scope="colgroup" colspan={results.length + 1}>{group.label}</th>
+                        </tr>
+                        {group.items.map((item) => (
+                          <tr>
+                            <th scope="row" class="matrix-pledge">
+                              <span class="pledge-full">{item.text}</span>
+                              <span class="pledge-short">{item.short}</span>
+                            </th>
+                            {results.map((c) => {
+                              const sp = c.pledges[item.id];
+                              const meta = STATUS_META[sp.status];
+                              return (
+                                <td class="matrix-cell">
+                                  <span class:list={["cell-pill", meta.className]}>{cellLabel(sp.status)}</span>
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ))}
+                      </>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="writeups-heading">Where they stand</p>
+              <div class="writeups">
+                {results.map((c) => {
+                  const notable = pledgeOrder
+                    .map((id) => ({ id, label: pledgeLabel[id], ...c.pledges[id] }))
+                    .filter((p) => (p.status === "yes_qualified" || p.status === "no") && p.note);
+                  return (
+                    <article class="writeup">
+                      <div class="wu-head">
+                        <p class="wu-name">{c.name}</p>
+                        {c.responseType === "direct" ? (
+                          <span class="wu-prov direct">Direct response</span>
+                        ) : (
+                          <span class="wu-prov platform">From the record</span>
+                        )}
+                      </div>
+                      <p class="wu-basis">{c.basis}</p>
+                      {c.directResponse && (
+                        <p class="wu-response">{RESPONSE_SENTENCE[c.directResponse.state](c.directResponse)}</p>
+                      )}
+                      {c.caveat && <p class="wu-caveat">{c.caveat}</p>}
+                      {notable.length > 0 && (
+                        <ul class="wu-points">
+                          {notable.map((p) => (
+                            <li>
+                              <span class:list={["cell-pill", STATUS_META[p.status].className]}>{cellLabel(p.status)}</span>
+                              <span class="wu-point-text"><strong>{p.label}.</strong> {p.note}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {c.responseType === "platform" && c.source && (
+                        <p class="wu-src">
+                          Source: <a href={c.source.url} target="_blank" rel="noopener">{c.source.label}</a>
+                        </p>
+                      )}
+                      {c.verifiedAt && <p class="wu-src">Last verified {longDate(c.verifiedAt)}.</p>}
+                    </article>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <div class="soon-card">
+              <ul class="nominees">
+                {race.nominees.map((n) => (
+                  <li class="nominee">
+                    <span class="nominee-party">{n.party}</span>
+                    <span class="nominee-name">{n.name}</span>
+                    {n.runningMate && (
+                      <span class="nominee-mate">with {n.runningMate} for Lieutenant Governor</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p class="soon-line">
+                <span class="soon-pill">Responses coming soon</span>
+                <span>
+                  Colorado AI is asking each candidate listed here to take the same ten pledges.
+                  This race's comparison appears once their positions are verified.
+                </span>
+              </p>
+            </div>
+          )}
+          {race.alsoOnBallot.length > 0 && (
+            <p class="also-on-ballot">Also on the ballot: {race.alsoOnBallot.join(", ")}.</p>
+          )}
+        </section>
+      );
+    })
+  }
+
+  <!-- Method + sources -->
+  <section class="section container" aria-labelledby="method-heading">
+    <h2 id="method-heading" class="method-title">Method and sources</h2>
+    <p class="method-note">
+      A direct response means the candidate sent positions to Colorado AI, scored pledge by pledge. A
+      platform score means the candidate did not respond, so we read their public record and mark Yes
+      or No only on a clear position, sourced and never inferred.
+    </p>
+    <p class="method-note">
+      The matrix shows each position at a glance. The write-up under each race explains the qualified
+      and declined positions in the candidate's own terms, with the source and the date it was last
+      verified.
+    </p>
+    <p class="method-note">
+      The pledge wording comes from the Colorado AI framework, and candidate rosters are the Colorado
+      Secretary of State's certified general-election list. The pledges are a recommendation to each
+      candidate, never a mandate.
+    </p>
+    <p class="method-note">
+      Each race lists the major-party nominees plus any candidate Colorado AI adds by name, all
+      asked and scored on the same terms. The other candidates on the ballot are named for the
+      record.
+    </p>
+    <p class="method-note">
+      The June 30, 2026 primary scorecard is kept as a record at <a href="/primary/">/primary/</a>.
+    </p>
+    <p class="method-note disclaimer">
+      Colorado AI is a nonpartisan AI policy and advocacy movement. This page is published by
+      Colorado AI and is not authorized by, or coordinated with, any candidate or committee.
+      Questions: <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { max-width: 18ch; }
+  .lede {
+    max-width: 64ch;
+    margin-block: var(--space-4) 0;
+    font-size: var(--text-lede, 1.125rem);
+    line-height: 1.6;
+  }
+  .hero-context {
+    max-width: 66ch;
+    margin-block: var(--space-3) 0;
+    line-height: 1.6;
+  }
+  .off-note {
+    margin-block: var(--space-3) 0;
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    max-width: 76ch;
+  }
+
+  /* Recommendation band (and its pending variant) */
+  .rec-band {
+    border: var(--rule-accent) solid var(--color-mist);
+    border-left: var(--rule-voice-up) solid var(--color-gold-ink);
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    padding: var(--space-6);
+  }
+  .rec-band.rec-pending { border-left-color: var(--color-stone); }
+  .rec-eyebrow { color: var(--color-gold-ink); }
+  .rec-pending .rec-eyebrow { color: var(--color-stone); }
+  .rec-title { max-width: 40ch; margin-block: var(--space-2) var(--space-5); }
+  .rec-pending .rec-title { margin-block-end: var(--space-3); }
+  .rec-pending-text { margin: 0; max-width: 60ch; line-height: 1.55; }
+  .rec-ask { margin-block: var(--space-4) 0; max-width: 60ch; line-height: 1.55; font-weight: 600; }
+  .rec-ask a { color: var(--color-teal-ink); }
+  .rec-grid { display: grid; gap: var(--space-5); }
+  @media (min-width: 40rem) { .rec-grid { grid-template-columns: 1fr 1fr; } }
+  .rec-card { border-top: 3px solid var(--color-gold-ink); padding-block-start: var(--space-3); }
+  .rec-office {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+    margin: 0;
+  }
+  .rec-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-block: var(--space-1) var(--space-2);
+  }
+  .rec-reason { margin: 0; max-width: 52ch; line-height: 1.55; }
+
+  /* Status pills: palette only, glyph + word so status is never carried by color alone. */
+  .cell-pill,
+  .soon-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-caption, 0.8125rem);
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.38em 0.55em;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+  .cell-pill.is-yes {
+    background: color-mix(in srgb, var(--color-pine-green) 13%, #FFFFFF);
+    color: var(--color-pine-green);
+  }
+  .cell-pill.is-qualified {
+    background: color-mix(in srgb, var(--color-continental-gold) 20%, #FFFFFF);
+    color: var(--color-gold-ink);
+  }
+  .cell-pill.is-no {
+    background: color-mix(in srgb, var(--color-sandstone) 14%, #FFFFFF);
+    color: var(--color-sandstone);
+  }
+  .cell-pill.is-unknown { background: var(--color-mist); color: var(--color-stone); }
+  .soon-pill { background: var(--color-mist); color: var(--color-teal-ink); }
+
+  /* Coming-soon race card */
+  .soon-card {
+    margin-block-start: var(--space-4);
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    padding: var(--space-5);
+  }
+  .nominees {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 40rem) { .nominees { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+  .nominee { display: grid; gap: var(--space-1); border-top: 2px solid var(--color-ink); padding-block-start: var(--space-3); }
+  .nominee-party {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+  .nominee-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+  .nominee-mate { font-size: var(--text-caption); color: var(--color-stone); }
+  .soon-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+    margin-block: var(--space-4) 0;
+    line-height: 1.55;
+    max-width: 70ch;
+  }
+  .soon-line .soon-pill { flex-shrink: 0; }
+  .also-on-ballot {
+    margin-block: var(--space-3) 0;
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    max-width: 76ch;
+    line-height: 1.5;
+  }
+
+  /* Matrix */
+  .matrix-wrap { overflow-x: auto; margin-block-start: var(--space-4); }
+  .matrix { width: 100%; border-collapse: collapse; min-width: 44rem; }
+  .matrix th,
+  .matrix td {
+    text-align: left;
+    vertical-align: top;
+    padding: var(--space-3);
+    border-bottom: var(--rule-hairline) solid var(--color-mist);
+  }
+  /* Sticky pledge column so the row label stays visible during horizontal scroll. */
+  .matrix-corner,
+  .matrix-pledge {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-paper);
+    border-right: var(--rule-hairline) solid var(--color-mist);
+  }
+  .matrix-corner {
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+  .matrix-cand { border-bottom: 2px solid var(--color-ink); }
+  .matrix-cand-name { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+  .matrix-cand-party {
+    display: block;
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+    margin-block-start: var(--space-1);
+  }
+  .matrix-rec {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background: var(--color-gold-ink);
+    padding: 0.2em 0.5em;
+    border-radius: var(--radius-pill);
+    margin-block-start: var(--space-1);
+  }
+  .matrix-prov { display: block; font-size: 0.7rem; font-weight: 700; margin-block-start: var(--space-1); }
+  .matrix-prov.direct { color: var(--color-teal-ink); }
+  .matrix-prov.platform a { color: var(--color-gold-ink); }
+  .matrix-tally {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    color: var(--color-stone);
+    margin-block-start: var(--space-1);
+  }
+  .matrix-pillar-row th {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-block: var(--space-4) var(--space-2);
+    border-bottom: none;
+  }
+  .matrix-pillar-row.lead th { color: var(--color-gold-ink); }
+  .matrix-pillar-row.govern th { color: var(--color-teal-ink); }
+  .matrix-pillar-row.protect th { color: var(--color-sandstone); }
+  .matrix-pillar-row.council th { color: var(--color-gold-ink); }
+  .matrix-pledge { font-weight: 600; min-width: 14rem; max-width: 30ch; line-height: 1.4; }
+  .pledge-short { display: none; }
+  /* Narrow screens: show the short pledge label so candidate cells need less horizontal scroll. */
+  @media (max-width: 40rem) {
+    .matrix { min-width: 0; }
+    .matrix-pledge { min-width: 9rem; max-width: 18rem; }
+    .pledge-full { display: none; }
+    .pledge-short { display: inline; }
+  }
+  /* Per-candidate write-ups under each race */
+  .writeups-heading {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+    margin-block: var(--space-5) var(--space-3);
+  }
+  .writeups { display: grid; gap: var(--space-4); }
+  @media (min-width: 48rem) { .writeups { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); } }
+  .writeup {
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    padding: var(--space-4);
+  }
+  .wu-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+    justify-content: space-between;
+    margin-block-end: var(--space-2);
+  }
+  .wu-name { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin: 0; }
+  .wu-prov { font-size: 0.7rem; font-weight: 700; }
+  .wu-prov.direct { color: var(--color-teal-ink); }
+  .wu-prov.platform { color: var(--color-gold-ink); }
+  .wu-basis { margin: 0; line-height: 1.55; }
+  .wu-response { margin-block: var(--space-2) 0; line-height: 1.55; font-size: 0.92rem; color: var(--color-stone); }
+  .wu-caveat {
+    margin-block: var(--space-3) 0;
+    padding: var(--space-2) var(--space-3);
+    border-left: 3px solid var(--color-continental-gold);
+    background: var(--color-paper);
+    font-size: 0.92rem;
+  }
+  .wu-points { list-style: none; padding: 0; margin-block: var(--space-3) 0; display: grid; gap: var(--space-2); }
+  .wu-points li { display: flex; gap: var(--space-2); align-items: flex-start; }
+  .wu-points .cell-pill { flex-shrink: 0; margin-block-start: 0.1em; }
+  .wu-point-text { font-size: 0.9rem; line-height: 1.45; }
+  .wu-src { margin-block: var(--space-3) 0; font-size: var(--text-caption); color: var(--color-stone); }
+  .wu-src a { color: var(--color-teal-ink); }
+
+  /* Key (top) + method (bottom) */
+  .key-title { margin-block-end: var(--space-3); }
+  .key-note {
+    color: var(--color-stone);
+    font-size: var(--text-caption);
+    max-width: 72ch;
+    line-height: 1.55;
+    margin-block-start: var(--space-3);
+  }
+  .method-title { margin-block-end: var(--space-3); }
+  .legend { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+  .legend-item { display: flex; align-items: center; gap: var(--space-2); }
+  .legend-label { font-size: 0.95rem; }
+  .method-note { color: var(--color-stone); font-size: var(--text-caption); max-width: 72ch; line-height: 1.55; margin-block-start: var(--space-2); }
+  .method-note a { color: var(--color-teal-ink); }
+  .method-note.disclaimer { margin-block-start: var(--space-3); }
+</style>

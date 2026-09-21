@@ -2,7 +2,7 @@
 
 The source for coloradoai.us: an Astro 6 fully static site plus the `/api/join` Cloudflare Worker, deployed via Cloudflare Workers static assets (Workers Builds, root directory `site/`, build watch paths `site/*`).
 
-Built as Task #79 (2026-06-10). The candidate tracker and news feed land in Task #80.
+Built as Task #79 (2026-06-10). The candidate scorecard shipped as Task #80 and moved to the general election as Website #18 (2026-09-20); the news feed is still open.
 
 ## Deploys
 
@@ -49,4 +49,4 @@ A full pyramid, weighted toward the Worker (where the real logic lives) and the 
 
 ## The candidate scorecard
 
-The candidate scorecard lives at `/primary/` (Task #80), live and indexed since 2026-06-28. It is gated by `PRIMARY_LIVE` in `src/lib/site.ts`: when true, the footer carries the "Candidate tracker" link and the home page shows a banner. Set it to false to withhold the page sitewide. The old `/tracker/` slug redirects to `/primary/`.
+The general-election candidate scorecard lives at `/election/` (Website #18, live and indexed since 2026-09-20), backed by `src/lib/scorecard_results_general.ts` (the eleven certified races, the major-party nominees plus any candidate Paul adds by name; a race renders its pledge matrix only once every listed candidate is verified, and shows "responses coming soon" until then). It is gated by `GENERAL_LIVE` in `src/lib/site.ts`: when true, the footer "Candidate scorecard" link and the home banner point to it, and `GENERAL_IN_NAV` adds the highlighted "Candidates" nav link through Election Day. The June 30, 2026 primary scorecard stays at `/primary/` as the frozen record (gated by `PRIMARY_LIVE`, data in `src/lib/scorecard_results.ts`). The `/tracker/` and `/candidates/` aliases redirect to `/election/`.

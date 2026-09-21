@@ -34,6 +34,7 @@ describe("every built page", () => {
       "/build/models/",
       "/contact/",
       "/council/",
+      "/election/",
       "/feedback/",
       "/framework/",
       "/govern/",
@@ -364,5 +365,40 @@ describe("brand tokens", () => {
       (hex) => !ALLOWED.has(hex.toUpperCase()),
     );
     expect(offPalette).toEqual([]);
+  });
+});
+
+describe("general-election transition (Website #18, 2026-09-20)", () => {
+  const find = (route: string) => {
+    const page = pages.find((p) => p.route === route);
+    expect(page, `${route} should be built`).toBeTruthy();
+    return page!;
+  };
+
+  it("publishes /election/ indexed, anchored to November 3, 2026, with every certified race", () => {
+    const page = find("/election/");
+    const doc = parse(page.html);
+    expect(isNoindex(doc)).toBe(false);
+    expect(page.html).toContain("November 3, 2026");
+    for (const label of ["Governor", "Attorney General", "U.S. Senate", "U.S. House, District 8"]) {
+      expect(page.html).toContain(label);
+    }
+    // No race is published one-sided: a coming-soon race shows both nominees,
+    // never a matrix; the transparency line stays on the page.
+    expect(page.html).toContain("not authorized by, or coordinated with, any candidate or committee");
+  });
+
+  it("keeps /primary/ as the frozen record, linked to the general-election page", () => {
+    const page = find("/primary/");
+    expect(page.html).toContain('href="/election/"');
+    expect(page.html).toContain("June 30, 2026");
+  });
+
+  it("moves the home banner and header link off the primary", () => {
+    const home = find("/");
+    expect(home.html).not.toContain("June 30 primary");
+    expect(home.html).toContain('href="/election/"');
+    const nav = parse(home.html).querySelector("#primary-nav");
+    expect(nav?.textContent).toContain("Candidates");
   });
 });

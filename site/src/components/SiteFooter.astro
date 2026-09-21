@@ -12,18 +12,22 @@ import {
   SPINE,
   SITE_NAME,
   JOIN_CTA,
+  GENERAL_LIVE,
   PRIMARY_LIVE,
   FOOTER_GROUPS,
   FOOTER_DATA_NOTE,
 } from "../lib/site";
 import Icon from "./Icon.astro";
 
-// The candidate tracker is gated; when live it joins the "More" column. Keeping
-// the gate here (not in the FOOTER_GROUPS data) keeps the conditional in one
-// obvious place.
+// The candidate scorecard is gated; when live it joins the "More" column and
+// points to the general-election page (/election/, GENERAL_LIVE), falling back
+// to the primary record (/primary/, PRIMARY_LIVE) if the general page is ever
+// withheld. Keeping the gate here (not in the FOOTER_GROUPS data) keeps the
+// conditional in one obvious place.
+const scorecardHref = GENERAL_LIVE ? "/election/" : PRIMARY_LIVE ? "/primary/" : null;
 const groups = FOOTER_GROUPS.map((group) =>
-  group.eyebrow === "More" && PRIMARY_LIVE
-    ? { ...group, links: [...group.links, { href: "/primary/", label: "Candidate scorecard" }] }
+  group.eyebrow === "More" && scorecardHref
+    ? { ...group, links: [...group.links, { href: scorecardHref, label: "Candidate scorecard" }] }
     : group,
 );
 
