@@ -184,9 +184,17 @@ const navLinks = GENERAL_IN_NAV
     border-radius: var(--radius-pill);
     padding-inline: var(--space-2);
   }
+  /* Hover inverts the pill rather than tinting it. A Mist fill under Gold Ink
+     text is 4.47:1, under the 4.5:1 AA floor for this 14px bold label, and axe
+     never sees it because it only evaluates the static state. Swapping to a
+     solid Gold Ink fill with Paper text is the same token pair read the other
+     way round, 5.12:1, and it matches .btn-primary:hover on the Join button
+     sitting next to it. The border tracks the fill so the pill does not keep a
+     seam. test/dom/contrast.test.ts guards this pairing. */
   .nav-link.highlight:hover {
-    color: var(--color-gold-ink);
-    background: var(--color-mist);
+    color: var(--color-paper);
+    background: var(--color-gold-ink);
+    border-color: var(--color-gold-ink);
   }
   /* On /election/ the link is also aria-current, and there is deliberately no
      rule for that state. The pill carries no Mist fill to say "you are here",
