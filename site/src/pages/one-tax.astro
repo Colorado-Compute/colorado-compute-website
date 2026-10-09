@@ -1,0 +1,668 @@
+---
+// /one-tax/: look up your land fee under Paul's One Tax proposal (2026-10-05).
+// Spec: docs/superpowers/specs/2026-10-05-one-tax-page.md. Every number and
+// rule: 02_framework/one_tax_on_land.md. A separate proposal, not part of the
+// framework, the pillars or the Pledges.
+//
+// The statewide total, the county bars, the map legend and the opening example
+// render here at build time from the shipped map data, through the same
+// src/lib/one_tax.ts the client script uses. The page reads in full without
+// JavaScript; the script (src/scripts/one-tax.ts) adds the map and the lookup.
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { geoContains } from "d3-geo";
+import { feature } from "topojson-client";
+import type { GeometryCollection, Topology } from "topojson-specification";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  COMPARE_CHIPS,
+  EXAMPLE_PLACE,
+  EXAMPLE_SQFT,
+  EXPONENT,
+  K,
+  RAMP_TICKS,
+  RAMP_TOKENS,
+  SQFT_PER_ACRE,
+  bigMoney,
+  billFor,
+  feePerAcre,
+  feePerSqftText,
+  landText,
+  money,
+  num,
+  shortMoney,
+  statewide,
+  tractDensity,
+  tractSqMi,
+  type PlaceLookup,
+  type TractProps,
+} from "../lib/one_tax";
+
+const description =
+  "Type your Colorado address and see what one yearly fee on land would cost you, in place of the state income tax, every sales tax and the tax on buildings.";
+
+const dataDir = path.join(process.cwd(), "public", "data", "one-tax");
+const topo = JSON.parse(readFileSync(path.join(dataDir, "co.topo.json"), "utf8")) as Topology<{
+  tracts: GeometryCollection<TractProps>;
+}>;
+const places = JSON.parse(readFileSync(path.join(dataDir, "lookup.json"), "utf8")) as PlaceLookup;
+
+const tracts = topo.objects.tracts.geometries.map((g) => g.properties as TractProps);
+const sw = statewide(tracts, places.cty);
+const topCounties = sw.counties.slice(0, 8);
+const barMax = topCounties[0].total;
+
+// The worked example on the "Empty lots get built" card, from the register.
+const perHome = money(billFor(1.2, 20000) / 350);
+
+// The opening state: a 6,250 sq ft lot at the Denver place point.
+const denver = places.places.find((p) => p[0] === EXAMPLE_PLACE);
+if (!denver) throw new Error(`lookup.json has no "${EXAMPLE_PLACE}" place point`);
+const examplePoint: [number, number] = [denver[3], denver[2]];
+const exampleTract = feature(topo, topo.objects.tracts).features.find((f) =>
+  geoContains(f, examplePoint),
+)?.properties as TractProps | undefined;
+if (!exampleTract) throw new Error("No census tract contains the Denver place point");
+const exDensity = tractDensity(exampleTract);
+const exAcre = feePerAcre(exDensity);
+const exBill = billFor(EXAMPLE_SQFT / SQFT_PER_ACRE, exDensity);
+const exCounty = places.cty[exampleTract.c] ?? "";
+---
+
+<BaseLayout title="One tax on land" description={description}>
+  <div class="ot-page">
+    <section class="section container ot-hero">
+      <p class="eyebrow">Colorado AI · A proposal</p>
+      <h1>Keep what you earn. Fund Colorado from the ground up.</h1>
+      <hr class="page-title-rule" />
+      <p class="ot-standfirst">
+        Colorado can drop the state income tax, every sales tax and the tax on buildings, and fund
+        the state with one yearly fee on land. Type your address to see yours.
+      </p>
+    </section>
+
+    <section class="container ot-tool" aria-labelledby="ot-tool-heading">
+      <h2 id="ot-tool-heading" class="visually-hidden">Look up your land fee</h2>
+
+      <div class="ot-lookup">
+        <form id="ot-form" class="ot-form" role="search" autocomplete="off">
+          <label class="ot-label" for="ot-q">Your Colorado address</label>
+          <div class="ot-form-row">
+            <input
+              id="ot-q"
+              type="text"
+              maxlength="160"
+              autocomplete="street-address"
+              placeholder="Your home, building, ranch or lot address"
+            />
+            <button id="ot-go" class="btn btn-primary" type="submit">See my bill</button>
+          </div>
+        </form>
+        <p id="ot-status" class="ot-status" role="status" aria-live="polite">
+          Any Colorado street address works. You can also type a town or ZIP code, or click the map.
+        </p>
+        <div id="ot-choices" class="ot-choices" role="group" aria-label="Pick your town" hidden></div>
+      </div>
+
+      <div class="ot-app">
+        <div class="ot-result">
+          <article class="card ot-card" aria-labelledby="ot-land-heading">
+            <p class="eyebrow" id="ot-land-label">Example</p>
+            <h3 id="ot-land-heading">Your land</h3>
+            <p class="ot-place" id="ot-place">A 6,250 sq ft lot in Denver</p>
+            <dl class="ot-kv">
+              <div id="ot-row-county">
+                <dt>County</dt>
+                <dd id="ot-county">{exCounty}</dd>
+              </div>
+              <div id="ot-row-parcel" hidden>
+                <dt>Parcel</dt>
+                <dd id="ot-parcel"></dd>
+              </div>
+              <div id="ot-row-situs" hidden>
+                <dt>County address</dt>
+                <dd id="ot-situs"></dd>
+              </div>
+              <div id="ot-row-land">
+                <dt>Land</dt>
+                <dd id="ot-land">{landText(EXAMPLE_SQFT)}</dd>
+              </div>
+            </dl>
+            <p class="ot-note" id="ot-land-source">Type your own address above to fill in your parcel.</p>
+          </article>
+
+          <article class="card ot-card" aria-labelledby="ot-bill-heading">
+            <h3 id="ot-bill-heading">Your bill</h3>
+            <div class="ot-bill">
+              <p class="ot-stat-label">Every year</p>
+              <p class="ot-stat" id="ot-bill-year">{money(exBill)}</p>
+              <p class="ot-sub" id="ot-bill-month">{money(exBill / 12)} a month</p>
+              <p class="ot-sub" id="ot-bill-home" hidden></p>
+            </div>
+            <div class="ot-fields">
+              <label class="ot-label" for="ot-size">Land you own</label>
+              <div class="ot-size-row">
+                <input
+                  id="ot-size"
+                  type="number"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  value={EXAMPLE_SQFT}
+                />
+                <select id="ot-unit" aria-label="Unit of land">
+                  <option value="sqft" selected>sq ft</option>
+                  <option value="acre">acres</option>
+                </select>
+              </div>
+              <label class="ot-label" for="ot-homes">Homes sharing that land</label>
+              <input id="ot-homes" type="number" min="1" step="1" inputmode="numeric" value="1" />
+            </div>
+            <p class="ot-note" id="ot-land-note">
+              Land size fills in from county parcel records when the county shares them. Check it
+              against your deed and change it if you need to.
+            </p>
+            <div class="ot-chips" role="group" aria-label="Compare with">
+              {
+                COMPARE_CHIPS.map((c) => (
+                  <button
+                    type="button"
+                    class="ot-chip"
+                    data-size={c.size}
+                    data-unit={c.unit}
+                    data-homes={c.homes}
+                    aria-pressed="false"
+                  >
+                    {c.label}
+                  </button>
+                ))
+              }
+            </div>
+          </article>
+
+          <article class="card ot-card" aria-labelledby="ot-rate-heading">
+            <h3 id="ot-rate-heading">This neighborhood's rate</h3>
+            <p class="ot-rate">
+              <span class="ot-rate-value" id="ot-acre">{money(exAcre)}</span>
+              <span class="ot-rate-unit">per acre, per year</span>
+            </p>
+            <dl class="ot-kv">
+              <div>
+                <dt>Census tract</dt>
+                <dd id="ot-tract">{exampleTract.t}, {exCounty} County</dd>
+              </div>
+              <div>
+                <dt>People</dt>
+                <dd id="ot-pop">{exampleTract.p.toLocaleString("en-US")}</dd>
+              </div>
+              <div>
+                <dt>Land area</dt>
+                <dd id="ot-area">{num(tractSqMi(exampleTract))} sq mi</dd>
+              </div>
+              <div>
+                <dt>People per sq mi</dt>
+                <dd id="ot-density">
+                  {num(exDensity)}{exampleTract.f != null ? " (from nearby tracts)" : ""}
+                </dd>
+              </div>
+              <div>
+                <dt>Fee per sq ft</dt>
+                <dd id="ot-sqft">{feePerSqftText(exAcre)}</dd>
+              </div>
+            </dl>
+            <p class="ot-note">Renters own no land and owe nothing.</p>
+          </article>
+        </div>
+
+        <figure class="ot-map" aria-labelledby="ot-legend-title">
+          <div class="ot-map-frame" id="ot-map-frame">
+            <svg
+              id="ot-map"
+              viewBox="0 0 1000 740"
+              role="img"
+              aria-label="Map of Colorado's 1,447 census tracts, shaded by the yearly fee per acre. Your parcel and its tract are outlined in gold."
+            ></svg>
+            <p class="ot-map-hint">Scroll or pinch to zoom. Click to look up a spot.</p>
+            <div class="ot-zoom" role="group" aria-label="Map zoom">
+              <button type="button" id="ot-zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="ot-zoom-out" aria-label="Zoom out">&minus;</button>
+              <button type="button" id="ot-zoom-reset" aria-label="Reset the map to show all of Colorado">Reset</button>
+            </div>
+            <div class="ot-tip" id="ot-tip" hidden></div>
+          </div>
+          <figcaption class="ot-legend">
+            <p class="ot-legend-title" id="ot-legend-title">Fee per acre, per year</p>
+            <div class="ot-ramp" aria-hidden="true">
+              {RAMP_TOKENS.map((t) => <span style={`background: var(--color-${t})`} />)}
+            </div>
+            <div class="ot-ticks" aria-hidden="true">
+              {RAMP_TICKS.map((t) => <span>{t}</span>)}
+            </div>
+            <p class="visually-hidden">
+              The lightest shade is under $0.10 an acre. The darkest is $100,000 an acre or more.
+            </p>
+            <p class="caption">
+              Each shape is a 2020 census tract. Lines show counties. Tracts with no residents use the
+              density of the tracts around them.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="ot-how-heading">
+      <p class="eyebrow">The formula</p>
+      <h2 id="ot-how-heading">How the fee works</h2>
+      <p class="ot-formula">
+        <code
+          >bill = square feet of land you own &times; <b>{K}</b> &times; (people per square mile)<sup
+            ><b>{EXPONENT}</b></sup
+          ></code
+        >
+      </p>
+      <p class="ot-lede">
+        Two numbers set every bill in Colorado. Change either one and every landowner's bill moves
+        together.
+      </p>
+      <div class="ot-three">
+        <article class="card">
+          <h3>Set once a decade.</h3>
+          <p>Density comes from the ten-year Census, so every owner can plan ahead.</p>
+        </article>
+        <article class="card">
+          <h3>No ground left out.</h3>
+          <p>
+            A tract with no residents, such as Denver International Airport, uses the density of the
+            tracts around it.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Empty lots get built.</h3>
+          <p>
+            Two 1.2-acre lots two blocks apart pay the same. One holds 350 homes, {perHome} each. The
+            other is a parking lot.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="ot-money-heading">
+      <p class="eyebrow">Statewide</p>
+      <h2 id="ot-money-heading">Where the money comes from</h2>
+      <p class="ot-total">
+        <span class="ot-total-value" id="ot-total">{bigMoney(sw.total)}</span>
+        <span class="ot-total-unit">a year, statewide</span>
+      </p>
+      <p class="ot-lede" id="ot-share">
+        The densest 1% of Colorado's land carries about {Math.round(sw.densest1pctShare * 100)}% of the
+        total.
+      </p>
+      <p class="ot-bars-title" id="ot-bars-title">The eight counties that pay the most</p>
+      <ol class="ot-bars" aria-labelledby="ot-bars-title">
+        {
+          topCounties.map((c) => (
+            <li>
+              <span class="ot-bar-name">{c.county}</span>
+              <span class="ot-bar-track" aria-hidden="true">
+                <span class="ot-bar-fill" style={`width: ${((c.total / barMax) * 100).toFixed(1)}%`} />
+              </span>
+              <span class="ot-bar-value">{shortMoney(c.total)}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="section container ot-download">
+      <a class="btn" href="/one-tax/one-tax-on-land.pdf">Read the full proposal (PDF, 3 pages)</a>
+    </section>
+
+    <section class="section container ot-fine" aria-label="Sources and notes">
+      <ul class="ot-sources">
+        <li class="source-line">Census 2020 Redistricting Data by tract</li>
+        <li class="source-line">Colorado OIT public address and parcel records</li>
+        <li class="source-line">The U.S. Census Bureau address lookup</li>
+      </ul>
+      <p class="source-line">A proposal for discussion, not current law.</p>
+      <p class="source-line">We never show owner names.</p>
+    </section>
+  </div>
+
+  <script>
+    // The map, the lookup and the live bill. An external module, bundled by
+    // Astro, so the strict script-src CSP allows it.
+    import "../scripts/one-tax.ts";
+  </script>
+</BaseLayout>
+
+<style>
+  /* Elements toggled with the hidden attribute stay hidden even when a class
+     sets display (flex or grid). */
+  .ot-page [hidden] { display: none !important; }
+
+  .ot-hero { padding-block-end: var(--space-5); }
+  .ot-hero h1 { max-width: 22ch; }
+  .ot-standfirst { font-size: var(--text-tagline); max-width: 52ch; }
+
+  /* ---- Lookup ---- */
+  .ot-lookup {
+    background: #FFFFFF;
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-block-end: var(--space-5);
+  }
+  .ot-label {
+    display: block;
+    font-weight: 700;
+    font-size: var(--text-subhead);
+  }
+  .ot-form-row { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-block-start: var(--space-1); }
+  .ot-form-row input {
+    flex: 1 1 18rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: var(--space-3);
+    background: #FFFFFF;
+    color: var(--color-ink);
+    border: var(--rule-hairline) solid var(--color-stone);
+    border-radius: 4px;
+    font-size: var(--text-body);
+  }
+  .ot-form-row .btn { cursor: pointer; }
+  .ot-form-row .btn[disabled] { cursor: progress; background: var(--color-mist); border-color: var(--color-mist); }
+  .ot-status { font-size: var(--text-caption); color: var(--color-stone); min-height: 1.4em; max-width: none; }
+  .ot-choices { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  /* Chips: the compare row and the town choices share one look. */
+  .ot-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  :global(.ot-chip) {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: var(--rule-hairline) solid var(--color-stone-light);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-caption);
+    cursor: pointer;
+  }
+  :global(.ot-chip:hover) { background: var(--color-mist); }
+  /* Pressed: a 2px Pine Green border, padding trimmed 1px so nothing shifts. */
+  :global(.ot-chip[aria-pressed="true"]) {
+    border: 2px solid var(--color-pine-green);
+    padding: calc(var(--space-2) - 1px) calc(var(--space-3) - 1px);
+    font-weight: 700;
+  }
+
+  /* ---- Result beside the map on desktop, above it on a phone ---- */
+  .ot-app {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+    grid-template-areas: "map result";
+    align-items: start;
+  }
+  .ot-result { grid-area: result; display: flex; flex-direction: column; gap: var(--space-4); }
+  .ot-map { grid-area: map; margin: 0; }
+  @media (max-width: 60rem) {
+    .ot-app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "result" "map"; }
+  }
+
+  .ot-card { padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+  .ot-card h3 { margin: 0; }
+  .ot-card .eyebrow { margin: 0; }
+  .ot-place { font-family: var(--font-display); font-weight: 700; font-size: var(--text-section); line-height: 1.25; overflow-wrap: anywhere; }
+  .ot-kv { display: grid; gap: var(--space-1); margin: 0; font-size: var(--text-caption); }
+  .ot-kv > div { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: baseline; }
+  .ot-kv dt { color: var(--color-stone); }
+  .ot-kv dd {
+    margin: 0;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .ot-note { font-size: var(--text-caption); color: var(--color-stone); }
+
+  .ot-bill { display: flex; flex-direction: column; gap: var(--space-1); }
+  .ot-stat-label {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+  .ot-stat {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-stat);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  /* "Enter your land size" sits in the stat slot at a readable size. */
+  .ot-stat.is-prompt { font-size: var(--text-section); line-height: 1.25; }
+  .ot-sub { font-family: var(--font-mono); font-size: var(--text-caption); font-variant-numeric: tabular-nums; }
+
+  .ot-fields { display: grid; gap: var(--space-2); }
+  .ot-size-row { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; gap: var(--space-2); }
+  .ot-fields input,
+  .ot-fields select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    background: #FFFFFF;
+    color: var(--color-ink);
+    border: var(--rule-hairline) solid var(--color-stone);
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ot-rate { display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; }
+  .ot-rate-value { font-family: var(--font-display); font-weight: 700; font-size: var(--text-page-title); font-variant-numeric: tabular-nums; }
+  .ot-rate-unit { font-size: var(--text-caption); color: var(--color-stone); }
+
+  /* ---- The map ---- */
+  .ot-map-frame {
+    position: relative;
+    background: #FFFFFF;
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    overflow: hidden;
+  }
+  #ot-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1000 / 740;
+    touch-action: none;
+    cursor: grab;
+  }
+  #ot-map:active { cursor: grabbing; }
+  .ot-map-hint {
+    position: absolute;
+    left: var(--space-3);
+    top: var(--space-3);
+    margin: 0;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-source);
+    color: var(--color-stone);
+    background: #FFFFFF;
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: 4px;
+  }
+  @media (max-width: 30rem) { .ot-map-hint { display: none; } }
+  .ot-zoom {
+    position: absolute;
+    right: var(--space-3);
+    top: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: var(--rule-hairline) solid var(--color-stone-light);
+    border-radius: 4px;
+  }
+  .ot-zoom button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ot-zoom button + button { border-top: var(--rule-hairline) solid var(--color-mist); }
+  .ot-zoom #ot-zoom-reset { font-size: var(--text-source); font-weight: 700; }
+  .ot-zoom button:hover { background: var(--color-mist); }
+  .ot-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: var(--text-source);
+    line-height: 1.35;
+    padding: var(--space-1) var(--space-2);
+    border-radius: 4px;
+    white-space: nowrap;
+    transform: translate(12px, 12px);
+  }
+
+  .ot-legend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: #FFFFFF;
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+  }
+  .ot-legend-title {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+  .ot-ramp { display: grid; grid-template-columns: repeat(8, 1fr); height: 12px; border: var(--rule-hairline) solid var(--color-mist); }
+  .ot-ticks {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    font-family: var(--font-mono);
+    font-size: var(--text-source);
+    color: var(--color-stone);
+  }
+  /* Each tick sits on the line where its class starts: shrink the label to its
+     own width, then center it on the column's left edge. */
+  .ot-ticks span { justify-self: start; transform: translateX(-50%); white-space: nowrap; }
+
+  /* ---- How the fee works ---- */
+  .ot-formula {
+    max-width: none;
+    margin-block: var(--space-4);
+    padding: var(--space-4);
+    background: #FFFFFF;
+    border: var(--rule-hairline) solid var(--color-mist);
+    border-radius: var(--radius-card);
+    overflow-x: auto;
+  }
+  .ot-formula code { font-family: var(--font-mono); font-size: var(--text-body); line-height: 1.8; }
+  .ot-formula b { color: var(--color-gold-ink); font-weight: 700; }
+  .ot-lede { color: var(--color-stone); max-width: 52ch; }
+  .ot-three {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    margin-block-start: var(--space-5);
+  }
+  .ot-three h3 { margin-block-end: var(--space-2); }
+
+  /* ---- Where the money comes from ---- */
+  .ot-total { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; margin-block: var(--space-3); }
+  .ot-total-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-stat);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .ot-total-unit { color: var(--color-stone); }
+  /* Chart title: IBM Plex Serif in Ink, above the chart (brand_application_kit.md, Data visualization). */
+  .ot-bars-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-tagline);
+    margin-block: var(--space-5) var(--space-2);
+  }
+  .ot-bars { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); max-width: 40rem; }
+  .ot-bars li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) 4rem;
+    gap: var(--space-3);
+    align-items: center;
+    font-size: var(--text-caption);
+    max-width: none;
+  }
+  .ot-bar-track { height: 10px; background: var(--color-mist); }
+  .ot-bar-fill { display: block; height: 100%; background: var(--color-granite); }
+  .ot-bar-value { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  .ot-download { padding-block-start: 0; }
+  .ot-fine { padding-block-start: 0; display: grid; gap: var(--space-1); }
+  .ot-sources { list-style: none; padding: 0; margin: 0 0 var(--space-2); display: grid; gap: var(--space-1); }
+</style>
+
+<style is:global>
+  /* The map's shapes are drawn by d3 at runtime, so they carry no Astro scope
+     attribute. Prefixed with the map id so nothing leaks to other pages. */
+  #ot-map .ot-tract {
+    stroke: var(--color-ink);
+    stroke-opacity: 0.16;
+    stroke-width: 0.4;
+    vector-effect: non-scaling-stroke;
+  }
+  #ot-map .ot-tract:hover { stroke-opacity: 0.9; stroke-width: 1.2; }
+  #ot-map .ot-county {
+    fill: none;
+    stroke: var(--color-stone);
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+  #ot-map .ot-border {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+  /* Flag Gold marks the selection only: the tract, the parcel and the pin. */
+  #ot-map .ot-selected-tract {
+    fill: none;
+    stroke: var(--color-flag-gold);
+    stroke-width: 2.4;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+  #ot-map .ot-parcel {
+    fill: var(--color-flag-gold);
+    fill-opacity: 0.5;
+    stroke: var(--color-flag-gold);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+  #ot-map .ot-pin {
+    fill: var(--color-flag-gold);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+</style>

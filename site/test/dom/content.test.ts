@@ -41,6 +41,7 @@ describe("every built page", () => {
       "/invite/",
       "/join/",
       "/lead/",
+      "/one-tax/",
       "/opportunity/",
       "/partners/",
       "/press/",
@@ -365,6 +366,70 @@ describe("brand tokens", () => {
       (hex) => !ALLOWED.has(hex.toUpperCase()),
     );
     expect(offPalette).toEqual([]);
+  });
+});
+
+describe("/one-tax/ (One tax on land, 2026-10-05)", () => {
+  // Spec: docs/superpowers/specs/2026-10-05-one-tax-page.md. The no-inline-script
+  // and voice/brand contracts above already cover this route like every page.
+  const page = pages.find((p) => p.route === "/one-tax/");
+  const doc = () => parse(page!.html);
+  const text = (id: string) => doc().getElementById(id)?.textContent?.replace(/\s+/g, " ").trim();
+
+  it("is built, indexed and in the sitemap", () => {
+    expect(page, "/one-tax/ should be built").toBeTruthy();
+    expect(isNoindex(doc())).toBe(false);
+    expect(sitemapPaths()).toContain("/one-tax/");
+    expect(doc().querySelector("title")?.textContent).toBe("One tax on land · Colorado AI");
+  });
+
+  it("carries the site footer, whose More group links it on every page, never the top nav", () => {
+    expect(parse(page!.html).querySelector("footer.site-footer")).not.toBeNull();
+    // Static files from public/ (the /build/gpus/ poster) carry no site footer.
+    const withFooter = contentPages.filter((p) => parse(p.html).querySelector("footer.site-footer"));
+    expect(withFooter.length).toBeGreaterThan(20);
+    for (const p of withFooter) {
+      const d = parse(p.html);
+      const more = d.getElementById("footer-more")?.closest(".footer-col");
+      expect(more?.querySelector('a[href="/one-tax/"]')?.textContent, p.route).toContain("One tax on land");
+      expect(d.querySelector('#primary-nav a[href="/one-tax/"]'), p.route).toBeNull();
+    }
+  });
+
+  it("renders the statewide figures and the opening example at build time", () => {
+    expect(text("ot-total")).toBe("$40.9 billion");
+    expect(text("ot-share")).toBe("The densest 1% of Colorado's land carries about 89% of the total.");
+    expect(doc().querySelectorAll(".ot-bars li")).toHaveLength(8);
+    expect(text("ot-land-label")).toBe("Example");
+    expect(text("ot-place")).toBe("A 6,250 sq ft lot in Denver");
+    expect(text("ot-bill-year")).toMatch(/^\$\d{1,3}(,\d{3})*$/);
+    expect(text("ot-acre")).toMatch(/^\$\d{1,3}(,\d{3})*$/);
+    expect(page!.html).toContain("350 homes, $1,679 each");
+  });
+
+  it("carries the lookup form, the live status line and the accessible map", () => {
+    const d = doc();
+    expect(d.querySelector("form#ot-form input#ot-q")?.getAttribute("placeholder")).toBe(
+      "Your home, building, ranch or lot address",
+    );
+    expect(d.querySelector("#ot-go")?.textContent?.trim()).toBe("See my bill");
+    expect(d.getElementById("ot-status")?.getAttribute("aria-live")).toBe("polite");
+    const map = d.querySelector("svg#ot-map");
+    expect(map?.getAttribute("role")).toBe("img");
+    expect(map?.getAttribute("aria-label")).toBeTruthy();
+    expect(d.querySelectorAll(".ot-ramp span")).toHaveLength(8);
+    expect(Array.from(d.querySelectorAll(".ot-ticks span")).map((s) => s.textContent)).toEqual([
+      "", "$0.10", "$1", "$10", "$100", "$1k", "$10k", "$100k",
+    ]);
+  });
+
+  it("links the full proposal PDF, and says it is a proposal that shows no owner names", () => {
+    expect(doc().querySelector('a[href="/one-tax/one-tax-on-land.pdf"]')?.textContent).toContain(
+      "Read the full proposal (PDF, 3 pages)",
+    );
+    expect(existsSync(path.join(DIST_DIR, "one-tax", "one-tax-on-land.pdf"))).toBe(true);
+    expect(page!.html).toContain("A proposal for discussion, not current law.");
+    expect(page!.html).toContain("We never show owner names.");
   });
 });
 

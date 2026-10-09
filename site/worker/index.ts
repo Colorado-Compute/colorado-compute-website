@@ -24,6 +24,7 @@ import { parseResendEvent, svixHeaders, verifyWebhookSignature } from "./lib/web
 import { verifyAccessJwt } from "./lib/access-jwt";
 import { buildEmailRaw } from "./lib/email";
 import { SYSTEM_PROMPT } from "./lib/knowledge";
+import { lookup as oneTaxLookup, pointLookup as oneTaxPoint, type OneTaxReply } from "./lib/one_tax";
 import { applySecurityHeaders } from "./lib/security-headers";
 import {
   filterCommitmentIds,
@@ -71,7 +72,8 @@ function redirect(url: URL, path: string, error?: string): Response {
 }
 
 function methodNotAllowed(allow = "POST"): Response {
-  const headers = new Headers({ Allow: allow });
+  // no-store: a 405 is heuristically cacheable (RFC 9110), and no error should stick.
+  const headers = new Headers({ Allow: allow, "Cache-Control": "no-store" });
   applySecurityHeaders(headers);
   return new Response("Method not allowed", { status: 405, headers });
 }
@@ -1467,6 +1469,23 @@ async function handleCampaignStats(request: Request, env: Env): Promise<Response
   return jsonResponse({ campaign, viewer: identity.email, ...stats });
 }
 
+// ---- One tax on land: the /one-tax/ lookup (read-only, public) -------------
+
+// The lookup logic lives in lib/one_tax.ts. A complete answer tells the browser
+// it may keep it for an hour (a Worker's own response is not stored in the edge
+// cache without the Cache API); a partial answer (parcel service down, tract
+// missing) or any error is no-store. The upstream calls are edge-cached for a day
+// inside lib/one_tax.ts. No rate limiter for now: the endpoints are read-only
+// (spec docs/superpowers/specs/2026-10-05-one-tax-page.md, "Out of scope").
+function oneTaxResponse(reply: OneTaxReply): Response {
+  const headers = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": reply.cacheable ? "public, max-age=3600" : "no-store",
+  });
+  applySecurityHeaders(headers);
+  return new Response(JSON.stringify(reply.body), { status: reply.status, headers });
+}
+
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
@@ -1508,6 +1527,16 @@ export default {
     if (url.pathname === "/api/campaign/stats") {
       if (request.method !== "GET") return methodNotAllowed("GET");
       return handleCampaignStats(request, env);
+    }
+    if (url.pathname === "/api/one-tax/lookup") {
+      if (request.method !== "GET") return methodNotAllowed("GET");
+      return oneTaxResponse(await oneTaxLookup(url.searchParams.get("q") ?? ""));
+    }
+    if (url.pathname === "/api/one-tax/point") {
+      if (request.method !== "GET") return methodNotAllowed("GET");
+      return oneTaxResponse(
+        await oneTaxPoint(url.searchParams.get("lat"), url.searchParams.get("lon")),
+      );
     }
     // Any other request that reaches the Worker falls through to assets. Copy
     // the asset response into a mutable one so the security headers attach
