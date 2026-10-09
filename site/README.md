@@ -17,7 +17,7 @@ Workers Builds is connected (2026-06-10): every merge to `main` builds and deplo
 
 ## Commands
 
-Requires Node 26 (`.nvmrc`, pinned 26.9.0; install via fnm or any manager that reads `.nvmrc`).
+Requires Node 26 (`.nvmrc`, pinned 26.10.0; install via fnm or any manager that reads `.nvmrc`).
 
 | Command | What it does |
 |---|---|
