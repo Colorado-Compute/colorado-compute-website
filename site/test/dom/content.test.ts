@@ -109,6 +109,20 @@ describe("every built page", () => {
     expect(isNoindex(parse(p!.html))).toBe(true);
   });
 
+  it("/partners/ credits Colorado Startups' current leader", () => {
+    // Paul Foley returned to lead Colorado Startups as Founder and President
+    // (community announcement, Oct 6, 2026). Guards the clarifier against the
+    // retired Executive Director line.
+    const p = pages.find((x) => x.route === "/partners/");
+    expect(p, "/partners/ should be built").toBeTruthy();
+    const clarifier = Array.from(parse(p!.html).querySelectorAll(".partner-clarifier"))
+      .map((el) => el.textContent?.trim() ?? "")
+      .find((t) => t.startsWith("Colorado Startups"));
+    expect(clarifier, "Colorado Startups clarifier should render").toBeTruthy();
+    expect(clarifier).toContain("led by Founder and President Paul Foley");
+    expect(p!.html).not.toContain("Micah Mador");
+  });
+
   it.each(contentPages.map((p) => [p.route, p] as const))(
     "%s has the SEO + structural contract from BaseLayout",
     (_route, page) => {

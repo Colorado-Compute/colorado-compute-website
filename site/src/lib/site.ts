@@ -228,7 +228,7 @@ export const PARTNERS: Partner[] = [
     blurb:
       "Colorado Startups is a starting and scaling place for the people building the next generation of companies here. It connects founders through active LinkedIn, Slack, and Facebook communities, curates resources like its ecosystem canvas and leaderboard, and runs events that turn one of the world's largest startup ecosystems into real introductions, mentors, and momentum.",
     clarifier:
-      "Colorado Startups is a separate, independent organization, led by Executive Director Micah Mador.",
+      "Colorado Startups is a separate organization, led by Founder and President Paul Foley, who also founded Colorado AI.",
     cta: "Visit Colorado Startups to plug in",
   },
 ];
