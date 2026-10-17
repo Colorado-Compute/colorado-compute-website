@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 
 const description =
-  "The story of Colorado AI, and the founder and founding members carrying a three-pillar AI framework to Colorado's 2026 field.";
+  "The story of Colorado Compute, and the founder and founding members carrying a three-pillar AI framework to Colorado's 2026 field.";
 
 // The founder and the founding members. Headshots live in
 // /public/people/<slug>.jpg. photo() checks for the file at build time and
@@ -18,7 +18,7 @@ const FOUNDER = {
   slug: "paul-foley",
   linkedin: "https://www.linkedin.com/in/paulnfoley/",
   bio:
-    "Paul Foley founded Colorado AI so the AI era leaves every Coloradan better off. A Boulder-born founder and investor, he co-founded the machine-learning company Augur in 2014 (now Wunderkind) and has invested in more than 30 Colorado startups.",
+    "Paul Foley founded Colorado Compute so the AI era leaves every Coloradan better off. A Boulder-born founder and investor, he co-founded the machine-learning company Augur in 2014 (now Wunderkind) and has invested in more than 30 Colorado startups.",
 };
 
 const MEMBERS = [
@@ -77,14 +77,14 @@ const members = MEMBERS.map((m) => ({ ...m, src: photo(m.slug), initials: initia
     <h1>One movement, one framework</h1>
     <hr class="page-title-rule" />
     <p>
-      <strong>Colorado AI</strong> began with one conviction: the AI era should make life better for
+      <strong>Colorado Compute</strong> began with one conviction: the AI era should make life better for
       every Coloradan, with Colorado the capital of AI in the country. Opportunity and protection
       belong in one framework, not at odds.
     </p>
-    <p>So Colorado AI built its framework around three pillars.</p>
+    <p>So Colorado Compute built its framework around three pillars.</p>
     <ul class="pillar-list">
       <li>
-        <strong>Lead</strong> the AI compute economy, end to end, so Colorado becomes the capital of
+        <strong>Lead</strong> the compute economy, end to end, so Colorado becomes the capital of
         AI in the country.
       </li>
       <li><strong>Govern</strong> with AI, first in the nation.</li>
@@ -99,7 +99,7 @@ const members = MEMBERS.map((m) => ({ ...m, src: photo(m.slug), initials: initia
 
   <section class="section container" aria-labelledby="people-heading">
     <p class="eyebrow">Who we are</p>
-    <h2 id="people-heading">The people behind Colorado AI</h2>
+    <h2 id="people-heading">The people behind Colorado Compute</h2>
 
     <article class="founder card">
       <div class="avatar avatar-lg">
@@ -113,7 +113,7 @@ const members = MEMBERS.map((m) => ({ ...m, src: photo(m.slug), initials: initia
       </div>
       <div class="founder-body">
         <h3>{founder.name}</h3>
-        <p class="caption role-line">{founder.role} · Colorado AI</p>
+        <p class="caption role-line">{founder.role} · Colorado Compute</p>
         <p>{founder.bio}</p>
         {
           founder.linkedin && (
@@ -155,7 +155,7 @@ const members = MEMBERS.map((m) => ({ ...m, src: photo(m.slug), initials: initia
     </ul>
 
     <p class="partners-note">
-      Colorado AI's education partner is <strong>AI Colorado</strong>, a separate, independent
+      Colorado Compute's education partner is <strong>AI Colorado</strong>, a separate, independent
       organization led by founding member Robert Reich that teaches Coloradans to use AI. Read more
       on our <a href="/partners/">partners page</a>.
     </p>

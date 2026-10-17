@@ -47,7 +47,14 @@ lines.push("}");
 const css = lines.join("\n") + "\n";
 
 // Guard: nothing from brand.* may leak into the bundle.
-for (const banned of ["Advance AI", "Love first", "serve Coloradans", "serve all Coloradans"]) {
+for (const banned of [
+  "Advance AI",
+  "Love first",
+  "serve Coloradans",
+  "serve all Coloradans",
+  "Build the next computers",
+  "Colorado AI Action",
+]) {
   if (css.includes(banned)) {
     throw new Error(`tokens.css would contain a banned string: ${banned}`);
   }

@@ -2,8 +2,9 @@
 // Footer, two stacked bands inside one .container:
 //   1. brand rail (mark, motto, spine, repeated Join CTA) + four labeled link
 //      columns sourced from FOOTER_GROUPS (site.ts);
-//   2. a quiet meta bar: computed-year copyright, the form-data reassurance,
-//      and the mono founder credit.
+//   2. a quiet meta bar: computed-year copyright, the legal line (trade name of
+//      Colorado AI Action, rename spec §2), the form-data reassurance, and the
+//      mono founder credit.
 // The federal-reassurance policy line moved to the Framework page (2026-06-22).
 // The community-group links (LinkedIn/WhatsApp) carry the safe-link rel + a
 // new-tab affordance; content.test.ts requires both on every page.
@@ -16,6 +17,7 @@ import {
   PRIMARY_LIVE,
   FOOTER_GROUPS,
   FOOTER_DATA_NOTE,
+  LEGAL_LINE,
 } from "../lib/site";
 import Icon from "./Icon.astro";
 
@@ -84,6 +86,7 @@ const groupId = (eyebrow: string) => `footer-${eyebrow.toLowerCase().replace(/\s
     <div class="footer-meta">
       <div class="footer-meta-text">
         <p class="footer-copyright">© {year} {SITE_NAME}. {MOTTO}</p>
+        <p class="footer-legal">{LEGAL_LINE}</p>
         <p class="footer-data-note">{FOOTER_DATA_NOTE}</p>
       </div>
       <p class="source-line">Paul Foley, founder</p>
@@ -184,6 +187,7 @@ const groupId = (eyebrow: string) => `footer-${eyebrow.toLowerCase().replace(/\s
     gap: var(--space-1);
   }
   .footer-copyright,
+  .footer-legal,
   .footer-data-note {
     font-size: var(--text-caption);
     color: var(--color-stone);

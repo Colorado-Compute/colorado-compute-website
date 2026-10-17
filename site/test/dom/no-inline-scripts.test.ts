@@ -5,7 +5,7 @@ import { builtPages } from "./pages";
 // Guards the enforced Content-Security-Policy `script-src 'self'` (no
 // 'unsafe-inline'; see worker/lib/security-headers.ts). An inline <script> with
 // a body is blocked by that policy, which would silently break the affected
-// island (ColorAIdo, the header nav toggle, the form helpers). Astro inlines
+// island (the assistant, the header nav toggle, the form helpers). Astro inlines
 // small single-page hoisted scripts by
 // default; astro.config.mjs sets assetsInlineLimit to force them external, and
 // this test fails the build if any inline executable script ever slips back in.

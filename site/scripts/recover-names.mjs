@@ -1,4 +1,4 @@
-// recover-names.mjs — Colorado AI email program, plan Task #2 (2026-06-28).
+// recover-names.mjs: Colorado Compute email program, plan Task #2 (2026-06-28).
 //
 // Pure, offline transform: reads the wrangler `d1 execute --json` dumps produced
 // upstream and writes two CSVs. It makes NO network calls, holds NO secrets, and

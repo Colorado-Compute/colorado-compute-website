@@ -21,7 +21,7 @@ function expectSecurityHeaders(res: Response): void {
 }
 
 const mockAI = {
-  run: async () => ({ output_text: "Colorado AI is a movement of Coloradans." }),
+  run: async () => ({ output_text: "Colorado Compute is a movement of Coloradans." }),
 };
 
 async function postChat(body: unknown, ai?: unknown): Promise<Response> {
@@ -42,7 +42,7 @@ async function postChat(body: unknown, ai?: unknown): Promise<Response> {
 describe("security headers on /api/chat JSON responses", () => {
   it("attaches the full set to a successful (200) reply", async () => {
     const res = await postChat(
-      { messages: [{ role: "user", content: "What is Colorado AI?" }], sessionId: "h", mode: "anonymous" },
+      { messages: [{ role: "user", content: "What is Colorado Compute?" }], sessionId: "h", mode: "anonymous" },
       mockAI,
     );
     expect(res.status).toBe(200);

@@ -66,12 +66,12 @@ beforeEach(async () => {
 describe("/api/chat reply handling", () => {
   it("answers from the Responses output_text field", async () => {
     const res = await postChat(
-      { ...userTurn("What is Colorado AI?"), mode: "anonymous" },
-      mockAI({ output_text: "Colorado AI is a movement of Coloradans." }),
+      { ...userTurn("What is Colorado Compute?"), mode: "anonymous" },
+      mockAI({ output_text: "Colorado Compute is a movement of Coloradans." }),
     );
     expect(res.status).toBe(200);
     expect(res.headers.get("Content-Type")).toContain("application/json");
-    expect(await res.json()).toEqual({ reply: "Colorado AI is a movement of Coloradans." });
+    expect(await res.json()).toEqual({ reply: "Colorado Compute is a movement of Coloradans." });
   });
 
   it("parses a reply from the Responses output[] array (skipping the reasoning item)", async () => {
@@ -252,7 +252,7 @@ describe("/api/chat logging", () => {
     expect(await joinCount()).toBe(1);
     const join = await env.DB.prepare("SELECT * FROM join_submissions LIMIT 1").first<Record<string, unknown>>();
     expect(join?.email).toBe("bob@example.com");
-    expect(String(join?.note)).toContain("ColorAIdo");
+    expect(String(join?.note)).toContain("Ask Colorado Compute");
   });
 
   it("does not re-add or re-ping an email already on the list (dedup, one ping per new contact)", async () => {

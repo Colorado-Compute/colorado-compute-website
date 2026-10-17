@@ -1,4 +1,4 @@
-// ColorAIdo request-construction guarantees. chat.test.ts already covers reply
+// Assistant request-construction guarantees. chat.test.ts already covers reply
 // parsing, em-dash/markdown stripping, the 429 rate-limit, fallbacks, the
 // share/anonymous modes, PII-once-per-session, and the no-IP schema. This file
 // adds the part it does not test: what the Worker actually sends to the model.

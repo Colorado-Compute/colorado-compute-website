@@ -213,13 +213,13 @@ export const GENERAL_RECOMMENDATIONS: Recommendation[] = [];
  */
 export const RESPONSE_SENTENCE: Record<DirectResponseState, (r: DirectResponse) => string> = {
   requested: (r) =>
-    `Colorado AI sent the ten pledges to the campaign on ${longDate(r.requestedOn)} and is awaiting a response. Positions are scored from the public record until one arrives.`,
+    `Colorado Compute sent the ten pledges to the campaign on ${longDate(r.requestedOn)} and is awaiting a response. Positions are scored from the public record until one arrives.`,
   received: (r) =>
-    `The campaign sent its positions to Colorado AI on ${longDate(r.resolvedOn ?? r.requestedOn)} and authorized their publication.`,
+    `The campaign sent its positions to Colorado Compute on ${longDate(r.resolvedOn ?? r.requestedOn)} and authorized their publication.`,
   declined: (r) =>
-    `Colorado AI sent the ten pledges to the campaign on ${longDate(r.requestedOn)}. The campaign declined to respond on ${longDate(r.resolvedOn ?? r.requestedOn)}, so positions are scored from the public record.`,
+    `Colorado Compute sent the ten pledges to the campaign on ${longDate(r.requestedOn)}. The campaign declined to respond on ${longDate(r.resolvedOn ?? r.requestedOn)}, so positions are scored from the public record.`,
   no_response: (r) =>
-    `Colorado AI sent the ten pledges to the campaign on ${longDate(r.requestedOn)} and had not received a response by ${longDate(r.resolvedOn ?? r.requestedOn)}. Positions are scored from the public record.`,
+    `Colorado Compute sent the ten pledges to the campaign on ${longDate(r.requestedOn)} and had not received a response by ${longDate(r.resolvedOn ?? r.requestedOn)}. Positions are scored from the public record.`,
 };
 
 /** Stable key for a race, e.g. "governor" or "us-house-cd8". */

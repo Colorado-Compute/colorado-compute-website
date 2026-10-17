@@ -13,7 +13,8 @@
 // closers, lead with better-life framing ("a better life for every Coloradan")
 // rather than "abundance" (which stays the internal north star), pillars in
 // Lead/Govern/Protect order, the motto
-// written "AI to serve all Coloradans." with its terminal period, no figures,
+// written "Build the next computers here, for every Coloradan." with its
+// terminal period, no figures,
 // and no embedded contact email (every message routes to the /join/ link and
 // the supporter sends it from their own account).
 
@@ -40,7 +41,7 @@ export const MESSAGES: InviteMessage[] = [
     icon: "mail",
     body: `Hi [name],
 
-I joined Colorado AI, a movement to make Colorado the best place in the country to build and benefit from AI. The idea is simple. Colorado can build the AI economy at home, run the state on AI so government actually works, and protect people from the real harms AI can cause. All three at once.
+I joined Colorado Compute, a movement to make Colorado the best place in the country to build and benefit from AI. The idea is simple. Colorado can build the AI economy at home, run the state on AI so government actually works, and protect people from the real harms AI can cause. All three at once.
 
 I think you would want in. You can read the plan and add your name here: ${JOIN_URL}
 
@@ -53,7 +54,7 @@ Would love to have you with us.`,
     icon: "share-2",
     body: `Colorado can be the best place in the country to build and benefit from AI. We can start now.
 
-I joined Colorado AI because it holds together three things that usually get split apart:
+I joined Colorado Compute because it holds together three things that usually get split apart:
 
 Lead. Build the AI economy here at home, the chips, the renewable power, and the quantum that invents what comes next.
 Govern. Run the state on AI so licenses, permits, and services actually move.
@@ -68,7 +69,7 @@ If that is the Colorado you want, add your name: ${JOIN_URL}`,
     label: "Text message",
     channel: "Text",
     icon: "message-square",
-    body: `I just joined Colorado AI, a movement to make Colorado the best place to build and benefit from AI, and to protect people from its harms. Thought you would want in. Add your name here: ${JOIN_URL}`,
+    body: `I just joined Colorado Compute, a movement to make Colorado the best place to build and benefit from AI, and to protect people from its harms. Thought you would want in. Add your name here: ${JOIN_URL}`,
   },
   {
     id: "peer",
@@ -77,7 +78,7 @@ If that is the Colorado you want, add your name: ${JOIN_URL}`,
     icon: "cpu",
     body: `Hey [name],
 
-You are building in Colorado, so you should know about Colorado AI. It is a movement to make this state the place where the AI economy gets built end to end, the chips, the data centers, and the renewable power, with rules clear enough to actually build against.
+You are building in Colorado, so you should know about Colorado Compute. It is a movement to make this state the place where the AI economy gets built end to end, the chips, the data centers, and the renewable power, with rules clear enough to actually build against.
 
 It also takes protecting people seriously, which is what earns the public trust this industry needs to grow.
 
@@ -88,7 +89,7 @@ It is worth two minutes of your time.`,
 ];
 
 export const TALKING_POINTS: string[] = [
-  "Colorado AI is a movement to make Colorado the best place in the country to build and benefit from AI.",
+  "Colorado Compute is a movement to make Colorado the best place in the country to build and benefit from AI.",
   "It holds three things together: lead the AI economy, govern the state with AI, and protect Coloradans from real AI harms.",
   "The goal is a better life for every Coloradan, an AI era with prosperity that reaches people and more time for what matters.",
   "Builders get clear rules that make Colorado the obvious place to build. Coloradans get a state that acts when an AI product hurts someone.",
@@ -103,7 +104,7 @@ export interface ShareLink {
 export const SHARE_LINKS: ShareLink[] = [
   { label: "Join the movement", url: JOIN_URL },
   { label: "The full framework", url: "https://coloradoai.us/framework/" },
-  { label: "Colorado AI home", url: "https://coloradoai.us/" },
+  { label: "Colorado Compute home", url: "https://coloradoai.us/" },
 ];
 
 export interface ShareGraphic {
@@ -122,7 +123,7 @@ export const GRAPHICS: ShareGraphic[] = [
     label: "Announcement card",
     description: "A square card for a post or a story, with the mark, the motto, and the three pillars.",
     src: "/share/announcement.png",
-    download: "colorado-ai-invite.png",
+    download: "colorado-compute-invite.png",
     width: 1200,
     height: 1200,
   },
@@ -130,15 +131,15 @@ export const GRAPHICS: ShareGraphic[] = [
     label: "Motto card",
     description: "A clean square that leads with the motto. Good for a quick repost.",
     src: "/share/quote.png",
-    download: "colorado-ai-motto.png",
+    download: "colorado-compute-motto.png",
     width: 1200,
     height: 1200,
   },
   {
     label: "Link card",
-    description: "The wide card that shows when you paste a Colorado AI link. Save it for posts that want an image.",
+    description: "The wide card that shows when you paste a Colorado Compute link. Save it for posts that want an image.",
     src: "/og/default.png",
-    download: "colorado-ai-link-card.png",
+    download: "colorado-compute-link-card.png",
     width: 1200,
     height: 630,
   },
@@ -146,7 +147,7 @@ export const GRAPHICS: ShareGraphic[] = [
     label: "LinkedIn banner",
     description: "A profile banner so your network can see you are part of the movement.",
     src: "/share/linkedin-banner.png",
-    download: "colorado-ai-linkedin-banner.png",
+    download: "colorado-compute-linkedin-banner.png",
     width: 2256,
     height: 382,
   },

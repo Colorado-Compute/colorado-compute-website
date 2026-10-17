@@ -7,8 +7,8 @@ import { formatFrom, toResendPayload } from "../../worker/lib/resend";
 
 describe("formatFrom", () => {
   it("quotes the display name (it contains a comma, a header special)", () => {
-    expect(formatFrom({ email: "updates@email.coloradoai.us", name: "Paul Foley, Colorado AI" })).toBe(
-      '"Paul Foley, Colorado AI" <updates@email.coloradoai.us>',
+    expect(formatFrom({ email: "updates@email.coloradoai.us", name: "Paul Foley, Colorado Compute" })).toBe(
+      '"Paul Foley, Colorado Compute" <updates@email.coloradoai.us>',
     );
   });
 
@@ -19,7 +19,7 @@ describe("formatFrom", () => {
 
 describe("toResendPayload", () => {
   const base = {
-    from: { email: "updates@email.coloradoai.us", name: "Paul Foley, Colorado AI" },
+    from: { email: "updates@email.coloradoai.us", name: "Paul Foley, Colorado Compute" },
     to: "person@example.com",
     replyTo: "paul@coloradoai.us",
     subject: "Hi",
@@ -35,7 +35,7 @@ describe("toResendPayload", () => {
     expect(p.subject).toBe("Hi");
     expect(p.text).toBe("plain");
     expect(p.html).toBe("<p>rich</p>");
-    expect(p.from).toBe('"Paul Foley, Colorado AI" <updates@email.coloradoai.us>');
+    expect(p.from).toBe('"Paul Foley, Colorado Compute" <updates@email.coloradoai.us>');
   });
 
   it("passes custom headers through when present", () => {

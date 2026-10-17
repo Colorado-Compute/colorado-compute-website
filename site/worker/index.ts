@@ -17,7 +17,7 @@ import {
   listUnsubscribeHeaders,
   unsubscribeUrl,
 } from "./lib/campaign";
-import { DEFAULT_CAMPAIGN_ID, getCampaign } from "./lib/campaigns";
+import { DEFAULT_CAMPAIGN_ID, getCampaign, isRetiredCampaign } from "./lib/campaigns";
 import { LAUNCH_CAMPAIGN_ID } from "./lib/campaigns/launch";
 import { ResendSendError, sendCampaignEmail } from "./lib/resend";
 import { parseResendEvent, svixHeaders, verifyWebhookSignature } from "./lib/webhook";
@@ -160,7 +160,7 @@ export async function buildCspDigest(
 
 async function sendCspDigestEmail(env: Env, subject: string, body: string): Promise<void> {
   const raw = buildEmailRaw({
-    senderName: "Colorado AI website",
+    senderName: "Colorado Compute website",
     senderAddr: SENDER,
     to: DESTINATION,
     subject,
@@ -257,7 +257,7 @@ async function sendJoinEmail(
   },
 ): Promise<void> {
   const raw = buildEmailRaw({
-    senderName: "Colorado AI website",
+    senderName: "Colorado Compute website",
     senderAddr: SENDER,
     to: DESTINATION,
     subject: `Movement join request: ${fields.name}`,
@@ -281,7 +281,7 @@ async function sendJoinEmail(
   await env.JOIN_EMAIL.send(new EmailMessage(SENDER, DESTINATION, raw));
 }
 
-// Notify on a new contact who shared their email through ColorAIdo. Reuses the
+// Notify on a new contact who shared their email through the assistant. Reuses the
 // JOIN_EMAIL routing binding but with a distinct subject and body, so a chat
 // contact is easy to triage apart from a join-form submission.
 async function sendChatContactEmail(
@@ -289,13 +289,13 @@ async function sendChatContactEmail(
   fields: { name: string; email: string; question: string },
 ): Promise<void> {
   const raw = buildEmailRaw({
-    senderName: "Colorado AI website",
+    senderName: "Colorado Compute website",
     senderAddr: SENDER,
     to: DESTINATION,
-    subject: `ColorAIdo chat, new contact: ${fields.name}`,
+    subject: `Ask Colorado Compute chat, new contact: ${fields.name}`,
     replyTo: fields.email,
     bodyText: [
-      "A visitor shared their contact through the ColorAIdo chat assistant on coloradoai.us.",
+      "A visitor shared their contact through the Ask Colorado Compute chat assistant on coloradoai.us.",
       "",
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
@@ -404,7 +404,7 @@ async function sendContactEmail(
   // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
   // Routing send to DESTINATION, shared by the join and contact forms.
   const raw = buildEmailRaw({
-    senderName: "Colorado AI website",
+    senderName: "Colorado Compute website",
     senderAddr: SENDER,
     to: DESTINATION,
     subject: `Website contact: ${fields.subject}`,
@@ -476,7 +476,7 @@ async function sendPressEmail(
   // Reuses the JOIN_EMAIL binding: despite the name, it is a generic Email
   // Routing send to DESTINATION, shared by the join, contact, and press forms.
   const raw = buildEmailRaw({
-    senderName: "Colorado AI website",
+    senderName: "Colorado Compute website",
     senderAddr: SENDER,
     to: DESTINATION,
     subject: `Press inquiry: ${fields.name}`,
@@ -549,7 +549,7 @@ async function sendFeedbackEmail(
   // Routing send to DESTINATION, shared by the join, contact, press, and
   // feedback forms.
   const raw = buildEmailRaw({
-    senderName: "Colorado AI website",
+    senderName: "Colorado Compute website",
     senderAddr: SENDER,
     to: DESTINATION,
     subject: `Movement feedback from ${fields.name}`,
@@ -799,7 +799,7 @@ function unsubscribePage(heading: string, body: string): Response {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading}</title></head>
 <body style="margin:0;background:#F7F3EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#15191F;">
 <div style="max-width:520px;margin:64px auto;padding:32px;background:#FFFFFF;border-radius:10px;">
-<div style="color:#20543C;font-weight:700;font-size:14px;letter-spacing:0.4px;">COLORADO AI</div>
+<div style="color:#20543C;font-weight:700;font-size:14px;letter-spacing:0.4px;">COLORADO COMPUTE</div>
 <h1 style="font-size:22px;margin:12px 0 10px 0;">${heading}</h1>
 <p style="font-size:16px;line-height:1.6;color:#5A6068;margin:0 0 18px 0;">${body}</p>
 <p style="font-size:14px;margin:0;"><a href="https://coloradoai.us/" style="color:#0F5E55;font-weight:600;">Return to coloradoai.us</a></p>
@@ -837,7 +837,7 @@ async function handleUnsubscribe(request: Request, env: Env): Promise<Response> 
   }
   return unsubscribePage(
     "You have been unsubscribed",
-    "You will not receive any more campaign emails from Colorado AI. We are sorry to see you go.",
+    "You will not receive any more campaign emails from Colorado Compute. We are sorry to see you go.",
   );
 }
 
@@ -967,7 +967,8 @@ async function sendCampaignBatch(
 // POST /api/campaign/send. Bearer-auth via CAMPAIGN_ADMIN_TOKEN. Parses the body,
 // supports a dryRun count, and otherwise sends one bounded batch via
 // sendCampaignBatch, rejecting an unknown campaign id rather than sending the
-// default letter under the wrong ledger key.
+// default letter under the wrong ledger key, and refusing a retired pre-rename
+// campaign with 410.
 async function handleCampaignSend(request: Request, env: Env): Promise<Response> {
   const expected = env.CAMPAIGN_ADMIN_TOKEN;
   const provided = bearerToken(request);
@@ -992,6 +993,11 @@ async function handleCampaignSend(request: Request, env: Env): Promise<Response>
   const limit = Math.max(0, Math.min(requested, CAMPAIGN_MAX_BATCH));
   const dryRun = body.dryRun === true;
 
+  // The pre-rename letters are history, not sendable content (campaigns/index.ts).
+  if (isRetiredCampaign(campaign)) {
+    return jsonResponse({ error: "retired pre-rename campaign", campaign }, 410);
+  }
+
   if (dryRun || limit === 0) {
     return jsonResponse({ campaign, dryRun: true, remaining: await remainingFor(env, campaign), limit });
   }
@@ -1003,7 +1009,7 @@ async function handleCampaignSend(request: Request, env: Env): Promise<Response>
   return jsonResponse(result);
 }
 
-// ---- ColorAIdo: the front-page assistant (/api/chat) ----------------------
+// ---- Ask Colorado Compute: the front-page assistant (/api/chat) -----------
 
 // The model is a single swappable constant. Default is OpenAI gpt-oss-20b
 // (US-origin, free tier), chosen 2026-06-21 for instruction-following and
@@ -1244,13 +1250,13 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
   if (mode === "share" && email) {
     try {
       if (!(await emailAlreadyJoined(env, email))) {
-        const contactName = name || "(from ColorAIdo chat)";
+        const contactName = name || "(from Ask Colorado Compute chat)";
         await recordSubmission(env, {
           name: contactName,
           email,
           organization: "",
           linkedin: "",
-          note: "(joined via ColorAIdo chat)",
+          note: "(joined via Ask Colorado Compute chat)",
           commitmentIds: [],
         });
         try {

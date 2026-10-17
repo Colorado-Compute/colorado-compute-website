@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 
 const description =
-  "Colorado AI works with organizations across Colorado's AI and innovation ecosystem, from education and startups to quantum, research labs, and entrepreneurship. Meet the partners and collaborators, and see what each one does.";
+  "Colorado Compute works with organizations across Colorado's AI and innovation ecosystem, from education and startups to quantum, research labs, and entrepreneurship. Meet the partners and collaborators, and see what each one does.";
 
 // Web path to a logo if the asset exists at build time, else null, so a missing
 // logo degrades to a clean name card instead of a broken image. Mirrors the
@@ -23,11 +23,11 @@ const collaborators = COLLABORATORS.map((c) => ({ ...c, src: logoSrc(c.logo) }))
 <BaseLayout title="Partners" description={description}>
   <section class="section container">
     <div class="ink-hero">
-      <p class="ink-eyebrow">Colorado AI · Partners</p>
+      <p class="ink-eyebrow">Colorado Compute · Partners</p>
       <h1>The organizations building Colorado's AI future</h1>
       <hr class="ink-rule" />
       <p class="ink-standfirst">
-        Colorado AI builds the movement for an AI era that serves everyone, and we do not do it alone.
+        Colorado Compute builds the movement for an AI era that serves everyone, and we do not do it alone.
         These are the partners and collaborators we work with and point our community to.
       </p>
     </div>
@@ -68,7 +68,7 @@ const collaborators = COLLABORATORS.map((c) => ({ ...c, src: logoSrc(c.logo) }))
     </ul>
     <p class="partner-note caption">
       We partner with these organizations on education and Colorado's startup ecosystem. It does not
-      mean they endorse Colorado AI's policy positions.
+      mean they endorse Colorado Compute's policy positions.
     </p>
   </section>
 

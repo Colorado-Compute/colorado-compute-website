@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { buildEmailRaw } from "../../worker/lib/email";
 
 const base = {
-  senderName: "Colorado AI website",
+  senderName: "Colorado Compute website",
   senderAddr: "join@coloradoai.us",
   to: "dest@example.com",
   subject: "Subject",

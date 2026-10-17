@@ -1,13 +1,22 @@
 // Shared site constants. One place to change, every page follows.
 
-export const SITE_NAME = "Colorado AI";
+export const SITE_NAME = "Colorado Compute";
 
-// The locked motto (CLAUDE.md Brand decision, 2026-06-08). Terminal period
-// in all standalone use.
-export const MOTTO = "AI to serve all Coloradans.";
+// The legal entity. Colorado Compute is its trade name; legal notices,
+// disclaimers and "paid for by" lines keep this name exactly (rename spec §2).
+export const LEGAL_NAME = "Colorado AI Action";
 
-// The candidate-pack spine line, reused as the site hero per Paul (2026-06-10).
-export const SPINE = "AI should make life better for every Coloradan.";
+// The footer legal line (rename spec §2).
+export const LEGAL_LINE =
+  "Colorado Compute is the trade name of Colorado AI Action, a 501(c)(4) social welfare organization.";
+
+// The locked motto (Colorado Compute rename, 2026-10-17; was "AI to serve all
+// Coloradans."). Terminal period in all standalone use.
+export const MOTTO = "Build the next computers here, for every Coloradan.";
+
+// The candidate-pack hero line, shown in the footer brand rail (adopted
+// 2026-06-10; reworded for the rename 2026-10-17).
+export const SPINE = "The next computers can make life better for every Coloradan.";
 
 export const EMAIL_PAUL = "paul@coloradoai.us";
 
@@ -43,7 +52,7 @@ export const GENERAL_ELECTION_DATE = "November 3, 2026";
 
 // Gate for the general-election scorecard at /election/. When true the page is
 // indexed, the footer "Candidate scorecard" link and the home banner point to
-// it, and ColorAIdo may route candidate questions there. Set to false to
+// it, and the assistant may route candidate questions there. Set to false to
 // withhold the page sitewide (the footer then falls back to /primary/).
 export const GENERAL_LIVE = true;
 
@@ -58,14 +67,15 @@ export const GENERAL_LIVE = true;
 const GENERAL_NAV_UNTIL = new Date("2026-11-04T00:00:00-07:00"); // through Nov 3, Mountain Time
 export const GENERAL_IN_NAV = GENERAL_LIVE && new Date() < GENERAL_NAV_UNTIL;
 
-// Gates whether the ColorAIdo assistant widget renders on the home page.
-// Default true (Paul, 2026-06-22): merging this branch makes ColorAIdo live on
+// Gates whether the assistant widget (Ask Colorado Compute)
+// renders on the home page. Default true (Paul, 2026-06-22): merging this branch
+// made the assistant live on
 // the home page (do the compliance read first). Flip CHAT_LIVE_DEFAULT to false
 // (one line) and redeploy to pull the widget while keeping the code, e.g. if it
 // ever needs to be taken down; the home hero falls back to single-column and the
 // /api/chat endpoint stays live regardless. Override per build without touching
 // the default: `PUBLIC_CHAT_LIVE=false npm run build`.
-const CHAT_LIVE_DEFAULT = true; // <- flip to false to hide ColorAIdo on the home page
+const CHAT_LIVE_DEFAULT = true; // <- flip to false to hide the assistant on the home page
 export const CHAT_LIVE =
   import.meta.env.PUBLIC_CHAT_LIVE != null && import.meta.env.PUBLIC_CHAT_LIVE !== ""
     ? import.meta.env.PUBLIC_CHAT_LIVE === "true"
@@ -182,14 +192,16 @@ export const FOOTER_DATA_NOTE =
 // partners with a defined role (AI Colorado = AI Education Partner, Colorado
 // Startups = Startup Ecosystem Partner). COLLABORATORS are organizations across
 // Colorado's innovation ecosystem we work alongside and point our community to.
-// Every entry uses FULL names (the near-mirror "AI Colorado" vs "Colorado AI",
-// plus "Rocky Mountain AI" and others, is why); named partners carry a standing
+// Every entry uses FULL names. That rule began with a name collision (our old
+// name was a near-mirror of "AI Colorado"); the 2026-10-17 rename to Colorado
+// Compute ended it, but full names stay the rule, since "Rocky Mountain AI" and
+// other look-alike names remain; named partners carry a standing
 // separation clarifier, and the page carries one shared non-endorsement note.
 // Listing a collaborator is not a claim of a formal partnership or a mutual
 // endorsement. Logo is optional; the page falls back to the visible name when
 // public/partners/<file> is absent.
 export type Partner = {
-  /** Full name, always; never abbreviated (avoids the AI-Colorado / Colorado-AI mix-up). */
+  /** Full name, always; never abbreviated (keeps look-alike partner names distinct). */
   name: string;
   /** Relationship label shown as the card tag. */
   role: string;
@@ -216,7 +228,7 @@ export const PARTNERS: Partner[] = [
     blurb:
       "AI Colorado helps Coloradans learn to use AI by doing, not by sitting through lectures. Its growing library of hands-on lessons runs from first conversations with AI to applied and practitioner-level skills, so anyone can build real fluency and reskill for the AI era.",
     clarifier:
-      "AI Colorado is a separate, independent organization, led by Colorado AI founding member Robert Reich.",
+      "AI Colorado is a separate, independent organization, led by Colorado Compute founding member Robert Reich.",
     cta: "Visit AI Colorado to start learning",
   },
   {
@@ -228,7 +240,7 @@ export const PARTNERS: Partner[] = [
     blurb:
       "Colorado Startups is a starting and scaling place for the people building the next generation of companies here. It connects founders through active LinkedIn, Slack, and Facebook communities, curates resources like its ecosystem canvas and leaderboard, and runs events that turn one of the world's largest startup ecosystems into real introductions, mentors, and momentum.",
     clarifier:
-      "Colorado Startups is a separate organization, led by Founder and President Paul Foley, who also founded Colorado AI.",
+      "Colorado Startups is a separate organization, led by Founder and President Paul Foley, who also founded Colorado Compute.",
     cta: "Visit Colorado Startups to plug in",
   },
 ];
@@ -237,7 +249,7 @@ export const PARTNERS: Partner[] = [
 // alongside and point our community to. No per-card clarifier or CTA; the page
 // carries one shared non-endorsement note and a "Visit" link per card.
 export type Collaborator = {
-  /** Full name, always (the name-collision rule applies here too). */
+  /** Full name, always (the full-name rule applies here too). */
   name: string;
   /** What the organization IS, e.g. "Builder community", "Quantum tech hub". */
   role: string;

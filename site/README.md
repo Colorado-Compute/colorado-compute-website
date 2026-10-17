@@ -1,4 +1,4 @@
-# Colorado AI public website
+# Colorado Compute public website
 
 The source for coloradoai.us: an Astro 7 fully static site plus the `/api/join` Cloudflare Worker, deployed via Cloudflare Workers static assets (Workers Builds, root directory `site/`, build watch paths `site/*`).
 

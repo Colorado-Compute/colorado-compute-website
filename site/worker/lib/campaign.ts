@@ -13,12 +13,15 @@ import { singleLine } from "./validate";
 // in wrangler.jsonc.
 export const CAMPAIGN_FROM = {
   email: "updates@email.coloradoai.us",
-  name: "Paul Foley, Colorado AI",
+  name: "Paul Foley, Colorado Compute",
 };
 export const CAMPAIGN_REPLY_TO = "paul@coloradoai.us";
 
 // CAN-SPAM requires a valid physical postal address in every commercial message.
-export const POSTAL_ADDRESS = "Colorado AI, 951 20th Street, Unit 2194, Denver, CO 80201";
+// A legal disclosure, so it carries the legal name, Colorado AI Action, with the
+// trade name in parentheses (rename spec §2).
+export const POSTAL_ADDRESS =
+  "Colorado AI Action (Colorado Compute), 951 20th Street, Unit 2194, Denver, CO 80201";
 
 // The site that hosts the unsubscribe endpoint and the public scorecard. The
 // unsubscribe URL lives on the main site (coloradoai.us), not the sending

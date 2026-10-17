@@ -10,7 +10,7 @@ import { expect, test } from "@playwright/test";
 const MALICIOUS_REPLY =
   '<script>window.__xssExecuted = true;<\/script>' +
   '<img src=x onerror="window.__xssExecuted = true">' +
-  "Hello from ColorAIdo.";
+  "Hello from Ask Colorado Compute.";
 
 test("chat reply with active markup is rendered as inert text, not executed", async ({ page }) => {
   await page.route("**/api/chat", (route) =>
@@ -27,14 +27,14 @@ test("chat reply with active markup is rendered as inert text, not executed", as
   // (PUBLIC_CHAT_LIVE=false, e.g. during a compliance hold) there is nothing to
   // test here. The static source guard in test/unit/chat-rendering.security.test.ts
   // covers the render contract regardless of the flag.
-  test.skip((await page.locator("[data-chat]").count()) === 0, "ColorAIdo assistant is gated off");
+  test.skip((await page.locator("[data-chat]").count()) === 0, "The assistant is gated off");
 
   await page.locator("[data-input]").fill("Tell me about the pillars");
   await page.locator("[data-send]").click();
 
   const log = page.locator("[data-log]");
   // The reply text appears verbatim, including the literal tags.
-  await expect(log).toContainText("Hello from ColorAIdo.");
+  await expect(log).toContainText("Hello from Ask Colorado Compute.");
   await expect(log).toContainText("<script>");
 
   // No live nodes were created from the payload, and nothing executed.

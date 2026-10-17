@@ -39,6 +39,9 @@ const sharp = (await import("sharp")).default;
 
 export const SITE_ROOT = siteRoot;
 
+// The fontconfig-primed sharp, for scripts that composite onto existing images.
+export const SHARP = sharp;
+
 // Locked palette (01_doctrine/brand_identity_locked.md). Turquoise and Flag
 // Gold are graphic-only; the *-ink colors are the text-safe variants.
 export const PALETTE = {

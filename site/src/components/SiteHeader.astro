@@ -113,20 +113,26 @@ const navLinks = GENERAL_IN_NAV
     flex-direction: column;
     gap: 1px;
   }
+  /* 1.25rem (was 1.375rem): "Colorado Compute" is longer than the old name,
+     and the smaller size keeps the lockup narrow enough for the nav row. */
   .brand-name {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.375rem;
+    font-size: 1.25rem;
     line-height: 1.1;
     letter-spacing: 0.2px;
     white-space: nowrap;
   }
+  /* The Colorado Compute motto (2026-10-17) is about twice as long as the old
+     one, so it wraps to two lines under the wordmark instead of widening the
+     lockup and pushing the nav to a second row. */
   .brand-motto {
     font-size: var(--text-caption);
     font-weight: 700;
+    line-height: 1.25;
     color: var(--color-gold-ink);
     letter-spacing: 0.2px;
-    white-space: nowrap;
+    max-width: 13.25rem;
   }
   #primary-nav { grid-area: nav; justify-self: end; }
   nav ul {
@@ -237,8 +243,10 @@ const navLinks = GENERAL_IN_NAV
      to two lines. Raised from 62rem to 66rem to cover the 8th primary-window
      link ("Candidates"): with the tightened gap the 8 links wrap at ~65rem, so
      66rem collapses them just before that, keeping "Candidates" visible as wide
-     as possible. Re-test the wrap width if the nav set changes. */
-  @media (max-width: 66rem) {
+     as possible. Raised again to 67.5rem for the longer Colorado Compute lockup
+     (2026-10-17), which wraps the 8 links up to ~66.8rem. Re-test the wrap width
+     if the nav set or the lockup changes. */
+  @media (max-width: 67.5rem) {
     /* Below the inline-nav fit width, switch to a wrapping flex row: brand on
        the left, the Menu + Join actions on the right (they drop to a second
        row on the narrowest phones rather than overlapping the brand), and the

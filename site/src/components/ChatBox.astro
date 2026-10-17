@@ -1,6 +1,6 @@
 ---
-// ColorAIdo: the front-page assistant. A grounded, guardrailed chat card that
-// answers questions about Colorado AI from worker/lib/knowledge.ts (the
+// Ask Colorado Compute: the front-page assistant. A grounded, guardrailed chat
+// card that answers questions about Colorado Compute from worker/lib/knowledge.ts (the
 // movement, the three pillars, the ten pledges, the Council, how to get
 // involved). It posts to the same-origin /api/chat Worker route, which runs the
 // answer on Workers AI (gpt-oss-20b) and degrades to a "message us" fallback on
@@ -27,7 +27,7 @@ const SUGGESTIONS = [
 ];
 
 const GREETING =
-  "Hi, I'm ColorAIdo. Ask me anything and I'll answer directly. If I don't know, I'll point you to the right person.";
+  "Hi, I'm the Colorado Compute assistant. Ask me anything and I'll answer directly. If I don't know, I'll point you to the right person.";
 
 // The consent line discloses the sign-up (email adds you to the list); the
 // privacy note below owns saving, retention, no-IP, and the removal path.
@@ -37,8 +37,8 @@ const CONSENT_ANON = "You're chatting anonymously. Nothing that identifies you i
 ---
 
 <div class="assistant-col">
-  <p class="eyebrow">Ask ColorAIdo</p>
-  <h2 id="assistant-heading">Have a question? Ask ColorAIdo.</h2>
+  <p class="eyebrow">Ask Colorado Compute</p>
+  <h2 id="assistant-heading">Have a question? Ask Colorado Compute.</h2>
   <p class="assistant-lead">
     Ask anything about who we are, the framework, and what we are asking candidates to commit to.
   </p>
@@ -49,7 +49,7 @@ const CONSENT_ANON = "You're chatting anonymously. Nothing that identifies you i
       data-log
       role="log"
       aria-live="polite"
-      aria-label="Conversation with ColorAIdo"
+      aria-label="Conversation with the Colorado Compute assistant"
     >
       <p class="msg msg-bot" data-greeting>{GREETING}</p>
     </div>
@@ -67,7 +67,7 @@ const CONSENT_ANON = "You're chatting anonymously. Nothing that identifies you i
     </ul>
 
     <form class="assistant-form" data-form>
-      <label class="visually-hidden" for="assistant-input">Type your question for ColorAIdo</label>
+      <label class="visually-hidden" for="assistant-input">Type your question for the assistant</label>
       <input
         id="assistant-input"
         name="question"

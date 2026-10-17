@@ -7,7 +7,7 @@ import ChatBox from "../components/ChatBox.astro";
 import { SITE_NAME, CHAT_LIVE } from "../lib/site";
 
 const description =
-  "Colorado AI is a movement so the AI era makes life better for every Coloradan. Join the community building the future of AI in Colorado.";
+  "Colorado Compute is a nonpartisan movement. We want Colorado to build the next computers and the power behind them, use them to make state government faster, and protect people from their harms.";
 
 const beliefs = [
   "AI can lower cost of living and lift earning potential of all Coloradans.",
@@ -23,7 +23,9 @@ const beliefs = [
         <p class="eyebrow hero-eyebrow">A movement of Coloradans</p>
         <h1>Make Colorado the capital of AI.</h1>
         <p class="hero-standfirst">
-          <strong>Colorado AI</strong> is a movement so the AI era makes life better for every Coloradan.
+          <strong>Colorado Compute</strong> is a nonpartisan movement. We want Colorado to build the next
+          computers and the power behind them, use them to make state government faster, and protect
+          people from their harms.
         </p>
         <p class="hero-ctas">
           <a class="btn btn-primary" href="#join">Join the movement</a>
@@ -90,14 +92,14 @@ const beliefs = [
 
 <style>
   .hero { padding-block-start: var(--space-8); }
-  /* Two-column hero: copy left, the ColorAIdo card right. Stacks below ~60rem
+  /* Two-column hero: copy left, the assistant card right. Stacks below ~60rem
      (copy, then card), with the full-bleed ridge beneath the row either way. */
   .hero-row {
     display: grid;
     gap: var(--space-6);
   }
   @media (min-width: 60rem) {
-    /* Intentionally asymmetric (not 50/50): the ColorAIdo card is content-tall,
+    /* Intentionally asymmetric (not 50/50): the assistant card is content-tall,
        so it gets the wider track and its greeting/chips/fields reflow to fewer
        lines, which shortens it toward the copy column's height. The minmax(0,...)
        floors keep a long unbreakable chat string from blowing out the track. */
@@ -106,7 +108,7 @@ const beliefs = [
       gap: var(--space-7);
       align-items: start;
     }
-    /* Both columns top-align so the eyebrows sit on the same line. The ColorAIdo
+    /* Both columns top-align so the eyebrows sit on the same line. The assistant
        card still runs a little taller; the copy column ends naturally above it,
        with a calm, bounded separation between the pitch and the beliefs (not a
        stranding void). */

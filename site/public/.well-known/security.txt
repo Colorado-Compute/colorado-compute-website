@@ -1,4 +1,4 @@
-# Colorado AI security contact (RFC 9116).
+# Colorado Compute security contact (RFC 9116).
 # If you believe you have found a security issue with coloradoai.us, please
 # email the contact below. See SECURITY.md in the source repository for scope.
 Contact: mailto:paul@coloradoai.us

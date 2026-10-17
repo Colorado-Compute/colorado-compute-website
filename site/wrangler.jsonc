@@ -1,5 +1,5 @@
 {
-  // Colorado AI public website: static assets + the /api/join Worker.
+  // Colorado Compute public website: static assets + the /api/join Worker.
   // Workers Builds dashboard settings (not stored here): root directory site/,
   // build command "npm run build", deploy command "npx wrangler deploy",
   // build watch paths site/*. Build vars: NODE_VERSION=26 and
@@ -75,7 +75,7 @@
       "simple": { "limit": 30, "period": 60 }
     }
   ],
-  // Workers AI binding for the front-page assistant (ColorAIdo, /api/chat). Runs
+  // Workers AI binding for the front-page assistant (Ask Colorado Compute, /api/chat). Runs
   // on the Workers Free Neuron allocation (10,000 Neurons/day, resets 00:00
   // UTC). On the Free plan, once the daily allocation is spent inference fails
   // with an error (no billing, no auto-upgrade), and /api/chat degrades to its

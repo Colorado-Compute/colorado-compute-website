@@ -1,5 +1,5 @@
 ---
-// /build/models/: the five open-weight models Colorado AI demoed at Colorado
+// /build/models/: the five open-weight models Colorado Compute demoed at Colorado
 // Startup Week 2026 (Website #17). Design and every value:
 // docs/superpowers/specs/2026-09-15-open-weight-models-page.md and the mockup
 // beside it. All three graphics render at build time from DEMO_MODELS.
@@ -20,7 +20,7 @@ import { DEMO_MODELS, DEMO_GPU_GB, HOME } from "../../lib/models";
 import { MOTTO } from "../../lib/site";
 
 const description =
-  "The five open-weight models Colorado AI demoed at Colorado Startup Week 2026: what each one makes, who made it, its licence, and what it takes to run them on one rented graphics card.";
+  "The five open-weight models Colorado Compute demoed at Colorado Startup Week 2026: what each one makes, who made it, its licence, and what it takes to run them on one rented graphics card.";
 
 // Web path to a logo if the asset exists at build time, else null, so a missing
 // file falls back to the monogram tile. Mirrors logoSrc() on /partners/.
@@ -35,7 +35,7 @@ const models: DemoModelView[] = DEMO_MODELS.map((m) => ({ ...m, src: logoSrc(m.l
 <BaseLayout title="Open-weight models" description={description}>
   <section class="section container">
     <div class="ink-hero">
-      <p class="ink-eyebrow">Colorado AI · Build · Colorado Startup Week 2026</p>
+      <p class="ink-eyebrow">Colorado Compute · Build · Colorado Startup Week 2026</p>
       <h1>Everything we showed you today runs on weights anyone can download.</h1>
       <hr class="ink-rule" />
       <p class="ink-standfirst">
@@ -148,7 +148,7 @@ const models: DemoModelView[] = DEMO_MODELS.map((m) => ({ ...m, src: logoSrc(m.l
     </div>
     <p class="caption lic-note">
       We name these companies and the GPU cloud we rent as facts about the demo. None of them
-      endorses Colorado AI, and Colorado AI endorses no company. Tiles without a logo are our
+      endorses Colorado Compute, and Colorado Compute endorses no company. Tiles without a logo are our
       monograms.
     </p>
   </section>

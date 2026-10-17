@@ -16,9 +16,9 @@ import {
   raceKey,
   raceResults,
 } from "../lib/scorecard_results_general";
-import { GENERAL_ELECTION_DATE, EMAIL_PAUL } from "../lib/site";
+import { GENERAL_ELECTION_DATE, EMAIL_PAUL, LEGAL_NAME } from "../lib/site";
 
-const description = `Where the ${GENERAL_ELECTION_DATE} general-election candidates for Governor, Attorney General, U.S. Senate, and U.S. House stand on the ten Colorado AI pledges, published race by race as each one is verified.`;
+const description = `Where the ${GENERAL_ELECTION_DATE} general-election candidates for Governor, Attorney General, U.S. Senate, and U.S. House stand on the ten Colorado Compute pledges, published race by race as each one is verified.`;
 
 const legendKeys: PledgeStatus[] = ["yes", "yes_qualified", "no", "unknown"];
 
@@ -43,17 +43,17 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
     <h1>Where the candidates stand</h1>
     <hr class="page-title-rule" />
     <p class="lede">
-      Colorado AI is asking the candidates for Governor, Attorney General, U.S. Senate, and U.S.
+      Colorado Compute is asking the candidates for Governor, Attorney General, U.S. Senate, and U.S.
       House listed below to take the same ten pledges. The pledges: build the AI economy, run the
       state on AI, and protect Coloradans from real harm.
     </p>
     <p class="hero-context">
       Colorado is fortunate, as our candidates understand AI better than leaders in almost any other
-      state, and Colorado AI will work with whoever wins each race.
+      state, and Colorado Compute will work with whoever wins each race.
     </p>
     <p class="hero-context">
       Every candidate starts this election on a clean slate, and nothing from the primary carries
-      over. Colorado AI is collecting responses now.
+      over. Colorado Compute is collecting responses now.
     </p>
     <p class="hero-context">
       Each race below names its candidates, and the full pledge-by-pledge comparison appears as
@@ -68,7 +68,7 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
         <div class="rec-band">
           <p class="eyebrow rec-eyebrow">Who we recommend</p>
           <h2 id="rec-heading" class="rec-title">
-            Colorado AI supports the candidates who responded directly and took the most pledges in
+            Colorado Compute supports the candidates who responded directly and took the most pledges in
             their race.
           </h2>
           <div class="rec-grid">
@@ -89,7 +89,7 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
           <p class="eyebrow rec-eyebrow">Who we recommend</p>
           <h2 id="rec-heading" class="rec-title">Recommendations publish once responses are in.</h2>
           <p class="rec-pending-text">
-            Colorado AI recommends only a candidate who responded directly and took the most pledges
+            Colorado Compute recommends only a candidate who responded directly and took the most pledges
             in the race. A race where no candidate responds carries no recommendation.
           </p>
           <p class="rec-ask">
@@ -118,7 +118,7 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
       </li>
     </ul>
     <p class="key-note">
-      A direct response means the candidate sent positions to Colorado AI. Otherwise each pledge is
+      A direct response means the candidate sent positions to Colorado Compute. Otherwise each pledge is
       scored from the public record, Yes or No only on a clear position.
     </p>
     <p class="key-note">Until a race is verified it shows its candidates and nothing more.</p>
@@ -248,7 +248,7 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
               <p class="soon-line">
                 <span class="soon-pill">Responses coming soon</span>
                 <span>
-                  Colorado AI is asking each candidate listed here to take the same ten pledges.
+                  Colorado Compute is asking each candidate listed here to take the same ten pledges.
                   This race's comparison appears once their positions are verified.
                 </span>
               </p>
@@ -266,7 +266,7 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
   <section class="section container" aria-labelledby="method-heading">
     <h2 id="method-heading" class="method-title">Method and sources</h2>
     <p class="method-note">
-      A direct response means the candidate sent positions to Colorado AI, scored pledge by pledge. A
+      A direct response means the candidate sent positions to Colorado Compute, scored pledge by pledge. A
       platform score means the candidate did not respond, so we read their public record and mark Yes
       or No only on a clear position, sourced and never inferred.
     </p>
@@ -276,12 +276,12 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
       verified.
     </p>
     <p class="method-note">
-      The pledge wording comes from the Colorado AI framework, and candidate rosters are the Colorado
+      The pledge wording comes from the Colorado Compute framework, and candidate rosters are the Colorado
       Secretary of State's certified general-election list. The pledges are a recommendation to each
       candidate, never a mandate.
     </p>
     <p class="method-note">
-      Each race lists the major-party nominees plus any candidate Colorado AI adds by name, all
+      Each race lists the major-party nominees plus any candidate Colorado Compute adds by name, all
       asked and scored on the same terms. The other candidates on the ballot are named for the
       record.
     </p>
@@ -289,8 +289,9 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
       The June 30, 2026 primary scorecard is kept as a record at <a href="/primary/">/primary/</a>.
     </p>
     <p class="method-note disclaimer">
-      Colorado AI is a nonpartisan AI policy and advocacy movement. This page is published by
-      Colorado AI and is not authorized by, or coordinated with, any candidate or committee.
+      Colorado Compute is a nonpartisan AI policy and advocacy movement. This page is published by
+      {LEGAL_NAME} (Colorado Compute) and is not authorized by, or coordinated with, any candidate
+      or committee.
       Questions: <a href={`mailto:${EMAIL_PAUL}`}>{EMAIL_PAUL}</a>.
     </p>
   </section>

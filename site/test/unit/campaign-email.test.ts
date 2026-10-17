@@ -66,7 +66,7 @@ describe("campaign helpers", () => {
 
   it("the sender is the campaign From on the sending subdomain", () => {
     expect(CAMPAIGN_FROM.email).toBe("updates@email.coloradoai.us");
-    expect(CAMPAIGN_FROM.name).toBe("Paul Foley, Colorado AI");
+    expect(CAMPAIGN_FROM.name).toBe("Paul Foley, Colorado Compute");
   });
 });
 

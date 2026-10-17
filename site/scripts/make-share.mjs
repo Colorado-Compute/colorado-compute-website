@@ -20,9 +20,10 @@ const announcement = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" heigh
   <rect x="0" y="0" width="1200" height="16" fill="${C.pine}"/>
   <rect x="0" y="1184" width="1200" height="16" fill="${C.flagGold}"/>
   ${flagCLogo({ x: 440, y: 170, scale: 5, id: "annClip" })}
-  <text x="600" y="640" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="90" fill="${C.ink}">Join Colorado AI</text>
+  <text x="600" y="640" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="84" fill="${C.ink}">Join Colorado Compute</text>
   <rect x="540" y="678" width="120" height="6" fill="${C.flagGold}"/>
-  <text x="600" y="762" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="42" fill="${C.goldInk}">AI to serve all Coloradans.</text>
+  <text x="600" y="752" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="38" fill="${C.goldInk}">Build the next computers here,</text>
+  <text x="600" y="800" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="38" fill="${C.goldInk}">for every Coloradan.</text>
   <text x="300" y="930" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="46" fill="${C.goldInk}">Lead.</text>
   <text x="600" y="930" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="46" fill="${C.tealInk}">Govern.</text>
   <text x="900" y="930" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="46" fill="${C.sandstone}">Protect.</text>
@@ -35,10 +36,11 @@ const quote = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200
   <rect x="0" y="0" width="1200" height="16" fill="${C.flagGold}"/>
   <rect x="0" y="1184" width="1200" height="16" fill="${C.pine}"/>
   ${flagCLogo({ x: 472, y: 200, scale: 4, id: "quoteClip" })}
-  <text x="600" y="650" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="100" fill="${C.paper}">AI to serve all</text>
-  <text x="600" y="770" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="100" fill="${C.paper}">Coloradans.</text>
-  <rect x="540" y="818" width="120" height="6" fill="${C.flagGold}"/>
-  <text x="600" y="934" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="34" fill="${C.paperDim}">Join the movement at coloradoai.us</text>
+  <text x="600" y="600" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="84" fill="${C.paper}">Build the next</text>
+  <text x="600" y="700" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="84" fill="${C.paper}">computers here, for</text>
+  <text x="600" y="800" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="84" fill="${C.paper}">every Coloradan.</text>
+  <rect x="540" y="848" width="120" height="6" fill="${C.flagGold}"/>
+  <text x="600" y="954" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="34" fill="${C.paperDim}">Join the movement at coloradoai.us</text>
 </svg>`;
 
 for (const [name, svg] of [

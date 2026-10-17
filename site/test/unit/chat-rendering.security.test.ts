@@ -1,4 +1,4 @@
-// ColorAIdo output-handling guard (OWASP LLM05: Improper Output Handling).
+// Assistant (Ask Colorado Compute) output-handling guard (OWASP LLM05: Improper Output Handling).
 // The chat reply is model-generated and therefore untrusted; the widget must
 // render it as text, never as HTML, so a reply containing markup is shown
 // literally and never parsed into live nodes. The server strips markdown and em

@@ -47,11 +47,27 @@ export const CAMPAIGNS: Record<string, CampaignContent> = {
 };
 
 // Fallback when the caller omits a campaign id (preserves the runbook's bare
-// curl behavior). The driver normally passes an explicit campaign id.
+// curl behavior). The driver normally passes an explicit campaign id. Since the
+// rename this default is retired, so a bare send is refused rather than
+// re-sending the June scorecard letter.
 export const DEFAULT_CAMPAIGN_ID = SCORECARD_CAMPAIGN_ID;
 
 // Returns the content for a campaign id, or undefined for an unknown id (so the
 // handler can reject a real send to a campaign it has no content for).
 export function getCampaign(id: string): CampaignContent | undefined {
   return CAMPAIGNS[id];
+}
+
+// Campaigns written before the Colorado Compute rename (2026-10-17). Both are
+// June 2026 letters that carry the old name and motto (and the scorecard letter
+// is dated to the June 30 primary), so /api/campaign/send refuses them. Their
+// modules stay as the historical record, and the stats view still reads them.
+// A new letter gets a new module and a new id rather than reviving one of these.
+export const RETIRED_CAMPAIGN_IDS: ReadonlySet<string> = new Set([
+  SCORECARD_CAMPAIGN_ID,
+  LAUNCH_CAMPAIGN_ID,
+]);
+
+export function isRetiredCampaign(id: string): boolean {
+  return RETIRED_CAMPAIGN_IDS.has(id);
 }

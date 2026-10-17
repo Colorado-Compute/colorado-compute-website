@@ -14,7 +14,7 @@ const httpsConfig =
 // instead of being inlined into the page HTML. By default Astro inlines a
 // hoisted script when its bundled chunk is import-free and small (under Vite's
 // 4096-byte assetsInlineLimit), which is most of our island scripts (the header
-// nav toggle, ColorAIdo, the form helpers). An inline <script> would be
+// nav toggle, the assistant, the form helpers). An inline <script> would be
 // silently blocked in the browser by the site's strict, enforced
 // Content-Security-Policy `script-src 'self'` (no 'unsafe-inline'; see
 // worker/lib/security-headers.ts).
@@ -43,7 +43,7 @@ export default defineConfig({
   site: "https://coloradoai.us",
   output: "static",
   // /pledges/ is not its own page; the pledges live on the framework page. The
-  // redirect gives the path a real destination so ColorAIdo can point visitors
+  // redirect gives the path a real destination so the assistant can point visitors
   // there (and anyone who types it lands somewhere) instead of a 404. /tracker/
   // is the candidate scorecard's original slug and /candidates/ the plain-language
   // alias; both point at the live general-election scorecard (/election/, since

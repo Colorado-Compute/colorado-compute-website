@@ -53,7 +53,7 @@ describe("every built page", () => {
     }
   });
 
-  it("renders the ColorAIdo widget on the home page (CHAT_LIVE on by default)", () => {
+  it("renders the assistant widget on the home page (CHAT_LIVE on by default)", () => {
     // CHAT_LIVE defaults on, so the default build renders the assistant on the
     // home page. Guards against the flag silently flipping off (which would
     // pull the widget on the next deploy).
@@ -61,10 +61,10 @@ describe("every built page", () => {
     expect(home, "home page should be built").toBeTruthy();
     const doc = parse(home!.html);
     expect(doc.querySelector("[data-chat]")).not.toBeNull();
-    expect(home!.html).toContain("Ask ColorAIdo");
+    expect(home!.html).toContain("Ask Colorado Compute");
   });
 
-  it("says each ColorAIdo key point once (de-dup regression guard)", () => {
+  it("says each assistant key point once (de-dup regression guard)", () => {
     // Each point has one owner: persona -> greeting, topics -> the lead, the
     // identity trade-off -> the consent line, saving + IP -> the privacy note.
     // Guards against the doubled phrasing creeping back into the card.
@@ -88,7 +88,7 @@ describe("every built page", () => {
     expect(doc.querySelector("[data-gate-msg]")).not.toBeNull();
   });
 
-  it("/pledges/ is a redirect to /framework/ (where ColorAIdo points pledge questions)", () => {
+  it("/pledges/ is a redirect to /framework/ (where the assistant points pledge questions)", () => {
     const p = pages.find((x) => x.route === "/pledges/");
     expect(p, "/pledges/ should be built as a redirect stub").toBeTruthy();
     expect(p!.isRedirect, "/pledges/ should be a meta-refresh redirect").toBe(true);
@@ -154,6 +154,9 @@ describe("voice/brand discipline in rendered text", () => {
     ["old contact email", /(?:email|me)@paulnfoley\.com/],
     ["internal-only motto", /Love first,\s+love creates,\s+love protects/],
     ["'Stand with us.' fragment", /Stand with us\./],
+    // Retired by the Colorado Compute rename (2026-10-17).
+    ["retired motto 'AI to serve all Coloradans.'", /AI to serve all Coloradans/],
+    ["retired assistant name 'ColorAIdo'", /ColorAIdo/],
   ];
 
   // Body text plus head-level public copy (title + meta/og descriptions), since
@@ -394,7 +397,7 @@ describe("/one-tax/ (One tax on land, 2026-10-05)", () => {
     expect(page, "/one-tax/ should be built").toBeTruthy();
     expect(isNoindex(doc())).toBe(false);
     expect(sitemapPaths()).toContain("/one-tax/");
-    expect(doc().querySelector("title")?.textContent).toBe("One tax on land · Colorado AI");
+    expect(doc().querySelector("title")?.textContent).toBe("One tax on land · Colorado Compute");
   });
 
   it("carries the site footer, whose More group links it on every page, never the top nav", () => {

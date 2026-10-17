@@ -1,4 +1,4 @@
-// The five open-weight models Colorado AI demoed at Colorado Startup Week 2026,
+// The five open-weight models Colorado Compute demoed at Colorado Startup Week 2026,
 // rendered by src/pages/build/models.astro (Website #17). Every figure here is
 // verified and dated in docs/superpowers/specs/2026-09-15-open-weight-models-page.md;
 // change a value there first, then copy it here. Never re-derive a number. The
