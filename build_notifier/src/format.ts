@@ -101,7 +101,7 @@ function renderText(headline: string, f: BuildFacts, error: string | null): stri
 	lines.push("");
 	if (f.dashUrl) lines.push(`Build logs:  ${f.dashUrl}`);
 	if (f.commitUrl) lines.push(`Commit:      ${f.commitUrl}`);
-	lines.push("", "Colorado AI build notifier", "AI to serve all Coloradans.");
+	lines.push("", "Colorado Compute build notifier", "Build the next computers here, for every Coloradan.");
 
 	return lines.join("\n");
 }
@@ -169,8 +169,8 @@ function renderHtml(
       </tr>
       <tr>
         <td style="padding:14px 24px;border-top:1px solid ${C.mist};">
-          <span style="color:${C.stone};font-size:12px;">Colorado AI build notifier</span><br />
-          <span style="color:${C.goldInk};font-size:12px;font-weight:600;">AI to serve all Coloradans.</span>
+          <span style="color:${C.stone};font-size:12px;">Colorado Compute build notifier</span><br />
+          <span style="color:${C.goldInk};font-size:12px;font-weight:600;">Build the next computers here, for every Coloradan.</span>
         </td>
       </tr>
     </table>

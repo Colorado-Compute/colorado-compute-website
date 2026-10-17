@@ -133,7 +133,7 @@ npx wrangler tail
 | --- | --- | --- |
 | `NOTIFY_EMAIL` | `wrangler.jsonc` var | `paul@coloradoai.us` |
 | `NOTIFY_FROM` | `wrangler.jsonc` var | `builds@email.coloradoai.us` |
-| `NOTIFY_FROM_NAME` | `wrangler.jsonc` var | `Colorado AI Builds` |
+| `NOTIFY_FROM_NAME` | `wrangler.jsonc` var | `Colorado Compute Builds` |
 | `CLOUDFLARE_API_TOKEN` | Worker **secret** | (set in step 3) |
 | Queue name | `wrangler.jsonc` consumer | `coloradoai-builds-events` |
 | Events that email | `src/notify.ts` policy | failures + cancellations |

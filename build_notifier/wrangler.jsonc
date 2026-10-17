@@ -1,5 +1,5 @@
 {
-  // Colorado AI build notifier: a queue consumer that emails on failed and
+  // Colorado Compute build notifier: a queue consumer that emails on failed and
   // canceled Workers Builds. Standalone by design, so a broken coloradoai-us
   // deploy cannot also silence its own alert. Deployed by hand with
   // `npx wrangler deploy` (see README), not connected to Workers Builds.
@@ -21,7 +21,7 @@
     // (email.coloradoai.us) and match allowed_sender_addresses below.
     "NOTIFY_EMAIL": "paul@coloradoai.us",
     "NOTIFY_FROM": "builds@email.coloradoai.us",
-    "NOTIFY_FROM_NAME": "Colorado AI Builds"
+    "NOTIFY_FROM_NAME": "Colorado Compute Builds"
   },
   // Cloudflare Email Sending binding. Same mechanism as the site Worker's
   // JOIN_EMAIL path: a cloudflare:email EmailMessage built from raw MIME. The

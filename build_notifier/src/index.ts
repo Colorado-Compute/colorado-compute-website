@@ -1,5 +1,5 @@
 /**
- * Colorado AI build notifier.
+ * Colorado Compute build notifier.
  *
  * Consumes Workers Builds events from a Cloudflare Queue (Event Subscriptions)
  * and emails paul@coloradoai.us when a build fails or is canceled. A standalone
@@ -19,7 +19,7 @@ export default {
 	// A queue-only Worker has no routes; this responds to a stray hit (or a
 	// health probe) so the URL is not a bare error.
 	async fetch(): Promise<Response> {
-		return new Response("Colorado AI build notifier. This Worker has no public routes.\n", {
+		return new Response("Colorado Compute build notifier. This Worker has no public routes.\n", {
 			headers: { "content-type": "text/plain; charset=utf-8" },
 		});
 	},
