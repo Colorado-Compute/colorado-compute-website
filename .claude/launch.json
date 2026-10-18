@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "site/node_modules/.bin/wrangler",
+      "runtimeArgs": ["dev", "--config", "site/wrangler.jsonc", "--port", "8787"],
+      "port": 8787
+    },
+    {
+      "name": "site-astro-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "4321"],
+      "port": 4321
+    }
+  ]
+}

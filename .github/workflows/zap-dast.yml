@@ -1,0 +1,77 @@
+name: zap-dast
+
+# OWASP ZAP PASSIVE baseline dynamic scan. Opt-in and non-blocking: it never runs
+# on a PR and never gates a merge. Two ways to run:
+#   - workflow_dispatch: paste a Cloudflare PREVIEW URL (recommended), so the scan
+#     never touches production.
+#   - schedule (weekly): falls back to production, which is safe here because the
+#     scan is PASSIVE. The ZAP spider issues GET requests only; every /api/* route
+#     is POST-only and returns 405 to a GET, so the crawler cannot submit a form,
+#     send an email, write to D1, or spend a Workers AI Neuron. That is how the
+#     "exclude /api/*" requirement is met: by scan mode, not a brittle regex.
+# fail_action stays false, so findings are reported (job summary + report
+# artifact) for review rather than failing the run.
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "URL to scan (use a Cloudflare preview URL)"
+        required: true
+        default: "https://coloradoai.us"
+  schedule:
+    - cron: "0 18 * * 1" # Mondays, 18:00 UTC
+
+permissions:
+  contents: read
+  issues: write # ZAP opens/updates a tracking issue with the report
+
+jobs:
+  baseline:
+    name: zap-baseline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: ZAP passive baseline scan
+        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+        # Send a secret header on every request so the scan reaches the real origin
+        # instead of a Cloudflare 403 challenge page. The zone runs Super Bot Fight
+        # Mode, which challenges automated clients like ZAP; without this the scanner
+        # only ever sees Cloudflare's block page and reports that page's headers as
+        # if they were the site's (the noise behind issue #206). A WAF "Skip" custom
+        # rule (set in the Cloudflare dashboard) matches this header and skips only
+        # the bot challenge, leaving the managed ruleset and rate limits active, so a
+        # leaked header lowers the bot gate, never the real WAF. The action forwards
+        # these three env vars into the ZAP container, which turns them into a
+        # request-header replacer; the value is a GitHub Actions secret.
+        env:
+          ZAP_AUTH_HEADER: X-ZAP-Scan
+          ZAP_AUTH_HEADER_VALUE: ${{ secrets.ZAP_SCAN_HEADER_VALUE }}
+          ZAP_AUTH_HEADER_SITE: coloradoai.us
+        with:
+          target: ${{ github.event.inputs.target_url || 'https://coloradoai.us' }}
+          fail_action: false
+          allow_issue_writing: true
+          # Ignore informational-only passive alerts so the tracking issue carries
+          # signal, not noise. Per-rule rationale lives in the file itself.
+          rules_file_name: .zap/rules.tsv
+          cmd_options: "-a"
+      # Label the ZAP tracking issue from within this workflow. A standalone
+      # "on: issues" labeler cannot do it: the issue is created with the default
+      # GITHUB_TOKEN, and GitHub does not start new workflow runs from events the
+      # GITHUB_TOKEN triggers. Runs regardless of scan outcome; a no-op when there
+      # is no open ZAP issue. Tolerant if the labels do not exist yet.
+      - name: Label the ZAP tracking issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search 'ZAP Scan Baseline Report in:title' --json number --jq '.[0].number // empty')
+          if [ -z "$num" ]; then
+            echo "No open ZAP tracking issue to label."
+            exit 0
+          fi
+          gh issue edit "$num" --repo "$GITHUB_REPOSITORY" \
+            --add-label "automated,type/security" \
+            || echo "Could not add labels (do they exist yet?); continuing."
+          echo "Ensured labels on ZAP issue #$num."

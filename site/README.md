@@ -10,10 +10,10 @@ Workers Builds is connected (2026-06-10): every merge to `main` builds and deplo
 
 ## How it fits the repo
 
-- Brand colors, spacing, and radii are generated from `../01_doctrine/brand_tokens.yaml` by `scripts/sync-brand.mjs` (runs on every dev/build); the script also vendors the brand TTFs into `src/assets/fonts/`. The doctrine folder is the source of truth.
-- The design follows the candidate Brief JSX (`../04_deliverables/candidate_pack/colorado_ai_brief.jsx`) and the Movement document. Change those first, then port here.
+- Brand colors, spacing, and radii are generated into `src/styles/tokens.css` by `scripts/sync-brand.mjs` (runs on every dev/build) from `vendor/movement/brand_tokens.yaml`, a read-only copy of `01_doctrine/brand_tokens.yaml` in colorado-compute-movement. The brand TTFs in `src/assets/fonts/` are copies too (see `../VENDORED.json`). The movement doctrine folder is the source of truth; re-export from there, never edit the copies.
+- The design follows the candidate Brief JSX (`04_deliverables/candidate_pack/colorado_ai_brief.jsx` in colorado-compute-movement) and the Movement document. Change those first, then port here.
 - The ten commitments (`src/lib/scorecard.ts`) and the pillar texts (`src/lib/pillars.ts`) are verbatim from the Brief.
-- Page copy follows the voice doctrine (`../01_doctrine/writing_guide.md`); every figure traces to `../01_doctrine/policy_gotchas.md`.
+- Page copy follows the voice doctrine (`01_doctrine/writing_guide.md` in colorado-compute-movement); every figure traces to `01_doctrine/policy_gotchas.md` there.
 
 ## Commands
 

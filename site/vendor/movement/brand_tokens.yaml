@@ -1,0 +1,198 @@
+# Colorado Compute · Brand Design Tokens
+# Machine-readable source of truth for every Colorado Compute visual artifact.
+# RENAME 2026-10-17: Colorado AI became Colorado Compute (spec: 00_project_system/colorado_compute_rename_spec.md).
+# The mark, palette, type and pillar colors are unchanged; only the name and motto changed.
+# Adopted 2026-05-26. Companion to colorado_ai_brand_system_proposal.md.
+# IDENTITY UPDATE 2026-06-15: new primary logo (inverted Colorado flag "C" with a compute network) and
+# recolored core (turquoise / pine green / flag gold). Authoritative record: brand_identity_locked.md.
+# The new identity colors are added in the "Primary identity (2026-06-15)" block below. The old
+# Spruce / Granite / Sandstone pillar colors remain until the pillar remap is confirmed and propagated.
+#
+# Conventions:
+#   - All hex codes uppercase, six-digit, no shorthand.
+#   - Contrast ratios verified against WCAG 2.1 with Paper or Ink as the comparison surface.
+#   - Pillar mapping LOCKED 2026-06-15: Lead = Gold (flag_gold), Govern = Teal (alpine_teal), Protect = Terracotta (sandstone). Legacy was Spruce/Granite/Sandstone. See brand_identity_locked.md.
+
+brand:
+  name: "Colorado Compute"   # renamed 2026-10-17 (was "Colorado AI"; before that "Advance AI Colorado")
+  legal_name: "Colorado AI Action"   # 501(c)(4); Colorado Compute is its trade name. Legal notices keep this name.
+  motto: "Build the next computers here, for every Coloradan."
+  tagline: "Build the next computers here, for every Coloradan."   # motto is the standing line (was "AI to serve all Coloradans.", before that "Advance AI to serve Coloradans.")
+  hero: "The next computers can make life better for every Coloradan."   # candidate-pack and site hero line
+  contact: "paul@coloradoai.us"   # standalone repositioning 2026-06-15 (was paul@coloradostartups.org)
+  motto_internal_only: "Love first, love creates, love protects"  # never use publicly
+  # `coalition` token retired 2026-06-15 (standalone repositioning): Colorado Compute is a standalone
+  # organization, not a coalition of Colorado Startups and Let's Vibe AI. Those are now separate,
+  # independent partner organizations (see the /partners/ page), not the movement's composition.
+  adopted: "2026-05-26"
+  identity_updated: "2026-06-15"
+  renamed: "2026-10-17"
+
+logo:
+  primary: "01_doctrine/brand_assets/logo/colorado-ai-logo.svg"
+  primary_png: ["logo/colorado-ai-logo-1000.png", "logo/colorado-ai-logo-400.png"]
+  favicon: ["logo/colorado-ai-favicon-256.png", "logo/colorado-ai-favicon-64.png"]   # simplified mark, no network
+  banner: "banners/colorado-ai-banner.png"   # 2256x382 (2x of 1128x191); full set in brand_assets/README.md
+  concept: "Inverted Colorado flag: turquoise field, white middle stripe, pine green C opening right, flag-gold disc filling the C, 5 white compute-network nodes on the C."
+  note: "Use full mark at 200px+, simplified favicon mark below that. Supersedes the sunrise-and-peak mark as primary."
+
+color:
+  # Brand core (used everywhere)
+  paper:             { hex: "#F7F3EB", role: "page background, card surface",        contrast_vs_paper: 1.00 }
+  ink:               { hex: "#15191F", role: "primary text",                          contrast_vs_paper: 15.94, wcag: "AAA" }
+  stone:             { hex: "#5A6068", role: "secondary text, captions, dividers",    contrast_vs_paper: 5.74,  wcag: "AA" }
+  mist:              { hex: "#E8E4DC", role: "subtle tint background, table stripes", contrast_vs_paper: 1.15,  wcag: "decorative only" }
+  continental_gold:  { hex: "#C68A2E", role: "LEGACY muted gold (2026-06-15: superseded by flag_gold as the standard brand gold; retain only for soft print where flag_gold is too saturated)", contrast_vs_paper: 2.68, contrast_vs_ink: 5.94, wcag: "non-text on Paper (decorative only); AA body on Ink" }
+  gold_ink:          { hex: "#8B5E14", role: "readable gold for emphasis text on light backgrounds", contrast_vs_paper: 5.12, wcag: "AA" }
+
+  # Primary identity (2026-06-15): logo + recolored core. See brand_identity_locked.md.
+  turquoise:         { hex: "#22B2C2", role: "primary identity field (logo background); brightest; shapes only, not text", contrast_vs_white: 2.28, wcag: "graphic only" }
+  pine_green:        { hex: "#20543C", role: "lead green; the logo C; carries text", contrast_vs_white: 8.77, wcag: "AAA" }
+  evergreen:         { hex: "#143D2B", role: "deepest green for depth and outlines", contrast_vs_white: 12.10, wcag: "AAA" }
+  alpine_teal:       { hex: "#1C8A7C", role: "secondary; large text only on white", contrast_vs_white: 4.22, wcag: "AA large" }
+  teal_ink:          { hex: "#0F5E55", role: "teal text-safe for small text", contrast_vs_white: 7.63, wcag: "AAA" }
+  flag_gold:         { hex: "#FFC72C", role: "bright Colorado-flag gold; logo disc + bright display; shapes only, not text", contrast_vs_white: 1.49, wcag: "graphic only" }
+
+  # Pillar accents (one per page in candidate-facing materials)
+  spruce:            { hex: "#1F4E48", role: "Lead",    contrast_vs_paper: 8.46, wcag: "AAA" }
+  granite:           { hex: "#475063", role: "Govern",  contrast_vs_paper: 7.31, wcag: "AAA" }
+  sandstone:         { hex: "#8C4A2A", role: "Protect", contrast_vs_paper: 6.07, wcag: "AA" }
+
+  # Dark-mode and inverted-surface companions
+  charcoal:          { hex: "#2C2F36", role: "tint surface on Ink (non-text)",        contrast_vs_ink: 1.32 }
+  paper_dim:         { hex: "#D5D0C5", role: "dimmed Paper for body/subhead on Ink panels (no real alpha in core PDF)", contrast_vs_ink: 11.04, wcag: "AAA" }
+  stone_light:       { hex: "#B4B2A9", role: "secondary text on Ink",                 contrast_vs_ink: 8.30, wcag: "AAA" }
+  spruce_light:      { hex: "#7BB3A8", role: "Lead text on Ink",                      contrast_vs_ink: 7.44, wcag: "AAA" }
+  granite_light:     { hex: "#A8B3C2", role: "Govern text on Ink",                    contrast_vs_ink: 8.31, wcag: "AAA" }
+  sandstone_light:   { hex: "#D89568", role: "Protect text on Ink",                   contrast_vs_ink: 7.07, wcag: "AAA" }
+
+pillar_mapping:        # LOCKED 2026-06-15 (brand-coherent gold/blue/red). Was spruce/granite/sandstone.
+  Lead:    "flag_gold"     # display flag_gold #FFC72C; small text uses gold_ink #8B5E14
+  Govern:  "alpine_teal"   # display alpine_teal #1C8A7C; small text uses teal_ink #0F5E55
+  Protect: "sandstone"     # terracotta #8C4A2A, text-safe AA; the warm "red" role
+
+pillar_mapping_legacy:  # retired 2026-06-15, kept for reference
+  Lead:    "spruce"
+  Govern:  "granite"
+  Protect: "sandstone"
+
+# Canonical brand fonts (2026-06-01). In-range and embeddable inside Cowork; full rationale and
+# the role-to-font table live in 01_doctrine/font_guide.md. Source Serif 4 / Inter were retired
+# here because they cannot be embedded in the Cowork build. Vendored TTFs: 01_doctrine/brand_assets/fonts/.
+typography:
+  display:
+    family: "IBM Plex Serif"
+    fallback: ["Georgia", "Cambria", "serif"]
+    license: "SIL OFL"
+    source: "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-serif"
+    weights_used: [400, 600, 700]
+    italic: true
+  body:
+    family: "Work Sans"
+    fallback: ["system-ui", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"]
+    license: "SIL OFL"
+    source: "https://cdn.jsdelivr.net/npm/@fontsource/work-sans"
+    weights_used: [400, 500, 600, 700]
+    italic: true
+  mono:
+    family: "JetBrains Mono"
+    fallback: ["SF Mono", "Consolas", "Liberation Mono", "monospace"]
+    license: "SIL OFL"
+    source: "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono"
+    weights_used: [400, 500]
+
+type_scale:
+  # All sizes in points (pt). Body floor 10pt; 8.5pt exception for dense reference cards only.
+  hero_title:      { family: display, weight: 600, size: [36, 44], leading: 1.15, letter_spacing: -0.5 }
+  page_title:      { family: display, weight: 600, size: [26, 30], leading: 1.20, letter_spacing: -0.3 }
+  section_heading: { family: display, weight: 600, size: [18, 22], leading: 1.25 }
+  stat_headline:   { family: display, weight: 700, size: [40, 56], leading: 1.00 }
+  pullquote:       { family: display, weight: 400, style: italic, size: [16, 18], leading: 1.40 }
+  subhead:         { family: body,    weight: 600, size: [13, 14], leading: 1.30, transform: uppercase, letter_spacing: 0.6 }
+  body:            { family: body,    weight: 400, size: [10, 11], leading: 1.45 }
+  body_card_dense: { family: body,    weight: 400, size: 8.5,      leading: 1.40, note: "tight multi-column reference cards only" }
+  caption:         { family: body,    weight: 400, size: 9,        leading: 1.40, color: stone }
+  eyebrow:         { family: body,    weight: 700, size: 9,        leading: 1.20, transform: uppercase, letter_spacing: 1.2 }
+  motto:           { family: body,    weight: 600, size: [10, 11], leading: 1.30, letter_spacing: 0.3, note: "Build the next computers here, for every Coloradan. Sentence case, terminal period; standing line under hero / footers / sign-offs" }
+  metric_label:    { family: body,    weight: 600, size: [8.5, 10], leading: 1.25, note: "label directly beneath a stat_headline number" }
+  tagline:         { family: display, weight: 400, style: italic, size: [16, 18], leading: 1.40, note: "rally / Opportunity closers and pull quotes; bold-italic for inline emphasis" }
+  source_line:     { family: mono,    weight: 400, size: 8,        leading: 1.40, color: stone }
+
+spacing:
+  grid: 8                          # base unit in points
+  scale: [4, 8, 12, 16, 24, 32, 48, 64]
+  page_margin_candidate_pdf: 42    # Colorado Compute Movement PDF and Brief
+  page_margin_brookings_tier: 60   # use for hero/cover pages where authority matters most
+
+borders:
+  hairline_pt: 1                   # standard card border
+  accent_rule_pt: 1                # Gold Ink rule under page titles on Paper (Flag Gold on dark surfaces)
+  voice_up_rule_pt: 4              # Flag Gold rule in harm-content panels (dark surfaces)
+  radius_card_pt: 8
+  radius_pill_pt: 24
+
+usage_rules:
+  pillar_encoding:
+    - "One pillar color per page in candidate-facing materials, used once."
+    - "Cards have Stone border (no top stripes)."
+    - "Pillar identity is carried by the eyebrow tag, not by card decoration."
+    - "Permitted accent locations per page: eyebrow tag, takeaway stat color, single horizontal rule, pullquote left-border."
+  continental_gold:
+    - "Decorative only on Paper backgrounds: stripes, large display numbers, ornaments, marks."
+    - "Reading-safe on Ink backgrounds (5.94:1)."
+    - "For gold text on Paper, use Gold Ink (#8B5E14)."
+  icons:
+    - "Library (v5, adopted 2026-05-27): Lucide outline as baseline + curated picks from Phosphor and Material Design Icons (MDI) for concepts Lucide does not cover well, plus one Lucide composition. All licenses MIT / ISC / Apache 2.0. No custom Colorado Compute marks; the earlier 7-custom-marks plan is retired."
+    - "Single visual aesthetic: 2pt outline weight across all sources (Phosphor and MDI picks chosen to match Lucide line weight)."
+    - "Size: 14-16pt inline, 18-22pt at section headings, 24-32pt decorative, 48-64pt LinkedIn hero."
+    - "Color inherits from adjacent text; eyebrow icons take the pillar color."
+    - "Forbidden on candidate-facing pillar cards and asks lists (eyebrow does navigation; ✓ is the asks bullet)."
+    - "Exception: Unicode checkmark (✓) in Gold Ink on Paper (Flag Gold on dark surfaces) is the canonical asks-list bullet, not a Lucide icon."
+    - "Unicode symbols (✓ ★ → ← ↑ ↓) are first-class in three places: asks list, scoreboard target, inline arrows in tight cells."
+    - "Concept-to-icon manifest with license posture and fallback chains in `01_doctrine/icons.json`. Fast lookup in `01_doctrine/icons_for_claude.md`; full doctrine in `01_doctrine/icon_guide.md`."
+  photography:
+    - "No photography in candidate-facing PDFs."
+    - "Landscape photography only (no portraits) on LinkedIn and web."
+    - "Duotone treatment in Spruce or Granite required on photography."
+  forbidden:
+    - "No drop shadows."
+    - "No gradients."
+    - "No glow effects."
+    - "No emoji."
+    - "No mixing of icon families."
+    - "No top color stripes on cards."
+
+mode:
+  light:
+    background: paper
+    text: ink
+    text_secondary: stone
+    accent: continental_gold
+    accent_text: gold_ink
+  dark:
+    background: ink
+    background_tint: charcoal
+    text: paper
+    text_secondary: stone_light
+    accent: continental_gold        # reading-safe on ink
+    accent_text: continental_gold   # same; no separate variant needed
+  voice_up_harm:
+    background: sandstone           # or ink
+    text: paper
+    accent: continental_gold
+    rule_pt: 4
+    headline_size_pt: [48, 64]
+    body_size_pt: [14, 16]
+    note: "Harm-communication content only. Never mix modes in a single document."
+
+build:
+  pdf_engine: "reportlab"
+  pdf_size: "US Letter portrait (612 x 792 pt)"
+  font_loading_web: "@fontsource via cdn.jsdelivr.net (CSP-allowed)"
+  font_loading_pdf: "Brand TTFs registered and embedded at build time from 01_doctrine/brand_assets/fonts/: IBM Plex Serif (serif), Work Sans (sans), JetBrains Mono (mono). Helvetica/Courier only as a missing-font safety net. Builds fully in Cowork, no Mac step. Role table in font_guide.md."
+
+supersedes:
+  - "colorado_ai_one_pager_decisions.md (v14 visual baseline)"
+  - "one-pager-design-standards (auto-memory entry)"
+  - "icons.family = 'Tabler outline' (2026-05-26 line; superseded 2026-05-27 by Lucide baseline, extended same day to the v5 multi-source aesthetic, Lucide + curated Phosphor/MDI picks, per icon_guide.md)"
+  - "icons block 'seven custom Colorado AI marks proposed' (2026-05-26 line; superseded 2026-05-28: the v5 multi-source system requires no custom marks)"

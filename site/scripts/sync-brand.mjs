@@ -1,24 +1,25 @@
 // sync-brand.mjs
-// One-way sync from the canonical brand sources in 01_doctrine/ into site/.
-// Runs as predev/prebuild. The doctrine folder stays the source of truth;
-// everything this script writes is committed so site/ builds self-contained
-// on Workers Builds and every token change lands as a site/ diff inside the
-// build watch path.
+// One-way sync from the brand tokens into site/. Runs as predev/prebuild.
+//
+// The single definition is 01_doctrine/brand_tokens.yaml in
+// colorado-compute-movement. Its export script (scripts/export_to_sibling.mjs
+// there) copies it to site/vendor/movement/brand_tokens.yaml and copies the
+// brand fonts straight into src/assets/fonts/, recording both in VENDORED.json.
+// This script reads only the vendored copy, so site/ builds self-contained on
+// Workers Builds and every token change lands as a site/ diff inside the build
+// watch path.
 //
 // Emits src/styles/tokens.css from an ALLOWLIST of brand_tokens.yaml keys
 // (color, spacing, borders). brand.* is deliberately never read: it carries
 // strings that must not reach the public bundle.
 
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, chmodSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const repoRoot = resolve(siteRoot, "..");
-const tokensYaml = join(repoRoot, "01_doctrine", "brand_tokens.yaml");
-const fontsSrcDir = join(repoRoot, "01_doctrine", "brand_assets", "fonts");
-const fontsOutDir = join(siteRoot, "src", "assets", "fonts");
+const tokensYaml = join(siteRoot, "vendor", "movement", "brand_tokens.yaml");
 const cssOut = join(siteRoot, "src", "styles", "tokens.css");
 
 const tokens = parse(readFileSync(tokensYaml, "utf8"));
@@ -61,15 +62,5 @@ for (const banned of [
 }
 writeFileSync(cssOut, css);
 console.log(`wrote ${cssOut}`);
-
-// ---- font + license copies (mode-fixed; source TTFs are 0400 on disk) ----
-mkdirSync(fontsOutDir, { recursive: true });
-let copied = 0;
-for (const f of readdirSync(fontsSrcDir)) {
-  if (!/\.(ttf|txt)$/i.test(f)) continue;
-  const dest = join(fontsOutDir, f);
-  copyFileSync(join(fontsSrcDir, f), dest);
-  chmodSync(dest, 0o644);
-  copied += 1;
-}
-console.log(`copied ${copied} font/license files into src/assets/fonts/`);
+// The brand fonts are not copied here: the movement export writes them into
+// src/assets/fonts/ directly, and VENDORED.json pins their hashes.

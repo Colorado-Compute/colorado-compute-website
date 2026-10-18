@@ -1,0 +1,55 @@
+name: sast
+
+# Static application security testing with the free, open-source semgrep engine
+# (installed from PyPI, no third-party action, no login). Runs on PRs. Two
+# passes: an informational sweep over community security rulesets that never
+# fails the job, and a gate over this repo's own ERROR-severity rules
+# (.semgrep/colorado-ai.yml) that fails only on a real repo-specific violation
+# (today: a non-parameterized D1 query). Free on the private repo; when the repo
+# is open-sourced, CodeQL (codeql.yml) adds deeper dataflow analysis on top.
+#
+# No untrusted event input is used in any run: step.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sast-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sast:
+    name: sast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
+        with:
+          python-version: "3.12"
+      - name: Install semgrep
+        # Pinned, like every other tool this repo installs in CI (gitleaks
+        # 8.30.1, cyclonedx-npm 5.0.0, every action by SHA). An unpinned
+        # `--upgrade` runs whatever the registry serves that morning inside a
+        # job with checkout access, and the gate step below blocks merges on
+        # its behavior.
+        #
+        # Pinning costs nothing in rule freshness: the `p/security-audit` and
+        # `p/secrets` packs are fetched from the registry at scan time, so rules
+        # stay current regardless of the binary version. Dependabot does not
+        # watch this file, so bump it during the quarterly freshness review.
+        run: python -m pip install semgrep==1.177.0
+      - name: Semgrep (informational, community + repo rules)
+        run: |
+          semgrep scan \
+            --config p/security-audit \
+            --config p/secrets \
+            --config .semgrep/colorado-ai.yml \
+            --metrics off --quiet || true
+      - name: Semgrep gate (repo ERROR rules only)
+        run: |
+          semgrep scan \
+            --config .semgrep/colorado-ai.yml \
+            --severity ERROR --error --metrics off --quiet

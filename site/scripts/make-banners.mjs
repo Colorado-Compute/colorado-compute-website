@@ -11,14 +11,14 @@
 //
 // Then run make-share.mjs to copy the canonical banner into public/share/.
 import { copyFileSync, existsSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
-import { PALETTE as C, SERIF, SANS, SITE_ROOT, SHARP as sharp } from "./brand-svg.mjs";
+import { PALETTE as C, SERIF, SANS, SITE_ROOT, SHARP as sharp, movementRoot } from "./brand-svg.mjs";
 
 const NAME = "Colorado Compute";
 const MOTTO = "Build the next computers here, for every Coloradan.";
 
-const repoRoot = resolve(SITE_ROOT, "..");
+const repoRoot = movementRoot(); // writes into colorado-compute-movement 01_doctrine/brand_assets/
 const assets = join(repoRoot, "01_doctrine", "brand_assets");
 const bannerDir = join(assets, "banners");
 

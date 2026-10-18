@@ -1,0 +1,33 @@
+# gitleaks configuration for the Colorado Compute website repository.
+# Extends the upstream default ruleset (broad provider-token coverage) and then
+# allowlists the few values that are committed on purpose: Cloudflare's
+# documented Turnstile TEST credentials (always-pass, safe to publish) and the
+# example env templates that carry them. Scanned in CI by
+# .github/workflows/secret-scan.yml using the MIT-licensed gitleaks binary.
+# Carried over from colorado-compute-movement with site/ on 2026-10-18.
+
+title = "Colorado Compute website gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documented Cloudflare Turnstile TEST credentials, non-secret test fixtures, and the env example templates are safe to commit."
+regexes = [
+  # Turnstile TEST sitekey and TEST secret (Cloudflare-published, always pass).
+  '''1x00000000000000000000AA''',
+  '''1x0000000000000000000000000000000AA''',
+  '''2x0000000000000000000000000000000AA''',
+  '''3x0000000000000000000000000000000AA''',
+  # Non-secret test fixture: base64("testsecret"), the Svix signing secret the
+  # resend-webhook tests sign with (site/vitest.config.ts + test/unit + test/worker).
+  # Not a real credential; webhook signature verification runs against it offline.
+  '''dGVzdHNlY3JldA==''',
+]
+paths = [
+  '''site/\.env\.example''',
+  '''site/\.dev\.vars\.example''',
+  # The chat red-team harness intentionally contains high-entropy canary tokens
+  # (e.g. jailbreak markers) that look like keys; they are test probes, not secrets.
+  '''site/test/live/coloradoai-redteam\.mjs''',
+]

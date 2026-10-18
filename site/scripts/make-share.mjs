@@ -6,11 +6,11 @@
 //   node scripts/make-share.mjs
 //
 import { copyFileSync, mkdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
-import { PALETTE as C, SERIF, SANS, SITE_ROOT, flagCLogo, renderPng } from "./brand-svg.mjs";
+import { PALETTE as C, SERIF, SANS, SITE_ROOT, flagCLogo, renderPng, movementRoot } from "./brand-svg.mjs";
 
-const repoRoot = resolve(SITE_ROOT, "..");
+const repoRoot = movementRoot(); // the LinkedIn banner lives in colorado-compute-movement
 const outDir = join(SITE_ROOT, "public", "share");
 mkdirSync(outDir, { recursive: true });
 

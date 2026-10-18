@@ -1,0 +1,56 @@
+# Dependabot keeps dependencies current and opens PRs when a package has a known
+# vulnerability. Low-risk updates are grouped into a single PR to keep review light.
+# A cooldown (npm only; the option is not supported for the github-actions ecosystem)
+# holds brand-new releases back so a compromised fresh version is usually flagged or
+# yanked before Dependabot proposes it; majors wait longer to arrive once the x.0.0
+# churn has settled. Security/CVE updates bypass the cooldown.
+# Every PR is still merged by hand (see SECURITY.md).
+#
+# COVERAGE: both npm projects (site/, build_notifier/) and the workflow actions.
+# Moved here from colorado-compute-movement with site/ and build_notifier/ on 2026-10-18.
+version: 2
+updates:
+  # Website npm dependencies (package.json lives in site/).
+  - package-ecosystem: "npm"
+    directory: "/site"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7         # patch + minor: quarantine fresh releases for a week
+      semver-major-days: 30   # majors wait a month: adopt them once settled, deliberately
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Build-failure notifier Worker npm dependencies (package.json lives in build_notifier/).
+  # Same cooldown and grouping as site/ so review stays light.
+  - package-ecosystem: "npm"
+    directory: "/build_notifier"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Versions of the GitHub Actions used by the workflows in .github/workflows/.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # No cooldown: the cooldown option is not supported for the github-actions ecosystem.
+    # Actions are SHA-pinned, so each bump is already a reviewed SHA change.
+    groups:
+      actions:
+        update-types:
+          - "minor"
+          - "patch"

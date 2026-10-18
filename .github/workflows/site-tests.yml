@@ -1,0 +1,126 @@
+name: site-tests
+
+# Required gate on main, so it MUST report a status on every PR. A path-filtered
+# trigger (the previous setup) never reports on PRs that miss the path, e.g. docs,
+# doc files, or other .github files, which permanently blocks their merge
+# waiting on a check that can never run. So this runs on every PR and decides
+# internally: the heavy layers (astro check + unit + Worker integration via
+# `npm run test:full`) run only when site/ (or this workflow) actually changed;
+# otherwise the job passes in a few seconds. Net effect: doc-only PRs stay cheap
+# and merge cleanly, site PRs get the full gate. The Playwright E2E layer stays
+# local-first and is intentionally not run here.
+#
+# The Playwright E2E layer runs as a SECOND job, site-e2e, on the same trigger
+# and the same internal path check. It was local-only until 2026-09-21, and it
+# silently rotted: `npm run test:e2e` had been failing on main for some time
+# (Astro 7.3 detaches `astro preview` into the background when it detects an AI
+# agent, which breaks Playwright's foreground webServer contract) and nothing in
+# CI noticed, because test:full does not include test:e2e. 33 specs of public-site
+# coverage, including the axe accessibility pass, were dark. It is a separate job
+# rather than another step in site-tests so an E2E failure is legible on its own
+# and so the two run in parallel; the cost is a second npm ci.
+#
+# This job also carries the per-PR dependency-audit gate: npm audit scoped to
+# PRODUCTION deps at moderate or worse (`--omit=dev --audit-level=moderate`).
+# Production advisories are rare and high-signal, so blocking a PR on them is
+# worth it. The noisier dev-tooling advisories stay weekly and informational in
+# npm-audit.yml, which preserves the "a copy edit should not fail because an
+# unrelated dev CVE dropped this morning" property. The gate only runs when
+# site/ changed (so doc-only PRs are unaffected) and runs before the test suite
+# so a vulnerable shipped dependency fails fast.
+on:
+  pull_request:
+
+# Cancel superseded runs on the same PR branch to avoid stacking minutes.
+concurrency:
+  group: site-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-tests:
+    name: site-tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+      - name: Detect site changes
+        id: changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --name-only "$BASE_SHA" HEAD \
+               | grep -qE '^(site/|\.github/workflows/site-tests\.yml$)'; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+            echo "site/ (or this workflow) changed; running the website test suite."
+          else
+            echo "site=false" >> "$GITHUB_OUTPUT"
+            echo "No site/ changes in this PR; the website test suite does not apply, passing."
+          fi
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        if: steps.changes.outputs.site == 'true'
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        if: steps.changes.outputs.site == 'true'
+      - name: Audit gate (production deps, moderate or worse)
+        if: steps.changes.outputs.site == 'true'
+        run: npm audit --omit=dev --audit-level=moderate
+      - run: npm run test:full
+        if: steps.changes.outputs.site == 'true'
+
+  site-e2e:
+    name: site-e2e
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+      - name: Detect site changes
+        id: changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --name-only "$BASE_SHA" HEAD \
+               | grep -qE '^(site/|\.github/workflows/site-tests\.yml$)'; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+            echo "site/ (or this workflow) changed; running the Playwright E2E suite."
+          else
+            echo "site=false" >> "$GITHUB_OUTPUT"
+            echo "No site/ changes in this PR; the E2E suite does not apply, passing."
+          fi
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        if: steps.changes.outputs.site == 'true'
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        if: steps.changes.outputs.site == 'true'
+      # Chromium only. The suite is one Playwright project (Desktop Chrome), so
+      # installing the other engines would triple the download for nothing.
+      # --with-deps pulls the system libraries the runner image does not ship.
+      # Roughly a minute, and only on PRs that touch site/.
+      - name: Install the Playwright browser
+        if: steps.changes.outputs.site == 'true'
+        run: npx playwright install --with-deps chromium
+      # Builds the site and serves dist/ itself, via the webServer entry in
+      # playwright.config.ts. CI is set, so it always starts its own server
+      # rather than reusing one.
+      - run: npm run test:e2e
+        if: steps.changes.outputs.site == 'true'
+      - name: Upload the Playwright report on failure
+        if: failure() && steps.changes.outputs.site == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: playwright-report
+          path: site/test-results/
+          retention-days: 7

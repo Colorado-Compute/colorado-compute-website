@@ -1,0 +1,92 @@
+name: npm-audit
+
+# Weekly dependency-vulnerability scan for EVERY npm project in the repo. Scheduled
+# rather than run per-PR, so a newly disclosed advisory surfaces on its own without
+# blocking unrelated work (a copy edit should not fail because an unrelated CVE
+# dropped that morning).
+#
+# Two steps per project: an informational one that always logs the full advisory
+# table for visibility, and a gate that fails on HIGH or critical advisories. See
+# SECURITY.md before lowering the threshold.
+#
+# SCOPE (widened 2026-09-21). This ran against site/ only, which left build_notifier/
+# unscanned even though it is a second npm project with its own lockfile. It had
+# drifted to 6 HIGH advisories (5 undici, plus sharp/libvips/libheif via miniflare)
+# because nothing was watching it: the gate existed and was simply aimed at one of the
+# two directories that needed it. The matrix below is what stops that reopening, so
+# add a leg here whenever a new package.json lands (the coverage note in
+# .github/dependabot.yml tracks the same list, including what is deliberately out).
+#
+# fail-fast is off so one project's advisory does not hide the other's.
+#
+# The advisories previously present in site/ (esbuild, undici, ws via miniflare) were
+# cleared by bumping wrangler and @cloudflare/vitest-pool-workers plus an esbuild
+# override; only moderate dev-tooling advisories (yaml) remain, below the gate.
+#
+# 2026-10-05: this gate did its job. The scheduled run went red on BOTH legs over a
+# fresh batch of undici advisories (range 7.0.0 to 7.29.0, including HIGH), reaching
+# each project through miniflare. Cleared by bumping wrangler to ^4.147.0 in both,
+# whose miniflare already ships the patched undici, plus two narrower fixes in site/:
+#   - overrides."miniflare".undici ^7.29.1, SCOPED rather than global because the
+#     top-level undici is 8.x and a global override would downgrade it. It exists
+#     because @cloudflare/vitest-pool-workers@0.22.0 (already the latest) hard-pins
+#     an older miniflare, so a bump alone could not reach that copy. Drop this
+#     override once vitest-pool-workers ships a miniflare carrying undici >= 7.29.1.
+#   - http-cache-semantics resolved up to 4.3.0 via `npm update`, NOT an override:
+#     astro's own range (^4.2.0) already allowed the patched version, so the lockfile
+#     was simply pinning it low. Prefer this over an override whenever the declared
+#     range already permits the fix; an override you do not need is one more thing
+#     to remember to remove.
+# This note was written by a parallel session in PR #261, which reached the same fix
+# independently 11 minutes after this branch opened; it is kept because it records
+# the reasoning and the removal condition better than this branch did.
+#
+# 2026-10-08: two more HIGHs were published after that branch's CI ran. Neither is
+# undici, and both were already on main.
+#   - source-map-js 1.2.1 (GHSA-68fv-2mgg-jv7q, fixed in 1.2.2), in both projects. In
+#     site/ it sits on a PRODUCTION path through astro, so it also failed the per-PR
+#     gate in site-tests.yml. Resolved up to 1.2.2 via `npm update`, NOT an override:
+#     every parent (postcss, magicast, css-tree) already declares a ^1.x range.
+#   - sharp 0.35.4 (GHSA-wq5f-xc86-pv6w, fixed in 0.35.5), in build_notifier/ only,
+#     through wrangler's miniflare, which pins sharp EXACTLY at 0.35.4. An update
+#     cannot move an exact pin, so build_notifier/ gains overrides.sharp ^0.35.5, the
+#     same override site/ already carries. wrangler 4.149.0 ships a miniflare pinning
+#     sharp 0.35.5, but it was hours old and inside the 7-day cooldown set in
+#     .github/dependabot.yml. Drop this override once build_notifier/ is on wrangler
+#     4.149.0 or later.
+#
+# This workflow takes no event input into any run: step, so it is not exposed
+# to workflow command-injection.
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays, 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    name: npm-audit (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [site, build_notifier]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          # site/.nvmrc is the repo-wide Node pin; build_notifier/ has no .nvmrc of
+          # its own and deliberately shares it rather than drifting to a second pin.
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - run: npm ci
+      - name: Audit (informational, full report)
+        run: npm audit || true
+      - name: Audit gate (fail on high)
+        run: npm audit --audit-level=high

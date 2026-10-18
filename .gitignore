@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+**/.DS_Store
+._*
+
+# Claude Code personal overrides (each member's own; never shared)
+.claude/settings.local.json
+
+# Claude Code git worktrees (local isolation runs; never shared)
+.claude/worktrees/
+
+# Skills installed into .claude/skills/ by other tools. This repo vendors no
+# skills; the project's skills live in colorado-compute-movement.
+.claude/skills/
+
+# Local-only files (never pushed)
+local/
+
+# Editor cruft
+.idea/
+*.swp
+*.swo
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Website build (site/); no trailing slash so the worktree-setup symlink is ignored too
+node_modules
+site/dist/
+site/.astro/
+site/.wrangler/
+site/.dev.vars
+site/.env
+# wrangler also writes local state at the repo root when run with --config site/...
+.wrangler/
+
+# Playwright MCP debris
+.playwright-mcp/

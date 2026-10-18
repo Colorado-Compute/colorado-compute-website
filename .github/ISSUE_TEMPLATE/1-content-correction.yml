@@ -1,0 +1,38 @@
+name: Content correction
+description: A specific file is out of date, wrong, or needs sharper sourcing.
+title: "[content]: "
+labels: ["type/content", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a problem tied to one file. If your point is strategic, or it names a non-public person, use the links on the previous screen instead.
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: The repo path of the file that needs a change.
+      placeholder: site/src/pages/index.astro
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: What is out of date, inaccurate, or missing.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: The change you would make, as specifically as you can.
+    validations:
+      required: false
+  - type: textarea
+    id: source
+    attributes:
+      label: Source (if a figure, date, or citation)
+      description: Where the corrected fact comes from. The movement does not publish a number it cannot source.
+    validations:
+      required: false
