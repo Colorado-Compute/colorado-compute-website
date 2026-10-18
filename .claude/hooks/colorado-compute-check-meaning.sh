@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # Meaning-integrity advisory tripwire for the public website copy.
-# Mirrors colorado-ai-check-readability.sh in shape. Non-destructive: this only
+# Mirrors colorado-compute-check-readability.sh in shape. Non-destructive: this only
 # warns (stderr + exit 2), it never blocks the edit.
 #
 # A shell hook cannot judge meaning. It detects the deterministic SYMPTOMS of a
 # cut that dropped load-bearing content, by diffing the just-edited working file
 # against its committed version (HEAD). This is GOING-FORWARD only: it catches
 # loss while a block is being shortened in an uncommitted session. It is silent
-# on already-committed loss; that is the job of `/colorado-ai-meaning-check`.
+# on already-committed loss; that is the job of `/colorado-compute-meaning-check`.
 #
 # Source of truth: 01_doctrine/writing_guide.md section 8.9 ("Meaning integrity:
-# short is not the same as clear"). The judgment read is /colorado-ai-meaning-check;
-# the repair is @colorado-ai-meaning-reviewer or the colorado-ai-simplify-copy skill.
+# short is not the same as clear"). The judgment read is /colorado-compute-meaning-check;
+# the repair is @colorado-compute-meaning-reviewer or the colorado-compute-simplify-copy skill.
 #
 # EXPECT TUNING. These are heuristics. The .ts copy modules are code plus prose,
 # so figure/entity diffing will over-flag on code constants and reworded figures.
@@ -98,6 +98,6 @@ fi
   echo ""
   echo "These are symptoms of a cut that may have dropped load-bearing content, not a verdict."
   echo "Source of truth: 01_doctrine/writing_guide.md section 8.9 (Meaning integrity)."
-  echo "Run /colorado-ai-meaning-check for the judgment read; repair with @colorado-ai-meaning-reviewer or the colorado-ai-simplify-copy skill."
+  echo "Run /colorado-compute-meaning-check for the judgment read; repair with @colorado-compute-meaning-reviewer or the colorado-compute-simplify-copy skill."
 } >&2
 exit 2

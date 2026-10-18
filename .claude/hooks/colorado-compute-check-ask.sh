@@ -7,7 +7,7 @@
 # suppresses it.
 #
 # Source of truth: the commitment-bar-and-mobilization memory and CLAUDE.md's
-# endorsement ask. Candidate-facing detection mirrors colorado-ai-check-voice.sh.
+# endorsement ask. Candidate-facing detection mirrors colorado-compute-check-voice.sh.
 
 input="$(cat)"
 
@@ -22,7 +22,7 @@ case "$file_path" in
 esac
 [ -f "$file_path" ] || exit 0
 
-# Worktree-safe skip (repo-relative; see colorado-ai-check-voice.sh).
+# Worktree-safe skip (repo-relative; see colorado-compute-check-voice.sh).
 dir="$(dirname "$file_path")"
 if prefix="$(git -C "$dir" rev-parse --show-prefix 2>/dev/null)"; then
   rel="/${prefix}$(basename "$file_path")"

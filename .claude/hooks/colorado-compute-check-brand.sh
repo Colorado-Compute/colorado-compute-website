@@ -38,13 +38,13 @@ fi
 # Skip files that are explicitly historical or research-context
 case "$rel" in
   */colorado_ai_one_pager_decisions.md) exit 0 ;;
-  */colorado_ai_brand_system_proposal.md) exit 0 ;;  # contains research-context hex codes by design
+  */colorado_compute_brand_system_proposal.md) exit 0 ;;  # contains research-context hex codes by design
   */sources_and_research.md) exit 0 ;;
   */colorado_ai_pdf_design_principles.md) exit 0 ;;
   */content_checklist.md) exit 0 ;;  # documents banned terms verbatim as checklist items
   */cheat_card.md) exit 0 ;;          # one-page reference catalogs banned terms
   */policy_gotchas.md) exit 0 ;;      # the canonical banned-term register
-  */colorado-ai-design-check.md) exit 0 ;;  # documents forbidden effects verbatim
+  */colorado-compute-design-check.md) exit 0 ;;  # documents forbidden effects verbatim
   */pull_request_template.md) exit 0 ;;  # documents banned terms verbatim
   */CONTRIBUTING.md) exit 0 ;;            # documents banned terms verbatim
   */README.md) exit 0 ;;                 # documents banned terms verbatim (the never-do list); matches the voice hook and block-the-worst skip-lists
@@ -56,7 +56,7 @@ case "$rel" in
 esac
 
 # ----- Preserved "[DONE]" task blocks are frozen history, not live copy -----
-# Mirrors the block of the same name in colorado-ai-check-voice.sh; see it for the
+# Mirrors the block of the same name in colorado-compute-check-voice.sh; see it for the
 # full rationale and the 2026-09-21 measurements. In short: a "## Task #N: ... [DONE]"
 # block is the close record of finished work and quotes the banned terms the task
 # existed to remove, so flagging it is noise; live blocks stay checked because a
@@ -67,7 +67,7 @@ esac
 # line numbers. Fails open to the real file if mktemp or awk is unavailable.
 scan_path="$file_path"
 if grep -q '^## Task #.*\[DONE' "$file_path" 2>/dev/null; then
-  if tmp_scan="$(mktemp "${TMPDIR:-/tmp}/colorado-ai-brand-scan.XXXXXX" 2>/dev/null)"; then
+  if tmp_scan="$(mktemp "${TMPDIR:-/tmp}/colorado-compute-brand-scan.XXXXXX" 2>/dev/null)"; then
     if awk '/^## Task #/ { frozen = ($0 ~ /\[DONE/) } { print frozen ? "" : $0 }' \
          "$file_path" > "$tmp_scan" 2>/dev/null; then
       scan_path="$tmp_scan"
@@ -138,7 +138,7 @@ esac
 
 # Forbidden brand terms
 # Note: "March 26" stale-date check is intentionally NOT here; figure discipline
-# lives in colorado-ai-check-voice.sh (which uses contextual matching).
+# lives in colorado-compute-check-voice.sh (which uses contextual matching).
 if hits="$(grep -niE 'Big Tech|\\\$8\\.9B by 2034' "$scan_path")"; then
   while IFS= read -r line; do
     warnings+=("Forbidden brand term or stale figure: ${line}")

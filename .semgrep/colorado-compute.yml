@@ -4,7 +4,7 @@
 # .github/workflows/sast.yml; these encode the two invariants this codebase
 # most cares about.
 rules:
-  - id: colorado-ai-d1-no-string-concatenation
+  - id: colorado-compute-d1-no-string-concatenation
     languages: [typescript, javascript]
     severity: ERROR
     message: >
@@ -15,7 +15,7 @@ rules:
       - pattern: $DB.prepare($A + $B)
       - pattern: $DB.prepare(`...${$X}...`)
 
-  - id: colorado-ai-no-html-sink-for-untrusted-content
+  - id: colorado-compute-no-html-sink-for-untrusted-content
     languages: [typescript, javascript]
     severity: WARNING
     message: >

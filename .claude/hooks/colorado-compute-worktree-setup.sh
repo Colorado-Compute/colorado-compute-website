@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# colorado-ai-worktree-setup.sh
+# colorado-compute-worktree-setup.sh
 #
 # Make a fresh git worktree build-ready without a manual `npm install`.
 #
@@ -43,7 +43,7 @@ command -v npm >/dev/null 2>&1 || { log "npm not found; run 'npm ci' in site/.";
 
 quiet_ci() {  # quiet_ci <dir> : run npm ci quietly, surfacing only failures
   local dir="$1" out
-  out="$(mktemp 2>/dev/null || echo /tmp/colorado-ai-wt-ci.log)"
+  out="$(mktemp 2>/dev/null || echo /tmp/colorado-compute-wt-ci.log)"
   if ( cd "$dir" && npm ci --no-audit --no-fund --loglevel=error ) >"$out" 2>&1; then
     rm -f "$out"; return 0
   fi

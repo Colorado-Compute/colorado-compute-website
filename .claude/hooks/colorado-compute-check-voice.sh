@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Voice-doctrine guard. Mirrors colorado-ai-check-brand.sh in shape and runs the full
+# Voice-doctrine guard. Mirrors colorado-compute-check-brand.sh in shape and runs the full
 # voice/figure/term catalog from 01_doctrine/writing_guide.md section 6 and section 7.
 # Non-destructive: this only warns. 01_doctrine/writing_guide.md is the source of truth.
 #
 # Scope: this hook does the mechanical checks (regex on terms, stale figures,
 # banned openers, personal motto leakage). The structural checks (four-layer
 # harm structure, vision-forward framing, the current/future/align arc)
-# are handled by /colorado-ai-voice-check and @colorado-ai-voice-reviewer, not by this hook.
+# are handled by /colorado-compute-voice-check and @colorado-compute-voice-reviewer, not by this hook.
 
 input="$(cat)"
 
@@ -42,7 +42,7 @@ fi
 
 # Files where the rules and terms are intentionally listed verbatim. Skip.
 # Every entry below must name a git-tracked file; an arm matching nothing protects
-# nothing. Guarded by 06_tooling_tests/contracts/colorado_ai_hook_exempt_lists.test.mjs.
+# nothing. Guarded by 06_tooling_tests/contracts/colorado_compute_hook_exempt_lists.test.mjs.
 case "$rel" in
   */writing_guide.md) exit 0 ;;
   */CLAUDE.md) exit 0 ;;
@@ -61,8 +61,8 @@ case "$rel" in
   */project_context.md) exit 0 ;;
   */glossary.md) exit 0 ;;
   */ai_compute_by_function.md) exit 0 ;;
-  */colorado_ai_longform.md) exit 0 ;;
-  */colorado_ai_brand_system_proposal.md) exit 0 ;;
+  */colorado_compute_longform.md) exit 0 ;;
+  */colorado_compute_brand_system_proposal.md) exit 0 ;;
   */brand_application_kit.md) exit 0 ;;
   */icon_guide.md) exit 0 ;;
   */colorado_ai_one_pager_decisions.md) exit 0 ;;
@@ -93,13 +93,13 @@ esac
 #
 # Keyed off the heading structure, not a filename list, so there is no new list to
 # rot. Same live-vs-preserved rule the word-budget check uses in
-# colorado-ai-end-task-drift-check.sh.
+# colorado-compute-end-task-drift-check.sh.
 #
 # Frozen lines are BLANKED, never removed, so every grep below still reports true
 # line numbers. Fails open to the real file if mktemp or awk is unavailable.
 scan_path="$file_path"
 if grep -q '^## Task #.*\[DONE' "$file_path" 2>/dev/null; then
-  if tmp_scan="$(mktemp "${TMPDIR:-/tmp}/colorado-ai-voice-scan.XXXXXX" 2>/dev/null)"; then
+  if tmp_scan="$(mktemp "${TMPDIR:-/tmp}/colorado-compute-voice-scan.XXXXXX" 2>/dev/null)"; then
     if awk '/^## Task #/ { frozen = ($0 ~ /\[DONE/) } { print frozen ? "" : $0 }' \
          "$file_path" > "$tmp_scan" 2>/dev/null; then
       scan_path="$tmp_scan"
@@ -338,7 +338,7 @@ if [ ${#warnings[@]} -gt 0 ]; then
     fi
     echo ""
     echo "Source of truth: 01_doctrine/writing_guide.md (sections 4, 6, 7)."
-    echo "Run /colorado-ai-voice-check for the structural pass."
+    echo "Run /colorado-compute-voice-check for the structural pass."
   } >&2
   exit 2
 fi

@@ -12,7 +12,7 @@ Email **paul@coloradoai.us** with what you found, how to reproduce it, and what 
 ## Controls in this repo
 
 - `secret-scan`: gitleaks over the full history (`.gitleaks.toml` allowlists only Cloudflare's published Turnstile TEST keys and named test fixtures).
-- `sast`: semgrep, with a blocking gate on this repo's own rules (`.semgrep/colorado-ai.yml`, for example parameterized D1 queries).
+- `sast`: semgrep, with a blocking gate on this repo's own rules (`.semgrep/colorado-compute.yml`, for example parameterized D1 queries).
 - `npm-audit` and `sbom`: dependency advisories and a CycloneDX bill of materials for both npm projects.
 - `zap-dast`: a scheduled OWASP ZAP baseline scan of the live site. It authenticates past the Cloudflare WAF with the `ZAP_SCAN_HEADER_VALUE` secret, which must equal the value in the matching Cloudflare WAF Skip rule. Rotate both together.
 - `vendored-copies`: blocks hand edits to files copied from `colorado-compute-movement`.

@@ -2,7 +2,7 @@ name: voice-check
 
 # Free, deterministic voice + brand check on the CHANGED content files in a PR. It
 # reuses the SAME hook scripts the local Claude Code harness and .githooks/pre-commit
-# run (.claude/hooks/colorado-ai-check-voice.sh + colorado-ai-check-brand.sh), so there
+# run (.claude/hooks/colorado-compute-check-voice.sh + colorado-compute-check-brand.sh), so there
 # is NO AI and NO paid dependency. It is the free analog of a paid "PR doctrine bot,"
 # and it fills the real gap: those hooks never run for a web/plain-git PR or for a
 # GitHub cloud agent, and CI did not otherwise gate voice on content files. See
@@ -37,8 +37,8 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -uo pipefail
-          VOICE_HOOK=".claude/hooks/colorado-ai-check-voice.sh"
-          BRAND_HOOK=".claude/hooks/colorado-ai-check-brand.sh"
+          VOICE_HOOK=".claude/hooks/colorado-compute-check-voice.sh"
+          BRAND_HOOK=".claude/hooks/colorado-compute-check-brand.sh"
           if [ ! -r "$VOICE_HOOK" ] || [ ! -r "$BRAND_HOOK" ]; then
             echo "voice/brand hooks not found; nothing to check." >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -108,7 +108,7 @@ jobs:
           else
             {
               echo
-              echo "**$findings file(s) flagged.** Advisory only. Fix per 01_doctrine/writing_guide.md and policy_gotchas.md in colorado-compute-movement, or run /colorado-ai-voice-check from a movement session."
+              echo "**$findings file(s) flagged.** Advisory only. Fix per 01_doctrine/writing_guide.md and policy_gotchas.md in colorado-compute-movement, or run /colorado-compute-voice-check from a movement session."
             } >> "$GITHUB_STEP_SUMMARY"
           fi
           exit 0 # advisory: always succeed
