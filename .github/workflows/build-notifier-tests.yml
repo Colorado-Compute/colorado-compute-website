@@ -36,7 +36,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No build_notifier/ changes in this PR; the notifier test suite does not apply, passing."
           fi
-      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
         if: steps.changes.outputs.changed == 'true'
         with:
           # Follow the repo's single Node pin rather than hardcoding a major.
