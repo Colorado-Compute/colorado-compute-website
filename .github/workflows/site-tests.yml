@@ -52,10 +52,13 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          # zap-dast.yml and .zap/ are in the filter because
+          # test/unit/zap-dast-config.security.test.ts pins them; without them an
+          # edit to the scan config alone would skip the test that guards it.
           if git diff --name-only "$BASE_SHA" HEAD \
-               | grep -qE '^(site/|\.github/workflows/site-tests\.yml$)'; then
+               | grep -qE '^(site/|\.github/workflows/(site-tests|zap-dast)\.yml$|\.zap/)'; then
             echo "site=true" >> "$GITHUB_OUTPUT"
-            echo "site/ (or this workflow) changed; running the website test suite."
+            echo "site/ (or this workflow, or the ZAP scan config) changed; running the website test suite."
           else
             echo "site=false" >> "$GITHUB_OUTPUT"
             echo "No site/ changes in this PR; the website test suite does not apply, passing."
