@@ -36,14 +36,16 @@ if (!existsSync(manifestFile)) {
 let manifest;
 try {
   manifest = JSON.parse(readFileSync(manifestFile, "utf8"));
-  if (typeof manifest.files !== "object" || manifest.files === null) throw new Error("no files map");
+  if (!Array.isArray(manifest.files) || manifest.files.some((f) => typeof f?.path !== "string" || typeof f?.sha256 !== "string")) {
+    throw new Error("files is not a list of {path, sha256}");
+  }
 } catch (e) {
   warn(`could not verify vendored copies: VENDORED.json is unreadable (${e.message}).`);
   process.exit(0);
 }
 
 const problems = [];
-for (const [rel, expected] of Object.entries(manifest.files)) {
+for (const { path: rel, sha256: expected } of manifest.files) {
   const file = path.join(root, rel);
   if (!existsSync(file)) {
     problems.push(`missing: ${rel}`);
@@ -53,7 +55,7 @@ for (const [rel, expected] of Object.entries(manifest.files)) {
   if (actual !== expected) problems.push(`edited by hand: ${rel}`);
 }
 
-const n = Object.keys(manifest.files).length;
+const n = manifest.files.length;
 if (problems.length) {
   console.error(`check_vendored: ${problems.length} of ${n} vendored copies do not match VENDORED.json:`);
   for (const p of problems) console.error(`  - ${p}`);
