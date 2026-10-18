@@ -136,7 +136,7 @@ const FONT_MONO = "'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace";
 // clients strip SVG, so the simplified mark (C + gold disc, no network) is used:
 // it stays crisp at the 32-44px sizes here, where the full network would blur.
 // It is a self-contained color tile, so it survives dark-mode auto-inversion.
-const LOGO_PATH = "/brand/colorado-ai-mark-256.png";
+const LOGO_PATH = "/brand/colorado-compute-mark-256.png";
 
 // A paragraph in the body voice, used for the founder-letter prose blocks.
 function p(text: string): string {
