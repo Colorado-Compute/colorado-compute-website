@@ -1,0 +1,6 @@
+# Exact gitleaks findings reviewed and accepted. One fingerprint per line.
+# 2026-10-18: a false positive in this repo's first scaffold commit. VENDORED.json then
+# put the path site/vendor/movement/brand_tokens.yaml on the same line as its sha256,
+# which the generic-api-key rule reads as a key. The format was fixed in the next
+# commit (path and hash on separate lines); this pins only that historical line.
+53dd84ae845100e99c3f10a792cf91f5843598a1:VENDORED.json:generic-api-key:33
