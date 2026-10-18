@@ -2,8 +2,9 @@
 // Deterministic readability / copy-density linter for the public website.
 // Measures every prose block in the site's copy and flags blocks that exceed
 // the scannability ceiling in 01_doctrine/writing_guide.md section 8.9 ("Web
-// copy: the same ceiling, now enforced"). That doctrine is the source of truth;
-// the thresholds below cite it, they do not invent it.
+// copy: the same ceiling, now enforced") in colorado-compute-movement. That
+// doctrine is the source of truth; the thresholds below cite it, they do not
+// invent it.
 //
 // Two extraction adapters feed one analysis core:
 //   A. structured import of the .ts data modules (pillars / pillar_pages /
@@ -210,7 +211,8 @@ async function dataFindings(only) {
     try {
       const { SCORECARD } = await import("../src/lib/scorecard.ts");
       const file = "src/lib/scorecard.ts";
-      // Locked: synced from 02_framework/pledges.md. INFO only, never enforced.
+      // Locked: synced from 02_framework/pledges.md in colorado-compute-movement.
+      // INFO only, never enforced.
       for (const group of SCORECARD) {
         for (const item of group.items) {
           out.push(makeFinding({ file, label: `${item.id}.text`, text: item.text, status: "locked" }));
@@ -410,7 +412,7 @@ function formatReport(findings) {
   lines.push(
     `Summary: ${counts.FAIL} FAIL (${counts.hardFail} hard-gated), ${counts.FLAG} FLAG, ${counts.OK} OK, ${counts.INFO} INFO across ${byFile.size} files.`,
   );
-  lines.push("Source of truth: 01_doctrine/writing_guide.md section 8.9 (Web copy).");
+  lines.push("Source of truth: 01_doctrine/writing_guide.md section 8.9 (Web copy) in colorado-compute-movement.");
   return lines.join("\n");
 }
 

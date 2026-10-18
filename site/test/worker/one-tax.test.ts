@@ -16,7 +16,8 @@ import { server } from "./server";
 // GET /api/one-tax/lookup and /api/one-tax/point, with every upstream mocked:
 // the Colorado address points and parcels (gis.colorado.gov) and the U.S.
 // Census geocoder. msw.ts fails any test that reaches one of those hosts
-// without a stub. Spec: docs/superpowers/specs/2026-10-05-one-tax-page.md.
+// without a stub. Spec: docs/superpowers/specs/2026-10-05-one-tax-page.md in
+// colorado-compute-movement.
 
 const ORIGIN = "https://coloradoai.us";
 const TRACT = "08031002701";

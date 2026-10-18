@@ -1,10 +1,10 @@
 // The candidate-scorecard campaign: the first bulk send to the opted-in list.
 // Content is built from the canonical ten-pledge SCORECARD (src/lib/scorecard.ts,
-// itself synced from 02_framework/pledges.md), so the public, directional pledge
-// wording stays in one place. Pure string builders (no I/O), unit-tested in
-// plain Node. Voice: abundance first, one clear ask, motto with its period, no
-// em dashes. CAN-SPAM footer and a visible one-click unsubscribe are required on
-// every send.
+// itself synced from 02_framework/pledges.md in colorado-compute-movement), so the
+// public, directional pledge wording stays in one place. Pure string builders
+// (no I/O), unit-tested in plain Node. Voice: abundance first, one clear ask,
+// motto with its period, no em dashes. CAN-SPAM footer and a visible one-click
+// unsubscribe are required on every send.
 
 import { SCORECARD } from "../../../src/lib/scorecard";
 import { CAMPAIGN_REPLY_TO, escapeHtml, greetingName, POSTAL_ADDRESS, SITE_ORIGIN } from "../campaign";

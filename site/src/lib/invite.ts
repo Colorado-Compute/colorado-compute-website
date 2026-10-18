@@ -5,11 +5,13 @@
 // PLACEHOLDER COPY (2026-06-16). A separate workstream is producing the
 // canonical "explaining the movement" language. This file is the single swap
 // point: replace the strings in MESSAGES and TALKING_POINTS with the canonical
-// wording when it lands, then re-run /colorado-ai-fact-check-sweep. No page or
+// wording when it lands, then re-run /colorado-compute-fact-check-sweep (a
+// colorado-compute-movement skill). No page or
 // component change is needed. GRAPHICS and SHARE_LINKS use locked, stable
 // strings (the motto, the join URL, the pillar names) and do not need a swap.
 //
-// Voice law (01_doctrine/writing_guide.md): no em dashes, complete-sentence
+// Voice law (01_doctrine/writing_guide.md in colorado-compute-movement): no em
+// dashes, complete-sentence
 // closers, lead with better-life framing ("a better life for every Coloradan")
 // rather than "abundance" (which stays the internal north star), pillars in
 // Lead/Govern/Protect order, the motto

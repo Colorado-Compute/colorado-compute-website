@@ -1,8 +1,9 @@
 // The five open-weight models Colorado Compute demoed at Colorado Startup Week 2026,
 // rendered by src/pages/build/models.astro (Website #17). Every figure here is
-// verified and dated in docs/superpowers/specs/2026-09-15-open-weight-models-page.md;
-// change a value there first, then copy it here. Never re-derive a number. The
-// one-liners (`line`) are ours, written for a reader, not lifted from model cards.
+// verified and dated in docs/superpowers/specs/2026-09-15-open-weight-models-page.md
+// in colorado-compute-movement; change a value there first, then copy it here.
+// Never re-derive a number. The one-liners (`line`) are ours, written for a
+// reader, not lifted from model cards.
 
 export type DemoModel = {
   /** "krea-2": the card id and the logo filename. */

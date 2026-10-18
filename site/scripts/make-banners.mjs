@@ -1,11 +1,13 @@
 // make-banners.mjs
-// Re-letters the LinkedIn cover banners in 01_doctrine/brand_assets/banners/
-// (and the LinkedIn FINAL copy) with the current name and motto, keeping each
-// banner's artwork: the mountain ridge (v1) and the network glyph (v2) stay
-// pixel-for-pixel; only the lettering is erased and redrawn in the brand fonts.
-// Idempotent, so it re-runs cleanly after any future name or motto change.
-// Run locally and commit the images; like make-og.mjs this is NOT part of the
-// Cloudflare build.
+// Re-letters the LinkedIn cover banners in colorado-compute-movement
+// (01_doctrine/brand_assets/banners/ there, plus the LinkedIn FINAL copy) with
+// the current name and motto, keeping each banner's artwork: the mountain
+// ridge (v1) and the network glyph (v2) stay pixel-for-pixel; only the
+// lettering is erased and redrawn in the brand fonts. Idempotent, so it re-runs
+// cleanly after any future name or motto change. Run it locally from site/,
+// with the movement checkout found by movementRoot() in brand-svg.mjs
+// (MOVEMENT_DIR, or the usual sibling folder), then commit the images in the
+// movement repo. Like make-og.mjs this is NOT part of the Cloudflare build.
 //
 //   node scripts/make-banners.mjs
 //
@@ -97,13 +99,13 @@ async function reletter(file, design) {
   console.log(`wrote ${src} (${W}x${H})${hasJpg ? " + .jpg" : ""}`);
 }
 
-await reletter("colorado-ai-banner.png", "mountain");
-await reletter("colorado-ai-banner-1128x191.png", "mountain");
-await reletter("colorado-ai-banner-v1-4200x700.png", "mountain");
-await reletter("colorado-ai-banner-v2-1128x191.png", "network");
-await reletter("colorado-ai-banner-v2-2256x382.png", "network");
-await reletter("colorado-ai-banner-v2-4200x700.png", "network");
+await reletter("colorado-compute-banner.png", "mountain");
+await reletter("colorado-compute-banner-1128x191.png", "mountain");
+await reletter("colorado-compute-banner-v1-4200x700.png", "mountain");
+await reletter("colorado-compute-banner-v2-1128x191.png", "network");
+await reletter("colorado-compute-banner-v2-2256x382.png", "network");
+await reletter("colorado-compute-banner-v2-4200x700.png", "network");
 
-const finalCopy = join(assets, "linkedin", "FINAL", "colorado-ai-banner.png");
-copyFileSync(join(bannerDir, "colorado-ai-banner.png"), finalCopy);
+const finalCopy = join(assets, "linkedin", "FINAL", "colorado-compute-banner.png");
+copyFileSync(join(bannerDir, "colorado-compute-banner.png"), finalCopy);
 console.log(`copied ${finalCopy}`);

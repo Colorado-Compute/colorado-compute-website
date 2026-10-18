@@ -49,7 +49,8 @@ export default defineConfig({
   // alias; both point at the live general-election scorecard (/election/, since
   // 2026-09-20; the primary record stays at /primary/). /gpus is the short link
   // on the demo slide for the GPU poster, a static file in public/build/gpus/
-  // (copied from comfyui/crusoe/ by scripts/sync-comfyui.mjs at prebuild).
+  // (copied by hand from crusoe/ in colorado-compute-generators with
+  // scripts/sync-comfyui.mjs, through npm run sync:generators).
   redirects: {
     "/pledges": "/framework/",
     "/tracker": "/election/",

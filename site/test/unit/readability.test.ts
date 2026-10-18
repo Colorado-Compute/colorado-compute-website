@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 
 // The linter is the single source of truth for the metrics and verdicts; the
 // test imports its core rather than re-implementing it (no drift). See
-// 01_doctrine/writing_guide.md section 8.9 ("Web copy") for the thresholds.
+// 01_doctrine/writing_guide.md section 8.9 ("Web copy") in colorado-compute-movement
+// for the thresholds.
 // @ts-expect-error -- .mjs script, no type declarations
 import { analyzeText, collectFindings, isHardFail } from "../../scripts/check-readability.mjs";
 

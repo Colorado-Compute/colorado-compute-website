@@ -37,7 +37,8 @@ describe("SCORECARD", () => {
 
   it("keeps committed target magnitudes out of public pledge copy (directional reframe, 2026-06-25)", () => {
     // Public pledge copy states a baseline and a directional goal only; the
-    // recommended magnitudes are internal (02_framework/pledge_targets_internal.md).
+    // recommended magnitudes are internal (02_framework/pledge_targets_internal.md
+    // in colorado-compute-movement).
     // Patterns are specific so sourced baselines ($5 billion, $240 million, 43%,
     // 3.6%, 154,964) and the Protect statute dates (by the end of 2027) are NOT
     // flagged. Scoped to text + detail so the stable ids (one-day-permits,

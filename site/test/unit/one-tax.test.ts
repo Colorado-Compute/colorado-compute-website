@@ -28,7 +28,7 @@ import { geodesicAreaSqft, parseAddress } from "../../worker/lib/one_tax";
 // The One Tax formula, the address parser, the parcel geometry helpers, and the
 // statewide total over the data the site actually ships. Spec:
 // docs/superpowers/specs/2026-10-05-one-tax-page.md ("Tests"). Numbers:
-// 02_framework/one_tax_on_land.md.
+// 02_framework/one_tax_on_land.md. Both live in colorado-compute-movement.
 
 const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // The Python builders live in colorado-compute-movement (04_deliverables/one_tax/);

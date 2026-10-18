@@ -1,8 +1,8 @@
 // The ten-pledge scorecard. Source of truth is the canonical register at
-// 02_framework/pledges.md; sync `text` from there, do not reword it here.
-// The `detail` line (the supporting "where Colorado is today, where we can go"
-// sentence) is synced verbatim from the public scorecard preview,
-// 04_deliverables/pledge_scorecard_preview.html.
+// 02_framework/pledges.md in colorado-compute-movement; sync `text` from there,
+// do not reword it here. The `detail` line (the supporting "where Colorado is
+// today, where we can go" sentence) is synced verbatim from the public
+// scorecard preview, 04_deliverables/pledge_scorecard_preview.html there.
 // `id` is the stable join-form checkbox value and `short` is the label used in
 // the join-notification email; neither is public copy.
 //
@@ -10,7 +10,8 @@
 // display order in lib/pillars.ts). Public pledge copy reframed to directional
 // language 2026-06-25: each pledge states a baseline and a directional goal only,
 // and the recommended numeric magnitudes moved to the internal yardstick at
-// 02_framework/pledge_targets_internal.md (never candidate-facing). Protect
+// 02_framework/pledge_targets_internal.md in the movement repo (never
+// candidate-facing). Protect
 // pledges 7 and 8 carry the dual-liability Option 1 and affirmative-defense
 // safe-harbor register language.
 

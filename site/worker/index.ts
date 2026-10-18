@@ -1482,7 +1482,8 @@ async function handleCampaignStats(request: Request, env: Env): Promise<Response
 // cache without the Cache API); a partial answer (parcel service down, tract
 // missing) or any error is no-store. The upstream calls are edge-cached for a day
 // inside lib/one_tax.ts. No rate limiter for now: the endpoints are read-only
-// (spec docs/superpowers/specs/2026-10-05-one-tax-page.md, "Out of scope").
+// (spec docs/superpowers/specs/2026-10-05-one-tax-page.md in
+// colorado-compute-movement, "Out of scope").
 function oneTaxResponse(reply: OneTaxReply): Response {
   const headers = new Headers({
     "Content-Type": "application/json; charset=utf-8",

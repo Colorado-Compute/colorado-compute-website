@@ -1,6 +1,7 @@
 ---
 // Pillar page, mirroring the Movement's pillar sections exactly
-// (04_deliverables/candidate_pack/colorado_ai_movement.jsx): proof header,
+// (04_deliverables/candidate_pack/colorado_compute_movement.jsx in
+// colorado-compute-movement): proof header,
 // opportunity block (stat + bold serif intro), claim cards with matched
 // visuals (roster, bars, enumerated set, safeguards, big-number), the
 // what-this-creates ask header, the three commitments icon-led, the italic
@@ -17,8 +18,8 @@ interface Props {
 const { content } = Astro.props;
 
 // The asks ARE this pillar's three scorecard pledges, derived from the single
-// in-site source (scorecard.ts, itself synced from 02_framework/pledges.md) so
-// they cannot drift from the register again.
+// in-site source (scorecard.ts, itself synced from 02_framework/pledges.md in
+// colorado-compute-movement) so they cannot drift from the register again.
 const askGroup = SCORECARD.find((g) => g.pillarClass === content.pillarClass);
 
 const barsMax = (v: Extract<Visual, { kind: "bars" }>) =>
