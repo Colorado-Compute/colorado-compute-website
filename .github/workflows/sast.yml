@@ -4,7 +4,7 @@ name: sast
 # (installed from PyPI, no third-party action, no login). Runs on PRs. Two
 # passes: an informational sweep over community security rulesets that never
 # fails the job, and a gate over this repo's own ERROR-severity rules
-# (.semgrep/colorado-ai.yml) that fails only on a real repo-specific violation
+# (.semgrep/colorado-compute.yml) that fails only on a real repo-specific violation
 # (today: a non-parameterized D1 query). Free on the private repo; when the repo
 # is open-sourced, CodeQL (codeql.yml) adds deeper dataflow analysis on top.
 #
@@ -46,10 +46,10 @@ jobs:
           semgrep scan \
             --config p/security-audit \
             --config p/secrets \
-            --config .semgrep/colorado-ai.yml \
+            --config .semgrep/colorado-compute.yml \
             --metrics off --quiet || true
       - name: Semgrep gate (repo ERROR rules only)
         run: |
           semgrep scan \
-            --config .semgrep/colorado-ai.yml \
+            --config .semgrep/colorado-compute.yml \
             --severity ERROR --error --metrics off --quiet

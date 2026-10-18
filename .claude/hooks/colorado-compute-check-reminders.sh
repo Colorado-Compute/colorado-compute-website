@@ -8,8 +8,8 @@
 #   - figures: only when numeric claims are present in candidate / public / movement copy.
 # Smart-trigger, not nag: a clean edit with neither condition is silent (exit 0).
 #
-# Source of truth: the colorado-ai-design-check and colorado-ai-figures-check
-# commands; the colorado-ai-fact-check-sweep skill is the full pre-ship pass.
+# Source of truth: the colorado-compute-design-check and colorado-compute-figures-check
+# commands; the colorado-compute-fact-check-sweep skill is the full pre-ship pass.
 
 input="$(cat)"
 
@@ -23,7 +23,7 @@ case "$file_path" in
 esac
 [ -f "$file_path" ] || exit 0
 
-# Worktree-safe skip (repo-relative; see colorado-ai-check-voice.sh).
+# Worktree-safe skip (repo-relative; see colorado-compute-check-voice.sh).
 dir="$(dirname "$file_path")"
 if prefix="$(git -C "$dir" rev-parse --show-prefix 2>/dev/null)"; then
   rel="/${prefix}$(basename "$file_path")"
@@ -41,13 +41,13 @@ reminders=()
 
 # Design reminder: genuine design artifacts only (not site pages / data modules).
 case "$file_path" in
-  */04_deliverables/infographics/*) reminders+=("Design artifact: run /colorado-ai-design-check before ship.") ;;
-  */04_deliverables/candidate_pack/*.jsx) reminders+=("Candidate-pack visual: run /colorado-ai-design-check before ship.") ;;
-  *.svg) reminders+=("SVG asset: run /colorado-ai-design-check before ship.") ;;
+  */04_deliverables/infographics/*) reminders+=("Design artifact: run /colorado-compute-design-check before ship.") ;;
+  */04_deliverables/candidate_pack/*.jsx) reminders+=("Candidate-pack visual: run /colorado-compute-design-check before ship.") ;;
+  *.svg) reminders+=("SVG asset: run /colorado-compute-design-check before ship.") ;;
   *.jsx|*.tsx)
     case "$file_path" in
       */site/*) ;;  # site components are covered by brand/readability, not design-check
-      *) reminders+=("JSX artifact: run /colorado-ai-design-check before ship.") ;;
+      *) reminders+=("JSX artifact: run /colorado-compute-design-check before ship.") ;;
     esac
     ;;
 esac
@@ -65,7 +65,7 @@ esac
 # A numeric CLAIM, not a bare year: currency, percent, comma-grouped thousands
 # (10,000 -- which a 4-digit year lacks), or an explicit scale word.
 if [ "$fig_scope" = 1 ] && grep -qE '\$[0-9]|[0-9]+%|[0-9],[0-9]{3}|[0-9][0-9.,]* ?(billion|million|percent)' "$file_path"; then
-  reminders+=("Numeric claims present: run /colorado-ai-figures-check before ship.")
+  reminders+=("Numeric claims present: run /colorado-compute-figures-check before ship.")
 fi
 
 [ ${#reminders[@]} -eq 0 ] && exit 0
@@ -74,6 +74,6 @@ fi
   echo "Pre-ship reminders for ${rel#/}:"
   for r in "${reminders[@]}"; do echo "  - $r"; done
   echo ""
-  echo "Full pre-ship pass: /colorado-ai-fact-check-sweep."
+  echo "Full pre-ship pass: /colorado-compute-fact-check-sweep."
 } >&2
 exit 2

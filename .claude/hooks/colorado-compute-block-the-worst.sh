@@ -21,7 +21,7 @@ command -v python3 >/dev/null 2>&1 || exit 0   # fail open: no python3, no decis
 
 tmp="$(mktemp 2>/dev/null)" || exit 0
 cat > "$tmp"
-out="$(BTW_JSON="$tmp" BTW_BRAND="$(dirname "$0")/colorado-ai-check-brand.sh" python3 <<'PY'
+out="$(BTW_JSON="$tmp" BTW_BRAND="$(dirname "$0")/colorado-compute-check-brand.sh" python3 <<'PY'
 import json, os, re, subprocess, sys
 
 def allow():  # no decision -> caller allows
@@ -65,7 +65,7 @@ try:
         "writing_guide.md", "policy_gotchas.md", "cheat_card.md",
         "banned_terms_registry.yaml", "tooling_guide.md", "CLAUDE.md",
         "CONTRIBUTING.md", "pull_request_template.md", "glossary.md", "README.md",
-        "content_checklist.md", "colorado-ai-design-check.md",
+        "content_checklist.md", "colorado-compute-design-check.md",
         # The cloud-agent manual and its pointer state the rules and quote banned
         # terms verbatim (like CONTRIBUTING.md / the PR template), so editing them
         # must not be blocked. See AGENTS.md and .github/copilot-instructions.md.
@@ -112,7 +112,7 @@ try:
     if not v:
         allow()
 
-    reason = ("Blocked by colorado-ai-block-the-worst: this edit adds " + v + ". "
+    reason = ("Blocked by colorado-compute-block-the-worst: this edit adds " + v + ". "
               "This is one of the few always-wrong items that block; everything else is "
               "advisory. Fix it and retry. Doctrine and tooling files are exempt.")
     print(json.dumps({"hookSpecificOutput": {

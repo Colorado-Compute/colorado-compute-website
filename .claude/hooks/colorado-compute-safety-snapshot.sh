@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# colorado-ai-safety-snapshot.sh
+# colorado-compute-safety-snapshot.sh
 #
 # Non-destructive SessionEnd safety net: if the working tree is dirty when a
 # Claude Code session ends, capture the FULL uncommitted state (including

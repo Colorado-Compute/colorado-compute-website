@@ -2,7 +2,7 @@
 # Machine-readable source of truth for every Colorado Compute visual artifact.
 # RENAME 2026-10-17: Colorado AI became Colorado Compute (spec: 00_project_system/colorado_compute_rename_spec.md).
 # The mark, palette, type and pillar colors are unchanged; only the name and motto changed.
-# Adopted 2026-05-26. Companion to colorado_ai_brand_system_proposal.md.
+# Adopted 2026-05-26. Companion to colorado_compute_brand_system_proposal.md.
 # IDENTITY UPDATE 2026-06-15: new primary logo (inverted Colorado flag "C" with a compute network) and
 # recolored core (turquoise / pine green / flag gold). Authoritative record: brand_identity_locked.md.
 # The new identity colors are added in the "Primary identity (2026-06-15)" block below. The old
@@ -29,10 +29,10 @@ brand:
   renamed: "2026-10-17"
 
 logo:
-  primary: "01_doctrine/brand_assets/logo/colorado-ai-logo.svg"
-  primary_png: ["logo/colorado-ai-logo-1000.png", "logo/colorado-ai-logo-400.png"]
-  favicon: ["logo/colorado-ai-favicon-256.png", "logo/colorado-ai-favicon-64.png"]   # simplified mark, no network
-  banner: "banners/colorado-ai-banner.png"   # 2256x382 (2x of 1128x191); full set in brand_assets/README.md
+  primary: "01_doctrine/brand_assets/logo/colorado-compute-logo.svg"
+  primary_png: ["logo/colorado-compute-logo-1000.png", "logo/colorado-compute-logo-400.png"]
+  favicon: ["logo/colorado-compute-favicon-256.png", "logo/colorado-compute-favicon-64.png"]   # simplified mark, no network
+  banner: "banners/colorado-compute-banner.png"   # 2256x382 (2x of 1128x191); full set in brand_assets/README.md
   concept: "Inverted Colorado flag: turquoise field, white middle stripe, pine green C opening right, flag-gold disc filling the C, 5 white compute-network nodes on the C."
   note: "Use full mark at 200px+, simplified favicon mark below that. Supersedes the sunrise-and-peak mark as primary."
 

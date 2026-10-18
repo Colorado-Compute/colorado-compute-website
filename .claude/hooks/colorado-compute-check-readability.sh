@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Readability / copy-density advisory guard for the public website.
-# Mirrors colorado-ai-check-voice.sh in shape. Non-destructive: this only warns
+# Mirrors colorado-compute-check-voice.sh in shape. Non-destructive: this only warns
 # (stderr + exit 2), it never blocks the edit. It runs the deterministic linter
 # site/scripts/check-readability.mjs on the edited copy file and surfaces any
 # FLAG/FAIL blocks. Source of truth: 01_doctrine/writing_guide.md section 8.9
@@ -40,6 +40,6 @@ flagged="$(printf '%s\n' "$report" | grep -E '^[[:space:]]+(FAIL|FLAG)')"
   fi
   echo ""
   echo "Source of truth: 01_doctrine/writing_guide.md section 8.9 (Web copy)."
-  echo "Run /colorado-ai-readability-check for the full report, or the colorado-ai-simplify-copy skill to fix dense blocks."
+  echo "Run /colorado-compute-readability-check for the full report, or the colorado-compute-simplify-copy skill to fix dense blocks."
 } >&2
 exit 2

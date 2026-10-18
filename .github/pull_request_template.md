@@ -9,7 +9,7 @@
 - [ ] Harm passages include all four layers: named victim, pattern of conduct, industry accountability, tractable solution
 - [ ] Accountability framing is structural and evidence-based, not partisan or personal
 - [ ] No invented statute language, case citations, or quotes
-- [ ] Run `/colorado-ai-voice-check` on any public-facing content before submitting
+- [ ] Run `/colorado-compute-voice-check` on any public-facing content before submitting
 
 ## Icon system checklist (only if the PR touches icons)
 

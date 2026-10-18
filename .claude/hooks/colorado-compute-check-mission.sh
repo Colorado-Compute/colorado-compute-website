@@ -9,8 +9,8 @@
 #
 # Scope: candidate-facing files, public website copy, and framework/movement docs.
 # Source of truth: CLAUDE.md "north star" and the colorado-ai-abundance-mission
-# memory. The judgment read is the dedicated mission check, /colorado-ai-mission-check
-# (or its repair agent @colorado-ai-mission-reviewer).
+# memory. The judgment read is the dedicated mission check, /colorado-compute-mission-check
+# (or its repair agent @colorado-compute-mission-reviewer).
 
 input="$(cat)"
 
@@ -27,7 +27,7 @@ esac
 
 # Worktree-safe skip: match the tooling-dir skip-list against the repo-relative path
 # (via git --show-prefix, symlink-agnostic), not the absolute path. See the same
-# block in colorado-ai-check-voice.sh for the full rationale. Falls back off-git.
+# block in colorado-compute-check-voice.sh for the full rationale. Falls back off-git.
 dir="$(dirname "$file_path")"
 if prefix="$(git -C "$dir" rev-parse --show-prefix 2>/dev/null)"; then
   rel="/${prefix}$(basename "$file_path")"
@@ -74,7 +74,7 @@ if grep -qiE "$econ_re" "$file_path" && ! grep -qiE "$abundance_re" "$file_path"
     echo "    not jobs/GDP, and that the three-pillar framing is intact."
     echo ""
     echo "This is a signal, not a verdict. Source: CLAUDE.md north star; colorado-ai-abundance-mission memory."
-    echo "Judgment read: /colorado-ai-mission-check or @colorado-ai-mission-reviewer."
+    echo "Judgment read: /colorado-compute-mission-check or @colorado-compute-mission-reviewer."
   } >&2
   exit 2
 fi
