@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // Deep accessibility in a real browser, so the layout-dependent rules that
 // jsdom can't run (notably color-contrast) are exercised here. Complements the

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 test("framework deep join counts selected commitments", async ({ page }) => {
   await page.goto("/framework/");

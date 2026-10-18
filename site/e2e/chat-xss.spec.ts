@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // Behavioral counterpart to test/unit/chat-rendering.security.test.ts (OWASP
 // LLM05: Improper Output Handling). The server does not sanitize HTML in the

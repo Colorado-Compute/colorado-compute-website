@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // Clipboard reads need explicit permission; localhost is a secure context, so
 // the async Clipboard API path (not the fallback) runs here.
