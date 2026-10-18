@@ -3,7 +3,11 @@ import { defineConfig, devices } from "@playwright/test";
 // E2E. Scope: client journeys + error states + deep a11y, against the built
 // static site served out of dist/. The form POST contract is covered by the
 // Worker integration tests, so these specs never submit and need no Turnstile,
-// D1, or email. Run locally with `npm run test:e2e` (after `npx playwright
+// D1, or email. The suite never touches the external network: every spec imports
+// `test` from e2e/fixtures.ts, whose auto fixture serves a local Turnstile stub and
+// aborts every other request that leaves the preview origin (see its header for
+// the 2026-10-18 /contact/ timeout that prompted it). Run locally with
+// `npm run test:e2e` (after `npx playwright
 // install chromium`); the site-e2e job in .github/workflows/site-tests.yml runs
 // the same suite on every PR that touches site/.
 //
