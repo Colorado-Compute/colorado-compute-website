@@ -132,7 +132,7 @@ describe("launch campaign content", () => {
   const html = buildLaunchHtml(ctx);
   // ctx omits origin, so the builder falls back to SITE_ORIGIN (the same path a
   // real send takes, since the handler never sets origin).
-  const logoUrl = "https://coloradoai.us/brand/colorado-ai-mark-256.png";
+  const logoUrl = "https://coloradoai.us/brand/colorado-compute-mark-256.png";
 
   it("greets by the capitalized first name", () => {
     expect(text).toContain("Hi Ada,");
