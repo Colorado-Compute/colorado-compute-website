@@ -1,0 +1,27 @@
+# Repo-specific semgrep rules for Colorado AI. Kept deliberately small and
+# high-confidence so the ERROR rule can gate CI without false positives. The
+# community rulesets (p/security-audit, p/secrets) run informationally in
+# .github/workflows/sast.yml; these encode the two invariants this codebase
+# most cares about.
+rules:
+  - id: colorado-ai-d1-no-string-concatenation
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >
+      Build D1/SQL queries with a static string and parameterized .bind(...),
+      never by concatenating or interpolating values into the query text. String
+      building here is how SQL injection re-enters; use placeholders instead.
+    pattern-either:
+      - pattern: $DB.prepare($A + $B)
+      - pattern: $DB.prepare(`...${$X}...`)
+
+  - id: colorado-ai-no-html-sink-for-untrusted-content
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: >
+      Assigning to an HTML sink can introduce XSS. Render untrusted or
+      model-generated content as text (textContent), the pattern used in
+      ChatBox.astro for chat replies.
+    pattern-either:
+      - pattern: $EL.innerHTML = $X
+      - pattern: $EL.outerHTML = $X

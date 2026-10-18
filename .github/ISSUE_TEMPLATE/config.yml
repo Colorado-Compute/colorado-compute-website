@@ -1,0 +1,13 @@
+# Issue template chooser. Routes strategy and sensitive topics away from Issues,
+# per the movement repo CONTRIBUTING.md "Issues vs. Discussions" and the confidentiality norms.
+blank_issues_enabled: false
+contact_links:
+  - name: Strategy, candidate, or sensitive topics
+    url: mailto:paul@coloradoai.us
+    about: Anything that names a non-public person, or candidate-engagement specifics, goes directly to Paul, not into an issue, even though this repo is private.
+  - name: Open-ended deliberation
+    url: https://github.com/Colorado-Compute/colorado-compute-movement/discussions
+    about: Strategy questions that do not map to a single file (how to frame the next phase, what the right ask is) belong in Discussions.
+  - name: Report a security vulnerability
+    url: https://github.com/Colorado-Compute/colorado-compute-website/blob/main/SECURITY.md
+    about: Do not open a public issue for a vulnerability. Follow the reporting steps in SECURITY.md.

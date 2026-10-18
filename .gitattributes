@@ -1,0 +1,10 @@
+# Make GitHub's language bar reflect hand-written source, not generated or vendored files.
+# linguist-generated / linguist-vendored exclude a file from the language stats
+# (the file still appears in the tree). See
+# https://github.com/github-linguist/linguist/blob/master/docs/overrides.md
+
+site/src/styles/tokens.css   linguist-generated
+# Read-only copies of colorado-compute-movement files (see VENDORED.json).
+.claude/hooks/**             linguist-vendored
+site/vendor/**               linguist-vendored
+scripts/check_vendored.mjs   linguist-vendored

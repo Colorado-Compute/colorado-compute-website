@@ -31,7 +31,9 @@ import { geodesicAreaSqft, parseAddress } from "../../worker/lib/one_tax";
 // 02_framework/one_tax_on_land.md.
 
 const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const REPO_DIR = path.resolve(SITE_DIR, "..");
+// The Python builders live in colorado-compute-movement (04_deliverables/one_tax/);
+// the movement export copies them to site/vendor/movement/one_tax/ (VENDORED.json).
+const VENDOR_ONE_TAX = path.join(SITE_DIR, "vendor", "movement", "one_tax");
 const DATA_DIR = path.join(SITE_DIR, "public", "data", "one-tax");
 
 const topo = JSON.parse(readFileSync(path.join(DATA_DIR, "co.topo.json"), "utf8")) as {
@@ -225,7 +227,7 @@ describe("the formula", () => {
     // One source of truth in the site; the Python builders carry the same two
     // numbers, so pin them here and a change to one fails until both move.
     for (const file of ["one_tax_build.py", "one_tax_data_build.py"]) {
-      const py = readFileSync(path.join(REPO_DIR, "04_deliverables", "one_tax", file), "utf8");
+      const py = readFileSync(path.join(VENDOR_ONE_TAX, file), "utf8");
       const m = py.match(/^K, E = ([\d.]+), ([\d.]+)$/m);
       expect(m, `${file} should set "K, E = ..."`).not.toBeNull();
       expect([Number(m![1]), Number(m![2])], file).toEqual([K, EXPONENT]);

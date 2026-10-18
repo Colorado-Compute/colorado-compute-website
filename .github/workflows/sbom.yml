@@ -1,0 +1,74 @@
+name: sbom
+
+# Generates a CycloneDX Software Bill of Materials for EVERY npm project in the repo
+# and uploads each as a build artifact. The point is provenance: a machine-readable
+# inventory of exactly what we depend on, so that when a future supply-chain advisory
+# lands we can answer "are we affected by package X, and at what version?" from a
+# recorded artifact instead of guessing.
+#
+# SCOPE (widened 2026-09-21). This covered site/ only, so the one project that turned
+# out to be carrying HIGH advisories (build_notifier/, see npm-audit.yml) had no SBOM
+# to answer that question from. Add a matrix leg whenever a new package.json lands;
+# .github/dependabot.yml carries the coverage list, including deliberate exclusions.
+#
+# The generator runs via a version-pinned npx, NOT as a repo devDependency, so a
+# tool meant to inventory the dependency tree does not itself expand that tree.
+# Runs on pushes to main that change either lockfile, weekly, and on demand.
+#
+# Artifact names are per-project because upload-artifact rejects a duplicate name
+# across matrix legs. fail-fast is off so one project's failure still leaves the
+# other's SBOM generated.
+#
+# --ignore-npm-errors is required because `npm ls --all` exits non-zero on the
+# UNMET OPTIONAL platform binaries that esbuild/sharp/rollup ship (the cross-OS
+# variants are never all installed on one runner); that is benign, not a real
+# dependency problem. The step takes no event input into any run:, so it is not
+# exposed to workflow command injection.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/package.json"
+      - "site/package-lock.json"
+      - "build_notifier/package.json"
+      - "build_notifier/package-lock.json"
+  schedule:
+    - cron: "0 15 * * 1" # Mondays, 15:00 UTC (after the 14:00 npm-audit sweep)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sbom:
+    name: sbom (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [site, build_notifier]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          # site/.nvmrc is the repo-wide Node pin; build_notifier/ has no .nvmrc of
+          # its own and deliberately shares it rather than drifting to a second pin.
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - run: npm ci
+      - name: Generate CycloneDX SBOM
+        run: >
+          npx --yes @cyclonedx/cyclonedx-npm@5.0.0
+          --ignore-npm-errors
+          --output-format JSON
+          --output-file sbom.cdx.json
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: sbom-cyclonedx-${{ matrix.project }}
+          path: ${{ matrix.project }}/sbom.cdx.json
+          if-no-files-found: error

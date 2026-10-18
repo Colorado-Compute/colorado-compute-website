@@ -1,0 +1,114 @@
+name: voice-check
+
+# Free, deterministic voice + brand check on the CHANGED content files in a PR. It
+# reuses the SAME hook scripts the local Claude Code harness and .githooks/pre-commit
+# run (.claude/hooks/colorado-ai-check-voice.sh + colorado-ai-check-brand.sh), so there
+# is NO AI and NO paid dependency. It is the free analog of a paid "PR doctrine bot,"
+# and it fills the real gap: those hooks never run for a web/plain-git PR or for a
+# GitHub cloud agent, and CI did not otherwise gate voice on content files. See
+# AGENTS.md here and 00_project_system/github_agents_playbook.md in colorado-compute-movement.
+#
+# ADVISORY: the job ALWAYS succeeds. Findings surface as PR file annotations and in the
+# run summary for the author to fix. Promote it to a required check on main only once it
+# is proven quiet on real PRs (mirrors how secret-scan.yml started non-blocking). The
+# hooks self-gate by extension and skip the doctrine/.claude/local files that quote
+# banned terms by design, so this flags only genuine new content.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  voice-check:
+    name: voice-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0 # full history so the diff against the PR base resolves
+      - name: Voice and brand check on changed content files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -uo pipefail
+          VOICE_HOOK=".claude/hooks/colorado-ai-check-voice.sh"
+          BRAND_HOOK=".claude/hooks/colorado-ai-check-brand.sh"
+          if [ ! -r "$VOICE_HOOK" ] || [ ! -r "$BRAND_HOOK" ]; then
+            echo "voice/brand hooks not found; nothing to check." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # Diff against the PR base; on manual dispatch fall back to the previous commit.
+          if [ -n "${BASE_SHA:-}" ]; then
+            range="$BASE_SHA HEAD"
+          else
+            range="HEAD~1 HEAD"
+          fi
+
+          # Content types the hooks understand (union of both hooks' scopes; each hook
+          # self-gates and exits 0 on a type it does not handle). Skip deletes (ACM).
+          changed="$(git diff --name-only --diff-filter=ACM $range \
+            | grep -iE '\.(md|mdx|ts|jsx|tsx|astro|html|txt|svg|css|py)$' || true)"
+
+          if [ -z "$changed" ]; then
+            echo "No changed content files in this PR; nothing to check." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          {
+            echo "## Voice and brand check (advisory)"
+            echo
+            echo "Reuses the project hooks; no AI, no paid tooling. Advisory, does not block the merge."
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # HTML-escape helper for the step-summary <pre> blocks below, so a flagged
+          # source line containing <, >, &, or a triple-backtick fence cannot break the
+          # rendering (markdown is not parsed inside a raw HTML <pre> block).
+          html_escape() { sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'; }
+          findings=0
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            [ -f "$f" ] || continue
+            abs="$PWD/$f"
+            # Build the hook payload with jq (preinstalled on the runner) so any path
+            # value yields well-formed JSON; raw interpolation would malform it on a
+            # path containing a quote or backslash.
+            payload="$(jq -nc --arg fp "$abs" '{tool_name:"Write",tool_input:{file_path:$fp}}')"
+            out=""
+            for hook in "$VOICE_HOOK" "$BRAND_HOOK"; do
+              # Capture the hook's stderr report (it exits 2 + writes findings to stderr
+              # on a violation). Mirrors the .githooks/pre-commit invocation exactly.
+              hook_out="$(printf '%s' "$payload" | bash "$hook" 2>&1 1>/dev/null)" || true
+              [ -n "$hook_out" ] && out="${out}${hook_out}"$'\n'
+            done
+            if [ -n "$out" ]; then
+              findings=$((findings + 1))
+              echo "::warning file=$f::voice/brand check flagged this file (see the run summary)"
+              {
+                echo "<details><summary>$(printf '%s' "$f" | html_escape)</summary>"
+                echo
+                echo "<pre>"
+                printf '%s\n' "$out" | html_escape
+                echo "</pre>"
+                echo
+                echo "</details>"
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done <<< "$changed"
+
+          if [ "$findings" -eq 0 ]; then
+            echo "No voice or brand findings in the changed content files." >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo
+              echo "**$findings file(s) flagged.** Advisory only. Fix per 01_doctrine/writing_guide.md and policy_gotchas.md in colorado-compute-movement, or run /colorado-ai-voice-check from a movement session."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0 # advisory: always succeed

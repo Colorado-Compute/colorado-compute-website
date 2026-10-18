@@ -1,0 +1,41 @@
+name: Website or tooling report
+description: A bug or change request in the website (site/) or the tooling layer (.claude/ copies and site/scripts/).
+title: "[site/tooling]: "
+labels: ["status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For the technical surface. For a security vulnerability, do not open an issue; follow SECURITY.md instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Website (site/ pages, styles, content)
+        - Worker or API endpoint (site/worker)
+        - Tests or CI
+        - Tooling layer (.claude hooks, agents, commands, skills)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What is happening, or what should change
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Steps to reproduce, or the expected behavior
+      description: If a bug, how to see it. If a change, what the result should be.
+    validations:
+      required: false
+  - type: input
+    id: files
+    attributes:
+      label: Affected files or paths (if known)
+      placeholder: site/src/pages/index.astro
+    validations:
+      required: false

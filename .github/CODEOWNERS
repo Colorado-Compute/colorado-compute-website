@@ -1,0 +1,21 @@
+# Code owners for the Colorado Compute website.
+#
+# This file takes effect only when "Require review from Code Owners" is enabled
+# in the branch ruleset. It is intentionally not enabled yet: the standing
+# decision is 0 required approvals while the project is solo-maintained. It is
+# staged so that security-sensitive paths are gated the moment a review
+# requirement is turned on.
+
+# Default owner for everything in the repo.
+*                       @paul-co-compute
+
+# Security-sensitive surfaces: the Worker, CI/CD, the scanner configuration,
+# and the vendored hooks (their single definition lives in colorado-compute-movement).
+/site/worker/           @paul-co-compute
+/build_notifier/        @paul-co-compute
+/.github/workflows/     @paul-co-compute
+/.gitleaks.toml         @paul-co-compute
+/.semgrep/              @paul-co-compute
+/.claude/               @paul-co-compute
+/VENDORED.json          @paul-co-compute
+/SECURITY.md            @paul-co-compute
