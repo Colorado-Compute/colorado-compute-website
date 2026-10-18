@@ -1,7 +1,8 @@
 // make-share.mjs
 // Generates the downloadable share graphics for the /invite/ kit into
-// public/share/, plus copies the already-made LinkedIn banner. Run locally and
-// commit the PNGs; like make-og.mjs this is NOT part of the Cloudflare build.
+// public/share/, plus copies the already-made LinkedIn banner from
+// colorado-compute-movement. Run locally and commit the PNGs; like make-og.mjs this
+// is NOT part of the Cloudflare build.
 //
 //   node scripts/make-share.mjs
 //
@@ -59,8 +60,8 @@ const bannerSrc = join(
   "brand_assets",
   "linkedin",
   "FINAL",
-  "colorado-ai-banner.png",
+  "colorado-compute-banner.png",
 );
 const bannerOut = join(outDir, "linkedin-banner.png");
 copyFileSync(bannerSrc, bannerOut);
-console.log(`copied ${bannerOut} (from 01_doctrine/brand_assets/linkedin/FINAL/)`);
+console.log(`copied ${bannerOut} (from colorado-compute-movement 01_doctrine/brand_assets/linkedin/FINAL/)`);

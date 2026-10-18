@@ -15,7 +15,8 @@ import { SQFT_PER_ACRE, billFor, money, tractDensity, type TractProps } from "..
 // page.route so no test reaches the county or Census services. The expected
 // bills are computed from the shipped map data and src/lib/one_tax.ts, the
 // same way the page computes them. Spec:
-// docs/superpowers/specs/2026-10-05-one-tax-page.md ("Tests", E2E).
+// 00_project_system/reference/superpowers/specs/2026-10-05-one-tax-page.md ("Tests", E2E) in
+// colorado-compute-movement.
 
 const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const topo = JSON.parse(

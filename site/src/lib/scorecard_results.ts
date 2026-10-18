@@ -1,6 +1,7 @@
 // Candidate results layer for the June 30, 2026 PRIMARY scorecard at /primary/.
 // The ten pledges themselves live in scorecard.ts (single source, synced from
-// 02_framework/pledges.md); this file only records where each candidate landed,
+// 02_framework/pledges.md in colorado-compute-movement); this file only records
+// where each candidate landed,
 // keyed by the same pledge `id`s. Public, evenhanded, sourced.
 //
 // STATUS (2026-09-20): this dataset is the frozen primary record. The site
@@ -31,7 +32,8 @@
 // Status taxonomy (2026-06-28): yes (clear position for), yes_qualified (a yes
 // with a caveat, the "Yes*" yellow box), no (clear position against), unknown.
 // A note appears only on a yes_qualified or a no; a clean yes stands alone.
-// Sources behind the three direct candidates: local/weiser_pledge_scorecard.md,
+// Sources behind the three direct candidates, in the gitignored local/ folder of
+// the movement checkout (never in git): local/weiser_pledge_scorecard.md,
 // local/bennet_pledge_scorecard.md, local/dougherty_pledge_scorecard.md.
 
 export type Office =

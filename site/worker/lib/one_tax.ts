@@ -1,8 +1,8 @@
 // One tax on land: the address and parcel lookup behind GET /api/one-tax/lookup
 // and GET /api/one-tax/point (routed in worker/index.ts). Ported to TypeScript
 // from the prototype's core.js (reference implementation, 2026-10-05). Spec:
-// docs/superpowers/specs/2026-10-05-one-tax-page.md. Rules and numbers:
-// 02_framework/one_tax_on_land.md.
+// 00_project_system/reference/superpowers/specs/2026-10-05-one-tax-page.md. Rules and numbers:
+// 02_framework/one_tax_on_land.md. Both live in colorado-compute-movement.
 //
 // Privacy: the parcel service is asked only for PARCEL_FIELDS, and every
 // response is rebuilt field by field from named values. Owner names, owner

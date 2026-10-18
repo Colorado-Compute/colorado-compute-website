@@ -5,9 +5,10 @@
  * layer unit-testable in plain node and keeps the side effects (fetch, send)
  * out at the edges (api.ts, send.ts).
  *
- * Brand-aligned per 01_doctrine/brand_tokens.yaml: palette hex only, no emoji,
- * no em dashes, no drop shadows or gradients. Terracotta carries the failure
- * state (the Protect "warm red" role); Gold Ink carries cancellation.
+ * Brand-aligned per 01_doctrine/brand_tokens.yaml in colorado-compute-movement:
+ * palette hex only, no emoji, no em dashes, no drop shadows or gradients.
+ * Terracotta carries the failure state (the Protect "warm red" role); Gold
+ * Ink carries cancellation.
  */
 
 import type { BuildEmail, BuildStatus, CloudflareEvent } from "./types";
@@ -18,7 +19,7 @@ import {
 	getDashboardUrl,
 } from "./helpers";
 
-// Brand tokens (01_doctrine/brand_tokens.yaml).
+// Brand tokens (01_doctrine/brand_tokens.yaml in colorado-compute-movement).
 const C = {
 	paper: "#F7F3EB",
 	ink: "#15191F",

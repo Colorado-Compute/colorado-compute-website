@@ -5,9 +5,10 @@ import { getBuildStatus } from "../src/helpers";
 import { makeEvent } from "./fixtures";
 
 // Brand guardrail encoded as a test: our copy must never carry an em dash
-// (01_doctrine: no em dashes ever). The character is built from its code point
-// so this source file holds no literal em-dash byte (the block hook denies one)
-// while the assertion still checks the real character at runtime.
+// (the movement repo's doctrine: no em dashes ever). The character is built
+// from its code point so this source file holds no literal em-dash byte (the
+// block hook denies one) while the assertion still checks the real character
+// at runtime.
 const EM_DASH = String.fromCharCode(0x2014);
 
 describe("buildBuildEmail (failure)", () => {
@@ -30,7 +31,7 @@ describe("buildBuildEmail (failure)", () => {
 		expect(email.html).toContain(
 			"dash.cloudflare.com/b2a91f73db15c3e94d0bbdd0080f6425",
 		);
-		expect(email.html).toContain("github.com/Colorado-AI/colorado-ai/commit/");
+		expect(email.html).toContain("github.com/Colorado-Compute/colorado-compute-website/commit/");
 		expect(email.html).toContain("#8C4A2A"); // terracotta failure banner
 	});
 

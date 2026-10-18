@@ -60,7 +60,7 @@ describe("extractAuthorName", () => {
 describe("getCommitUrl", () => {
 	it("builds a GitHub commit URL", () => {
 		expect(getCommitUrl(makeEvent())).toBe(
-			"https://github.com/Colorado-AI/colorado-ai/commit/abc123def4567890",
+			"https://github.com/Colorado-Compute/colorado-compute-website/commit/abc123def4567890",
 		);
 	});
 
@@ -68,7 +68,7 @@ describe("getCommitUrl", () => {
 		const e = makeEvent();
 		e.payload.buildTriggerMetadata!.providerType = "gitlab";
 		expect(getCommitUrl(e)).toBe(
-			"https://gitlab.com/Colorado-AI/colorado-ai/-/commit/abc123def4567890",
+			"https://gitlab.com/Colorado-Compute/colorado-compute-website/-/commit/abc123def4567890",
 		);
 	});
 

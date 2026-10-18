@@ -172,7 +172,8 @@ export const FOOTER_GROUPS: FooterGroup[] = [
       { href: "/news/", label: "News", soon: true },
       { href: "/downloads/", label: "Downloads", soon: true },
       // Paul's One Tax proposal (2026-10-05). A secondary page, not a primary
-      // journey, so footer only, per 01_doctrine/website_ia_guide.md.
+      // journey, so footer only, per 01_doctrine/website_ia_guide.md in
+      // colorado-compute-movement.
       { href: "/one-tax/", label: "One tax on land" },
     ],
   },

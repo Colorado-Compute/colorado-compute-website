@@ -1,9 +1,10 @@
 // The three pillars of the framework, as one-line summary cards. Public-site
 // display order is Lead, Govern, Protect (Paul, 2026-06-15). Each headline leads
 // with abundance and follows the locked two-part arc, "Colorado [present
-// strength], and can [the leap]" (01_doctrine/writing_guide.md 8.2): jobs and
-// investment are evidence, the lower cost of living and the ownership stake are
-// the point (01_doctrine/mission_locked.md). The website is the live surface for
+// strength], and can [the leap]" (01_doctrine/writing_guide.md 8.2 in
+// colorado-compute-movement): jobs and investment are evidence, the lower cost of
+// living and the ownership stake are the point (01_doctrine/mission_locked.md
+// there). The website is the live surface for
 // this copy; the candidate Brief and Movement re-sync from here as a separate pass.
 
 export interface Pillar {

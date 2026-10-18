@@ -8,7 +8,8 @@
 // Both import from here so the two surfaces can never drift.
 //
 // Provenance: the entry list was ported from the Movement PDF roster
-// (04_deliverables/candidate_pack/colorado_ai_movement.jsx). The PDF keeps its
+// (04_deliverables/candidate_pack/colorado_compute_movement.jsx in
+// colorado-compute-movement). The PDF keeps its
 // own dot-coded print format; this module is the website's structured store and
 // has since diverged in membership (e.g. ZGEO Energy is website-only).
 //

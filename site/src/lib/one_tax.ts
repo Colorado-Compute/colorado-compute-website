@@ -1,14 +1,16 @@
 // One tax on land: the formula, the map ramp, and the helpers every surface
 // shares. The source of truth for each number and rule is
 // 02_framework/one_tax_on_land.md; the page spec is
-// docs/superpowers/specs/2026-10-05-one-tax-page.md.
+// 00_project_system/reference/superpowers/specs/2026-10-05-one-tax-page.md. Both live in
+// colorado-compute-movement.
 //
 // The page (src/pages/one-tax.astro), its client script
 // (src/scripts/one-tax.ts), the build-time statewide figures and the unit tests
 // all read this one module, so changing the constant or the exponent moves every
 // bill on every surface together. The PDF builder
-// (04_deliverables/one_tax/one_tax_build.py) carries the same two numbers; the
-// unit test pins both so the two cannot drift apart unnoticed.
+// (04_deliverables/one_tax/one_tax_build.py in colorado-compute-movement)
+// carries the same two numbers; the unit test pins both so the two cannot
+// drift apart unnoticed.
 
 import { bisectRight } from "d3-array";
 import { geoArea } from "d3-geo";
@@ -28,7 +30,7 @@ export const EXAMPLE_PLACE = "Denver";
 
 /**
  * One census tract as shipped in public/data/one-tax/co.topo.json (built by
- * 04_deliverables/one_tax/one_tax_data_build.py).
+ * 04_deliverables/one_tax/one_tax_data_build.py in colorado-compute-movement).
  */
 export interface TractProps {
   GEOID: string;

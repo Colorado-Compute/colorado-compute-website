@@ -1,5 +1,6 @@
 // Per-pillar page content, VERBATIM from the Movement
-// (04_deliverables/candidate_pack/colorado_ai_movement.jsx, the cleared
+// (04_deliverables/candidate_pack/colorado_compute_movement.jsx in
+// colorado-compute-movement, the cleared
 // 2026-06-07 revision): proof header, opportunity block, claim cards with
 // matched visuals, the ask header and intro, the opportunity closer, and the
 // per-pillar sources block. The Movement is the source of truth; change it
@@ -9,12 +10,14 @@
 // (the 2026-06 Protect rebuild, then the 2026-06-19 title standardization). All
 // nine now follow the two-part "where Colorado is, and where it can go" pattern,
 // `Colorado [present strength], and can [the leap]`, codified in
-// 01_doctrine/writing_guide.md section 8.2. The website is the live surface for
+// 01_doctrine/writing_guide.md section 8.2 in the movement repo. The website is
+// the live surface for
 // these titles; re-syncing the held-back Movement PDF is a separate task.
 //
 // EXCEPTION: the three asks themselves are NOT stored here. They are the
 // pillar's three scorecard pledges, rendered directly from SCORECARD
-// (lib/scorecard.ts, synced from 02_framework/pledges.md) by PillarPage.astro,
+// (lib/scorecard.ts, synced from 02_framework/pledges.md in the movement repo)
+// by PillarPage.astro,
 // so the asks can never drift from the canonical pledge register.
 
 export type Visual =

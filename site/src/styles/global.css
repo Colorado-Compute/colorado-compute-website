@@ -1,7 +1,8 @@
 /* Colorado Compute site styles.
-   Colors, spacing, and radii come from tokens.css (generated from
-   01_doctrine/brand_tokens.yaml). The type scale below is the web mapping of
-   the print pt scale in 01_doctrine/font_guide.md: print pt sizes are tuned
+   Colors, spacing, and radii come from tokens.css (generated from the vendored
+   copy of 01_doctrine/brand_tokens.yaml in colorado-compute-movement). The type
+   scale below is the web mapping of the print pt scale in
+   01_doctrine/font_guide.md there: print pt sizes are tuned
    for US Letter at arm's length, so each role is re-sized for screen reading
    while keeping the same family, weight, leading, and tracking intent.
    Weights: only 400/700 are vendored; the doctrine's 600 roles render at 700
@@ -126,7 +127,8 @@ strong { font-weight: 700; }
    text-safe ink for type, thin rules on Paper, and filled marks that carry a
    white glyph; --pillar-bright is the vivid display color for solid graphic
    fills with no text on them. Flag Gold and Alpine Teal are graphic only and
-   are never set as type (see 01_doctrine/brand_identity_locked.md). */
+   are never set as type (see 01_doctrine/brand_identity_locked.md in
+   colorado-compute-movement). */
 .lead    { --pillar-color: var(--color-gold-ink);  --pillar-bright: var(--color-flag-gold); }
 .govern  { --pillar-color: var(--color-teal-ink);  --pillar-bright: var(--color-alpine-teal); }
 .protect { --pillar-color: var(--color-sandstone); --pillar-bright: var(--color-sandstone); }

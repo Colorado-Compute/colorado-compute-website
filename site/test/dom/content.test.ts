@@ -387,7 +387,8 @@ describe("brand tokens", () => {
 });
 
 describe("/one-tax/ (One tax on land, 2026-10-05)", () => {
-  // Spec: docs/superpowers/specs/2026-10-05-one-tax-page.md. The no-inline-script
+  // Spec: 00_project_system/reference/superpowers/specs/2026-10-05-one-tax-page.md in
+  // colorado-compute-movement. The no-inline-script
   // and voice/brand contracts above already cover this route like every page.
   const page = pages.find((p) => p.route === "/one-tax/");
   const doc = () => parse(page!.html);

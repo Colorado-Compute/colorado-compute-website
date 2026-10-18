@@ -1,6 +1,7 @@
 // Candidate results layer for the November 3, 2026 GENERAL ELECTION scorecard
 // at /election/ (Website #18, 2026-09-20). The ten pledges live in scorecard.ts
-// (synced from 02_framework/pledges.md); the types come from
+// (synced from 02_framework/pledges.md in colorado-compute-movement); the types
+// come from
 // scorecard_results.ts, which is now the frozen June 30 primary record.
 //
 // How the page reads this file:
@@ -30,7 +31,8 @@
 //     response and took the most pledges in the race; a race with no direct
 //     responder carries no recommendation.
 //
-// Scoring rubric and sourcing order: 00_project_system/scorecard_deep_research_task_plan.md
+// Scoring rubric and sourcing order, in colorado-compute-movement:
+// 00_project_system/reference/scorecard_deep_research_task_plan.md
 // (strict, never infer; Yes / Yes* / No / Unknown; the office-lane test folds to
 // Unknown; the same bar for both parties). No entry is added here from the
 // primary-era dataset without a fresh verification (`verifiedAt` on or after

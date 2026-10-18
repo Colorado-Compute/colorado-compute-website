@@ -1,7 +1,7 @@
 // The map, the address lookup and the live bill on /one-tax/. Behavior is
 // ported from the prototype page (reference index.html, 2026-10-05); spec
-// docs/superpowers/specs/2026-10-05-one-tax-page.md. Every number comes from
-// src/lib/one_tax.ts.
+// 00_project_system/reference/superpowers/specs/2026-10-05-one-tax-page.md in
+// colorado-compute-movement. Every number comes from src/lib/one_tax.ts.
 //
 // Progressive enhancement: the page already renders the opening example, the
 // statewide total and the legend at build time. This script draws the map,

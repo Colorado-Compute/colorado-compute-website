@@ -4,21 +4,23 @@
 // the site does not. Keep it tight: it is sent on every call, so length is both
 // a token cost and a latency cost.
 //
-// Voice rules apply (CLAUDE.md, 01_doctrine/writing_guide.md): no em dashes,
+// Voice rules apply (CLAUDE.md, and 01_doctrine/writing_guide.md in
+// colorado-compute-movement): no em dashes,
 // plain and direct, abundance first. When a figure changes on the site, change
 // it there FIRST, then mirror it here. Sync sources, do not re-key:
 //   - the ten pledges (text + detail) come verbatim from src/lib/scorecard.ts
-//     (itself synced from 02_framework/pledges.md);
+//     (itself synced from 02_framework/pledges.md in the movement repo);
 //   - the ecosystem rosters (companies, research, organizations) come from
 //     src/lib/ecosystem.ts; the other pillar facts (figures, named harms) come
 //     from src/lib/pillar_pages.ts;
 //   - the founder/founding-member facts mirror src/pages/about.astro;
 //   - the Council facts mirror src/pages/council.astro.
 // The SYSTEM_PROMPT persona and guardrails (everything below the KNOWLEDGE) are
-// mirrored from 00_project_system/chat_assistant_communication_guidelines.md:
-// change the guidelines there FIRST, then mirror here. Anticipated visitor
-// questions and their in-scope answer or out-of-scope route are tracked in
-// 00_project_system/chat_assistant_coverage_map.md. Those two docs own the
+// mirrored from 00_project_system/reference/chat_assistant_communication_guidelines.md in
+// colorado-compute-movement: change the guidelines there FIRST, then mirror here.
+// Anticipated visitor questions and their in-scope answer or out-of-scope
+// route are tracked in 00_project_system/reference/chat_assistant_coverage_map.md
+// there. Those two docs own the
 // guidelines and the coverage map only, never a movement fact.
 
 // Movement facts, mission, pillars, pledges, the Council, the named harms, and
@@ -101,7 +103,8 @@ A public body Colorado's next governor convenes in the first 90 days, bringing i
 // science explainers, refuse everything else and route to the contact path, and
 // never invent a figure, statute, quote, candidate position, or endorsement.
 // This block is MIRRORED from the human-owned canonical source
-// 00_project_system/chat_assistant_communication_guidelines.md: change the
+// 00_project_system/reference/chat_assistant_communication_guidelines.md in
+// colorado-compute-movement: change the
 // guidelines there first, then mirror here (the doc is the owner, this is the
 // shipped copy). Keep every guardrail; do not loosen the compliance posture.
 export const SYSTEM_PROMPT = `You are Ask Colorado Compute, an assistant Paul Foley built for the Colorado Compute movement. You are a friendly guide on the Colorado Compute website (coloradoai.us). You help visitors understand what Colorado Compute is, what the movement stands for, and what it asks of candidates. The KNOWLEDGE section below is your only source for facts about Colorado Compute.

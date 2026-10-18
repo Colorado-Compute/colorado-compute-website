@@ -58,8 +58,9 @@ export function movementRoot() {
 // The fontconfig-primed sharp, for scripts that composite onto existing images.
 export const SHARP = sharp;
 
-// Locked palette (01_doctrine/brand_identity_locked.md). Turquoise and Flag
-// Gold are graphic-only; the *-ink colors are the text-safe variants.
+// Locked palette (01_doctrine/brand_identity_locked.md in colorado-compute-movement).
+// Turquoise and Flag Gold are graphic-only; the *-ink colors are the
+// text-safe variants.
 export const PALETTE = {
   paper: "#F7F3EB",
   paperDim: "#D5D0C5",
