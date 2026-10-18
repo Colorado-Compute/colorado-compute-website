@@ -16,10 +16,10 @@
 //   - the founder/founding-member facts mirror src/pages/about.astro;
 //   - the Council facts mirror src/pages/council.astro.
 // The SYSTEM_PROMPT persona and guardrails (everything below the KNOWLEDGE) are
-// mirrored from 00_project_system/chat_assistant_communication_guidelines.md in
+// mirrored from 00_project_system/reference/chat_assistant_communication_guidelines.md in
 // colorado-compute-movement: change the guidelines there FIRST, then mirror here.
 // Anticipated visitor questions and their in-scope answer or out-of-scope
-// route are tracked in 00_project_system/chat_assistant_coverage_map.md
+// route are tracked in 00_project_system/reference/chat_assistant_coverage_map.md
 // there. Those two docs own the
 // guidelines and the coverage map only, never a movement fact.
 
@@ -103,7 +103,7 @@ A public body Colorado's next governor convenes in the first 90 days, bringing i
 // science explainers, refuse everything else and route to the contact path, and
 // never invent a figure, statute, quote, candidate position, or endorsement.
 // This block is MIRRORED from the human-owned canonical source
-// 00_project_system/chat_assistant_communication_guidelines.md in
+// 00_project_system/reference/chat_assistant_communication_guidelines.md in
 // colorado-compute-movement: change the
 // guidelines there first, then mirror here (the doc is the owner, this is the
 // shipped copy). Keep every guardrail; do not loosen the compliance posture.

@@ -1,7 +1,7 @@
 // One tax on land: the formula, the map ramp, and the helpers every surface
 // shares. The source of truth for each number and rule is
 // 02_framework/one_tax_on_land.md; the page spec is
-// docs/superpowers/specs/2026-10-05-one-tax-page.md. Both live in
+// 00_project_system/reference/superpowers/specs/2026-10-05-one-tax-page.md. Both live in
 // colorado-compute-movement.
 //
 // The page (src/pages/one-tax.astro), its client script

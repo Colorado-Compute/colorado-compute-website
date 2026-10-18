@@ -6,7 +6,7 @@ name: voice-check
 # is NO AI and NO paid dependency. It is the free analog of a paid "PR doctrine bot,"
 # and it fills the real gap: those hooks never run for a web/plain-git PR or for a
 # GitHub cloud agent, and CI did not otherwise gate voice on content files. See
-# AGENTS.md here and 00_project_system/github_agents_playbook.md in colorado-compute-movement.
+# AGENTS.md here and 00_project_system/reference/github_agents_playbook.md in colorado-compute-movement.
 #
 # ADVISORY: the job ALWAYS succeeds. Findings surface as PR file annotations and in the
 # run summary for the author to fix. Promote it to a required check on main only once it

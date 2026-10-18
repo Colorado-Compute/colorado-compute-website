@@ -19,10 +19,10 @@ Keep the movement checkout next to this one (the usual folder is `Colorado Compu
 | Touching the Pledges or the scorecard | `02_framework/pledges.md` (the single source of truth; `site/src/lib/scorecard.ts` syncs from it) |
 | Visual design, colors, fonts, icons | `01_doctrine/brand_application_kit.md`, `01_doctrine/font_guide.md`, `01_doctrine/icons_for_claude.md` |
 | Navigation and footer links | `01_doctrine/website_ia_guide.md` |
-| The stack and hosting | `00_project_system/website_stack_recommendation.md` (decided; do not re-litigate) |
-| Ask Colorado Compute, the front-page assistant | `00_project_system/chat_assistant_update_guide.md` (grounding lives in `site/worker/lib/knowledge.ts` here) |
-| The general-election scorecard | `00_project_system/general_election_plan_2026-09-20.md` |
-| The name and motto | `00_project_system/colorado_compute_rename_spec.md` |
+| The stack and hosting | `00_project_system/reference/website_stack_recommendation.md` (decided; do not re-litigate) |
+| Ask Colorado Compute, the front-page assistant | `00_project_system/reference/chat_assistant_update_guide.md` (grounding lives in `site/worker/lib/knowledge.ts` here) |
+| The general-election scorecard | `00_project_system/reference/general_election_plan_2026-09-20.md` |
+| The name and motto | `00_project_system/reference/colorado_compute_rename_spec.md` |
 
 ## Non-negotiable rules (restated from the movement repo, which wins)
 

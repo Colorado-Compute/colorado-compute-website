@@ -20,4 +20,4 @@ Email **paul@coloradoai.us** with what you found, how to reproduce it, and what 
 
 ## Full record
 
-The security audits, the posture reviews, the WAF and header design, and the ZAP secret runbook are kept in `colorado-compute-movement` (`SECURITY.md` and `00_project_system/security_*`). They moved with the site's history on 2026-10-18 and still describe this code.
+The security audits, the posture reviews, the WAF and header design, and the ZAP secret runbook are kept in `colorado-compute-movement` (`SECURITY.md` and `00_project_system/reference/security_*`). They moved with the site's history on 2026-10-18 and still describe this code.
