@@ -15,7 +15,7 @@ updates:
     directory: "/site"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0  # election freeze: version PRs paused until 2026-11-04 (set back to 5 then). Security updates still arrive.
     cooldown:
       default-days: 7         # patch + minor: quarantine fresh releases for a week
       semver-major-days: 30   # majors wait a month: adopt them once settled, deliberately
@@ -31,7 +31,7 @@ updates:
     directory: "/build_notifier"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0  # election freeze: version PRs paused until 2026-11-04 (set back to 5 then). Security updates still arrive.
     cooldown:
       default-days: 7
       semver-major-days: 30
