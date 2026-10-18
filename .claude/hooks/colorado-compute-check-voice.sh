@@ -58,7 +58,7 @@ case "$rel" in
   */sources_and_research.md) exit 0 ;;
   */governance_framework.md) exit 0 ;;
   */governance_framework_candidates.md) exit 0 ;;
-  */project_context.md) exit 0 ;;
+  */00_project_system/context.md) exit 0 ;;  # the movement overview; an exact path, since a bare */context.md would exempt every context.md
   */glossary.md) exit 0 ;;
   */ai_compute_by_function.md) exit 0 ;;
   */colorado_compute_longform.md) exit 0 ;;
@@ -183,7 +183,7 @@ collect "'AI factory' is Nvidia branding; use 'AI data center' (or 'AI supercomp
 # entity "Colorado AI Action", the "Colorado AI Act" (SB 24-205), and history phrases
 # ("formerly Colorado AI", "renamed from", "previously", "former name", "then named",
 # "Colorado AI (renamed ..."); the motto rule drops lines that record it as retired. Both rules skip archive/, which is
-# historical record. Rules: 00_project_system/colorado_compute_rename_spec.md section 3.
+# historical record. Rules: 00_project_system/reference/colorado_compute_rename_spec.md section 3.
 case "$rel" in
   */archive/*) ;;
   *)
