@@ -10,7 +10,7 @@
 
 ## Doctrine lives in the movement repo
 
-Keep the movement checkout next to this one (the usual folder is `Colorado Compute`), and add it to the session as a working directory when copy or facts are involved. Read there before writing:
+Keep the movement checkout next to this one (the usual folder is `Movement`), and add it to the session as a working directory when copy or facts are involved. Read there before writing:
 
 | Before doing X | Read Y in colorado-compute-movement |
 |---|---|
