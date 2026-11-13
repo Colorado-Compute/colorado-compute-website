@@ -12,13 +12,13 @@ import { describe, expect, it } from "vitest";
 //
 // The source lives in another repo, so the check runs only when a generators
 // checkout is present: GENERATORS_DIR, or the usual sibling folder
-// "Colorado Compute Generators" next to this repo. Without one (CI, a fresh
+// "Generators" next to this repo. Without one (CI, a fresh
 // clone) it skips rather than failing, because "could not verify" is not drift.
 
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const generatorsDir = process.env.GENERATORS_DIR
   ? resolve(process.env.GENERATORS_DIR)
-  : resolve(siteRoot, "..", "..", "Colorado Compute Generators");
+  : resolve(siteRoot, "..", "..", "Generators");
 const src = join(generatorsDir, "crusoe");
 const out = join(siteRoot, "public", "build", "gpus");
 const hasSource = existsSync(join(src, "rent_it_or_buy_it.html"));

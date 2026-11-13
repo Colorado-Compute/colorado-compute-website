@@ -44,7 +44,7 @@ To change one, edit it in the movement repo, run `node scripts/export_to_sibling
 The GPU poster at `/build/gpus/` is a committed copy of `crusoe/` in `colorado-compute-generators`. When that changes, run:
 
 ```bash
-npm --prefix site run sync:generators -- "/path/to/Colorado Compute Generators"
+npm --prefix site run sync:generators -- "/path/to/Colorado Compute/Generators"
 ```
 
 ## Contributing

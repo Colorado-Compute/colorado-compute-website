@@ -4,7 +4,7 @@
 // the site serves the same files the stage laptop opens. Run it by hand when the
 // generators change, with that repo's checkout as the argument:
 //
-//   npm run sync:generators -- "/path/to/Colorado Compute Generators"
+//   npm run sync:generators -- "/path/to/Colorado Compute/Generators"
 //
 // (or set GENERATORS_DIR). It no longer runs on predev/prebuild, because Workers
 // Builds clones only this repo. Everything it writes is committed, so a poster
@@ -33,7 +33,7 @@ const generatorsArg = process.argv[2] ?? process.env.GENERATORS_DIR;
 if (!generatorsArg) {
   console.error(
     "sync-comfyui: pass the colorado-compute-generators checkout, e.g.\n" +
-      '  npm run sync:generators -- "/path/to/Colorado Compute Generators"\n' +
+      '  npm run sync:generators -- "/path/to/Colorado Compute/Generators"\n' +
       "or set GENERATORS_DIR.",
   );
   process.exit(1);
