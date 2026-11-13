@@ -482,6 +482,7 @@ describe("general-election transition (Website #18, 2026-09-20)", () => {
     expect(home.html).not.toContain("June 30 primary");
     expect(home.html).toContain('href="/election/"');
     const nav = parse(home.html).querySelector("#primary-nav");
+    expect(nav).not.toBeNull();
     // The header "Candidates" link follows GENERAL_IN_NAV in src/lib/site.ts (off after Election Day).
     expect(nav?.textContent?.includes("Candidates") ?? false).toBe(GENERAL_IN_NAV);
   });
