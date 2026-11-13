@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { builtPages, DIST_DIR, sitemapPaths, SITE_DIR } from "./pages";
 import { SCORECARD } from "../../src/lib/scorecard";
-import { WHATSAPP_LIVE } from "../../src/lib/site";
+import { GENERAL_IN_NAV, WHATSAPP_LIVE } from "../../src/lib/site";
 
 const pages = builtPages();
 // Redirect stubs (e.g. /pledges/) are minimal meta-refresh pages, not BaseLayout
@@ -482,6 +482,7 @@ describe("general-election transition (Website #18, 2026-09-20)", () => {
     expect(home.html).not.toContain("June 30 primary");
     expect(home.html).toContain('href="/election/"');
     const nav = parse(home.html).querySelector("#primary-nav");
-    expect(nav?.textContent).toContain("Candidates");
+    // The header "Candidates" link follows GENERAL_IN_NAV in src/lib/site.ts (off after Election Day).
+    expect(nav?.textContent?.includes("Candidates") ?? false).toBe(GENERAL_IN_NAV);
   });
 });
