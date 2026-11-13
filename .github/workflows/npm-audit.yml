@@ -55,6 +55,24 @@ name: npm-audit
 #     .github/dependabot.yml. Drop this override once build_notifier/ is on wrangler
 #     4.149.0 or later.
 #
+# 2026-11-12: red on BOTH legs since 2026-10-26, all dev-only (the per-PR production
+# gate in site-tests.yml was cleared separately in PR #25).
+#   - undici 7.0.0 to 7.30.0 (8 advisories, HIGH), through miniflare in both
+#     projects. Cleared by `npm audit fix` moving wrangler to 4.161.0 (inside ^4.147.0),
+#     whose miniflare ships undici 7.30.x. The vitest-pool-workers miniflare copy in
+#     site/ moves through the existing overrides."miniflare".undici, whose floor is
+#     raised to ^7.30.1 so it names the patched release. Its removal condition is
+#     unchanged.
+#   - zod 4.4.3 (GHSA-mrhx-c7xc-m3w5, HIGH, fixed in 4.6.6), in site/ only. It is
+#     pinned EXACTLY by @cloudflare/vitest-pool-workers, and every release from 0.13.0
+#     through 0.23.0 carries the pin, so no bump reaches it and `npm audit fix --force`
+#     would downgrade the pool to 0.12.21. site/ gains a SCOPED override
+#     overrides."@cloudflare/vitest-pool-workers".zod ^4.6.7, a minor bump inside zod 4
+#     that dedupes onto the top-level zod 4.6.7. Drop it once vitest-pool-workers pins
+#     zod >= 4.6.6.
+#   - vite 8.3.0 to 8.3.2 (HIGH) in build_notifier/, plus moderates in vitest and
+#     fast-uri, cleared by the same plain `npm audit fix` inside existing ranges.
+#
 # This workflow takes no event input into any run: step, so it is not exposed
 # to workflow command-injection.
 on:
