@@ -42,11 +42,11 @@ export const SITE_ROOT = siteRoot;
 
 // The brand assets these manual scripts read or write (01_doctrine/brand_assets/)
 // live in colorado-compute-movement. Point MOVEMENT_DIR at that checkout, or keep
-// it in the usual sibling folder "Colorado Compute" next to this repo.
+// it in the usual sibling folder "Movement" next to this repo.
 export function movementRoot() {
   const dir = process.env.MOVEMENT_DIR
     ? resolve(process.env.MOVEMENT_DIR)
-    : resolve(siteRoot, "..", "..", "Colorado Compute");
+    : resolve(siteRoot, "..", "..", "Movement");
   if (!existsSync(join(dir, "01_doctrine", "brand_assets"))) {
     throw new Error(
       `no movement checkout at ${dir}; set MOVEMENT_DIR to your colorado-compute-movement checkout`,
