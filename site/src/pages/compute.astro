@@ -1,0 +1,404 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import {
+  COMPUTE_LADDER,
+  QUANTUM_BESIDE,
+  SOLAR_SCENARIOS,
+  toColoradoSolar,
+} from "../lib/compute_hub";
+
+const description =
+  "Explore the five-rung Colorado Compute Ladder, interactive solar and geothermal campus models, and the 50-week Colorado Solar Calendar.";
+
+const defaultRung = COMPUTE_LADDER[2]; // Solar computer (2027 Flagship)
+const defaultScenario = SOLAR_SCENARIOS[1]; // Base $56M
+const defaultSolar = toColoradoSolar("2026-12-01");
+---
+
+<BaseLayout title="Compute" description={description}>
+  <div class="ch-page" data-compute-hub>
+    <section class="section container">
+      <div class="ink-hero">
+        <p class="ink-eyebrow">Colorado Compute · Interactive Hub</p>
+        <h1>Climb the Compute Ladder from desk to star.</h1>
+        <hr class="ink-rule" />
+        <p class="ink-standfirst">
+          See how Colorado can pair renewable power, zero drinking-water waste, and open weights across five rungs.
+        </p>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="ladder-heading">
+      <div class="ch-head">
+        <div>
+          <p class="eyebrow">Interactive quest · 5 rungs + quantum</p>
+          <h2 id="ladder-heading">Select a rung to inspect its crew and gauges.</h2>
+        </div>
+        <div class="ch-xp-box">
+          <p class="ch-xp-label" data-xp-label aria-live="polite">Level 3 of 5 · 60% Ladder Progression</p>
+          <div class="ch-xp-track" aria-hidden="true">
+            <div class="ch-xp-fill" data-xp-fill style="width: 60%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-rung-bar" role="group" aria-label="Compute Ladder Rungs">
+        {
+          COMPUTE_LADDER.map((r) => (
+            <button
+              type="button"
+              class="ch-chip"
+              data-rung-btn={String(r.level)}
+              aria-pressed={r.level === 3 ? "true" : "false"}
+            >
+              <Icon name={r.icon} size={16} />
+              <span>Lv.{r.level} {r.name}</span>
+            </button>
+          ))
+        }
+        <button type="button" class="ch-chip" data-rung-btn="quantum" aria-pressed="false">
+          <Icon name={QUANTUM_BESIDE.icon} size={16} />
+          <span>Beside: {QUANTUM_BESIDE.name}</span>
+        </button>
+      </div>
+
+      <div class="ch-rung-panel card">
+        <div class="ch-rung-meta">
+          <span class="ch-badge" data-rung-horizon>{defaultRung.horizon}</span>
+          <span class="source-line">Place: <strong data-rung-place>{defaultRung.place}</strong></span>
+          <span class="source-line">Crew: <strong data-rung-gnome>{defaultRung.gnome}</strong></span>
+        </div>
+        <h3 data-rung-title>Rung {defaultRung.level}: {defaultRung.name}</h3>
+        <p data-rung-summary>{defaultRung.summary}</p>
+        <div class="ch-gauges">
+          <div class="ch-gauge">
+            <div class="ch-gauge-head">
+              <span>Energy posture</span>
+              <span class="source-line" data-power-label>{defaultRung.powerText}</span>
+            </div>
+            <div class="ch-meter" aria-hidden="true">
+              <div class="ch-meter-power" data-power-bar style={`width: ${defaultRung.powerPct}%;`}></div>
+            </div>
+          </div>
+          <div class="ch-gauge">
+            <div class="ch-gauge-head">
+              <span>Water stewardship</span>
+              <span class="source-line" data-water-label>{defaultRung.waterText}</span>
+            </div>
+            <div class="ch-meter" aria-hidden="true">
+              <div class="ch-meter-water" data-water-bar style={`width: ${defaultRung.waterPct}%;`}></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="campus-heading">
+      <p class="eyebrow">Three campus tiers · $0 state general fund</p>
+      <h2 id="campus-heading">Simulate the Solar Campus capital stack.</h2>
+      <p class="container-text ch-intro">
+        Private capital, federal elective-pay credits, grants, and open vendor commitments build campuses cleanly.
+      </p>
+
+      <div class="ch-tier-grid">
+        <article class="card ch-stack-card" aria-labelledby="solar-tier-heading">
+          <div class="ch-tier-top">
+            <span class="ch-badge">Flagship 2027</span>
+            <h3 id="solar-tier-heading">Solar Compute Campuses</h3>
+          </div>
+          <div class="ch-chip-row" role="group" aria-label="Solar capital stack scenario">
+            {
+              SOLAR_SCENARIOS.map((sc) => (
+                <button
+                  type="button"
+                  class="ch-chip"
+                  data-stack-id={sc.id}
+                  aria-pressed={sc.id === "base" ? "true" : "false"}
+                >
+                  {sc.label}
+                </button>
+              ))
+            }
+          </div>
+          <div class="ch-stat-row">
+            <div>
+              <p class="ch-stat-fig" data-stack-total>{defaultScenario.totalLabel}</p>
+              <p class="source-line">Capital stack · State general fund: <strong>$0</strong></p>
+            </div>
+          </div>
+          <div class="ch-stack-bar" aria-hidden="true">
+            <div
+              class="ch-seg-private"
+              data-seg-private
+              style={`width: ${defaultScenario.privateAndTaxCreditPct}%;`}
+              title="Private capital and elective-pay tax credits"
+            ></div>
+            <div
+              class="ch-seg-grants"
+              data-seg-grants
+              style={`width: ${defaultScenario.grantsAndMatchPct}%;`}
+              title="Federal grants and local match"
+            ></div>
+            <div
+              class="ch-seg-vendor"
+              data-seg-vendor
+              style={`width: ${defaultScenario.vendorDiscountPct}%;`}
+              title="Open-weight vendor hardware discount"
+            ></div>
+          </div>
+          <p class="caption" data-stack-caption>{defaultScenario.caption}</p>
+        </article>
+
+        <article class="card ch-tier-card" aria-labelledby="geo-tier-heading">
+          <div class="ch-tier-top">
+            <span class="ch-badge">Rung 4 · Baseload</span>
+            <h3 id="geo-tier-heading">Planetary Geothermal Campuses</h3>
+          </div>
+          <p>
+            24/7 renewable earth heat can power racks and return district warmth plus treated water.
+          </p>
+          <dl class="ch-dl">
+            <div><dt>Immediate deadline</dt><dd>Dec 31, 2026 GETCO filing</dd></div>
+            <div><dt>2027 Commons ramp</dt><dd>64 to 128 reserved GPUs</dd></div>
+            <div><dt>State deployed pool</dt><dd>~$42.6M GEGP / GETCO</dd></div>
+          </dl>
+        </article>
+
+        <article class="card ch-tier-card" aria-labelledby="star-tier-heading">
+          <div class="ch-tier-top">
+            <span class="ch-badge">Rung 5 · Horizon</span>
+            <h3 id="star-tier-heading">Star Fusion Campuses</h3>
+          </div>
+          <p>
+            No fusion reactor sells grid power today. Colorado invests in talent for the 2030s.
+          </p>
+          <dl class="ch-dl">
+            <div><dt>Research anchor</dt><dd>CSU ATLAS laser fusion hub</dd></div>
+            <div><dt>Target Brownfield</dt><dd>Retiring coal interconnects</dd></div>
+            <div><dt>Timeframe</dt><dd>2030s+ commercial horizon</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="solar-cal-heading">
+      <p class="eyebrow">Locked open-source specification · 50 weeks + 15 holidays</p>
+      <h2 id="solar-cal-heading">Convert any date to the Colorado Solar Calendar.</h2>
+      <p class="container-text ch-intro">
+        Every month starts Monday on a 4-on, 3-off schedule anchored to Spring Equinox on 105°W.
+      </p>
+
+      <div class="card ch-cal-box">
+        <div class="ch-cal-controls">
+          <label class="ch-label" for="solar-date-input">Pick a Gregorian date</label>
+          <div class="ch-cal-row">
+            <input id="solar-date-input" data-solar-date type="date" value="2026-12-01" />
+            <div class="ch-chip-row" role="group" aria-label="Sample solar dates">
+              <button type="button" class="ch-chip" data-solar-preset="2026-03-20">Spring Equinox</button>
+              <button type="button" class="ch-chip" data-solar-preset="2026-12-01">Dec 1 (Day 257)</button>
+              <button type="button" class="ch-chip" data-solar-preset="2026-12-15">Winter Holiday</button>
+              <button type="button" class="ch-chip" data-solar-preset="2027-03-15">Spring Renewal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ch-cal-readout" aria-live="polite">
+          <div class="ch-cal-metric">
+            <span class="source-line">Solar Day</span>
+            <strong data-solar-doy>Day {defaultSolar.dayOfYear}</strong>
+          </div>
+          <div class="ch-cal-metric">
+            <span class="source-line">Month / Holiday</span>
+            <strong data-solar-block>{defaultSolar.blockName} · Day {defaultSolar.dayInBlock}</strong>
+          </div>
+          <div class="ch-cal-metric">
+            <span class="source-line">Week &amp; Day</span>
+            <strong data-solar-week>Week {defaultSolar.weekInMonth} · {defaultSolar.dayOfWeekLabel}</strong>
+          </div>
+          <div class="ch-cal-metric">
+            <span class="source-line">Work Cadence</span>
+            <strong data-solar-status>{defaultSolar.workStatus}</strong>
+          </div>
+        </div>
+        <p class="caption" data-solar-note>{defaultSolar.note}</p>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="quests-heading">
+      <p class="eyebrow">Open-source by the community</p>
+      <h2 id="quests-heading">Explore interactive tools and open repositories.</h2>
+      <div class="ch-quest-grid">
+        <a class="card ch-quest" href="/one-tax/">
+          <h3>One Tax Map Calculator</h3>
+          <p>Look up your parcel fee replacing income, sales, and building taxes.</p>
+          <span class="ch-quest-cta">Open map tool</span>
+        </a>
+        <a class="card ch-quest" href="/build/models/">
+          <h3>Open-Weight Benchmarks</h3>
+          <p>Inspect the five downloadable models demonstrated on a single 96 GB card.</p>
+          <span class="ch-quest-cta">Inspect models</span>
+        </a>
+        <a class="card ch-quest" href="/framework/">
+          <h3>Three-Pillar Pledges</h3>
+          <p>Review all ten policy commitments across Lead, Govern, and Protect.</p>
+          <span class="ch-quest-cta">Read framework</span>
+        </a>
+        <a
+          class="card ch-quest"
+          href="https://github.com/Colorado-Compute/colorado-compute-policies"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <h3>Open-Source Policies (Repo)</h3>
+          <p>Read bill specs, photonic chip policy, solar calendar math, and district maps.<span class="visually-hidden"> (opens in a new tab)</span></p>
+          <span class="ch-quest-cta">View GitHub</span>
+        </a>
+        <a
+          class="card ch-quest"
+          href="https://github.com/Colorado-Compute/colorado-compute-campuses"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <h3>Campus Blueprints (Repo)</h3>
+          <p>Fork open engineering templates for Solar, Geothermal, and Star campuses.<span class="visually-hidden"> (opens in a new tab)</span></p>
+          <span class="ch-quest-cta">View GitHub</span>
+        </a>
+        <a
+          class="card ch-quest"
+          href="https://github.com/Colorado-Compute/colorado-compute-brand"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <h3>Brand &amp; Gnomes (Repo)</h3>
+          <p>Download Flag-C marks, WCAG tokens, and the five Gnomes cast bible.<span class="visually-hidden"> (opens in a new tab)</span></p>
+          <span class="ch-quest-cta">View GitHub</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import "../scripts/compute-hub.ts";
+  </script>
+</BaseLayout>
+
+<style>
+  .ink-hero {
+    background: var(--color-ink);
+    border-radius: 12px;
+    padding: var(--space-7) var(--space-6);
+  }
+  .ink-eyebrow {
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-paper);
+    margin-block-end: var(--space-3);
+  }
+  .ink-hero h1 { color: var(--color-paper); max-width: 22ch; }
+  .ink-rule { border: 0; border-top: 2px solid var(--color-flag-gold); width: 5rem; margin: var(--space-4) 0; }
+  .ink-standfirst { color: var(--color-paper-dim); max-width: 58ch; }
+
+  .ch-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-4);
+    margin-block-end: var(--space-4);
+  }
+  .ch-xp-box { min-width: 16rem; flex: 0 1 22rem; }
+  .ch-xp-label { font-size: var(--text-caption); font-weight: 700; margin-block-end: var(--space-1); color: var(--color-pine-green); }
+  .ch-xp-track { height: 10px; border-radius: 999px; background: var(--color-mist); overflow: hidden; }
+  .ch-xp-fill { height: 100%; background: var(--color-pine-green); border-radius: 999px; transition: width 180ms ease; }
+
+  .ch-rung-bar, .ch-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-4);
+  }
+  .ch-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    border: var(--rule-hairline) solid var(--color-stone);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ch-chip:hover { background: var(--color-mist); }
+  .ch-chip[aria-pressed="true"] {
+    background: var(--color-evergreen);
+    color: var(--color-paper);
+    border-color: var(--color-evergreen);
+  }
+
+  .ch-rung-panel { padding: var(--space-5); display: grid; gap: var(--space-3); }
+  .ch-rung-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .ch-badge {
+    display: inline-block;
+    padding: 2px var(--space-2);
+    border-radius: 4px;
+    font-size: var(--text-caption);
+    font-weight: 700;
+    background: var(--color-evergreen);
+    color: var(--color-paper);
+  }
+
+  .ch-gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-4); margin-block-start: var(--space-2); }
+  .ch-gauge-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); font-size: var(--text-caption); font-weight: 700; margin-block-end: var(--space-1); }
+  .ch-meter { height: 10px; background: var(--color-mist); border-radius: 999px; overflow: hidden; }
+  .ch-meter-power { height: 100%; background: var(--color-pine-green); border-radius: 999px; }
+  .ch-meter-water { height: 100%; background: var(--color-teal-ink); border-radius: 999px; }
+
+  .ch-intro { margin-block-end: var(--space-5); }
+  .ch-tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--space-4); }
+  .ch-stack-card, .ch-tier-card { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+  .ch-tier-top { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .ch-stat-fig { font-family: var(--font-display); font-size: var(--text-section); font-weight: 700; color: var(--color-pine-green); }
+  .ch-stack-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 2px; background: var(--color-mist); }
+  .ch-seg-private { background: var(--color-pine-green); }
+  .ch-seg-grants { background: var(--color-teal-ink); }
+  .ch-seg-vendor { background: var(--color-gold-ink); }
+
+  .ch-dl { display: grid; gap: var(--space-2); margin-block-start: auto; font-size: var(--text-caption); }
+  .ch-dl > div { display: flex; justify-content: space-between; gap: var(--space-2); border-top: 1px solid var(--color-mist); padding-block-start: var(--space-1); }
+  .ch-dl dt { font-weight: 700; color: var(--color-ink); }
+  .ch-dl dd { color: var(--color-stone); text-align: right; }
+
+  .ch-cal-box { padding: var(--space-5); display: grid; gap: var(--space-4); }
+  .ch-label { display: block; font-size: var(--text-subhead); font-weight: 700; margin-block-end: var(--space-2); }
+  .ch-cal-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .ch-cal-row input[type="date"] {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: var(--rule-hairline) solid var(--color-stone);
+    border-radius: 4px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .ch-cal-row .ch-chip-row { margin-block-end: 0; }
+  .ch-cal-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-3); }
+  .ch-cal-metric { padding: var(--space-3); border-radius: 6px; background: var(--color-paper); border: 1px solid var(--color-mist); display: flex; flex-direction: column; gap: 4px; }
+
+  .ch-quest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-4); margin-block-start: var(--space-4); }
+  .ch-quest {
+    padding: var(--space-4);
+    text-decoration: none;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .ch-quest:hover { background: var(--color-mist); }
+  .ch-quest-cta { font-size: var(--text-caption); font-weight: 700; color: var(--color-pine-green); margin-block-start: auto; }
+</style>

@@ -94,6 +94,7 @@ export const NAV: {
   highlight?: boolean;
 }[] = [
   { href: "/opportunity/", label: "Opportunity" },
+  { href: "/compute/", label: "Compute" },
   { href: "/framework/", label: "Framework" },
   { href: "/lead/", label: "Lead", pillar: "lead" },
   { href: "/govern/", label: "Govern", pillar: "govern" },
@@ -131,6 +132,7 @@ export const FOOTER_GROUPS: FooterGroup[] = [
   {
     eyebrow: "Explore",
     links: [
+      { href: "/compute/", label: "Compute" },
       { href: "/framework/", label: "Framework" },
       { href: "/lead/", label: "Lead" },
       { href: "/govern/", label: "Govern" },
