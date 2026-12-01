@@ -66,6 +66,17 @@ color:
   granite_light:     { hex: "#A8B3C2", role: "Govern text on Ink",                    contrast_vs_ink: 8.31, wcag: "AAA" }
   sandstone_light:   { hex: "#D89568", role: "Protect text on Ink",                   contrast_vs_ink: 7.07, wcag: "AAA" }
 
+# State of Colorado sister identity layer (LOCKED 2026-12-01; canonical source: Colorado-Compute/colorado-compute-brand).
+color_v2_state_sister:
+  locked: "2026-12-01"
+  state_blue:        { hex: "#001970", role: "Primary navy ink, headings, dark rails, and buttons on light grounds", contrast_vs_white: 15.29, wcag: "AAA" }
+  state_yellow:      { hex: "#FFD100", role: "Primary highlight fill paired strictly with State Blue #001970 text", contrast_vs_state_blue: 10.47, wcag: "AAA" }
+  state_red:         { hex: "#C3002F", role: "Protect alerts, callouts, and high-visibility highlights", contrast_vs_white: 6.25, wcag: "AA" }
+  mountain_teal:     { hex: "#35647E", role: "Govern accents, community tags, and Front Range elevation charts", contrast_vs_white: 6.41, wcag: "AA" }
+  night_navy:        { hex: "#000A33", role: "Deepest contrast surface and dark specimen panels", contrast_vs_white: 19.24, wcag: "AAA" }
+  surface:           { hex: "#F2F4F8", role: "Subtle tinted panel surface" }
+  white:             { hex: "#FFFFFF", role: "Primary light canvas" }
+
 pillar_mapping:        # LOCKED 2026-06-15 (brand-coherent gold/blue/red). Was spruce/granite/sandstone.
   Lead:    "flag_gold"     # display flag_gold #FFC72C; small text uses gold_ink #8B5E14
   Govern:  "alpine_teal"   # display alpine_teal #1C8A7C; small text uses teal_ink #0F5E55
