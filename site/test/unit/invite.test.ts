@@ -42,11 +42,11 @@ describe("MESSAGES", () => {
 });
 
 describe("SHARE_LINKS", () => {
-  it("only points at canonical https coloradoai.us URLs", () => {
+  it("only points at canonical https coloradocompute.org URLs", () => {
     expect(SHARE_LINKS.length).toBeGreaterThan(0);
     for (const link of SHARE_LINKS) {
       expect(link.label.trim().length).toBeGreaterThan(0);
-      expect(link.url).toMatch(/^https:\/\/coloradoai\.us\//);
+      expect(link.url).toMatch(/^https:\/\/coloradocompute\.org\//);
     }
   });
 });

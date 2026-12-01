@@ -6,7 +6,7 @@ Email **paul@coloradoai.us** with what you found, how to reproduce it, and what 
 
 ## What this repo runs
 
-- The public site at coloradoai.us and its form Worker (`site/`), deployed by Cloudflare Workers Builds.
+- The public site at `coloradocompute.org` (`coloradoai.us` 301 redirect) and its form Worker (`site/`), deployed by Cloudflare Workers Builds.
 - The build-failure notifier Worker (`build_notifier/`), deployed by hand.
 
 ## Controls in this repo

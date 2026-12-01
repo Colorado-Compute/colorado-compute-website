@@ -61,6 +61,32 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
     </p>
   </section>
 
+  <!-- 2027 Legislative Transition banner -->
+  <section class="section container" aria-labelledby="transition-heading">
+    <div class="transition-band">
+      <p class="eyebrow transition-eyebrow">2027 Transition · 76th General Assembly</p>
+      <h2 id="transition-heading" class="rec-title">
+        From the November 3 election to Day 1 legislative action.
+      </h2>
+      <p class="transition-copy">
+        Voters decided the November 3, 2026 general election. The certified candidate scorecard below
+        stays published alongside the <a href="/primary/">June 30 primary record</a> for public accountability.
+      </p>
+      <ul class="transition-grid">
+        <li><strong>Dec 31, 2026:</strong> Colorado Energy Office GETCO geothermal pre-filing cycle closes.</li>
+        <li><strong>Jan 11, 2027:</strong> 76th Colorado General Assembly convenes in Denver.</li>
+        <li><strong>Jan 12, 2027:</strong> Governor-elect Phil Weiser inaugurates, aligned on 9 of 10 pledges.</li>
+        <li><strong>Jan 15 / Apr 12, 2027:</strong> Final OLLS bill draft cutoff and Pledge #10 AI Council 90-day mark.</li>
+      </ul>
+      <p class="rec-ask">
+        Explore live transition tools:
+        <a href="/compute/">Compute Hub</a>,
+        <a href="/alliance/">Open Weight Alliance</a>, and
+        <a href="/policies/">Open-Source Policies</a>.
+      </p>
+    </div>
+  </section>
+
   <!-- Recommendation: the band once Paul records the decision, a note until then -->
   <section class="section container" aria-labelledby="rec-heading">
     {
@@ -326,6 +352,25 @@ const pledgeLabel: Record<string, string> = Object.fromEntries(
     padding: var(--space-6);
   }
   .rec-band.rec-pending { border-left-color: var(--color-stone); }
+  .transition-band {
+    border: var(--rule-accent) solid var(--color-mist);
+    border-left: var(--rule-voice-up) solid var(--color-teal-ink);
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    padding: var(--space-5);
+  }
+  .transition-eyebrow { color: var(--color-teal-ink); }
+  .transition-copy { margin: 0 0 var(--space-4); max-width: 66ch; line-height: 1.55; }
+  .transition-copy a { color: var(--color-teal-ink); }
+  .transition-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    display: grid;
+    gap: var(--space-2);
+    max-width: 68ch;
+  }
+  .transition-grid li { line-height: 1.5; }
   .rec-eyebrow { color: var(--color-gold-ink); }
   .rec-pending .rec-eyebrow { color: var(--color-stone); }
   .rec-title { max-width: 40ch; margin-block: var(--space-2) var(--space-5); }

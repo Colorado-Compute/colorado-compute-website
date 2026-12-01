@@ -17,7 +17,7 @@ on:
       target_url:
         description: "URL to scan (use a Cloudflare preview URL)"
         required: true
-        default: "https://coloradoai.us"
+        default: "https://coloradocompute.org"
   schedule:
     - cron: "0 18 * * 1" # Mondays, 18:00 UTC
 
@@ -46,9 +46,9 @@ jobs:
         env:
           ZAP_AUTH_HEADER: X-ZAP-Scan
           ZAP_AUTH_HEADER_VALUE: ${{ secrets.ZAP_SCAN_HEADER_VALUE }}
-          ZAP_AUTH_HEADER_SITE: coloradoai.us
+          ZAP_AUTH_HEADER_SITE: coloradocompute.org
         with:
-          target: ${{ github.event.inputs.target_url || 'https://coloradoai.us' }}
+          target: ${{ github.event.inputs.target_url || 'https://coloradocompute.org' }}
           fail_action: false
           allow_issue_writing: true
           # Ignore informational-only passive alerts so the tracking issue carries

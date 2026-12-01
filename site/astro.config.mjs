@@ -29,18 +29,18 @@ const assetsInlineLimit = (/** @type {string} */ filePath) =>
 // primary scorecard stays indexed at /primary/ as the record; the /tracker/ and
 // /candidates/ aliases redirect to /election/, so those stubs are excluded.
 const SITEMAP_EXCLUDE = [
-  "https://coloradoai.us/news/",
-  "https://coloradoai.us/downloads/",
-  "https://coloradoai.us/join/thanks/",
-  "https://coloradoai.us/contact/thanks/",
-  "https://coloradoai.us/press/thanks/",
-  "https://coloradoai.us/feedback/thanks/",
+  "https://coloradocompute.org/news/",
+  "https://coloradocompute.org/downloads/",
+  "https://coloradocompute.org/join/thanks/",
+  "https://coloradocompute.org/contact/thanks/",
+  "https://coloradocompute.org/press/thanks/",
+  "https://coloradocompute.org/feedback/thanks/",
   // Internal, Cloudflare-Access-gated, noindex dashboard: keep it out of the sitemap.
-  "https://coloradoai.us/internal/campaign/",
+  "https://coloradocompute.org/internal/campaign/",
 ];
 
 export default defineConfig({
-  site: "https://coloradoai.us",
+  site: "https://coloradocompute.org",
   output: "static",
   // /pledges/ is not its own page; the pledges live on the framework page. The
   // redirect gives the path a real destination so the assistant can point visitors

@@ -68,7 +68,7 @@ export function sitemapPaths(): string[] {
   return locs.map((loc) =>
     loc
       .replace(/<\/?loc>/g, "")
-      .replace("https://coloradoai.us", "")
+      .replace(/^https:\/\/(?:coloradocompute\.org|coloradoai\.us)/, "")
       .trim(),
   );
 }
