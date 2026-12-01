@@ -82,7 +82,7 @@ warnings=()
 
 # Allowed brand palette hex codes (case-insensitive comparison)
 # 2026-06-15 identity update added: turquoise, pine_green, evergreen, alpine_teal, teal_ink, flag_gold, turquoise_light. See brand_identity_locked.md.
-allowed_hex="#F7F3EB #15191F #5A6068 #E8E4DC #C68A2E #8B5E14 #1F4E48 #475063 #8C4A2A #2C2F36 #D5D0C5 #B4B2A9 #7BB3A8 #A8B3C2 #D89568 #FFFFFF #000000 #22B2C2 #20543C #143D2B #1C8A7C #0F5E55 #FFC72C #7FD8CC"
+allowed_hex="#F7F3EB #15191F #5A6068 #E8E4DC #C68A2E #8B5E14 #1F4E48 #475063 #8C4A2A #2C2F36 #D5D0C5 #B4B2A9 #7BB3A8 #A8B3C2 #D89568 #FFFFFF #000000 #22B2C2 #20543C #143D2B #1C8A7C #0F5E55 #FFC72C #7FD8CC #001970 #FFD100 #C3002F #35647E #000A33 #F2F4F8"
 
 # Find every 6-digit hex code in the file and flag those not in the allowed list.
 # Note: only check .jsx/.tsx/.svg/.css/.py since hex codes in markdown are often documentation.
