@@ -137,7 +137,7 @@ export const REFORM_BRIEFS: ReformBrief[] = [
     metrics: [
       { label: "Area Kept / NE / KS", value: "71.4% / 7.0% / 21.6%" },
       { label: "Compute & Chip Hubs Lost", value: "0 (Comanche 28.8 mi W)" },
-      { label: "Power Pathway Corridor", value: "$1.7B+ · 550 mi · 5,500 MW" },
+      { label: "Power Pathway Corridor", value: "$1.7B to $2.0B · 550 to 650 mi · 3,500 to 5,500 MW" },
       { label: "Constitutional Gate", value: "U.S. Const. Art. IV, Sec. 3" },
     ],
     summary: "Interstate compact protections shield Eastern Plains transmission while keeping fiscal reform local.",
