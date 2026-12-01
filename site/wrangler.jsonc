@@ -100,8 +100,12 @@
   "observability": {
     "enabled": true
   },
-  // Attaches the production domain on deploy (zone registered 2026-06-10).
-  "routes": [{ "pattern": "coloradoai.us", "custom_domain": true }],
+  // Attaches coloradocompute.org (registered 2026-12-01) alongside coloradoai.us
+  // for zero-downtime cutover before enabling the coloradoai.us -> .org 301 redirect.
+  "routes": [
+    { "pattern": "coloradocompute.org", "custom_domain": true },
+    { "pattern": "coloradoai.us", "custom_domain": true }
+  ],
   // The production domain serves the site; the workers.dev subdomain stays off.
   "workers_dev": false,
   // Enable per-branch preview URLs so a PR gets a shareable preview deployment
