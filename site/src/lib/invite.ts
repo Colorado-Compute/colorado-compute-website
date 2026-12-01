@@ -20,7 +20,7 @@
 // and no embedded contact email (every message routes to the /join/ link and
 // the supporter sends it from their own account).
 
-export const JOIN_URL = "https://coloradoai.us/join/";
+export const JOIN_URL = "https://coloradocompute.org/join/";
 
 export interface InviteMessage {
   /** Stable id, also the copy-button target key. */
@@ -105,8 +105,8 @@ export interface ShareLink {
 
 export const SHARE_LINKS: ShareLink[] = [
   { label: "Join the movement", url: JOIN_URL },
-  { label: "The full framework", url: "https://coloradoai.us/framework/" },
-  { label: "Colorado Compute home", url: "https://coloradoai.us/" },
+  { label: "The full framework", url: "https://coloradocompute.org/framework/" },
+  { label: "Colorado Compute home", url: "https://coloradocompute.org/" },
 ];
 
 export interface ShareGraphic {
