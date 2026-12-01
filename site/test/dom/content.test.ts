@@ -32,6 +32,7 @@ describe("every built page", () => {
       "/about/",
       "/build/gpus/",
       "/build/models/",
+      "/compute/",
       "/contact/",
       "/council/",
       "/election/",
