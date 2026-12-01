@@ -27,11 +27,11 @@
     {
       "name": "JOIN_EMAIL",
       // Form-notification sender. Sends via Cloudflare Email Sending from the
-      // onboarded email.coloradoai.us subdomain to paul@coloradoai.us (DESTINATION
+      // onboarded email.coloradocompute.org subdomain to paul@coloradocompute.org (DESTINATION
       // in worker/index.ts). allowed_sender_addresses pins the From (must match
       // SENDER in worker/index.ts); the to-address can be any recipient once the
       // sending domain is onboarded.
-      "allowed_sender_addresses": ["forms@email.coloradoai.us"]
+      "allowed_sender_addresses": ["forms@email.coloradocompute.org"]
     },
     {
       // Subscriber-campaign sender (the scorecard email and any later sends).

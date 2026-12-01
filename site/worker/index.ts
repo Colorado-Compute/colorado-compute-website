@@ -34,12 +34,12 @@ import {
 } from "./lib/validate";
 
 // Form notifications are sent via Cloudflare Email Sending: from the onboarded
-// email.coloradoai.us subdomain (SENDER) to paul@coloradoai.us (DESTINATION), the
-// native iCloud mailbox and public site contact (EMAIL_PAUL in src/lib/site.ts).
-const DESTINATION = "paul@coloradoai.us";
-// Sender must be on the onboarded Email Sending domain (email.coloradoai.us) and
+// email.coloradocompute.org subdomain (SENDER) to paul@coloradocompute.org (DESTINATION),
+// forwarded via Cloudflare Email Routing and listed as EMAIL_PAUL in src/lib/site.ts.
+const DESTINATION = "paul@coloradocompute.org";
+// Sender must be on the onboarded Email Sending domain (email.coloradocompute.org) and
 // match allowed_sender_addresses for JOIN_EMAIL in wrangler.jsonc.
-const SENDER = "forms@email.coloradoai.us";
+const SENDER = "forms@email.coloradocompute.org";
 const MIN_SUBMIT_MS = 3000;
 
 const FIELD_LIMITS: Record<string, number> = {
@@ -263,7 +263,7 @@ async function sendJoinEmail(
     subject: `Movement join request: ${fields.name}`,
     replyTo: fields.email,
     bodyText: [
-      "New join request from coloradoai.us.",
+      "New join request from coloradocompute.org.",
       "",
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
@@ -295,7 +295,7 @@ async function sendChatContactEmail(
     subject: `Ask Colorado Compute chat, new contact: ${fields.name}`,
     replyTo: fields.email,
     bodyText: [
-      "A visitor shared their contact through the Ask Colorado Compute chat assistant on coloradoai.us.",
+      "A visitor shared their contact through the Ask Colorado Compute chat assistant on coloradocompute.org.",
       "",
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
@@ -410,7 +410,7 @@ async function sendContactEmail(
     subject: `Website contact: ${fields.subject}`,
     replyTo: fields.email,
     bodyText: [
-      "New contact message from coloradoai.us.",
+      "New contact message from coloradocompute.org.",
       "",
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
@@ -482,7 +482,7 @@ async function sendPressEmail(
     subject: `Press inquiry: ${fields.name}`,
     replyTo: fields.email,
     bodyText: [
-      "New press inquiry from coloradoai.us.",
+      "New press inquiry from coloradocompute.org.",
       "",
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
@@ -555,7 +555,7 @@ async function sendFeedbackEmail(
     subject: `Movement feedback from ${fields.name}`,
     replyTo: fields.email,
     bodyText: [
-      "New feedback from coloradoai.us.",
+      "New feedback from coloradocompute.org.",
       "",
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
@@ -802,7 +802,7 @@ function unsubscribePage(heading: string, body: string): Response {
 <div style="color:#20543C;font-weight:700;font-size:14px;letter-spacing:0.4px;">COLORADO COMPUTE</div>
 <h1 style="font-size:22px;margin:12px 0 10px 0;">${heading}</h1>
 <p style="font-size:16px;line-height:1.6;color:#5A6068;margin:0 0 18px 0;">${body}</p>
-<p style="font-size:14px;margin:0;"><a href="https://coloradoai.us/" style="color:#0F5E55;font-weight:600;">Return to coloradoai.us</a></p>
+<p style="font-size:14px;margin:0;"><a href="https://coloradocompute.org/" style="color:#0F5E55;font-weight:600;">Return to coloradocompute.org</a></p>
 </div></body></html>`;
   const headers = new Headers({ "Content-Type": "text/html; charset=utf-8" });
   applySecurityHeaders(headers);

@@ -7,7 +7,7 @@ import { singleLine } from "./validate";
 
 // Campaign sender identity. The From lives on the onboarded Email Service
 // sending subdomain (email.coloradoai.us) so bulk reputation stays off the root
-// domain and paul@coloradoai.us mail; the display name is the hybrid
+// domain and paul@coloradocompute.org mail; the display name is the hybrid
 // person-plus-brand form (highest opens). Reply-To is the canonical human
 // address. The email here must match allowed_sender_addresses for CAMPAIGN_EMAIL
 // in wrangler.jsonc.
@@ -15,7 +15,7 @@ export const CAMPAIGN_FROM = {
   email: "updates@email.coloradoai.us",
   name: "Paul Foley, Colorado Compute",
 };
-export const CAMPAIGN_REPLY_TO = "paul@coloradoai.us";
+export const CAMPAIGN_REPLY_TO = "paul@coloradocompute.org";
 
 // CAN-SPAM requires a valid physical postal address in every commercial message.
 // A legal disclosure, so it carries the legal name, Colorado AI Action, with the

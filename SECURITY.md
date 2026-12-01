@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Email **paul@coloradoai.us** with what you found, how to reproduce it, and what it affects. Do not open a public issue or pull request for a vulnerability.
+Email **paul@coloradocompute.org** with what you found, how to reproduce it, and what it affects. Do not open a public issue or pull request for a vulnerability.
 
 ## What this repo runs
 

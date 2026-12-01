@@ -130,6 +130,7 @@ describe("/api/chat reply handling", () => {
     expect(data.fallback).toBe(true);
     expect(data.reply).toContain("/contact/");
     expect(data.reply).not.toContain("paul@coloradoai.us");
+    expect(data.reply).not.toContain("paul@coloradocompute.org");
   });
 
   it("degrades to the contact fallback on an inference error", async () => {
@@ -142,6 +143,7 @@ describe("/api/chat reply handling", () => {
     expect(data.fallback).toBe(true);
     expect(data.reply).toContain("/contact/");
     expect(data.reply).not.toContain("paul@coloradoai.us");
+    expect(data.reply).not.toContain("paul@coloradocompute.org");
   });
 
   it("degrades to the contact fallback when the AI binding is missing", async () => {
@@ -151,6 +153,7 @@ describe("/api/chat reply handling", () => {
     expect(data.fallback).toBe(true);
     expect(data.reply).toContain("/contact/");
     expect(data.reply).not.toContain("paul@coloradoai.us");
+    expect(data.reply).not.toContain("paul@coloradocompute.org");
   });
 });
 
