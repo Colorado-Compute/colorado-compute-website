@@ -30,6 +30,7 @@ describe("every built page", () => {
     for (const expected of [
       "/",
       "/about/",
+      "/alliance/",
       "/build/gpus/",
       "/build/models/",
       "/compute/",
@@ -45,6 +46,7 @@ describe("every built page", () => {
       "/one-tax/",
       "/opportunity/",
       "/partners/",
+      "/policies/",
       "/press/",
       "/primary/",
       "/protect/",

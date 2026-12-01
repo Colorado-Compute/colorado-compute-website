@@ -1,0 +1,213 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  NAMED_HARMS,
+  REFORM_BRIEFS,
+  calcHarmPenalty,
+  calcSoloLlcStatus,
+} from "../lib/policies_data";
+
+const description =
+  "Simulate Colorado Compute policy reforms: six named harms, 5% to 7% AG penalties, single-member LLC pro se rights, open primaries, and regulatory cleanup.";
+
+const defaultPenalty = calcHarmPenalty(1000);
+const defaultLlc = calcSoloLlcStatus(25000);
+const defaultBrief = REFORM_BRIEFS[0];
+---
+
+<BaseLayout title="Policies" description={description}>
+  <div class="pl-page" data-policies-hub>
+    <section class="section container">
+      <div class="ink-hero">
+        <p class="ink-eyebrow">Colorado Compute · Open-Source Policy Arcade</p>
+        <h1>Clear rules on six real harms, zero red-tape bloat.</h1>
+        <hr class="ink-rule" />
+        <p class="ink-standfirst">
+          Test interactive calculators for accountability penalties, C.R.S. § 13-1-127 small-business court access, and structural reform briefs.
+        </p>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="harms-heading">
+      <p class="eyebrow protect">Protect · Six named harms + Dual action</p>
+      <h2 id="harms-heading">Harmed Coloradans and the State AG can both sue.</h2>
+      <p class="container-text pl-intro">
+        Individual victims hold a private right of action while the Attorney General recovers revenue-scaled penalties.
+      </p>
+
+      <div class="pl-harm-grid">
+        {
+          NAMED_HARMS.map((h) => (
+            <article class="card pl-harm-card">
+              <span class="pl-tag">Harm #{h.id}</span>
+              <h3>{h.title}</h3>
+              <p class="caption">{h.detail}</p>
+              <p class="source-line">{h.statute}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="card pl-calc-box">
+        <div class="pl-calc-head">
+          <div>
+            <h3>AG Civil Penalty Calculator (5% to 7% Global Revenue)</h3>
+            <p class="caption">Select an offending company's annual global revenue to model penalty exposure.</p>
+          </div>
+          <div class="pl-chip-row" role="group" aria-label="Company revenue presets">
+            <button type="button" class="pl-chip" data-rev-m="100" aria-pressed="false">$100M</button>
+            <button type="button" class="pl-chip" data-rev-m="1000" aria-pressed="true">$1B</button>
+            <button type="button" class="pl-chip" data-rev-m="10000" aria-pressed="false">$10B</button>
+            <button type="button" class="pl-chip" data-rev-m="50000" aria-pressed="false">$50B</button>
+          </div>
+        </div>
+        <div class="pl-metrics-3" aria-live="polite">
+          <div class="pl-metric">
+            <span class="source-line">Global Revenue</span>
+            <strong data-pen-rev>{defaultPenalty.revenueLabel}</strong>
+          </div>
+          <div class="pl-metric">
+            <span class="source-line">5% Statutory Floor</span>
+            <strong data-pen-low>{defaultPenalty.lowLabel}</strong>
+          </div>
+          <div class="pl-metric">
+            <span class="source-line">7% Statutory Ceiling</span>
+            <strong data-pen-high>{defaultPenalty.highLabel}</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="courts-heading">
+      <p class="eyebrow govern">Govern · C.R.S. § 13-1-127 + Code Cleanup</p>
+      <h2 id="courts-heading">Remove the $15,000 cap blocking solo LLC founders.</h2>
+      <p class="container-text pl-intro">
+        Today solo owners above $15,000 must hire trial counsel in District Court. We remove that cap.
+      </p>
+
+      <div class="pl-gov-grid">
+        <div class="card pl-calc-box">
+          <h3>Single-Member LLC Pro Se Simulator</h3>
+          <div class="pl-chip-row" role="group" aria-label="Dispute claim amounts">
+            <button type="button" class="pl-chip" data-claim-usd="10000" aria-pressed="false">$10,000</button>
+            <button type="button" class="pl-chip" data-claim-usd="15000" aria-pressed="false">$15,000</button>
+            <button type="button" class="pl-chip" data-claim-usd="25000" aria-pressed="true">$25,000</button>
+            <button type="button" class="pl-chip" data-claim-usd="75000" aria-pressed="false">$75,000</button>
+            <button type="button" class="pl-chip" data-claim-usd="250000" aria-pressed="false">$250,000</button>
+          </div>
+          <dl class="pl-dl" aria-live="polite">
+            <div><dt>Claim Value</dt><dd data-llc-amt>{defaultLlc.amountLabel}</dd></div>
+            <div><dt>Current C.R.S. § 13-1-127</dt><dd data-llc-current>{defaultLlc.currentLaw}</dd></div>
+            <div><dt>Proposed Amendment</dt><dd data-llc-proposed>{defaultLlc.proposedLaw}</dd></div>
+          </dl>
+        </div>
+
+        <div class="card pl-calc-box">
+          <h3>Law &amp; Rule Bug Bounty + Fast ADR</h3>
+          <p class="caption">
+            Colorado carries ~154,964 regulatory restrictions (12th largest nationally, Mercatus State RegData).
+          </p>
+          <dl class="pl-dl">
+            <div><dt>Pledge #6 Reduction Goal</dt><dd>50% cut (~77,500 target) by 2030</dd></div>
+            <div><dt>Routine Permit Goal (Pledge #5)</dt><dd>1-day turnaround via open-weight triage</dd></div>
+            <div><dt>Mandatory Early Mediation</dt><dd>60 to 90 days after civil answer</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="briefs-heading">
+      <p class="eyebrow">Public Policy Briefs · Merged to main</p>
+      <h2 id="briefs-heading">Inspect all open policy parameters.</h2>
+
+      <div class="pl-chip-row" role="group" aria-label="Policy brief categories">
+        {
+          REFORM_BRIEFS.map((b, i) => (
+            <button
+              type="button"
+              class="pl-chip"
+              data-brief-id={b.id}
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              {b.tabLabel}
+            </button>
+          ))
+        }
+      </div>
+
+      <article class="card pl-calc-box" aria-live="polite">
+        <h3 data-brief-head>{defaultBrief.headline}</h3>
+        <div class="pl-metrics-4">
+          {
+            defaultBrief.metrics.map((m) => (
+              <div class="pl-metric">
+                <span class="source-line" data-metric-label>{m.label}</span>
+                <strong data-metric-val>{m.value}</strong>
+              </div>
+            ))
+          }
+        </div>
+        <p data-brief-summary>{defaultBrief.summary}</p>
+        <div class="pl-actions">
+          <a
+            class="btn btn-primary"
+            data-brief-link
+            href={defaultBrief.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read Policy Spec on GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a class="btn" href="/compute/">Open Compute Hub</a>
+          <a class="btn" href="/one-tax/">Run One Tax Map</a>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    import "../scripts/policies-hub.ts";
+  </script>
+</BaseLayout>
+
+<style>
+  .ink-hero { background: var(--color-ink); border-radius: 12px; padding: var(--space-7) var(--space-6); }
+  .ink-eyebrow { font-size: var(--text-eyebrow); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-paper); margin-block-end: var(--space-3); }
+  .ink-hero h1 { color: var(--color-paper); max-width: 24ch; }
+  .ink-rule { border: 0; border-top: 2px solid var(--color-flag-gold); width: 5rem; margin: var(--space-4) 0; }
+  .ink-standfirst { color: var(--color-paper-dim); max-width: 58ch; }
+
+  .pl-intro { margin-block-end: var(--space-4); }
+  .pl-harm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-3); margin-block-end: var(--space-4); }
+  .pl-harm-card { padding: var(--space-4); display: grid; gap: var(--space-2); }
+  .pl-tag { display: inline-block; width: fit-content; padding: 2px var(--space-2); border-radius: 4px; font-size: var(--text-caption); font-weight: 700; background: var(--color-sandstone); color: var(--color-paper); }
+
+  .pl-calc-box { padding: var(--space-5); display: grid; gap: var(--space-3); }
+  .pl-calc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+  .pl-chip-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-end: var(--space-3); }
+  .pl-chip {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    border: var(--rule-hairline) solid var(--color-stone);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pl-chip:hover { background: var(--color-mist); }
+  .pl-chip[aria-pressed="true"] { background: var(--color-evergreen); color: var(--color-paper); border-color: var(--color-evergreen); }
+
+  .pl-metrics-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-3); }
+  .pl-metrics-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-3); }
+  .pl-metric { padding: var(--space-3); border-radius: 6px; background: var(--color-paper); border: 1px solid var(--color-mist); display: flex; flex-direction: column; gap: 4px; }
+  .pl-metric strong { color: var(--color-pine-green); font-size: var(--text-section); font-family: var(--font-display); }
+
+  .pl-gov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: var(--space-4); }
+  .pl-dl { display: grid; gap: var(--space-2); font-size: var(--text-caption); }
+  .pl-dl > div { border-top: 1px solid var(--color-mist); padding-block-start: var(--space-2); display: grid; gap: 2px; }
+  .pl-dl dt { font-weight: 700; color: var(--color-ink); }
+  .pl-dl dd { color: var(--color-stone); }
+  .pl-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-2); }
+</style>

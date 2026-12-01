@@ -1,0 +1,199 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { ALLIANCE_MEMBERS, CHIP_GUILD, SIA_STATS } from "../lib/alliance_data";
+
+const description =
+  "Explore Colorado's Open Weight Alliance across Front Range cities and state agencies, paired with the Colorado Chip Maker Guild.";
+
+const defaultCity = ALLIANCE_MEMBERS[1];
+---
+
+<BaseLayout title="Open Weight Alliance" description={description}>
+  <div class="al-page" data-alliance-hub>
+    <section class="section container">
+      <div class="ink-hero">
+        <p class="ink-eyebrow">Colorado Compute · Open Weight Alliance</p>
+        <h1>Keep local data private and cut recurring token costs.</h1>
+        <hr class="ink-rule" />
+        <p class="ink-standfirst">
+          Front Range cities, state agencies, and Colorado chip makers can deploy auditable open-weight intelligence together.
+        </p>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="map-heading">
+      <div class="al-head">
+        <div>
+          <p class="eyebrow">Charter unlock tracker · 5 cities + state</p>
+          <h2 id="map-heading">Explore the Front Range Open Weight corridor.</h2>
+        </div>
+        <div class="al-xp-box">
+          <p class="al-xp-label" data-alliance-xp-label aria-live="polite">
+            2 of 6 Jurisdictions Modeled · 33% Corridor Coverage
+          </p>
+          <div class="al-xp-track" aria-hidden="true">
+            <div class="al-xp-fill" data-alliance-xp-fill style="width: 33%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="al-layout">
+        <div class="card al-map-card">
+          <svg
+            viewBox="0 0 360 245"
+            class="al-svg"
+            role="img"
+            aria-label="Schematic corridor connecting Fort Collins, Boulder, Golden, Denver, Colorado Springs, and the State of Colorado."
+          >
+            <line x1="165" y1="38" x2="112" y2="88" class="al-edge" />
+            <line x1="112" y1="88" x2="118" y2="130" class="al-edge" />
+            <line x1="118" y1="130" x2="192" y2="122" class="al-edge" />
+            <line x1="192" y1="122" x2="196" y2="204" class="al-edge" />
+            <line x1="192" y1="122" x2="295" y2="122" class="al-edge" />
+            <line x1="112" y1="88" x2="192" y2="122" class="al-edge" />
+            {
+              ALLIANCE_MEMBERS.map((m) => (
+                <g>
+                  <circle cx={m.svgX} cy={m.svgY} r="10" class="al-node" />
+                  <text x={m.svgX + 14} y={m.svgY + 4} class="al-node-label">{m.jurisdiction.replace("City and County of ", "").replace("City of ", "")}</text>
+                </g>
+              ))
+            }
+          </svg>
+          <p class="caption">
+            Target charter coalition across Colorado's Front Range universities, laboratories, and capital city.
+          </p>
+        </div>
+
+        <div class="al-side">
+          <div class="al-chip-grid" role="group" aria-label="Alliance Jurisdictions">
+            {
+              ALLIANCE_MEMBERS.map((m) => (
+                <button
+                  type="button"
+                  class="al-chip"
+                  data-city-id={m.id}
+                  aria-pressed={m.id === defaultCity.id ? "true" : "false"}
+                >
+                  <Icon name={m.icon} size={16} />
+                  <span>{m.jurisdiction.replace("City and County of ", "").replace("City of ", "")}</span>
+                </button>
+              ))
+            }
+          </div>
+
+          <article class="card al-detail" aria-live="polite">
+            <span class="al-badge" data-city-badge>{defaultCity.metricBadge}</span>
+            <h3 data-city-title>{defaultCity.jurisdiction}</h3>
+            <p class="source-line">Local anchor: <strong data-city-anchor>{defaultCity.anchor}</strong></p>
+            <p data-city-desc>{defaultCity.valueProp}</p>
+            <button type="button" class="btn al-toggle-btn" data-toggle-unlock aria-pressed="true">
+              Target Active: {defaultCity.jurisdiction}
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="chips-heading">
+      <p class="eyebrow">Colorado chip maker guild · Light + silicon</p>
+      <h2 id="chips-heading">Photonic interconnects and domestic silicon roots.</h2>
+      <p class="container-text al-intro">
+        Colorado hosts {SIA_STATS.establishments} semiconductor establishments and {SIA_STATS.jobsNow} chip jobs statewide today.
+      </p>
+
+      <div class="al-stat-strip">
+        <div class="card al-stat">
+          <span class="source-line">CO Chip Establishments (SIA)</span>
+          <strong class="al-stat-num">{SIA_STATS.establishments}</strong>
+        </div>
+        <div class="card al-stat">
+          <span class="source-line">Current Chip Workforce</span>
+          <strong class="al-stat-num">{SIA_STATS.jobsNow}</strong>
+        </div>
+        <div class="card al-stat">
+          <span class="source-line">2035 State Goal</span>
+          <strong class="al-stat-num">{SIA_STATS.jobsTarget2035}</strong>
+        </div>
+        <div class="card al-stat">
+          <span class="source-line">Photonic Market (2025 -> 2034)</span>
+          <strong class="al-stat-num">{SIA_STATS.photonic2025} to {SIA_STATS.photonic2034}</strong>
+        </div>
+      </div>
+
+      <div class="al-guild-grid">
+        {
+          CHIP_GUILD.map((c) => (
+            <article class="card al-guild-card">
+              <h3>{c.name}</h3>
+              <p class="caption">{c.presence}</p>
+              <p class="source-line">{c.focus}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="al-links">
+        <a class="btn btn-primary" href="/compute/">Open Compute Ladder Hub</a>
+        <a class="btn" href="/policies/">Explore Open-Source Policies</a>
+        <a class="btn" href="/build/models/">Inspect 96 GB Open-Weight Demos</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import "../scripts/alliance.ts";
+  </script>
+</BaseLayout>
+
+<style>
+  .ink-hero { background: var(--color-ink); border-radius: 12px; padding: var(--space-7) var(--space-6); }
+  .ink-eyebrow { font-size: var(--text-eyebrow); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-paper); margin-block-end: var(--space-3); }
+  .ink-hero h1 { color: var(--color-paper); max-width: 22ch; }
+  .ink-rule { border: 0; border-top: 2px solid var(--color-flag-gold); width: 5rem; margin: var(--space-4) 0; }
+  .ink-standfirst { color: var(--color-paper-dim); max-width: 58ch; }
+
+  .al-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-4); margin-block-end: var(--space-4); }
+  .al-xp-box { min-width: 16rem; flex: 0 1 22rem; }
+  .al-xp-label { font-size: var(--text-caption); font-weight: 700; margin-block-end: var(--space-1); color: var(--color-pine-green); }
+  .al-xp-track { height: 10px; border-radius: 999px; background: var(--color-mist); overflow: hidden; }
+  .al-xp-fill { height: 100%; background: var(--color-pine-green); border-radius: 999px; transition: width 180ms ease; }
+
+  .al-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: var(--space-4); align-items: start; }
+  .al-map-card { padding: var(--space-4); display: grid; gap: var(--space-3); background: var(--color-paper); }
+  .al-svg { width: 100%; height: auto; background: var(--color-mist); border-radius: 8px; }
+  .al-edge { stroke: var(--color-teal-ink); stroke-width: 2; stroke-dasharray: 4 3; }
+  .al-node { fill: var(--color-evergreen); stroke: var(--color-paper); stroke-width: 2; }
+  .al-node-label { fill: var(--color-ink); font-size: 11px; font-weight: 700; font-family: var(--font-body); }
+
+  .al-side { display: grid; gap: var(--space-4); }
+  .al-chip-grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .al-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    border: var(--rule-hairline) solid var(--color-stone);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .al-chip:hover { background: var(--color-mist); }
+  .al-chip[aria-pressed="true"] { background: var(--color-evergreen); color: var(--color-paper); border-color: var(--color-evergreen); }
+
+  .al-detail { padding: var(--space-4); display: grid; gap: var(--space-3); }
+  .al-badge { display: inline-block; width: fit-content; padding: 2px var(--space-2); border-radius: 4px; font-size: var(--text-caption); font-weight: 700; background: var(--color-evergreen); color: var(--color-paper); }
+  .al-toggle-btn { cursor: pointer; }
+
+  .al-intro { margin-block-end: var(--space-4); }
+  .al-stat-strip, .al-guild-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-3); margin-block-end: var(--space-4); }
+  .al-stat { padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: 4px; }
+  .al-stat-num { font-family: var(--font-display); font-size: var(--text-section); font-weight: 700; color: var(--color-pine-green); }
+  .al-guild-card { padding: var(--space-4); display: grid; gap: var(--space-2); }
+  .al-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+</style>
