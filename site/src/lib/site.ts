@@ -18,7 +18,7 @@ export const MOTTO = "Build the next computers here, for every Coloradan.";
 // 2026-06-10; reworded for the rename 2026-10-17).
 export const SPINE = "The next computers can make life better for every Coloradan.";
 
-export const EMAIL_PAUL = "paul@coloradoai.us";
+export const EMAIL_PAUL = "paul@coloradocompute.org";
 
 // Live community spaces. Invite links can rotate, so they live here once and
 // every surface (footer, join, thank-you, home) follows from this one place.

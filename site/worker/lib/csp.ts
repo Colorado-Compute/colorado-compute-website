@@ -103,7 +103,7 @@ export function buildCspDigestEmail(
   if (newRows.length === 0) return null;
   const plural = newRows.length === 1 ? "" : "s";
   const lines = [
-    "Weekly CSP violation digest for coloradoai.us.",
+    "Weekly CSP violation digest for coloradocompute.org.",
     "",
     `New violation types in the last 7 days: ${newRows.length}`,
     `Distinct violation types on record: ${totals.signatures}`,
@@ -124,7 +124,7 @@ export function buildCspDigestEmail(
     "allow it in worker/lib/security-headers.ts and it stops reporting.",
   );
   return {
-    subject: `CSP digest: ${newRows.length} new violation type${plural} on coloradoai.us`,
+    subject: `CSP digest: ${newRows.length} new violation type${plural} on coloradocompute.org`,
     body: lines.join("\n"),
   };
 }

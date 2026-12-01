@@ -197,7 +197,7 @@ describe("POST /api/campaign/send", () => {
 
     const first = captured[0];
     expect(first.from).toBe('"Paul Foley, Colorado Compute" <updates@email.coloradoai.us>');
-    expect(first.reply_to).toBe("paul@coloradoai.us");
+    expect(first.reply_to).toBe("paul@coloradocompute.org");
     expect(first.headers?.["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
     expect(first.headers?.["List-Unsubscribe"]).toMatch(
       /^<https:\/\/coloradoai\.us\/api\/unsubscribe\?token=/,
