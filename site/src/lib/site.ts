@@ -133,6 +133,8 @@ export const FOOTER_GROUPS: FooterGroup[] = [
     eyebrow: "Explore",
     links: [
       { href: "/compute/", label: "Compute" },
+      { href: "/alliance/", label: "Open Weight Alliance" },
+      { href: "/policies/", label: "Policies" },
       { href: "/framework/", label: "Framework" },
       { href: "/lead/", label: "Lead" },
       { href: "/govern/", label: "Govern" },
