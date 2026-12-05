@@ -68,7 +68,7 @@
         [
           70,
           80,
-          "Open weights or a private rental, with your data kept out of reach"
+          "Open weights, or a private cloud anyone can rent"
         ],
         [
           85,
@@ -299,11 +299,11 @@
       "color": "#00A4EF",
       "shared_power": 70,
       "open": 25,
-      "private": 50,
+      "private": 70,
       "mission": "Microsoft sells cloud computing and Copilot assistants to businesses and consumers.",
       "shared_power_why": "One person is both chairman and chief executive, and the board opposes a shareholder proposal to split the jobs, up for a vote on December 8, 2026.",
       "open_why": "Its small Phi models are an open family that anyone can download, while its in house MAI models run inside its own products.",
-      "private_why": "Phi models can run on a device with no cloud, but consumer Copilot chats train its models unless the user opts out.",
+      "private_why": "Its Azure cloud sells model access pay as you go and does not train on business customers' data, though consumer Copilot chats train its models unless the user opts out.",
       "sources": {
         "shared_power": [
           {
@@ -333,6 +333,12 @@
             "title": "Phi open model family",
             "date": "2026",
             "url": "https://azure.microsoft.com/en-us/products/phi/"
+          },
+          {
+            "publisher": "Axios",
+            "title": "What Microsoft's AI knows about you",
+            "date": "2024-11-25",
+            "url": "https://www.axios.com/2024/11/25/microsoft-ai-training-data-privacy"
           },
           {
             "publisher": "Microsoft Support",
@@ -386,7 +392,7 @@
       "name": "Alibaba",
       "color": "#FF6A00",
       "shared_power": 40,
-      "open": 50,
+      "open": 55,
       "private": 70,
       "mission": "Alibaba gives away Qwen models so developers build on them and rent its cloud.",
       "shared_power_why": "Every share gets one vote, but a partnership of 17 insiders has the right to nominate a majority of the board.",
@@ -730,11 +736,11 @@
       "name": "Thinking Machines",
       "color": "#0F766E",
       "shared_power": 5,
-      "open": 75,
+      "open": 85,
       "private": 80,
       "mission": "Thinking Machines builds AI models that people can tune for themselves, starting with its open Inkling model.",
       "shared_power_why": "Its founder's board vote equals every other director's vote combined plus one, Fortune reported.",
-      "open_why": "Inkling's weights are free to download and tune, though the company says later models may not be open.",
+      "open_why": "Inkling's weights are free to download under the Apache 2.0 license, though the company says later models may not be open.",
       "private_why": "Because Inkling's weights are free to download, anyone can run and tune the model on hardware they own or rent.",
       "sources": {
         "shared_power": [
@@ -747,24 +753,24 @@
         ],
         "open": [
           {
+            "publisher": "VentureBeat",
+            "title": "Thinking Machines open sources first multimodal language model Inkling",
+            "date": "2026-07-15",
+            "url": "https://venturebeat.com/technology/thinking-machines-open-sources-first-multimodal-language-model-inkling-focused-on-low-cost-and-resistance-to-censorship"
+          },
+          {
             "publisher": "Axios",
             "title": "Mira Murati's Thinking Machines debuts first AI model",
             "date": "2026-07-15",
             "url": "https://axios.com/2026/07/15/mira-murati-thinking-machines-open-weight-model-inkling"
-          },
-          {
-            "publisher": "HPCwire, carrying the company announcement",
-            "title": "Thinking Machines Launches Open-Weight 'Inkling' Foundation Model for Fine-Tuning",
-            "date": "2026-07-17",
-            "url": "https://www.hpcwire.com/bigdatawire/this-just-in/thinking-machines-launches-open-weight-inkling-foundation-model-for-fine-tuning/"
           }
         ],
         "private": [
           {
-            "publisher": "Axios",
-            "title": "Mira Murati's Thinking Machines debuts first AI model",
+            "publisher": "VentureBeat",
+            "title": "Thinking Machines open sources first multimodal language model Inkling",
             "date": "2026-07-15",
-            "url": "https://axios.com/2026/07/15/mira-murati-thinking-machines-open-weight-model-inkling"
+            "url": "https://venturebeat.com/technology/thinking-machines-open-sources-first-multimodal-language-model-inkling-focused-on-low-cost-and-resistance-to-censorship"
           },
           {
             "publisher": "HPCwire, carrying the company announcement",
@@ -931,7 +937,7 @@
       "color": "#1E3A8A",
       "shared_power": 30,
       "open": 10,
-      "private": 75,
+      "private": 80,
       "mission": "Crusoe builds AI data centers for the largest AI companies and rents a cloud to everyone else.",
       "shared_power_why": "Two cofounders lead this private company, large investment funds led its latest round, and who holds the votes is not public.",
       "open_why": "It runs open models made by others on its cloud, and sells access instead of giving a model away.",
@@ -986,12 +992,12 @@
       "name": "Google",
       "color": "#4285F4",
       "shared_power": 15,
-      "open": 45,
-      "private": 60,
+      "open": 50,
+      "private": 75,
       "mission": "Google builds Gemini and puts it into search, phones and its cloud.",
       "shared_power_why": "Its two founders control 52.7% of the votes through shares that carry ten votes each.",
       "open_why": "Its Gemma 4 models are open under the Apache 2.0 license, while its Gemini models stay closed.",
-      "private_why": "Gemma 4 runs on a 16GB laptop, but the Gemini app keeps chats for 18 months by default and human reviewers read some of them.",
+      "private_why": "Gemma 4 runs on a 16GB laptop and Google Cloud says it does not train on customer data without permission, though the Gemini app keeps chats for 18 months by default.",
       "sources": {
         "shared_power": [
           {
@@ -1023,6 +1029,12 @@
             "url": "https://thenewstack.io/google-gemma-local-ai/"
           },
           {
+            "publisher": "Google Cloud",
+            "title": "Generative AI, privacy and Google Cloud",
+            "date": "2026",
+            "url": "https://services.google.com/fh/files/misc/genai_privacy_google_cloud.pdf"
+          },
+          {
             "publisher": "Google",
             "title": "Gemini Apps Privacy Notice",
             "date": "2026-10",
@@ -1036,7 +1048,7 @@
       "name": "Meta",
       "color": "#0668E1",
       "shared_power": 5,
-      "open": 50,
+      "open": 45,
       "private": 50,
       "mission": "Meta builds AI assistants into its social apps and glasses, paid for by advertising.",
       "shared_power_why": "Its founder held 60.6% of the total voting power as of October 1, 2026.",
@@ -1130,12 +1142,12 @@
       "name": "ByteDance",
       "color": "#00B8C4",
       "shared_power": 5,
-      "open": 10,
-      "private": 25,
+      "open": 25,
+      "private": 50,
       "mission": "ByteDance wants Doubao to be China's everyday AI app and prices its models far below rivals.",
       "shared_power_why": "Its founder owns roughly 21% and controls the company through supervoting shares, with no executive title or board seat.",
-      "open_why": "Its flagship models are offered through its own app and cloud, not as weights to download.",
-      "private_why": "Using its models means sending data to the company's own app or cloud, the only places they run.",
+      "open_why": "It released Seed-OSS, a smaller open model, under the Apache 2.0 license, but its core Doubao models are not offered as weights.",
+      "private_why": "Its smaller Seed-OSS model can run on hardware people own, but Doubao and its flagship models run only on the company's app and cloud.",
       "sources": {
         "shared_power": [
           {
@@ -1153,19 +1165,25 @@
         ],
         "open": [
           {
-            "publisher": "TechNode",
-            "title": "ByteDance releases Doubao Seed 2.0",
-            "date": "2026-02-14",
-            "url": "https://technode.com/2026/02/14/bytedance-releases-doubao-seed-2-0/"
+            "publisher": "ByteDance Seed",
+            "title": "Seed-OSS Open-Source Models Release",
+            "date": "2025-08-21",
+            "url": "https://seed.bytedance.com/en/blog/seed-oss-open-source-models-release"
           },
           {
-            "publisher": "The Decoder",
-            "title": "ByteDance's Seed2.0 adds even more price pressure on Western AI models",
-            "date": "2026-02",
-            "url": "https://the-decoder.com/bytedances-seed2-0-adds-even-more-price-pressure-on-western-ai-models/"
+            "publisher": "36Kr",
+            "title": "ByteDance suddenly open-sourced Seed-OSS",
+            "date": "2025-08-21",
+            "url": "https://eu.36kr.com/en/p/3431996374142339"
           }
         ],
         "private": [
+          {
+            "publisher": "ByteDance Seed",
+            "title": "Seed-OSS Open-Source Models Release",
+            "date": "2025-08-21",
+            "url": "https://seed.bytedance.com/en/blog/seed-oss-open-source-models-release"
+          },
           {
             "publisher": "TechNode",
             "title": "ByteDance releases Doubao Seed 2.0",
@@ -1180,12 +1198,12 @@
       "name": "SpaceX",
       "color": "#A7A9AC",
       "shared_power": 2,
-      "open": 10,
-      "private": 25,
+      "open": 20,
+      "private": 45,
       "mission": "SpaceX builds the Grok models and rents AI computing to other labs.",
       "shared_power_why": "Its founder is chief executive, technology chief and chairman with about 85% of the votes before the listing, and only his own share class can remove him.",
-      "open_why": "Its listing filing calls its AI applications proprietary.",
-      "private_why": "Grok runs on the company's servers, and posts and chats on X train it by default unless the user opts out.",
+      "open_why": "It released the weights of an older model, Grok 2.5, under a restrictive license, while its filing calls its current AI applications proprietary.",
+      "private_why": "Posts and chats on X train Grok by default unless the user opts out, though the older Grok 2.5 can be downloaded and run locally.",
       "sources": {
         "shared_power": [
           {
@@ -1203,6 +1221,12 @@
         ],
         "open": [
           {
+            "publisher": "Techzine",
+            "title": "xAI makes Grok 2.5 open source",
+            "date": "2025-08",
+            "url": "https://www.techzine.eu/news/applications/134028/xai-makes-grok-2-5-open-source/"
+          },
+          {
             "publisher": "Simon Willison's Weblog, quoting the SpaceX listing filing",
             "title": "SpaceX S-1",
             "date": "2026-05-20",
@@ -1215,6 +1239,12 @@
             "title": "Here's how to disable X from using your data to train its Grok AI",
             "date": "2024-07-26",
             "url": "https://techcrunch.com/2024/07/26/heres-how-to-disable-x-twitter-from-using-your-data-to-train-its-grok-ai/"
+          },
+          {
+            "publisher": "Techzine",
+            "title": "xAI makes Grok 2.5 open source",
+            "date": "2025-08",
+            "url": "https://www.techzine.eu/news/applications/134028/xai-makes-grok-2-5-open-source/"
           }
         ]
       }
@@ -1225,11 +1255,11 @@
       "color": "#C74634",
       "shared_power": 20,
       "open": 5,
-      "private": 10,
+      "private": 70,
       "mission": "Oracle builds AI data centers and rents them, above all to one large AI lab.",
       "shared_power_why": "Its founder owns 38.2%, and an executive pay vote passed 1.499 billion to 851.4 million at the November 2026 meeting.",
       "open_why": "It rents out data centers and cloud capacity, so there is no model of its own to see or take.",
-      "private_why": "Its AI capacity is sold in bulk, and one lab accounts for most of its contract backlog.",
+      "private_why": "Anyone can rent its cloud GPUs on demand with no long term commitment, though one lab accounts for most of its contract backlog.",
       "sources": {
         "shared_power": [
           {
@@ -1255,16 +1285,16 @@
         ],
         "private": [
           {
+            "publisher": "Oracle",
+            "title": "GPU Instances",
+            "date": "2026",
+            "url": "https://www.oracle.com/cloud/compute/gpu/"
+          },
+          {
             "publisher": "The Motley Fool",
             "title": "Oracle's Secret Weapon Against AI Customer Risk Has a Fatal Flaw",
             "date": "2026-01-07",
             "url": "https://www.fool.com/investing/2026/01/07/oracles-secret-weapon-against-ai-customer-risk-has"
-          },
-          {
-            "publisher": "DigiTimes",
-            "title": "Oracle's AI cloud deal with OpenAI drives surge in obligations but raises debt concerns",
-            "date": "2025-12-11",
-            "url": "https://digitimes.com/news/a20251211PD204/oracle-openai-performance-infrastructure-funding.html"
           }
         ]
       }

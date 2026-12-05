@@ -78,7 +78,7 @@ const uniqueSources = (list: ScoreSource[]) => {
           <svg
             id="afa-svg"
             role="group"
-            aria-label={`Map of ${RANKED.length} companies. Right means more open. Up means more private. Both run from 0 to 100. The gold corner is the goal. Every value also appears in the ranking below. Who decides has its own ranking further down.`}
+            aria-label={`Map of ${RANKED.length} companies. Right means more open. Up means more private. Both run from 0 to 100. The gold corner, Yours, is the goal. Every value also appears in the ranking below. Who decides has its own ranking further down.`}
           ></svg>
           <div class="afa-tip" id="afa-tip" hidden></div>
         </div>
@@ -86,6 +86,12 @@ const uniqueSources = (list: ScoreSource[]) => {
         <p class="afa-legend caption" aria-hidden="true">
           <span>Worse</span><i class="lo"></i><i class="mid"></i><i class="hi"></i><span>Better</span>
         </p>
+        <dl class="afa-corners">
+          <div><dt>Yours</dt><dd>Open, and you can run it in private</dd></div>
+          <div><dt>Sealed</dt><dd>Private, but not open</dd></div>
+          <div><dt>Locked</dt><dd>Closed, and on their servers</dd></div>
+          <div><dt>Exposed</dt><dd>Open, but not private. No one yet.</dd></div>
+        </dl>
       </div>
       <aside class="afa-card card" aria-live="polite">
         <p class="caption" id="afa-c-rank">Rank {top.rank} of {RANKED.length}</p>
@@ -323,6 +329,10 @@ const uniqueSources = (list: ScoreSource[]) => {
   .afa-legend .mid { background: var(--color-mist); }
   .afa-legend .hi { background: var(--color-flag-gold); }
 
+  .afa-corners { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-1) var(--space-4); margin-block-start: var(--space-3); font-size: var(--text-source); }
+  .afa-corners div { display: flex; gap: var(--space-2); }
+  .afa-corners dt { font-weight: 700; }
+  .afa-corners dd { margin: 0; color: var(--color-stone); }
   .afa-card h3 { margin-block-start: var(--space-1); }
   .afa-big { color: var(--color-stone); margin-block: var(--space-2) var(--space-3); }
   .afa-big b { font-family: var(--font-display); font-size: var(--text-stat); line-height: 1; color: var(--color-ink); margin-inline-end: var(--space-1); }
@@ -603,14 +613,14 @@ const uniqueSources = (list: ScoreSource[]) => {
 
       // Corner captions, moved toward the middle if a dot is in the way.
       const captions: [string, number, number, Zone][] = [
-        ["Closed, but private", 0, 0, "mid"],
-        ["Goal", 1, 0, "hi"],
-        ["Closed and watched", 0, 1, "lo"],
-        ["Open, but watched", 1, 1, "mid"],
+        ["Sealed", 0, 0, "mid"],
+        ["Yours", 1, 0, "hi"],
+        ["Locked", 0, 1, "lo"],
+        ["Exposed", 1, 1, "mid"],
       ];
       measure.font = `600 12px ${family}`;
       for (const [label, right, bottom, z] of captions) {
-        if (small && label !== "Goal") continue;
+        if (small && label !== "Yours") continue;
         const w = measure.measureText(label).width, y = bottom ? B - 10 : m.t + 20;
         for (const inner of [0, 1]) {
           const x0 = inner ? (right ? X5 + 9 : X5 - 9 - w) : right ? R - 9 - w : m.l + 9;
