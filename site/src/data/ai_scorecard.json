@@ -992,7 +992,7 @@
       "name": "Google",
       "color": "#4285F4",
       "shared_power": 15,
-      "open": 50,
+      "open": 45,
       "private": 75,
       "mission": "Google builds Gemini and puts it into search, phones and its cloud.",
       "shared_power_why": "Its two founders control 52.7% of the votes through shares that carry ten votes each.",
@@ -1048,11 +1048,11 @@
       "name": "Meta",
       "color": "#0668E1",
       "shared_power": 5,
-      "open": 45,
+      "open": 55,
       "private": 50,
       "mission": "Meta builds AI assistants into its social apps and glasses, paid for by advertising.",
       "shared_power_why": "Its founder held 60.6% of the total voting power as of October 1, 2026.",
-      "open_why": "The weights of one model, Muse Spark Open, are free to download under its own license, but its best model is for subscribers.",
+      "open_why": "In October 2026 it released the weights of Muse Spark Open, an 816 billion parameter model, under its own license, while its newer Muse Wonder stays closed.",
       "private_why": "Its open model can run on a user's own hardware, but chats with its assistant are used to target ads, with no way to opt out in most countries.",
       "sources": {
         "shared_power": [
@@ -1064,6 +1064,12 @@
           }
         ],
         "open": [
+          {
+            "publisher": "The New Stack",
+            "title": "Meta ships Muse Spark Open, its answer to China's best open-weight models",
+            "date": "2026-10-15",
+            "url": "https://thenewstack.io/meta-muse-spark-open/"
+          },
           {
             "publisher": "DeepLearning.AI, The Batch",
             "title": "Meta Releases Wonder, Opens Spark",
