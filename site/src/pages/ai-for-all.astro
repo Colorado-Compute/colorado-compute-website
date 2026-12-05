@@ -5,7 +5,8 @@
 // src/lib/ai_scorecard.ts and scripts/sync-scorecard.mjs). The ladder, the
 // ranking and the key render at build time and work without scripts. The map is
 // drawn in the browser so its labels fit any width; the ranking below it carries
-// every value the map shows.
+// every value the map shows. Two rankings, never combined: AI for all is Open
+// plus Private, and Who decides stands on its own.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { JOIN_CTA } from "../lib/site";
 import { LADDER, RANKED, SCORECARD_REPO, SCORECARD_UPDATED, SCORES, bandLabel, type Band, type ScoreSource } from "../lib/ai_scorecard";
@@ -33,7 +34,6 @@ const KEYS = [
 const whys = (c: (typeof RANKED)[number]) => [
   { cls: "access", w: "w-open", label: "Open", n: c.open, text: c.open_why, sources: c.sources.open },
   { cls: "access", w: "w-private", label: "Private", n: c.private, text: c.private_why, sources: c.sources.private },
-  { cls: "power", w: "w-decides", label: "Who decides", n: c.shared_power, text: c.shared_power_why, sources: c.sources.shared_power },
 ];
 // One link per source. When one publisher is cited twice, number the links so
 // their names differ.
@@ -52,16 +52,15 @@ const uniqueSources = (list: ScoreSource[]) => {
     <h1>Who controls AI, and who gets it?</h1>
     <p class="afa-standfirst">
       Every Coloradan should be able to see the AI they use, run it in private, and have a say in
-      who steers it. We score {RANKED.length} companies on all three.
+      who steers it. We score {RANKED.length} companies on each.
     </p>
     <ul class="afa-eq" aria-label="The goal">
       <li class="afa-tile access"><b>Open</b><span>You can see it and take it</span></li>
       <li class="afa-op" aria-hidden="true">+</li>
       <li class="afa-tile access"><b>Private</b><span>You can run it where no one watches</span></li>
-      <li class="afa-op" aria-hidden="true">+</li>
-      <li class="afa-tile power"><b>Many decide</b><span>No one person holds the votes</span></li>
       <li class="afa-op" aria-hidden="true">=</li>
       <li class="afa-tile goal"><b>AI for all</b><span>The goal is 200</span></li>
+      <li class="afa-tile power"><b>Who decides</b><span>Ranked on its own, further down</span></li>
     </ul>
   </section>
 
@@ -79,7 +78,7 @@ const uniqueSources = (list: ScoreSource[]) => {
           <svg
             id="afa-svg"
             role="group"
-            aria-label={`Map of ${RANKED.length} companies. Right means more open. Up means more private. Both run from 0 to 100. The gold corner is the goal. Every value also appears in the ranking below.`}
+            aria-label={`Map of ${RANKED.length} companies. Right means more open. Up means more private. Both run from 0 to 100. The gold corner is the goal. Every value also appears in the ranking below. Who decides has its own ranking further down.`}
           ></svg>
           <div class="afa-tip" id="afa-tip" hidden></div>
         </div>
@@ -100,65 +99,27 @@ const uniqueSources = (list: ScoreSource[]) => {
           <p><span>Private</span><b id="afa-c-pv">{top.private}</b></p>
           <div><i id="afa-m-pv" style={`width:${top.private}%`}></i></div>
         </div>
-        <div class="afa-meter power">
-          <p><span>Who decides</span><b id="afa-c-sp">{top.shared_power}</b></p>
-          <div><i id="afa-m-sp" style={`width:${top.shared_power}%`}></i></div>
-        </div>
         <p class="afa-mission" id="afa-c-mi">{top.mission}</p>
         <p class="afa-why access" id="afa-c-w-open">{top.open_why}</p>
         <p class="afa-why access" id="afa-c-w-private">{top.private_why}</p>
-        <p class="afa-why power" id="afa-c-w-decides">{top.shared_power_why}</p>
       </aside>
     </div>
   </section>
 
-  <section class="section container" aria-labelledby="afa-ladder-h">
-    <div class="afa-head">
-      <h2 id="afa-ladder-h">Who decides</h2>
-      <p class="afa-lede">Who can overrule the boss? The higher the rung, the more people share the power.</p>
-    </div>
-    <ol class="afa-rungs card" reversed>
-      {
-        LADDER.map((rung) => (
-          <li class={`afa-rung r${rung.level}`}>
-            <i aria-hidden="true" />
-            <div class="afa-rl">
-              <b>{rung.range}</b>
-              <span>{rung.companies.length ? rung.meaning : "The public decides"}</span>
-            </div>
-            <div class="afa-rc">
-              {rung.companies.length ? (
-                rung.companies.map((c) => (
-                  <button type="button" class="afa-chip" data-id={c.id}>
-                    {c.name}
-                    <b>{c.shared_power}</b>
-                  </button>
-                ))
-              ) : (
-                <span class="caption">No company yet</span>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
   <section class="section container" aria-labelledby="afa-rank-h">
     <div class="afa-head">
-      <h2 id="afa-rank-h">The ranking</h2>
+      <h2 id="afa-rank-h">AI for all</h2>
       <div class="afa-seg" role="group" aria-label="Sort by">
         <button type="button" data-k="tot" aria-pressed="true">Total</button>
         <button type="button" data-k="op" aria-pressed="false">Open</button>
         <button type="button" data-k="pv" aria-pressed="false">Private</button>
-        <button type="button" data-k="sp" aria-pressed="false">Who decides</button>
       </div>
     </div>
     <div class="afa-list card">
       <div class="afa-rowh" aria-hidden="true">
         <span></span><span></span>
-        <span class="afa-bk"><i class="power"></i>Who decides<i class="access"></i>AI for all</span>
-        <span>Open</span><span>Private</span><span>Decides</span><span>Total</span><span></span>
+        <span class="afa-bk"><i class="open"></i>Open<i class="private"></i>Private</span>
+        <span>Open</span><span>Private</span><span>Total</span><span></span>
       </div>
       <div id="afa-rows">
         {
@@ -166,18 +127,16 @@ const uniqueSources = (list: ScoreSource[]) => {
             <details
               class="afa-row"
               id={c.id}
-              data-sp={c.shared_power}
               data-op={c.open}
               data-pv={c.private}
-              style={`--s:${c.shared_power};--a:${c.ai_for_all}`}
+              style={`--o:${c.open};--p:${c.private}`}
             >
               <summary>
                 <span class="afa-rk">{c.rank}</span>
                 <span class="afa-nm">{c.name}</span>
-                <span class="afa-bar" aria-hidden="true"><i class="power" /><i class="access" /></span>
+                <span class="afa-bar" aria-hidden="true"><i class="open" /><i class="private" /></span>
                 <span class="afa-n">{c.open}</span>
                 <span class="afa-n">{c.private}</span>
-                <span class="afa-n">{c.shared_power}</span>
                 <span class="afa-tt">{c.total}</span>
                 <i class="afa-chev" aria-hidden="true" />
               </summary>
@@ -211,11 +170,56 @@ const uniqueSources = (list: ScoreSource[]) => {
         }
       </div>
     </div>
-    <p class="caption afa-note">
-      AI for all is the average of Open and Private. The total, out of 200, is AI for all plus Who
-      decides.
-    </p>
-    <p class="caption">Scores as of {SCORECARD_UPDATED}.</p>
+    <p class="caption afa-note">AI for all adds Open and Private, out of 200. Scores as of {SCORECARD_UPDATED}.</p>
+  </section>
+
+  <section class="section container" aria-labelledby="afa-ladder-h">
+    <div class="afa-head">
+      <h2 id="afa-ladder-h">Who decides</h2>
+      <p class="afa-lede">Who can overrule the boss? This ranking stands on its own, apart from the score above.</p>
+    </div>
+    <div class="afa-list card" id="afa-decides">
+      {
+        LADDER.map((rung) => (
+          <>
+            <div class={`afa-rung r${rung.level}`}>
+              <i aria-hidden="true" />
+              <p>
+                <b>{rung.range}</b>
+                {rung.companies.length ? rung.meaning : "The public decides"}
+              </p>
+              {!rung.companies.length && <span class="caption">No company yet</span>}
+            </div>
+            {rung.companies.map((c) => (
+              <details class="afa-drow" style={`--s:${c.shared_power}`}>
+                <summary>
+                  <span class="afa-rk">{c.rank}</span>
+                  <span class="afa-nm">{c.name}</span>
+                  <span class="afa-dbar" aria-hidden="true"><i /></span>
+                  <span class="afa-tt">{c.shared_power}</span>
+                  <i class="afa-chev" aria-hidden="true" />
+                </summary>
+                <div class="afa-more">
+                  <p>{c.shared_power_why}</p>
+                  <p class="afa-src caption">
+                    Sources:{" "}
+                    {uniqueSources(c.sources.shared_power).map((src, i) => (
+                      <>
+                        {i > 0 && ", "}
+                        <a href={src.url} target="_blank" rel="noopener noreferrer">
+                          {src.label}
+                          <span class="visually-hidden">{NEW_TAB}</span>
+                        </a>
+                      </>
+                    ))}
+                  </p>
+                </div>
+              </details>
+            ))}
+          </>
+        ))
+      }
+    </div>
   </section>
 
   <section class="section container" aria-labelledby="afa-key-h">
@@ -330,35 +334,39 @@ const uniqueSources = (list: ScoreSource[]) => {
   .afa-mission { font-weight: 700; margin-block-start: var(--space-4); }
   .afa-why { font-size: var(--text-caption); color: var(--color-stone); margin-block-start: var(--space-2); padding-inline-start: var(--space-3); border-inline-start: 3px solid var(--tone); }
 
-  .afa-rungs { list-style: none; padding: 0; overflow: hidden; }
-  .afa-rung { display: grid; grid-template-columns: 10px minmax(150px, 240px) minmax(0, 1fr); gap: var(--space-4); align-items: center; max-width: none; padding: var(--space-2) var(--space-4) var(--space-2) 0; border-block-end: var(--rule-hairline) solid var(--color-mist); min-height: 60px; }
-  .afa-rung:last-child { border-block-end: 0; }
+  .afa-rung { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-4) var(--space-2) 0; min-height: 44px; background: var(--color-mist); border-block-end: var(--rule-hairline) solid var(--color-mist); }
   .afa-rung > i { align-self: stretch; margin-block: calc(-1 * var(--space-2)); }
   .afa-rung.r6 > i { background: var(--color-flag-gold); }
-  .afa-rung.r5 > i { background: var(--color-mist); }
+  .afa-rung.r5 > i { background: var(--color-paper); }
   .afa-rung.r4 > i { background: var(--color-paper-dim); }
   .afa-rung.r3 > i { background: var(--color-stone-light); }
   .afa-rung.r2 > i { background: var(--color-stone); }
   .afa-rung.r1 > i { background: var(--color-charcoal); }
-  .afa-rl b { display: block; font-size: var(--text-subhead); font-variant-numeric: tabular-nums; }
-  .afa-rl span { display: block; font-size: var(--text-source); color: var(--color-stone); line-height: 1.35; }
-  .afa-rc { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .afa-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: var(--rule-hairline) solid var(--color-stone-light); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-subhead); font-weight: 600; cursor: pointer; }
-  .afa-chip b { color: var(--color-teal-ink); font-variant-numeric: tabular-nums; }
-  .afa-chip:hover, .afa-chip.hv { background: var(--color-mist); }
-  .afa-chip.on { border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); }
+  .afa-rung p { font-size: var(--text-caption); max-width: none; }
+  .afa-rung b { font-variant-numeric: tabular-nums; margin-inline-end: var(--space-2); }
+  .afa-drow { border-block-end: var(--rule-hairline) solid var(--color-mist); }
+  .afa-drow:last-child { border-block-end: 0; }
+  .afa-drow summary { display: grid; grid-template-columns: 28px minmax(96px, 170px) minmax(0, 1fr) 48px 12px; gap: var(--space-3); align-items: center; padding-inline: var(--space-4); list-style: none; cursor: pointer; min-height: 48px; }
+  .afa-drow summary::-webkit-details-marker { display: none; }
+  .afa-drow summary:hover { background: var(--color-mist); }
+  .afa-drow[open] .afa-chev { transform: rotate(45deg); }
+  .afa-drow .afa-more p { font-size: var(--text-caption); }
+  .afa-dbar { display: block; height: 12px; background: var(--color-mist); border-radius: 0 4px 4px 0; }
+  .afa-dbar i { display: block; height: 100%; width: calc(var(--s) * 1%); background: var(--color-alpine-teal); border-radius: 0 4px 4px 0; }
 
   .afa-seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); }
   .afa-seg button { min-height: 44px; padding: 0 var(--space-4); border: var(--rule-hairline) solid var(--color-stone-light); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-subhead); font-weight: 700; cursor: pointer; }
   .afa-seg button:hover { background: var(--color-mist); }
   .afa-seg button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
   .afa-list { padding: 0; overflow: hidden; }
-  .afa-row summary, .afa-rowh { display: grid; grid-template-columns: 28px minmax(96px, 170px) minmax(0, 1fr) 46px 52px 58px 48px 12px; gap: var(--space-3); align-items: center; padding-inline: var(--space-4); }
+  .afa-row summary, .afa-rowh { display: grid; grid-template-columns: 28px minmax(96px, 170px) minmax(0, 1fr) 46px 52px 48px 12px; gap: var(--space-3); align-items: center; padding-inline: var(--space-4); }
   .afa-rowh { padding-block: var(--space-2); font-size: var(--text-eyebrow); color: var(--color-stone); border-block-end: var(--rule-hairline) solid var(--color-mist); }
   .afa-rowh span { text-align: right; }
   .afa-rowh .afa-bk { text-align: left; display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; overflow: hidden; }
-  .afa-bk i { width: 10px; height: 10px; border-radius: 2px; background: var(--tone); flex: none; }
-  .afa-bk i.access { margin-inline-start: var(--space-2); }
+  .afa-bk i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+  .afa-bk i.open, .afa-bar .open { background: var(--color-flag-gold); }
+  .afa-bk i.private, .afa-bar .private { background: var(--color-gold-ink); }
+  .afa-bk i.private { margin-inline-start: var(--space-2); }
   .afa-row { border-block-end: var(--rule-hairline) solid var(--color-mist); }
   .afa-row:last-child { border-block-end: 0; }
   .afa-row summary { list-style: none; cursor: pointer; min-height: 48px; }
@@ -369,9 +377,9 @@ const uniqueSources = (list: ScoreSource[]) => {
   .afa-n { text-align: right; font-size: var(--text-caption); color: var(--color-stone); font-variant-numeric: tabular-nums; }
   .afa-tt { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .afa-bar { display: flex; height: 12px; background: var(--color-mist); border-radius: 0 4px 4px 0; }
-  .afa-bar i { display: block; height: 100%; background: var(--tone); }
-  .afa-bar .power { width: calc(var(--s) * 0.5%); border-inline-end: 2px solid var(--color-paper); }
-  .afa-bar .access { width: calc(var(--a) * 0.5%); border-radius: 0 4px 4px 0; }
+  .afa-bar i { display: block; height: 100%; }
+  .afa-bar .open { width: calc(var(--o) * 0.5%); border-inline-end: 2px solid var(--color-paper); }
+  .afa-bar .private { width: calc(var(--p) * 0.5%); border-radius: 0 4px 4px 0; }
   .afa-chev { width: 8px; height: 8px; border-inline-end: 2px solid var(--color-stone); border-block-end: 2px solid var(--color-stone); transform: rotate(-45deg); }
   .afa-row[open] .afa-chev { transform: rotate(45deg); }
   .afa-more { padding: var(--space-2) var(--space-4) var(--space-5) calc(28px + var(--space-4) + var(--space-3)); }
@@ -404,34 +412,31 @@ const uniqueSources = (list: ScoreSource[]) => {
   @media (max-width: 640px) {
     .afa-eq { flex-wrap: wrap; }
     .afa-tile { flex: 1 1 40%; }
+    .afa-tile.power { flex-basis: 100%; }
     .afa-op { display: none; }
-    .afa-rung { grid-template-columns: 10px minmax(0, 1fr); gap: var(--space-2) var(--space-3); padding-block: var(--space-3); }
-    .afa-rung .afa-rc { grid-column: 2; }
+    .afa-drow summary { grid-template-columns: 24px minmax(88px, 116px) minmax(0, 1fr) 40px 10px; gap: var(--space-2); padding-inline: var(--space-3); }
     .afa-row summary, .afa-rowh { grid-template-columns: 24px minmax(88px, 116px) minmax(0, 1fr) 40px 10px; gap: var(--space-2); padding-inline: var(--space-3); }
-    .afa-n, .afa-rowh span:nth-child(4), .afa-rowh span:nth-child(5), .afa-rowh span:nth-child(6) { display: none; }
+    .afa-n, .afa-rowh span:nth-child(4), .afa-rowh span:nth-child(5) { display: none; }
     .afa-more { padding-inline: var(--space-3); }
   }
 </style>
 
 <script>
-  // Draws the map and wires the ranking, the ladder and the detail card together.
+  // Draws the map and wires the AI for all ranking and the detail card together.
   // Everything it shows is read from the server-rendered rows, so the data has one
   // home on the page. Text is always set with textContent.
   interface Row {
     el: HTMLDetailsElement;
     id: string;
     name: string;
-    sp: number;
     op: number;
     pv: number;
-    ai: number;
     tot: number;
     mi: string;
     wOpen: string;
     wPrivate: string;
-    wDecides: string;
   }
-  type SortKey = "tot" | "op" | "pv" | "sp";
+  type SortKey = "tot" | "op" | "pv";
   type Zone = "hi" | "mid" | "lo";
   interface Box { x: number; y: number; w: number; h: number }
   interface Point { d: Row; x: number; y: number; label?: Box & { far: number } }
@@ -445,12 +450,12 @@ const uniqueSources = (list: ScoreSource[]) => {
     const NS = "http://www.w3.org/2000/svg";
     const text = (el: Element, sel: string) => el.querySelector(sel)?.textContent ?? "";
     const rows: Row[] = [...rowsEl.querySelectorAll<HTMLDetailsElement>(".afa-row")].map((el) => {
-      const sp = Number(el.dataset.sp), op = Number(el.dataset.op), pv = Number(el.dataset.pv);
-      const ai = Math.floor((op + pv) / 2 + 0.5);
-      return { el, id: el.id, name: text(el, ".afa-nm"), sp, op, pv, ai, tot: sp + ai, mi: text(el, ".afa-mi"), wOpen: text(el, ".w-open"), wPrivate: text(el, ".w-private"), wDecides: text(el, ".w-decides") };
+      const op = Number(el.dataset.op), pv = Number(el.dataset.pv);
+      // AI for all is Open plus Private. Who decides has its own table and is never added in.
+      return { el, id: el.id, name: text(el, ".afa-nm"), op, pv, tot: op + pv, mi: text(el, ".afa-mi"), wOpen: text(el, ".w-open"), wPrivate: text(el, ".w-private") };
     });
     const byId = new Map(rows.map((r) => [r.id, r]));
-    const chips = [...document.querySelectorAll<HTMLButtonElement>(".afa-chip")];
+    const powerRows = [...document.querySelectorAll<HTMLDetailsElement>(".afa-drow")];
     const sortButtons = [...document.querySelectorAll<HTMLButtonElement>(".afa-seg button")];
     let selected = rows[0]?.id ?? "";
     let hovered: string | null = null;
@@ -475,14 +480,11 @@ const uniqueSources = (list: ScoreSource[]) => {
       set("afa-c-tot", d.tot);
       set("afa-c-op", d.op);
       set("afa-c-pv", d.pv);
-      set("afa-c-sp", d.sp);
       width("afa-m-op", d.op);
       width("afa-m-pv", d.pv);
-      width("afa-m-sp", d.sp);
       set("afa-c-mi", d.mi);
       set("afa-c-w-open", d.wOpen);
       set("afa-c-w-private", d.wPrivate);
-      set("afa-c-w-decides", d.wDecides);
     }
     function mark() {
       svg!.querySelectorAll<SVGGElement>(".afa-pt").forEach((g) => {
@@ -492,10 +494,6 @@ const uniqueSources = (list: ScoreSource[]) => {
       rows.forEach((d) => {
         d.el.classList.toggle("on", d.id === selected);
         d.el.classList.toggle("hv", d.id === hovered);
-      });
-      chips.forEach((b) => {
-        b.classList.toggle("on", b.dataset.id === selected);
-        b.classList.toggle("hv", b.dataset.id === hovered);
       });
     }
     function select(id: string) {
@@ -536,11 +534,14 @@ const uniqueSources = (list: ScoreSource[]) => {
       d.el.addEventListener("pointerenter", () => hover(d.id));
       d.el.addEventListener("pointerleave", () => hover(null));
     });
-    chips.forEach((b) => {
-      b.addEventListener("click", () => select(b.dataset.id ?? selected));
-      b.addEventListener("pointerenter", () => hover(b.dataset.id ?? null));
-      b.addEventListener("pointerleave", () => hover(null));
-    });
+    powerRows.forEach((row) =>
+      row.addEventListener("toggle", () => {
+        if (!row.open) return;
+        powerRows.forEach((o) => {
+          if (o !== row) o.open = false;
+        });
+      }),
+    );
 
     const make = (tag: string, attrs: Record<string, string | number>, content?: string) => {
       const el = document.createElementNS(NS, tag);
@@ -647,7 +648,7 @@ const uniqueSources = (list: ScoreSource[]) => {
 
       for (const p of points) {
         const d = p.d;
-        const g = make("g", { class: `afa-pt afa-z-${zone(p.x, p.y)}`, "data-id": d.id, tabindex: 0, role: "button", "aria-label": `${d.name}: open ${d.op}, private ${d.pv}, who decides ${d.sp}, total ${d.tot}` }) as SVGGElement;
+        const g = make("g", { class: `afa-pt afa-z-${zone(p.x, p.y)}`, "data-id": d.id, tabindex: 0, role: "button", "aria-label": `${d.name}: open ${d.op}, private ${d.pv}, total ${d.tot}` }) as SVGGElement;
         if (p.label) {
           const lz = zone(p.label.x + p.label.w / 2, p.label.y + p.label.h / 2);
           if (p.label.far) add(g, make("line", { x1: p.x, y1: p.y, x2: p.label.x + p.label.w / 2, y2: p.label.y + p.label.h / 2, class: `afa-ld afa-z-${lz}` }));
@@ -673,7 +674,7 @@ const uniqueSources = (list: ScoreSource[]) => {
       const head = document.createElement("strong");
       head.textContent = d.name;
       add(tip!, head);
-      const lines: [string, number][] = [["Open", d.op], ["Private", d.pv], ["Who decides", d.sp], ["Total", d.tot]];
+      const lines: [string, number][] = [["Open", d.op], ["Private", d.pv], ["Total", d.tot]];
       for (const [label, value] of lines) {
         const line = document.createElement("span"), b = document.createElement("b");
         b.textContent = String(value);

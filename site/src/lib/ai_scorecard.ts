@@ -51,26 +51,25 @@ const data = raw as unknown as Scorecard;
 export const SCORES = data.scores;
 export const COMPANIES = data.companies;
 
-// AI for all is the average of the two access scores, halves rounded up. The
-// total, out of 200, is AI for all plus Who decides. Same rule as the repo.
-export const aiForAll = (c: ScoredCompany): number => Math.floor((c.open + c.private) / 2 + 0.5);
-export const total = (c: ScoredCompany): number => c.shared_power + aiForAll(c);
+// AI for all, out of 200, adds the two access scores. Who decides is ranked on
+// its own and is never added in. Same rule as the repo.
+export const total = (c: ScoredCompany): number => c.open + c.private;
 
 export interface RankedCompany extends ScoredCompany {
-  ai_for_all: number;
   total: number;
   rank: number;
 }
 
-// Highest total first, ties in name order. Tied totals share a rank.
-export const RANKED: RankedCompany[] = COMPANIES.slice()
-  .sort((a, b) => total(b) - total(a) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
-  .map((c, _i, all) => ({
-    ...c,
-    ai_for_all: aiForAll(c),
-    total: total(c),
-    rank: 1 + all.filter((o) => total(o) > total(c)).length,
-  }));
+// Highest first, ties in name order. Tied values share a rank.
+function rankBy(value: (c: ScoredCompany) => number): RankedCompany[] {
+  const sorted = COMPANIES.slice().sort((a, b) => value(b) - value(a) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+  return sorted.map((c) => ({ ...c, total: total(c), rank: 1 + sorted.filter((o) => value(o) > value(c)).length }));
+}
+
+// The AI for all ranking: Open plus Private.
+export const RANKED: RankedCompany[] = rankBy(total);
+// The Who decides ranking: that one score alone. `rank` here is the rank on Who decides.
+export const POWER_RANKED: RankedCompany[] = rankBy((c) => c.shared_power);
 
 export const bandLabel = ([low, high]: Band): string => (low === high ? String(low) : `${low} to ${high}`);
 
@@ -88,9 +87,7 @@ export const LADDER: Rung[] = SCORES.shared_power.bands
     level,
     range: bandLabel(band),
     meaning: band[2],
-    companies: RANKED.filter((c) => c.shared_power >= band[0] && c.shared_power <= band[1]).sort(
-      (a, b) => b.shared_power - a.shared_power || a.name.localeCompare(b.name),
-    ),
+    companies: POWER_RANKED.filter((c) => c.shared_power >= band[0] && c.shared_power <= band[1]),
   }));
 
 // "2026-12-05" to "December 5, 2026".

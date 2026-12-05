@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMPANIES, LADDER, RANKED, SCORES, aiForAll, total } from "../../src/lib/ai_scorecard";
+import { COMPANIES, LADDER, POWER_RANKED, RANKED, SCORES, total } from "../../src/lib/ai_scorecard";
 
 // Guards the committed copy of the open scorecard data (src/data/ai_scorecard.json,
 // synced from colorado-compute-ai-scorecard by scripts/sync-scorecard.mjs). The
@@ -47,21 +47,28 @@ describe("AI scorecard data", () => {
     }
   });
 
-  it("derives AI for all and the total the same way as the open repo", () => {
+  it("totals Open plus Private and never adds Who decides", () => {
     for (const c of RANKED) {
-      expect(c.ai_for_all).toBe(Math.floor((c.open + c.private) / 2 + 0.5));
-      expect(c.total).toBe(c.shared_power + c.ai_for_all);
-      expect(aiForAll(c)).toBe(c.ai_for_all);
+      expect(c.total).toBe(c.open + c.private);
       expect(total(c)).toBe(c.total);
     }
   });
 
-  it("ranks by total, highest first, with ties sharing a rank", () => {
+  it("ranks AI for all by that total, highest first, with ties sharing a rank", () => {
     for (let i = 1; i < RANKED.length; i++) {
       expect(RANKED[i - 1].total).toBeGreaterThanOrEqual(RANKED[i].total);
       if (RANKED[i - 1].total === RANKED[i].total) expect(RANKED[i].rank).toBe(RANKED[i - 1].rank);
     }
     expect(RANKED[0].rank).toBe(1);
+  });
+
+  it("ranks Who decides on that score alone", () => {
+    expect(POWER_RANKED.length).toBe(COMPANIES.length);
+    for (let i = 1; i < POWER_RANKED.length; i++) {
+      expect(POWER_RANKED[i - 1].shared_power).toBeGreaterThanOrEqual(POWER_RANKED[i].shared_power);
+      if (POWER_RANKED[i - 1].shared_power === POWER_RANKED[i].shared_power) expect(POWER_RANKED[i].rank).toBe(POWER_RANKED[i - 1].rank);
+    }
+    expect(POWER_RANKED[0].rank).toBe(1);
   });
 
   it("puts every company on exactly one rung of the Who decides ladder", () => {
