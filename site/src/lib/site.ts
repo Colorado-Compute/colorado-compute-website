@@ -181,7 +181,7 @@ export const FOOTER_GROUPS: FooterGroup[] = [
       { href: "/one-tax/", label: "One tax on land" },
       // The AI Power Scorecard (2026-12-05). A secondary page fed by the open
       // colorado-compute-ai-scorecard repo, so footer only, per the same guide.
-      { href: "/ai-for-all/", label: "AI for all" },
+      { href: "/ai-for-all/", label: "AI Power Scorecard" },
     ],
   },
 ];

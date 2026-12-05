@@ -6,6 +6,7 @@
 
 - `site/`: the public site at coloradoai.us (Astro static site plus the form Worker; routes `/api/join`, `/api/contact`, `/api/press`, the chat assistant, the campaign endpoints). Start with `site/README.md`.
 - `build_notifier/`: the Worker that emails build-failure alerts for `coloradoai-us`. Deployed by hand. See `build_notifier/README.md`.
+- Synced copy: `site/src/data/ai_scorecard.json`, the AI Power Scorecard at `/ai-for-all/`. Its home is the public repo `Colorado-Compute/colorado-compute-ai-scorecard`. Change scores there by PR, then run `npm run sync:scorecard` in `site/`. **Never edit the copy here.**
 - Vendored copies (`VENDORED.json`): the hooks, `scripts/check_vendored.mjs`, `site/vendor/movement/`, and the fonts in `site/src/assets/fonts/`. **Never edit them here.** Change them in the movement repo and re-export with its `scripts/export_to_sibling.mjs`.
 
 ## Doctrine lives in the movement repo
