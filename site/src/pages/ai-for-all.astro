@@ -121,7 +121,7 @@ const kindsJson = JSON.stringify(KINDS);
         <p class="afa-legend caption" aria-hidden="true">
           {Object.values(KINDS).map((k) => <span><i class={`afa-sh s-${k.shape}`} />{k.label}</span>)}
           <span class="afa-gap"></span>
-          <span>Worse</span><i class="sw lo"></i><i class="sw mid"></i><i class="sw hi"></i><span>Better</span>
+          <span class="afa-scale">Worse<i class="sw lo"></i><i class="sw mid"></i><i class="sw hi"></i>Better</span>
         </p>
         <dl class="afa-corners">
           <div><dt>Yours</dt><dd>Open, and you can run it in private</dd></div>
@@ -188,7 +188,7 @@ const kindsJson = JSON.stringify(KINDS);
               style={`--o:${c.open};--p:${c.private}`}
             >
               <summary>
-                <span class="afa-rk">{c.rank}</span>
+                <span class="afa-rk"><span class="visually-hidden">Rank </span><span class="afa-rv">{c.rank}</span></span>
                 <span class={`afa-nm ${shape(c.kind)}`}>{c.name}</span>
                 <span class="afa-bar" aria-hidden="true"><i class="open" /><i class="private" /></span>
                 <span class="afa-n"><span class="visually-hidden">Open </span>{c.open}</span>
@@ -251,12 +251,12 @@ const kindsJson = JSON.stringify(KINDS);
         POWER_RANKED.map((c) => (
           <details class="afa-drow" style={`--v:${c.votes ?? 0};--s:${c.serves}`}>
             <summary>
-              <span class="afa-rk">{c.rank ?? "?"}</span>
+              <span class="afa-rk">{c.rank == null ? <><span aria-hidden="true">?</span><span class="visually-hidden">Not ranked</span></> : <><span class="visually-hidden">Rank </span>{c.rank}</>}</span>
               <span class={`afa-nm ${shape(c.kind)}`}>{c.name}</span>
               <span class={`afa-dbar${c.votes == null ? " unk" : ""}`} aria-hidden="true"><i class="votes" /><i class="serves" /></span>
-              <span class="afa-n"><span class="visually-hidden">Votes </span>{c.votes ?? "?"}</span>
+              <span class="afa-n">{c.votes == null ? <><span class="visually-hidden">Votes not public</span><span aria-hidden="true">?</span></> : <><span class="visually-hidden">Votes </span>{c.votes}</>}</span>
               <span class="afa-n"><span class="visually-hidden">Serves </span>{c.serves}</span>
-              <span class="afa-tt"><span class="visually-hidden">Who decides </span>{c.decides ?? "?"}</span>
+              <span class="afa-tt">{c.decides == null ? <><span class="visually-hidden">Who decides not public</span><span aria-hidden="true">?</span></> : <><span class="visually-hidden">Who decides </span>{c.decides}</>}</span>
               <i class="afa-chev" aria-hidden="true" />
             </summary>
             <div class="afa-more">
@@ -407,6 +407,7 @@ const kindsJson = JSON.stringify(KINDS);
   .afa-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block-start: var(--space-2); max-width: none; }
   .afa-legend span { display: inline-flex; align-items: center; gap: var(--space-1); }
   .afa-legend .afa-gap { flex: 1 1 0; }
+  .afa-legend .afa-scale { gap: var(--space-2); white-space: nowrap; }
   .afa-legend .sw { width: 28px; height: 10px; border-radius: 2px; }
   .afa-legend .sw.lo { background: var(--color-charcoal); }
   .afa-legend .sw.mid { background: var(--color-mist); }
@@ -435,7 +436,7 @@ const kindsJson = JSON.stringify(KINDS);
   .afa-seg button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
   .afa-kinds { margin-block-end: var(--space-3); }
   .afa-list { padding: 0; overflow: hidden; }
-  .afa-row summary, .afa-rowh { display: grid; grid-template-columns: 28px minmax(110px, 180px) minmax(0, 1fr) 46px 52px 48px 92px 12px; gap: var(--space-3); align-items: center; padding-inline: var(--space-4); }
+  .afa-row summary, .afa-drow summary, .afa-rowh { display: grid; grid-template-columns: 28px minmax(110px, 180px) minmax(0, 1fr) 46px 52px 48px 92px 12px; gap: var(--space-3); align-items: center; padding-inline: var(--space-4); }
   .afa-drow summary, .afa-rowh.afa-drowh { grid-template-columns: 28px minmax(110px, 180px) minmax(0, 1fr) 46px 52px 48px 12px; }
   .afa-rowh { padding-block: var(--space-2); font-size: var(--text-eyebrow); color: var(--color-stone); border-block-end: var(--rule-hairline) solid var(--color-mist); }
   .afa-rowh span { text-align: right; white-space: nowrap; }
@@ -510,7 +511,8 @@ const kindsJson = JSON.stringify(KINDS);
     .afa-op { display: none; }
     .afa-row summary, .afa-rowh { grid-template-columns: 24px minmax(88px, 116px) minmax(0, 1fr) 40px 44px 10px; gap: var(--space-2); padding-inline: var(--space-3); }
     .afa-drow summary, .afa-rowh.afa-drowh { grid-template-columns: 24px minmax(88px, 116px) minmax(0, 1fr) 40px 10px; }
-    .afa-n, .afa-rowh span:nth-child(4), .afa-rowh span:nth-child(5) { display: none; }
+    .afa-rowh span:nth-child(4), .afa-rowh span:nth-child(5) { display: none; }
+    .afa-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .afa-rowh span:nth-child(7) { visibility: hidden; }
     .afa-tks { gap: var(--space-1); }
     .afa-more { padding-inline: var(--space-3); }
@@ -591,7 +593,11 @@ const kindsJson = JSON.stringify(KINDS);
         const d = byId.get(g.dataset.id ?? "");
         g.classList.toggle("on", g.dataset.id === selected);
         g.classList.toggle("hv", g.dataset.id === hovered);
-        g.classList.toggle("dim", !!d && !shown(d));
+        const dim = !!d && !shown(d);
+        g.classList.toggle("dim", dim);
+        g.setAttribute("tabindex", dim ? "-1" : "0");
+        if (dim) g.setAttribute("aria-hidden", "true");
+        else g.removeAttribute("aria-hidden");
       });
       rows.forEach((d) => {
         d.el.classList.toggle("on", d.id === selected);
@@ -611,7 +617,7 @@ const kindsJson = JSON.stringify(KINDS);
         .sort((a, b) => b[sortKey] - a[sortKey] || b.tot - a.tot || a.name.localeCompare(b.name))
         .forEach((d) => {
           rowsEl!.appendChild(d.el);
-          const rk = d.el.querySelector(".afa-rk");
+          const rk = d.el.querySelector(".afa-rv");
           if (rk) rk.textContent = String(rank(d, sortKey));
         });
       sortButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === sortKey)));

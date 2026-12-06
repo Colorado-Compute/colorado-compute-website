@@ -323,10 +323,10 @@
         ],
         "weights": [
           {
-            "publisher": "Apple Machine Learning Research",
-            "title": "MLX distributed inference",
-            "date": "2026",
-            "url": "https://machinelearning.apple.com/research/mlx-distributed-inference"
+            "publisher": "Hugging Face",
+            "title": "Apple: open models, including DepthPro2 and FastFrames",
+            "date": "2026-11",
+            "url": "https://huggingface.co/apple"
           }
         ],
         "training_data": [
@@ -788,7 +788,7 @@
       "votes": null,
       "votes_why": "A private company called Anomaly builds it and publishes no record of who owns it, though the MIT license lets anyone copy the code and take it elsewhere.",
       "serves": 5,
-      "serves_why": "A private company with no charter duty to anyone but its owners; the MIT license binds nobody to serve users.",
+      "serves_why": "It is a private company with no charter duty to anyone but its owners.",
       "weights": null,
       "training_data": null,
       "sources": {
@@ -1167,7 +1167,7 @@
       "votes": 3,
       "votes_why": "Fortune reported its founder would hold a board vote equal to all other directors combined plus one, with supervoting shares for the founding team, under terms for a 2025 funding round.",
       "serves": 5,
-      "serves_why": "A private company; no public benefit charter or outside enforcement was found, so owners come first.",
+      "serves_why": "It is a private company with no public benefit charter or outside enforcement found, so its owners come first.",
       "weights": "yes",
       "training_data": "no",
       "sources": {
@@ -1246,7 +1246,7 @@
       "votes": null,
       "votes_why": "It is a private company backed by venture firms, and who holds the votes is not public.",
       "serves": 5,
-      "serves_why": "A venture backed private company; no charter duty to anyone beyond its investors was found.",
+      "serves_why": "It is a venture backed private company with no charter duty found beyond its investors.",
       "weights": null,
       "training_data": null,
       "sources": {
@@ -1473,7 +1473,7 @@
       "votes": null,
       "votes_why": "Two cofounders lead this private company, large investment funds led its latest round, and who holds the votes is not public.",
       "serves": 5,
-      "serves_why": "A private company; no public benefit status found, and the funding release names no duty beyond its investors.",
+      "serves_why": "It is a private company with no public benefit status or other duty beyond its investors found.",
       "weights": null,
       "training_data": null,
       "sources": {
