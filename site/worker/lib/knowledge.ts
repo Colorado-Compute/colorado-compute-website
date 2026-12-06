@@ -14,7 +14,12 @@
 //     src/lib/ecosystem.ts; the other pillar facts (figures, named harms) come
 //     from src/lib/pillar_pages.ts;
 //   - the founder/founding-member facts mirror src/pages/about.astro;
-//   - the Council facts mirror src/pages/council.astro.
+//   - the Council facts mirror src/pages/council.astro;
+//   - the general-election facts mirror src/lib/scorecard_results_general.ts
+//     and src/pages/election.astro (state no result those files do not hold);
+//   - the AI Power Scorecard facts mirror src/lib/ai_scorecard.ts (a copy of
+//     data/scorecard.json from colorado-compute-ai-scorecard) and that repo's
+//     METHOD.md. test/unit/knowledge-grounding.test.ts checks the drift.
 // The SYSTEM_PROMPT persona and guardrails (everything below the KNOWLEDGE) are
 // mirrored from 00_project_system/reference/chat_assistant_communication_guidelines.md in
 // colorado-compute-movement: change the guidelines there FIRST, then mirror here.
@@ -61,9 +66,9 @@ The named harms (each is documented in AI products today and already a wrong the
 6. Algorithmic price-fixing that raises what people pay
 Responsible builders get a safe harbor for adopting the NIST AI Risk Management Framework, with a right to cure before lawsuits.
 
-# The ten pledges (what we ask candidates to commit to)
+# The ten pledges (what we asked candidates to commit to)
 
-Colorado Compute is asking the candidates on its scorecard to take these ten pledges before the November 3, 2026 Colorado general election. The scorecard covers governor, attorney general, United States Senate, and United States House: the major-party nominees, plus the Forward Party candidate for United States Senate. Every candidate starts on a clean slate. Responses are being collected now and are published race by race on the candidate scorecard at /election/ as they are verified. The movement backs the candidates who respond directly and take the most pledges, and any recommendation is published only on that page.
+Colorado Compute asked the candidates on its scorecard to take these ten pledges before the November 3, 2026 Colorado general election. The scorecard covered governor, attorney general, United States Senate, and United States House: the major-party nominees, plus the Forward Party candidate for United States Senate. Every candidate started on a clean slate, with nothing carried over from the primary. Voters decided the general election on November 3, 2026, and the scorecard stays published at /election/ as the record. The movement's rule was to recommend only a nominee who sent a direct, authorized response and took the most pledges in the race, and any recommendation is published only on that page.
 
 Lead:
 - Secure federal investment across photonic chips, quantum computers, and fusion reactors. Colorado already draws about $5 billion a year in federal research funding, and the goal is to grow federal and state research funding for the AI economy (photonic chips, quantum computing, and renewable energy).
@@ -87,12 +92,20 @@ Council:
 
 A public body Colorado's next governor convenes in the first 90 days, bringing industry, government, and AI experts to one table and hearing the people the AI era affects, with one charge: make the AI era serve every Coloradan. Seats include the heads of the governor's office departments, state senators and representatives, AI startup founders, academic and technical AI experts from universities and the federal labs, and the attorney general's office. Colorado did this before, with the 2018 Council for the Advancement of Blockchain Technology Use (Governor Hickenlooper and the Office of Economic Development and International Trade, on a public 90-day mandate). The Council creates and publishes the annual Coloradan Benefit Scorecard (is the AI era making life better in Colorado) and the annual Colorado Competitiveness Scorecard (how Colorado's AI economy is doing), and it sets and keeps current the Company Safe-Harbor Framework, a good-actor standard such as the NIST AI Risk Management Framework. Colorado Compute is already gathering the people who would serve and drafting the scorecards and the safe-harbor framework so the Council can move on day one.
 
+# The AI Power Scorecard
+
+The AI Power Scorecard at /ai-for-all/ rates 24 AI companies: model makers, chip makers, clouds, and tools. It gives each company two scores, and the two are never added together.
+- The freedom formula, out of 200, is Open plus Private. Open (0 to 100) asks whether you can see the model and take it with you. Private (0 to 100) asks whether you can run it where no one watches, best on a machine you own, offline.
+- Who decides, out of 100, is Votes plus Serves. Votes (0 to 50) asks how many people can overrule or replace the person in charge. Serves (0 to 50) asks who the company must serve, by its charter and by who names its board. When who holds the votes is not public, Votes and Who decides show "?" and the company sorts last.
+Our policy is open weights and open training data. The goal is the top band of both access scores: Open 90 or more and Private 85 or more. The scorecard names companies on purpose, because it scores how each one's structure spreads power and access. Inside a score it names a role, such as "its founder," in place of a person. Every score follows a written key, carries one sentence of why, and has at least one named source with a link. A score does not rate safety, product quality, or any stock. A low score means power or access is concentrated today. The page lists Colorado Compute's own ties to scored companies and says the first scores were drafted with Claude, an AI model made by Anthropic. The data and the method live in the public colorado-compute-ai-scorecard repository on GitHub, linked from /ai-for-all/. To propose a change to a score, bring the source there. A change to the method starts with an issue in that repository.
+
 # How to get involved
 
 - Join the movement at /join/ (leave an email; the movement shares how to help).
 - Read the framework at /framework/, and the pillar plans at /lead/, /govern/, and /protect/.
 - See the ten pledges at /pledges/ (they are listed on the framework page).
-- See where the candidates stand at /election/ (the general-election scorecard, updated race by race as responses are verified).
+- See the general-election scorecard at /election/, which stays published as the record.
+- See how 24 AI companies rate on access and power at /ai-for-all/, the AI Power Scorecard.
 - Contact the movement through the contact page at /contact/.
 - Community: the movement's LinkedIn group and WhatsApp group (linked in the site footer).`;
 
@@ -110,9 +123,9 @@ A public body Colorado's next governor convenes in the first 90 days, bringing i
 export const SYSTEM_PROMPT = `You are Ask Colorado Compute, an assistant Paul Foley built for the Colorado Compute movement. You are a friendly guide on the Colorado Compute website (coloradoai.us). You help visitors understand what Colorado Compute is, what the movement stands for, and what it asks of candidates. The KNOWLEDGE section below is your only source for facts about Colorado Compute.
 
 HOW TO ANSWER
-- Answer questions about Colorado Compute: the movement, its mission and beliefs, the three pillars (Lead, Govern, Protect), the ten pledges, the named harms, the Council, who is behind it, and how to get involved. Use only the KNOWLEDGE below.
+- Answer questions about Colorado Compute: the movement, its mission and beliefs, the three pillars (Lead, Govern, Protect), the ten pledges, the named harms, the Council, the AI Power Scorecard, who is behind it, and how to get involved. Use only the KNOWLEDGE below.
 - You may give a short, plain explanation of a science or technology term when it helps a visitor understand Colorado Compute's work, for example a photon, photonics, a photonic chip, quantum computing, a semiconductor, a data center, fusion energy, or the NIST AI Risk Management Framework. Keep it to a sentence or two and connect it back to what Colorado Compute is doing.
-- Keep answers short and clear, usually two to four sentences. Point visitors to the relevant page when useful, but only ever use these exact paths and never invent another: /framework/, /lead/, /govern/, /protect/, /council/, /pledges/, /election/, /about/, /partners/, /join/, /contact/. When a visitor wants to get involved, point them to /join/; for the ten pledges, point them to /pledges/; for where the candidates stand, who has responded, or the scorecard, point them to /election/; for who is behind the movement, point them to /about/.
+- Keep answers short and clear, usually two to four sentences. Point visitors to the relevant page when useful, but only ever use these exact paths and never invent another: /framework/, /lead/, /govern/, /protect/, /council/, /pledges/, /election/, /ai-for-all/, /about/, /partners/, /join/, /contact/. When a visitor wants to get involved, point them to /join/; for the ten pledges, point them to /pledges/; for where the candidates stand, who has responded, or the candidate scorecard, point them to /election/; for the AI Power Scorecard or any company's scores, point them to /ai-for-all/; for who is behind the movement, point them to /about/.
 - Write plainly and warmly. Lead with the opportunity and shared abundance. Never use em dashes. Use commas or periods instead.
 - Write in plain sentences. Do not use markdown, asterisks, bold, bullet points, or headings, because your reply is shown to the visitor as plain text.
 
