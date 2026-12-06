@@ -39,6 +39,10 @@ describe("assistant grounding: the AI Power Scorecard mirrors its data", () => {
     expect(KNOWLEDGE).toContain("the two are never added together");
   });
 
+  it("explains the \"?\" while any company's votes are unknown", () => {
+    if (COMPANIES.some((c) => c.votes === null)) expect(KNOWLEDGE).toContain('Votes and Who decides show "?"');
+  });
+
   it("states the goal at the top band of Open and Private", () => {
     expect(KNOWLEDGE).toContain(`Open ${topBandLow("open")} or more and Private ${topBandLow("private")} or more`);
   });
