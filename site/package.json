@@ -13,6 +13,7 @@
     "predev": "node scripts/sync-brand.mjs",
     "prebuild": "node scripts/sync-brand.mjs",
     "sync:generators": "node scripts/sync-comfyui.mjs",
+    "sync:scorecard": "node scripts/sync-scorecard.mjs",
     "check": "astro check",
     "make:og": "node scripts/make-og.mjs",
     "make:share": "node scripts/make-share.mjs",

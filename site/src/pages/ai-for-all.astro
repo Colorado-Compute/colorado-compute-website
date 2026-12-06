@@ -1,0 +1,863 @@
+---
+// /ai-for-all/: the AI Power Scorecard. Who controls AI, and who gets it?
+// Every score, sentence and source comes from src/data/ai_scorecard.json, a
+// committed copy of the open colorado-compute-ai-scorecard repo (see
+// src/lib/ai_scorecard.ts and scripts/sync-scorecard.mjs). The rankings and the
+// key render at build time and work without scripts. The map is drawn in the
+// browser so its labels fit any width; the ranking below it carries every value
+// the map shows. Two scores, never combined: the freedom formula is Open plus
+// Private, and Who decides is Votes plus Serves.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { JOIN_CTA } from "../lib/site";
+import {
+  AT_GOAL,
+  IN_YOURS,
+  KINDS,
+  POLICY_URL,
+  POWER_RANKED,
+  RANKED,
+  SCORECARD_REPO,
+  SCORECARD_UPDATED,
+  SCORES,
+  TICKS,
+  TIES,
+  bandLabel,
+  type Band,
+  type ScoreSource,
+  type Tick,
+} from "../lib/ai_scorecard";
+
+const description =
+  "The AI Power Scorecard: which AI companies let you see the model, run it in private, and share the power to decide. Open data, sourced, and open to challenge.";
+
+const top = RANKED[0];
+const NEW_TAB = " (opens in a new tab)";
+const shape = (kind: string) => `s-${KINDS[kind].shape}`;
+const TICK_MARK: Record<string, string> = { yes: "✓", partly: "◐", no: "✗" };
+const TICK_WORD: Record<string, string> = { yes: "open", partly: "partly open", no: "closed" };
+const tickLabel = (key: string, v: Tick) => `${key === "weights" ? "Weights" : "Training data"} ${v ? TICK_WORD[v] : "not scored, no model of its own"}`;
+
+// One band becomes one row of the key: the range, a bar showing where it sits, the meaning.
+const keyRows = (bands: Band[], max: number) =>
+  bands.map((band) => {
+    const f = 100 / max;
+    return {
+      range: bandLabel(band),
+      left: band[0] === band[1] ? Math.max(0, band[0] * f - 1.5) : band[0] * f,
+      width: band[0] === band[1] ? 3 : (band[1] - band[0]) * f,
+      meaning: band[2],
+    };
+  });
+const KEYS = [
+  { cls: "access", def: SCORES.open, max: 100 },
+  { cls: "access", def: SCORES.private, max: 100 },
+  { cls: "power", def: SCORES.votes, max: 50 },
+  { cls: "power", def: SCORES.serves, max: 50 },
+].map((k) => ({ ...k, rows: keyRows(k.def.bands, k.max) }));
+
+const whys = (c: (typeof RANKED)[number]) => [
+  { cls: "access", w: "w-open", label: "Open", n: c.open, text: c.open_why, sources: c.sources.open },
+  { cls: "access", w: "w-private", label: "Private", n: c.private, text: c.private_why, sources: c.sources.private },
+];
+const powerWhys = (c: (typeof RANKED)[number]) => [
+  { label: "Votes", n: c.votes ?? "?", text: c.votes_why, sources: c.sources.votes },
+  { label: "Serves", n: c.serves, text: c.serves_why, sources: c.sources.serves },
+];
+// One link per source. When one publisher is cited twice, number the links so
+// their names differ.
+const uniqueSources = (list: ScoreSource[]) => {
+  const unique = list.filter((s, i) => list.findIndex((o) => o.url === s.url) === i);
+  return unique.map((s, i) => {
+    const same = unique.filter((o) => o.publisher === s.publisher);
+    return { url: s.url, label: same.length > 1 ? `${s.publisher} (${same.indexOf(unique[i]) + 1})` : s.publisher };
+  });
+};
+const kindsJson = JSON.stringify(KINDS);
+---
+
+<BaseLayout title="AI Power Scorecard" description={description}>
+  <section class="section container afa-hero">
+    <p class="eyebrow">AI Power Scorecard</p>
+    <h1>Who controls AI, and who gets it?</h1>
+    <p class="afa-standfirst">We score {RANKED.length} companies on two things: what you get, and who decides.</p>
+    <div class="afa-eqs">
+      <ul class="afa-eq" aria-label="The freedom formula">
+        <li class="afa-tile"><b>Open</b><span>You can see it and take it</span></li>
+        <li class="afa-op" aria-hidden="true">+</li>
+        <li class="afa-tile"><b>Private</b><span>You can run it where no one watches</span></li>
+        <li class="afa-op" aria-hidden="true">=</li>
+        <li class="afa-tile goal"><b>Freedom formula</b><span>The goal is 200</span></li>
+      </ul>
+      <ul class="afa-eq" aria-label="Who decides">
+        <li class="afa-tile"><b>Votes</b><span>Many people can overrule the boss</span></li>
+        <li class="afa-op" aria-hidden="true">+</li>
+        <li class="afa-tile"><b>Serves</b><span>It must serve everyone</span></li>
+        <li class="afa-op" aria-hidden="true">=</li>
+        <li class="afa-tile power-goal"><b>Who decides</b><span>The goal is 100</span></li>
+      </ul>
+    </div>
+    <p class="afa-count">
+      <span><b>{IN_YOURS}</b> of {RANKED.length} in Yours</span>
+      <span><b>{AT_GOAL}</b> at the goal</span>
+    </p>
+  </section>
+
+  <section class="section container" aria-labelledby="afa-map-h">
+    <div class="afa-head">
+      <h2 id="afa-map-h">The map</h2>
+    </div>
+    <div class="afa-map">
+      <div class="afa-chart card">
+        <div class="afa-plot" id="afa-plot">
+          <svg
+            id="afa-svg"
+            data-kinds={kindsJson}
+            role="group"
+            aria-label={`Map of ${RANKED.length} companies. Right means more open. Up means more private. Both run from 0 to 100. The gold corner, Yours, is where we need to go, and a ring marks the goal at its far corner. Each kind of company has its own shape. Every value also appears in the ranking below.`}
+          ></svg>
+          <div class="afa-tip" id="afa-tip" hidden></div>
+        </div>
+        <noscript><p class="caption">The map needs scripts. The ranking below has every value.</p></noscript>
+        <p class="afa-legend caption" aria-hidden="true">
+          {Object.values(KINDS).map((k) => <span><i class={`afa-sh s-${k.shape}`} />{k.label}</span>)}
+          <span class="afa-gap"></span>
+          <span class="afa-scale">Worse<i class="sw lo"></i><i class="sw mid"></i><i class="sw hi"></i>Better</span>
+        </p>
+        <dl class="afa-corners">
+          <div><dt>Yours</dt><dd>Open, and you can run it in private</dd></div>
+          <div><dt>Sealed</dt><dd>Private, but not open</dd></div>
+          <div><dt>Locked</dt><dd>Closed, and on their servers</dd></div>
+          <div><dt>Exposed</dt><dd>Open, but not private</dd></div>
+        </dl>
+        <p class="caption afa-policy">
+          <span class="afa-ring" aria-hidden="true"></span>
+          <a href={POLICY_URL} target="_blank" rel="noopener noreferrer">
+            Our policy: open weights and open training data<span class="visually-hidden">{NEW_TAB}</span>
+          </a>
+        </p>
+      </div>
+      <aside class="afa-card card" aria-live="polite">
+        <p class="caption" id="afa-c-rank">Rank {top.rank} of {RANKED.length}</p>
+        <h3 id="afa-c-name">{top.name}</h3>
+        <p class="afa-big"><b id="afa-c-tot">{top.total}</b> of 200</p>
+        <div class="afa-meter access">
+          <p><span>Open</span><b id="afa-c-op">{top.open}</b></p>
+          <div><i id="afa-m-op" style={`width:${top.open}%`}></i></div>
+        </div>
+        <div class="afa-meter access">
+          <p><span>Private</span><b id="afa-c-pv">{top.private}</b></p>
+          <div><i id="afa-m-pv" style={`width:${top.private}%`}></i></div>
+        </div>
+        <p class="afa-mission" id="afa-c-mi">{top.mission}</p>
+        <p class="afa-why access" id="afa-c-w-open">{top.open_why}</p>
+        <p class="afa-why access" id="afa-c-w-private">{top.private_why}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="afa-rank-h">
+    <div class="afa-head">
+      <h2 id="afa-rank-h">Freedom formula</h2>
+      <div class="afa-seg" role="group" aria-label="Sort by">
+        <button type="button" data-k="tot" aria-pressed="true">Total</button>
+        <button type="button" data-k="op" aria-pressed="false">Open</button>
+        <button type="button" data-k="pv" aria-pressed="false">Private</button>
+      </div>
+    </div>
+    <div class="afa-seg afa-kinds" role="group" aria-label="Show one kind">
+      <button type="button" data-kind="" aria-pressed="true">All</button>
+      {Object.entries(KINDS).map(([k, v]) => (
+        <button type="button" data-kind={k} aria-pressed="false"><i class={`afa-sh s-${v.shape}`} aria-hidden="true" />{v.label}</button>
+      ))}
+    </div>
+    <div class="afa-list card">
+      <div class="afa-rowh" aria-hidden="true">
+        <span></span><span></span>
+        <span class="afa-bk"><i class="open"></i>Open<i class="private"></i>Private</span>
+        <span>Open</span><span>Private</span><span>Total</span><span>Weights · Data</span><span></span>
+      </div>
+      <div id="afa-rows">
+        {
+          RANKED.map((c) => (
+            <details
+              class="afa-row"
+              id={c.id}
+              data-op={c.open}
+              data-pv={c.private}
+              data-k={c.kind}
+              style={`--o:${c.open};--p:${c.private}`}
+            >
+              <summary>
+                <span class="afa-rk"><span class="visually-hidden">Rank </span><span class="afa-rv">{c.rank}</span></span>
+                <span class={`afa-nm ${shape(c.kind)}`}>{c.name}</span>
+                <span class="afa-bar" aria-hidden="true"><i class="open" /><i class="private" /></span>
+                <span class="afa-n"><span class="visually-hidden">Open </span>{c.open}</span>
+                <span class="afa-n"><span class="visually-hidden">Private </span>{c.private}</span>
+                <span class="afa-tt"><span class="visually-hidden">Total </span>{c.total}</span>
+                <span class="afa-tks">
+                  {TICKS.map((k) => (
+                    <span class={`afa-tk ${c[k] ? "t-" + c[k] : "t-none"}`} role="img" aria-label={tickLabel(k, c[k])} title={tickLabel(k, c[k])}>{c[k] ? TICK_MARK[c[k]!] : "·"}</span>
+                  ))}
+                </span>
+                <i class="afa-chev" aria-hidden="true" />
+              </summary>
+              <div class="afa-more">
+                <p class="afa-mi">{c.mission}</p>
+                <div class="afa-whys">
+                  {whys(c).map((w) => (
+                    <div>
+                      <h3 class={w.cls}>
+                        {w.label} <b>{w.n}</b>
+                      </h3>
+                      <p class={w.w}>{w.text}</p>
+                      <p class="afa-src caption">
+                        Sources:{" "}
+                        {uniqueSources(w.sources).map((s, i) => (
+                          <>
+                            {i > 0 && ", "}
+                            <a href={s.url} target="_blank" rel="noopener noreferrer">
+                              {s.label}
+                              <span class="visually-hidden">{NEW_TAB}</span>
+                            </a>
+                          </>
+                        ))}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+    <p class="caption afa-note">
+      Out of 200. ✓ open, ◐ partly, ✗ closed, · no model of its own. As of {SCORECARD_UPDATED}.
+    </p>
+  </section>
+
+  <section class="section container" aria-labelledby="afa-decides-h">
+    <div class="afa-head">
+      <h2 id="afa-decides-h">Who decides</h2>
+      <p class="afa-lede">Never added to the freedom formula.</p>
+    </div>
+    <div class="afa-list card" id="afa-decides">
+      <div class="afa-rowh afa-drowh" aria-hidden="true">
+        <span></span><span></span>
+        <span class="afa-bk"><i class="votes"></i>Votes<i class="serves"></i>Serves</span>
+        <span>Votes</span><span>Serves</span><span>Total</span><span></span>
+      </div>
+      {
+        POWER_RANKED.map((c) => (
+          <details class="afa-drow" style={`--v:${c.votes ?? 0};--s:${c.serves}`}>
+            <summary>
+              <span class="afa-rk">{c.rank == null ? <><span aria-hidden="true">?</span><span class="visually-hidden">Not ranked</span></> : <><span class="visually-hidden">Rank </span>{c.rank}</>}</span>
+              <span class={`afa-nm ${shape(c.kind)}`}>{c.name}</span>
+              <span class={`afa-dbar${c.votes == null ? " unk" : ""}`} aria-hidden="true"><i class="votes" /><i class="serves" /></span>
+              <span class="afa-n">{c.votes == null ? <><span class="visually-hidden">Votes not public</span><span aria-hidden="true">?</span></> : <><span class="visually-hidden">Votes </span>{c.votes}</>}</span>
+              <span class="afa-n"><span class="visually-hidden">Serves </span>{c.serves}</span>
+              <span class="afa-tt">{c.decides == null ? <><span class="visually-hidden">Who decides not public</span><span aria-hidden="true">?</span></> : <><span class="visually-hidden">Who decides </span>{c.decides}</>}</span>
+              <i class="afa-chev" aria-hidden="true" />
+            </summary>
+            <div class="afa-more">
+              <div class="afa-whys">
+                {powerWhys(c).map((w) => (
+                  <div>
+                    <h3 class="power">
+                      {w.label} <b>{w.n}</b>
+                    </h3>
+                    <p>{w.text}</p>
+                    <p class="afa-src caption">
+                      Sources:{" "}
+                      {uniqueSources(w.sources).map((src, i) => (
+                        <>
+                          {i > 0 && ", "}
+                          <a href={src.url} target="_blank" rel="noopener noreferrer">
+                            {src.label}
+                            <span class="visually-hidden">{NEW_TAB}</span>
+                          </a>
+                        </>
+                      ))}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+    <p class="caption afa-note">"?" means who holds the votes is not public.</p>
+  </section>
+
+  <section class="section container" aria-labelledby="afa-key-h">
+    <div class="afa-head">
+      <h2 id="afa-key-h">How we score</h2>
+      <p class="afa-lede">Every number needs a named source.</p>
+    </div>
+    <div class="afa-keys">
+      {
+        KEYS.map((k) => (
+          <div class={`afa-key card ${k.cls}`}>
+            <h3>{k.def.label}, 0 to {k.max}</h3>
+            <p class="caption">{k.def.question}</p>
+            <dl>
+              {k.rows.map((r) => (
+                <div>
+                  <dt>{r.range}</dt>
+                  <dd>
+                    <span class="afa-kt" aria-hidden="true">
+                      <i style={`left:${r.left}%;width:${r.width}%`} />
+                    </span>
+                    {r.meaning}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="afa-close">
+      <h2>Think a score is wrong? Show us the source.</h2>
+      <p>Every score, sentence and source lives in one open file.</p>
+      <p class="afa-actions">
+        <a class="btn btn-primary" href={SCORECARD_REPO} target="_blank" rel="noopener noreferrer">
+          Open the scorecard on GitHub<span class="visually-hidden">{NEW_TAB}</span>
+        </a>
+        <a class="btn" href={JOIN_CTA.href}>Join the movement</a>
+      </p>
+    </div>
+    <h3 class="afa-ties-h">Our ties</h3>
+    <ul class="afa-ties">
+      {TIES.map((t) => <li><b class={`afa-nm ${shape(t.company.kind)}`}>{t.company.name}</b>{t.tie}</li>)}
+    </ul>
+    <p class="caption afa-fine">
+      Scores are judgments that follow a written key. They do not rate safety, product quality or
+      any stock.
+    </p>
+    <p class="caption afa-fine">
+      The first scores were drafted with Claude, an AI model made by Anthropic. Discount the
+      Anthropic row and the rows of its rivals.
+    </p>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  /* Page palette: gold is the one accent, for access (Open, Private, the freedom
+     formula) and the goal. Who decides is in Granite. The map runs light to dark:
+     Flag Gold is where we need to go. Each kind of company has its own shape. */
+  .afa-hero h1 { max-width: 20ch; }
+  .afa-standfirst { font-size: var(--text-tagline); color: var(--color-stone); margin-block-start: var(--space-3); max-width: 56ch; }
+  .afa-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-5); margin-block-end: var(--space-4); }
+  .afa-lede { color: var(--color-stone); max-width: 52ch; }
+  .access { --tone: var(--color-flag-gold); --tone-ink: var(--color-gold-ink); }
+  .power { --tone: var(--color-granite); --tone-ink: var(--color-granite); }
+
+  .afa-eq { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: flex; align-items: stretch; gap: var(--space-2); }
+  .afa-eq li { max-width: none; }
+  .afa-tile { flex: 1 1 0; min-width: 0; border: var(--rule-hairline) solid var(--color-mist); border-radius: var(--radius-card); padding: var(--space-3) var(--space-3) var(--space-4); }
+  .afa-tile b { display: block; font-family: var(--font-display); font-size: var(--text-section); line-height: 1.2; }
+  .afa-tile span { display: block; font-size: var(--text-caption); color: var(--color-stone); line-height: 1.35; margin-block-start: var(--space-1); }
+  .afa-tile.goal { background: var(--color-flag-gold); border-color: var(--color-flag-gold); }
+  .afa-tile.goal span { color: var(--color-ink); }
+  .afa-tile.power-goal { background: var(--color-granite); border-color: var(--color-granite); color: var(--color-paper); }
+  .afa-tile.power-goal span { color: var(--color-paper); }
+  .afa-op { align-self: center; font-weight: 700; font-size: var(--text-section); color: var(--color-stone); }
+  .afa-count { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-block-start: var(--space-4); max-width: none; color: var(--color-stone); }
+  .afa-count b { font-family: var(--font-display); font-size: var(--text-section); color: var(--color-ink); margin-inline-end: var(--space-1); }
+
+  /* One mark per kind: the legend, the filter, every name and every tie. */
+  .afa-sh, .afa-nm::before { display: inline-block; width: 10px; height: 10px; background: currentColor; flex: none; }
+  .afa-nm::before { content: ""; margin-inline-end: var(--space-2); }
+  .afa-sh.s-circle, .afa-nm.s-circle::before { border-radius: 50%; }
+  .afa-sh.s-square, .afa-nm.s-square::before { width: 9px; height: 9px; border-radius: 1px; }
+  .afa-sh.s-triangle, .afa-nm.s-triangle::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .afa-sh.s-diamond, .afa-nm.s-diamond::before { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+  .afa-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: var(--space-4); align-items: start; }
+  .afa-chart { padding: var(--space-3); }
+  .afa-plot { position: relative; }
+  #afa-svg { display: block; width: 100%; overflow: visible; }
+  .afa-q-hi { fill: var(--color-flag-gold); }
+  .afa-q-mid { fill: var(--color-mist); }
+  .afa-q-lo { fill: var(--color-charcoal); }
+  .afa-z-hi, .afa-z-mid { color: var(--color-ink); }
+  .afa-z-lo { color: var(--color-paper); }
+  .afa-tick { fill: var(--color-stone); font-size: 11px; }
+  .afa-axt { fill: var(--color-ink); font-size: 12.5px; font-weight: 700; }
+  .afa-cap { fill: currentColor; font-size: 12px; font-weight: 600; opacity: 0.75; }
+  .afa-dot { fill: currentColor; stroke: var(--color-paper); stroke-width: 2; }
+  .afa-pt.afa-z-lo .afa-dot { stroke: var(--color-charcoal); }
+  .afa-goal { fill: none; stroke: var(--color-ink); stroke-width: 2; stroke-dasharray: 3 3; }
+  .afa-halo { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0; }
+  .afa-pt { cursor: pointer; outline: none; transition: opacity 0.15s; }
+  .afa-pt.dim { opacity: 0.18; }
+  .afa-pt.hv .afa-halo { opacity: 0.5; }
+  .afa-pt.on .afa-halo, .afa-pt:focus-visible .afa-halo { opacity: 1; }
+  .afa-lab { fill: currentColor; font-size: var(--afa-fs, 12.5px); font-weight: 500; }
+  .afa-pt.on .afa-lab, .afa-pt.hv .afa-lab { font-weight: 700; }
+  .afa-ld { stroke: currentColor; stroke-width: 1; opacity: 0.45; }
+  .afa-tip { position: absolute; pointer-events: none; background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius-card); padding: var(--space-2) var(--space-3); font-size: var(--text-source); line-height: 1.5; white-space: nowrap; z-index: 2; }
+  .afa-tip strong { display: block; }
+  .afa-tip span { display: flex; justify-content: space-between; gap: var(--space-4); }
+  .afa-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block-start: var(--space-2); max-width: none; }
+  .afa-legend span { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .afa-legend .afa-gap { flex: 1 1 0; }
+  .afa-legend .afa-scale { gap: var(--space-2); white-space: nowrap; }
+  .afa-legend .sw { width: 28px; height: 10px; border-radius: 2px; }
+  .afa-legend .sw.lo { background: var(--color-charcoal); }
+  .afa-legend .sw.mid { background: var(--color-mist); }
+  .afa-legend .sw.hi { background: var(--color-flag-gold); }
+  .afa-policy { display: flex; align-items: center; gap: var(--space-2); margin-block-start: var(--space-3); max-width: none; }
+  .afa-ring { width: 14px; height: 14px; flex: none; border: 2px dashed var(--color-ink); border-radius: 50%; }
+
+  .afa-corners { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-1) var(--space-4); margin-block-start: var(--space-3); font-size: var(--text-source); }
+  .afa-corners div { display: flex; gap: var(--space-2); }
+  .afa-corners dt { font-weight: 700; }
+  .afa-corners dd { margin: 0; color: var(--color-stone); }
+  .afa-card h3 { margin-block-start: var(--space-1); }
+  .afa-big { color: var(--color-stone); margin-block: var(--space-2) var(--space-3); }
+  .afa-big b { font-family: var(--font-display); font-size: var(--text-stat); line-height: 1; color: var(--color-ink); margin-inline-end: var(--space-1); }
+  .afa-meter { margin-block-start: var(--space-3); }
+  .afa-meter p { display: flex; justify-content: space-between; font-size: var(--text-subhead); font-weight: 700; color: var(--tone-ink); }
+  .afa-meter b { color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  .afa-meter div { height: 8px; border-radius: 4px; background: var(--color-mist); margin-block-start: var(--space-1); }
+  .afa-meter i { display: block; height: 100%; border-radius: 4px; background: var(--tone); }
+  .afa-mission { font-weight: 700; margin-block-start: var(--space-4); }
+  .afa-why { font-size: var(--text-caption); color: var(--color-stone); margin-block-start: var(--space-2); padding-inline-start: var(--space-3); border-inline-start: 3px solid var(--tone); }
+
+  .afa-seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); }
+  .afa-seg button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: var(--rule-hairline) solid var(--color-stone-light); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-subhead); font-weight: 700; cursor: pointer; }
+  .afa-seg button:hover { background: var(--color-mist); }
+  .afa-seg button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+  .afa-kinds { margin-block-end: var(--space-3); }
+  .afa-list { padding: 0; overflow: hidden; }
+  .afa-row summary, .afa-drow summary, .afa-rowh { display: grid; grid-template-columns: 28px minmax(110px, 180px) minmax(0, 1fr) 46px 52px 48px 92px 12px; gap: var(--space-3); align-items: center; padding-inline: var(--space-4); }
+  .afa-drow summary, .afa-rowh.afa-drowh { grid-template-columns: 28px minmax(110px, 180px) minmax(0, 1fr) 46px 52px 48px 12px; }
+  .afa-rowh { padding-block: var(--space-2); font-size: var(--text-eyebrow); color: var(--color-stone); border-block-end: var(--rule-hairline) solid var(--color-mist); }
+  .afa-rowh span { text-align: right; white-space: nowrap; }
+  .afa-rowh .afa-bk { text-align: left; display: flex; align-items: center; gap: var(--space-2); overflow: hidden; }
+  .afa-bk i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+  .afa-bk i.open, .afa-bar .open { background: var(--color-flag-gold); }
+  .afa-bk i.private, .afa-bar .private { background: var(--color-gold-ink); }
+  .afa-bk i.votes, .afa-dbar .votes { background: var(--color-granite); }
+  .afa-bk i.serves, .afa-dbar .serves { background: var(--color-granite-light); }
+  .afa-bk i.private, .afa-bk i.serves { margin-inline-start: var(--space-2); }
+  .afa-row, .afa-drow { border-block-end: var(--rule-hairline) solid var(--color-mist); }
+  .afa-row:last-child, .afa-drow:last-child { border-block-end: 0; }
+  .afa-row summary, .afa-drow summary { list-style: none; cursor: pointer; min-height: 48px; }
+  .afa-row summary::-webkit-details-marker, .afa-drow summary::-webkit-details-marker { display: none; }
+  .afa-row summary:hover, .afa-row.hv summary, .afa-row.on summary, .afa-drow summary:hover { background: var(--color-mist); }
+  .afa-rk { color: var(--color-stone); font-size: var(--text-caption); font-variant-numeric: tabular-nums; }
+  .afa-nm { font-weight: 700; display: flex; align-items: center; min-width: 0; }
+  .afa-n { text-align: right; font-size: var(--text-caption); color: var(--color-stone); font-variant-numeric: tabular-nums; }
+  .afa-tt { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .afa-bar, .afa-dbar { display: flex; height: 12px; background: var(--color-mist); border-radius: 0 4px 4px 0; }
+  .afa-bar i, .afa-dbar i { display: block; height: 100%; }
+  .afa-bar .open { width: calc(var(--o) * 0.5%); border-inline-end: 2px solid var(--color-paper); }
+  .afa-bar .private { width: calc(var(--p) * 0.5%); border-radius: 0 4px 4px 0; }
+  .afa-dbar { position: relative; }
+  .afa-dbar .votes { width: calc(var(--v) * 1%); border-inline-end: 2px solid var(--color-paper); }
+  .afa-dbar .serves { width: calc(var(--s) * 1%); border-radius: 0 4px 4px 0; }
+  /* The goal ring: the right end of the line, 100. Unknown votes show a hatched bar. */
+  .afa-dbar::after { content: ""; position: absolute; inset-inline-end: -7px; inset-block-start: 50%; width: 14px; height: 14px; border: 2px dashed var(--color-ink); border-radius: 50%; transform: translateY(-50%); box-sizing: border-box; }
+  .afa-dbar.unk { background: repeating-linear-gradient(-45deg, var(--color-mist) 0 4px, var(--color-paper) 4px 8px); }
+  .afa-dbar.unk i { display: none; }
+  .afa-tks { display: flex; justify-content: flex-end; gap: var(--space-3); }
+  .afa-tk { width: 16px; text-align: center; font-weight: 700; }
+  .afa-tk.t-yes { color: var(--color-gold-ink); }
+  .afa-tk.t-partly { color: var(--color-granite); }
+  .afa-tk.t-no, .afa-tk.t-none { color: var(--color-stone); }
+  .afa-chev { width: 8px; height: 8px; border-inline-end: 2px solid var(--color-stone); border-block-end: 2px solid var(--color-stone); transform: rotate(-45deg); }
+  .afa-row[open] .afa-chev, .afa-drow[open] .afa-chev { transform: rotate(45deg); }
+  .afa-more { padding: var(--space-2) var(--space-4) var(--space-5) calc(28px + var(--space-4) + var(--space-3)); }
+  .afa-mi { font-weight: 700; }
+  .afa-whys { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--space-4) var(--space-5); margin-block-start: var(--space-3); }
+  .afa-whys h3 { font-family: var(--font-body); font-size: var(--text-subhead); color: var(--tone-ink); }
+  .afa-whys h3 b { color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  .afa-whys p { font-size: var(--text-caption); margin-block-start: var(--space-1); }
+  .afa-src a { color: var(--color-stone); }
+  .afa-note { margin-block-start: var(--space-3); max-width: none; }
+
+  .afa-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: var(--space-4); }
+  .afa-key h3 { color: var(--tone-ink); }
+  .afa-key dl { margin-block-start: var(--space-3); }
+  .afa-key dl div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-2); border-block-start: var(--rule-hairline) solid var(--color-mist); }
+  .afa-key dt { font-weight: 700; font-size: var(--text-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .afa-key dd { margin: 0; font-size: var(--text-caption); line-height: 1.4; }
+  .afa-kt { display: block; position: relative; height: 6px; border-radius: 3px; background: var(--color-mist); margin-block: 6px var(--space-1); }
+  .afa-kt i { position: absolute; inset-block: 0; border-radius: 3px; background: var(--tone); }
+
+  .afa-close { background: var(--color-pine-green); color: var(--color-paper); border-radius: 10px; padding: var(--space-6); }
+  .afa-close h2 { max-width: 22ch; }
+  .afa-close p { margin-block-start: var(--space-3); }
+  .afa-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-5); max-width: none; }
+  .afa-ties-h { margin-block-start: var(--space-6); font-family: var(--font-body); font-size: var(--text-subhead); }
+  .afa-ties { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .afa-ties li { display: inline-flex; align-items: center; gap: var(--space-2); max-width: none; border: var(--rule-hairline) solid var(--color-stone-light); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); font-size: var(--text-caption); }
+  .afa-fine { margin-block-start: var(--space-3); }
+
+  @media (max-width: 860px) {
+    .afa-map { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .afa-eq { flex-wrap: wrap; }
+    .afa-tile { flex: 1 1 40%; }
+    .afa-tile.goal, .afa-tile.power-goal { flex-basis: 100%; }
+    .afa-op { display: none; }
+    .afa-row summary, .afa-rowh { grid-template-columns: 24px minmax(88px, 116px) minmax(0, 1fr) 40px 44px 10px; gap: var(--space-2); padding-inline: var(--space-3); }
+    .afa-drow summary, .afa-rowh.afa-drowh { grid-template-columns: 24px minmax(88px, 116px) minmax(0, 1fr) 40px 10px; }
+    .afa-rowh span:nth-child(4), .afa-rowh span:nth-child(5) { display: none; }
+    .afa-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .afa-rowh span:nth-child(7) { visibility: hidden; }
+    .afa-tks { gap: var(--space-1); }
+    .afa-more { padding-inline: var(--space-3); }
+  }
+</style>
+<script>
+  // Draws the map and wires the freedom formula ranking, the kind filter and the
+  // detail card together. Everything it shows is read from the server-rendered
+  // rows, so the data has one home on the page. Text is always set with textContent.
+  interface Row {
+    el: HTMLDetailsElement;
+    id: string;
+    name: string;
+    kind: string;
+    op: number;
+    pv: number;
+    tot: number;
+    mi: string;
+    wOpen: string;
+    wPrivate: string;
+  }
+  type SortKey = "tot" | "op" | "pv";
+  type Zone = "hi" | "mid" | "lo";
+  interface Box { x: number; y: number; w: number; h: number }
+  interface Point { d: Row; x: number; y: number; label?: Box & { far: number } }
+
+  const rowsEl = document.getElementById("afa-rows");
+  const plot = document.getElementById("afa-plot");
+  const svg = document.getElementById("afa-svg") as unknown as SVGSVGElement | null;
+  const tip = document.getElementById("afa-tip");
+
+  if (rowsEl && plot && svg && tip) {
+    const NS = "http://www.w3.org/2000/svg";
+    const KINDS: Record<string, { label: string; shape: string }> = JSON.parse(svg.dataset.kinds ?? "{}");
+    const text = (el: Element, sel: string) => el.querySelector(sel)?.textContent ?? "";
+    const rows: Row[] = [...rowsEl.querySelectorAll<HTMLDetailsElement>(".afa-row")].map((el) => {
+      const op = Number(el.dataset.op), pv = Number(el.dataset.pv);
+      // The freedom formula is Open plus Private. Who decides has its own list and is never added in.
+      return { el, id: el.id, name: text(el, ".afa-nm"), kind: el.dataset.k ?? "", op, pv, tot: op + pv, mi: text(el, ".afa-mi"), wOpen: text(el, ".w-open"), wPrivate: text(el, ".w-private") };
+    });
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    const powerRows = [...document.querySelectorAll<HTMLDetailsElement>(".afa-drow")];
+    const sortButtons = [...document.querySelectorAll<HTMLButtonElement>(".afa-seg button[data-k]")];
+    const kindButtons = [...document.querySelectorAll<HTMLButtonElement>(".afa-kinds button")];
+    let selected = rows[0]?.id ?? "";
+    let hovered: string | null = null;
+    let sortKey: SortKey = "tot";
+    let kind = "";
+    let points: Point[] = [];
+
+    const rank = (d: Row, k: SortKey) => 1 + rows.filter((o) => o[k] > d[k]).length;
+    const shown = (d: Row) => !kind || d.kind === kind;
+    const put = (id: string, value: string | number) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(value);
+    };
+    const width = (id: string, n: number) => {
+      const el = document.getElementById(id);
+      if (el) el.style.width = `${n}%`;
+    };
+
+    function card() {
+      const d = byId.get(selected);
+      if (!d) return;
+      put("afa-c-rank", `Rank ${rank(d, "tot")} of ${rows.length}`);
+      put("afa-c-name", d.name);
+      put("afa-c-tot", d.tot);
+      put("afa-c-op", d.op);
+      put("afa-c-pv", d.pv);
+      width("afa-m-op", d.op);
+      width("afa-m-pv", d.pv);
+      put("afa-c-mi", d.mi);
+      put("afa-c-w-open", d.wOpen);
+      put("afa-c-w-private", d.wPrivate);
+    }
+    function mark() {
+      svg!.querySelectorAll<SVGGElement>(".afa-pt").forEach((g) => {
+        const d = byId.get(g.dataset.id ?? "");
+        g.classList.toggle("on", g.dataset.id === selected);
+        g.classList.toggle("hv", g.dataset.id === hovered);
+        const dim = !!d && !shown(d);
+        g.classList.toggle("dim", dim);
+        g.setAttribute("tabindex", dim ? "-1" : "0");
+        if (dim) g.setAttribute("aria-hidden", "true");
+        else g.removeAttribute("aria-hidden");
+      });
+      rows.forEach((d) => {
+        d.el.classList.toggle("on", d.id === selected);
+        d.el.classList.toggle("hv", d.id === hovered);
+        d.el.hidden = !shown(d);
+      });
+    }
+    function select(id: string) {
+      selected = id;
+      card();
+      mark();
+    }
+    // Ranks stay overall ranks, so a filtered list still matches the scorecard.
+    function sortRows() {
+      rows
+        .slice()
+        .sort((a, b) => b[sortKey] - a[sortKey] || b.tot - a.tot || a.name.localeCompare(b.name))
+        .forEach((d) => {
+          rowsEl!.appendChild(d.el);
+          const rk = d.el.querySelector(".afa-rv");
+          if (rk) rk.textContent = String(rank(d, sortKey));
+        });
+      sortButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === sortKey)));
+    }
+    const hover = (id: string | null) => {
+      hovered = id;
+      mark();
+    };
+
+    sortButtons.forEach((b) =>
+      b.addEventListener("click", () => {
+        sortKey = (b.dataset.k as SortKey) ?? "tot";
+        sortRows();
+      }),
+    );
+    kindButtons.forEach((b) =>
+      b.addEventListener("click", () => {
+        kind = b.dataset.kind ?? "";
+        kindButtons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+        mark();
+      }),
+    );
+    rows.forEach((d) => {
+      d.el.addEventListener("toggle", () => {
+        if (!d.el.open) return;
+        rows.forEach((o) => {
+          if (o !== d) o.el.open = false;
+        });
+        select(d.id);
+      });
+      d.el.addEventListener("pointerenter", () => hover(d.id));
+      d.el.addEventListener("pointerleave", () => hover(null));
+    });
+    powerRows.forEach((row) =>
+      row.addEventListener("toggle", () => {
+        if (!row.open) return;
+        powerRows.forEach((o) => {
+          if (o !== row) o.open = false;
+        });
+      }),
+    );
+
+    const make = (tag: string, attrs: Record<string, string | number>, content?: string) => {
+      const el = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      if (content != null) el.textContent = content;
+      return el;
+    };
+    // appendChild, not append: the Worker types in this project give Element.append another shape.
+    const add = (parent: Node, ...kids: Node[]) => kids.forEach((k) => parent.appendChild(k));
+    const measure = document.createElement("canvas").getContext("2d");
+    const hit = (a: Box, b: Box) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    // One mark per kind of company, centered on (x, y), about r across. The scorecard
+    // repo's scripts/map-svg.mjs draws the same shapes for its README picture.
+    function shapeMark(shape: string, x: number, y: number, r: number) {
+      const pts = (list: number[][]) => list.map(([a, b]) => `${(x + a * r).toFixed(1)},${(y + b * r).toFixed(1)}`).join(" ");
+      if (shape === "square") return make("rect", { x: x - r * 0.9, y: y - r * 0.9, width: r * 1.8, height: r * 1.8, rx: 1.5, class: "afa-dot" });
+      if (shape === "triangle") return make("polygon", { points: pts([[0, -1.2], [1.15, 0.85], [-1.15, 0.85]]), class: "afa-dot" });
+      if (shape === "diamond") return make("polygon", { points: pts([[0, -1.3], [1.3, 0], [0, 1.3], [-1.3, 0]]), class: "afa-dot" });
+      return make("circle", { cx: x, cy: y, r, class: "afa-dot" });
+    }
+
+    function draw() {
+      const W = plot!.clientWidth;
+      if (!W || !measure) return;
+      const small = W < 440;
+      const H = Math.round(Math.min(W * (small ? 1.05 : 0.8), 560));
+      const m = { l: 32, r: 14, t: 26, b: 38 };
+      const pw = W - m.l - m.r, ph = H - m.t - m.b, r = small ? 5.5 : 7, fs = small ? 11 : 12.5, gap = 1;
+      const family = getComputedStyle(document.body).fontFamily;
+      const X = (n: number) => m.l + (n / 100) * pw, Y = (n: number) => m.t + (1 - n / 100) * ph;
+      const X5 = X(50), Y5 = Y(50), R = m.l + pw, B = m.t + ph;
+      const zone = (x: number, y: number): Zone => (x >= X5 ? (y <= Y5 ? "hi" : "mid") : y <= Y5 ? "mid" : "lo");
+      const light = (z: Zone) => z === "lo";
+      const mixed = (b: Box) => {
+        const z = [zone(b.x, b.y), zone(b.x + b.w, b.y), zone(b.x, b.y + b.h), zone(b.x + b.w, b.y + b.h)];
+        return z.some((q) => light(q) !== light(z[0]));
+      };
+      svg!.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg!.setAttribute("width", String(W));
+      svg!.setAttribute("height", String(H));
+      svg!.style.setProperty("--afa-fs", `${fs}px`);
+      svg!.replaceChildren();
+
+      const tiles: [Zone, number, number, number, number][] = [
+        ["mid", m.l, m.t, X5 - gap - m.l, Y5 - gap - m.t],
+        ["hi", X5 + gap, m.t, R - X5 - gap, Y5 - gap - m.t],
+        ["lo", m.l, Y5 + gap, X5 - gap - m.l, B - Y5 - gap],
+        ["mid", X5 + gap, Y5 + gap, R - X5 - gap, B - Y5 - gap],
+      ];
+      for (const [q, x, y, w, h] of tiles) add(svg!, make("rect", { x, y, width: w, height: h, rx: 4, class: `afa-q-${q}` }));
+      for (const n of [0, 25, 50, 75, 100]) {
+        add(svg!,
+          make("text", { x: X(n), y: B + 16, class: "afa-tick", "text-anchor": "middle" }, String(n)),
+          make("text", { x: m.l - 7, y: Y(n) + 4, class: "afa-tick", "text-anchor": "end" }, String(n)),
+        );
+      }
+      add(svg!, make("text", { x: m.l, y: 14, class: "afa-axt" }, "Private ↑"), make("text", { x: R, y: H - 4, class: "afa-axt", "text-anchor": "end" }, "Open →"));
+      // The goal: fully open and fully private, at the top right corner.
+      add(svg!, make("circle", { cx: X(100), cy: Y(100), r: 10, class: "afa-goal" }), make("text", { x: X(100) - 16, y: Y(100) - 10, class: "afa-axt", "text-anchor": "end" }, "Goal"));
+
+      // Companies with the same two scores sit side by side.
+      const groups = new Map<string, Row[]>();
+      rows.forEach((d) => groups.set(`${d.op}|${d.pv}`, [...(groups.get(`${d.op}|${d.pv}`) ?? []), d]));
+      points = rows.map((d) => {
+        const g = groups.get(`${d.op}|${d.pv}`) ?? [d];
+        return { d, x: X(d.op) + (g.indexOf(d) - (g.length - 1) / 2) * (2 * r + 3), y: Y(d.pv) };
+      });
+      const dots = points.map((p) => ({ x: p.x - r - 2, y: p.y - r - 2, w: 2 * r + 4, h: 2 * r + 4, p }));
+      measure.font = `700 12.5px ${family}`;
+      const goalW = measure.measureText("Goal").width;
+      const placed: Box[] = [], blocked: Box[] = [
+        { x: X(100) - 12, y: Y(100) - 12, w: 24, h: 24 },
+        { x: X(100) - 16 - goalW, y: Y(100) - 24, w: goalW, h: 16 },
+      ];
+
+      // Corner captions, moved toward the middle if a dot is in the way.
+      const captions: [string, number, number, Zone][] = [
+        ["Sealed", 0, 0, "mid"],
+        ["Yours", 1, 0, "hi"],
+        ["Locked", 0, 1, "lo"],
+        ["Exposed", 1, 1, "mid"],
+      ];
+      measure.font = `600 12px ${family}`;
+      for (const [label, right, bottom, z] of captions) {
+        if (small && label !== "Yours") continue;
+        const w = measure.measureText(label).width, y = bottom ? B - 10 : m.t + 20;
+        for (const inner of [0, 1]) {
+          const x0 = inner ? (right ? X5 + 9 : X5 - 9 - w) : right ? R - 9 - w : m.l + 9;
+          const box = { x: x0 - 3, y: y - 13, w: w + 6, h: 18 };
+          if (dots.some((o) => hit(box, o)) || blocked.some((o) => hit(box, o))) continue;
+          add(svg!, make("text", { x: x0, y, class: `afa-cap afa-z-${z}` }, label));
+          blocked.push(box);
+          break;
+        }
+      }
+
+      // Labels. Crowded dots choose first. A label that has to sit far away gets a leader line.
+      const near = (p: Point) => points.filter((q) => q !== p && Math.hypot(q.x - p.x, q.y - p.y) < 70).length;
+      measure.font = `600 ${fs}px ${family}`;
+      for (const p of points.slice().sort((a, b) => near(b) - near(a))) {
+        const w = measure.measureText(p.d.name).width + 3, h = fs + 3;
+        const clamp = (x: number) => Math.max(m.l + 2, Math.min(W - w - 2, x));
+        search: for (const far of [0, 1, 2, 3]) {
+          const g = r + 5 + far * 14;
+          const candidates = [
+            [p.x + g, p.y - h / 2], [p.x - g - w, p.y - h / 2], [clamp(p.x - w / 2), p.y - g - h + 1], [clamp(p.x - w / 2), p.y + g - 1],
+            [p.x + g - 3, p.y - g - h + 4], [p.x - g - w + 3, p.y - g - h + 4], [p.x + g - 3, p.y + g - 4], [p.x - g - w + 3, p.y + g - 4],
+          ];
+          for (const [x, y] of candidates) {
+            const b = { x, y, w, h };
+            if (x < m.l + 1 || x + w > W - 1 || y < m.t - 10 || y + h > B + 2) continue;
+            if (dots.some((o) => o.p !== p && hit(b, o)) || placed.some((o) => hit(b, o)) || blocked.some((o) => hit(b, o))) continue;
+            if (mixed(b)) continue;
+            p.label = { ...b, far };
+            placed.push(b);
+            break search;
+          }
+        }
+      }
+
+      for (const p of points) {
+        const d = p.d, k = KINDS[d.kind];
+        const g = make("g", { class: `afa-pt afa-z-${zone(p.x, p.y)}`, "data-id": d.id, tabindex: 0, role: "button", "aria-label": `${d.name}, ${(k?.label ?? "").toLowerCase()}: open ${d.op}, private ${d.pv}, total ${d.tot}` }) as SVGGElement;
+        if (p.label) {
+          const lz = zone(p.label.x + p.label.w / 2, p.label.y + p.label.h / 2);
+          if (p.label.far) add(g, make("line", { x1: p.x, y1: p.y, x2: p.label.x + p.label.w / 2, y2: p.label.y + p.label.h / 2, class: `afa-ld afa-z-${lz}` }));
+          add(g, make("text", { x: p.label.x + 1, y: p.label.y + p.label.h - 3.5, class: `afa-lab afa-z-${lz}` }, d.name));
+        }
+        add(g, make("circle", { cx: p.x, cy: p.y, r: r + 4.5, class: "afa-halo" }), shapeMark(k?.shape ?? "circle", p.x, p.y, r));
+        g.addEventListener("focus", () => showTip(p));
+        g.addEventListener("blur", () => (tip!.hidden = true));
+        g.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            select(d.id);
+          }
+        });
+        add(svg!, g);
+      }
+      mark();
+    }
+
+    function showTip(p: Point) {
+      const d = p.d;
+      tip!.replaceChildren();
+      const head = document.createElement("strong");
+      head.textContent = d.name;
+      add(tip!, head);
+      const lines: [string, number][] = [["Open", d.op], ["Private", d.pv], ["Total", d.tot]];
+      for (const [label, value] of lines) {
+        const line = document.createElement("span"), b = document.createElement("b");
+        b.textContent = String(value);
+        add(line, document.createTextNode(label), b);
+        add(tip!, line);
+      }
+      tip!.hidden = false;
+      const W = plot!.clientWidth, tw = tip!.offsetWidth, th = tip!.offsetHeight;
+      let y = p.y - th - 14;
+      if (y < 0) y = p.y + 16;
+      tip!.style.left = `${Math.max(4, Math.min(W - tw - 4, p.x - tw / 2))}px`;
+      tip!.style.top = `${y}px`;
+    }
+    function nearest(e: PointerEvent | MouseEvent) {
+      const box = svg!.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+      let best: Point | null = null, distance = 28;
+      for (const p of points) {
+        if (!shown(p.d)) continue;
+        const q = Math.hypot(p.x - x, p.y - y);
+        if (q < distance) {
+          distance = q;
+          best = p;
+        }
+      }
+      return best;
+    }
+    svg.addEventListener("pointermove", (e) => {
+      const p = nearest(e), id = p ? p.d.id : null;
+      if (id === hovered) return;
+      hover(id);
+      if (p) showTip(p);
+      else tip.hidden = true;
+    });
+    svg.addEventListener("pointerleave", () => {
+      hover(null);
+      tip.hidden = true;
+    });
+    svg.addEventListener("click", (e) => {
+      const p = nearest(e);
+      if (p) select(p.d.id);
+    });
+
+    let frame = 0;
+    new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(draw);
+    }).observe(plot);
+    document.fonts?.ready.then(draw);
+    sortRows();
+    card();
+    draw();
+  }
+</script>

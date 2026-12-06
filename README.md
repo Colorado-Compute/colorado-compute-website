@@ -13,6 +13,7 @@ Colorado Compute is the trade name of Colorado AI Action, a 501(c)(4) social wel
 | **colorado-compute-website** (this one) | `site/` (the Astro site and the form Worker), `build_notifier/` (build-failure emails) |
 | colorado-compute-movement | Doctrine (voice, brand, figures), the policy framework, the Pledge register, outreach, the candidate pack, and the single definition of every vendored file here |
 | colorado-compute-generators | The Generators install bundles; the `/build/gpus/` poster syncs from it |
+| [colorado-compute-ai-scorecard](https://github.com/Colorado-Compute/colorado-compute-ai-scorecard) | The AI Power Scorecard: every score, sentence and source, and `METHOD.md`. `/ai-for-all/` shows a copy (`npm run sync:scorecard`) |
 
 ## Work on the site
 

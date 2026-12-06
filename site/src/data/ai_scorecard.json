@@ -1,0 +1,2021 @@
+{
+  "updated": "2026-12-05",
+  "kinds": {
+    "maker": {
+      "label": "Model makers",
+      "shape": "circle"
+    },
+    "chips": {
+      "label": "Chip makers",
+      "shape": "square"
+    },
+    "cloud": {
+      "label": "Clouds",
+      "shape": "triangle"
+    },
+    "tools": {
+      "label": "Tools",
+      "shape": "diamond"
+    }
+  },
+  "scores": {
+    "open": {
+      "label": "Open",
+      "question": "Can you see it and take it?",
+      "low": "Closed",
+      "high": "Open",
+      "bands": [
+        [
+          0,
+          10,
+          "Closed, or nothing of its own to download"
+        ],
+        [
+          15,
+          30,
+          "Small open models or open tools, main product closed"
+        ],
+        [
+          40,
+          55,
+          "Strong open models, newest one closed"
+        ],
+        [
+          60,
+          75,
+          "Flagship weights open, with strings"
+        ],
+        [
+          80,
+          85,
+          "Flagship weights open, no strings"
+        ],
+        [
+          90,
+          100,
+          "Weights, training data and code all open"
+        ]
+      ]
+    },
+    "private": {
+      "label": "Private",
+      "question": "Can you run it where no one watches?",
+      "low": "Their servers",
+      "high": "Your own machine",
+      "bands": [
+        [
+          0,
+          10,
+          "Not offered to the public"
+        ],
+        [
+          20,
+          30,
+          "Their servers only, and they keep or use what you type"
+        ],
+        [
+          35,
+          45,
+          "Their servers only, but you can opt out or pay for no retention"
+        ],
+        [
+          50,
+          65,
+          "Hosted main product, plus a smaller model you can run yourself"
+        ],
+        [
+          70,
+          80,
+          "Open weights, or a private cloud anyone can rent"
+        ],
+        [
+          85,
+          100,
+          "Runs on a machine you own, offline"
+        ]
+      ]
+    },
+    "votes": {
+      "label": "Votes",
+      "question": "How many people can overrule the boss?",
+      "low": "One person",
+      "high": "The public",
+      "bands": [
+        [
+          0,
+          5,
+          "One person holds the votes"
+        ],
+        [
+          8,
+          10,
+          "Two or three founders hold them"
+        ],
+        [
+          15,
+          20,
+          "A small inside group steers the board"
+        ],
+        [
+          25,
+          25,
+          "No owner, but the boss is hard to replace"
+        ],
+        [
+          33,
+          40,
+          "Widely held, and the board can replace the boss"
+        ],
+        [
+          43,
+          50,
+          "Members or the public elect the board"
+        ]
+      ]
+    },
+    "serves": {
+      "label": "Serves",
+      "question": "Who must the company serve?",
+      "low": "Its owners",
+      "high": "Everyone",
+      "bands": [
+        [
+          0,
+          10,
+          "Its owners only"
+        ],
+        [
+          25,
+          35,
+          "A public purpose in its charter, enforced by its owners"
+        ],
+        [
+          40,
+          45,
+          "A public purpose enforced from outside, by a trust or nonprofit that names the board"
+        ],
+        [
+          50,
+          50,
+          "No owners, so it serves its members or the public"
+        ]
+      ]
+    }
+  },
+  "ties": [
+    {
+      "id": "crusoe",
+      "tie": "We paid it for GPUs, and we ask the state to pick it."
+    },
+    {
+      "id": "cloudflare",
+      "tie": "Our website runs on it."
+    },
+    {
+      "id": "microsoft",
+      "tie": "Our code lives on its GitHub."
+    },
+    {
+      "id": "anthropic",
+      "tie": "Its Claude drafted the first scores."
+    }
+  ],
+  "companies": [
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "color": "#FF9900",
+      "kind": "maker",
+      "mission": "Amazon rents out the data centers, chips and models that other companies build AI on.",
+      "open": 70,
+      "open_why": "Its Ergo model is free to download, change and sell, and only large resellers of hosted models need a separate agreement.",
+      "private": 80,
+      "private_why": "Because the Ergo weights are free to download, anyone can run the model on hardware they own or rent.",
+      "votes": 33,
+      "votes_why": "Its founder chairs the board with 8.8% of the stock, a separate chief executive runs the company, and every share gets one vote.",
+      "serves": 5,
+      "serves_why": "Amazon answers to its shareholders under ordinary corporate law, and its public pledges bind no one.",
+      "weights": "yes",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "Amazon Web Services",
+            "title": "Open-weights models, explained: what Amazon Ergo is and 3 ways to run it",
+            "date": "2026-12",
+            "url": "https://builder.aws.com/content/3MvJXNWm8285x81qFoesd9PX7LH/open-weights-models-explained-what-amazon-ergo-is-and-3-ways-to-run-it"
+          },
+          {
+            "publisher": "Hugging Face",
+            "title": "Amazon-FMR/Ergo model card",
+            "date": "2026-12-01",
+            "url": "https://huggingface.co/Amazon-FMR/Ergo"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Amazon Web Services",
+            "title": "Open-weights models, explained: what Amazon Ergo is and 3 ways to run it",
+            "date": "2026-12",
+            "url": "https://builder.aws.com/content/3MvJXNWm8285x81qFoesd9PX7LH/open-weights-models-explained-what-amazon-ergo-is-and-3-ways-to-run-it"
+          },
+          {
+            "publisher": "Hugging Face",
+            "title": "Amazon-FMR/Ergo model card",
+            "date": "2026-12-01",
+            "url": "https://huggingface.co/Amazon-FMR/Ergo"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Amazon",
+            "title": "2026 Proxy Statement",
+            "date": "2026-04-09",
+            "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2026-Proxy-Statement.pdf"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Amazon",
+            "title": "2026 Proxy Statement",
+            "date": "2026-04-09",
+            "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2026-Proxy-Statement.pdf"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "Hugging Face",
+            "title": "Amazon-FMR/Ergo model card",
+            "date": "2026-12-01",
+            "url": "https://huggingface.co/Amazon-FMR/Ergo"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "Amazon Web Services",
+            "title": "Open-weights models, explained: what Amazon Ergo is and 3 ways to run it",
+            "date": "2026-12",
+            "url": "https://builder.aws.com/content/3MvJXNWm8285x81qFoesd9PX7LH/open-weights-models-explained-what-amazon-ergo-is-and-3-ways-to-run-it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "color": "#1D1D1F",
+      "kind": "maker",
+      "mission": "Apple builds AI into its devices as a private, built in feature.",
+      "open": 25,
+      "open_why": "It gives away MLX, open source software for running and tuning open models on a Mac.",
+      "private": 95,
+      "private_why": "Apple Intelligence runs on the device first, and Apple says requests sent to its Private Cloud Compute are not stored or made accessible to Apple.",
+      "votes": 40,
+      "votes_why": "The chair and the chief executive are separate people, every share gets one vote, and no holder owns 10%.",
+      "serves": 5,
+      "serves_why": "A listed company with one class of voting stock whose board answers to its shareholders, with no written duty to anyone else.",
+      "weights": "partly",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "Apple Machine Learning Research",
+            "title": "MLX distributed inference",
+            "date": "2026",
+            "url": "https://machinelearning.apple.com/research/mlx-distributed-inference"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Apple Support",
+            "title": "Apple Intelligence and privacy on Mac",
+            "date": "2026",
+            "url": "https://support.apple.com/guide/mac-help/mchlfc0d4779"
+          },
+          {
+            "publisher": "Apple Machine Learning Research",
+            "title": "MLX distributed inference",
+            "date": "2026",
+            "url": "https://machinelearning.apple.com/research/mlx-distributed-inference"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Apple",
+            "title": "Tim Cook to become Apple executive chairman, John Ternus to become Apple CEO",
+            "date": "2026-04-20",
+            "url": "https://apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/"
+          },
+          {
+            "publisher": "FourWeekMBA, citing Apple's 2026 proxy statement",
+            "title": "Who owns Apple",
+            "date": "2026-11",
+            "url": "https://fourweekmba.com/who-owns-apple/"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "FourWeekMBA, citing Apple's 2026 proxy statement",
+            "title": "Who owns Apple",
+            "date": "2026-11",
+            "url": "https://fourweekmba.com/who-owns-apple/"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "Hugging Face",
+            "title": "Apple: open models, including DepthPro2 and FastFrames",
+            "date": "2026-11",
+            "url": "https://huggingface.co/apple"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "Apple Machine Learning Research",
+            "title": "MLX distributed inference",
+            "date": "2026",
+            "url": "https://machinelearning.apple.com/research/mlx-distributed-inference"
+          }
+        ]
+      }
+    },
+    {
+      "id": "amd",
+      "name": "AMD",
+      "color": "#ED1C24",
+      "kind": "chips",
+      "mission": "AMD wants to be the second chip supplier every large AI buyer uses.",
+      "open": 30,
+      "open_why": "It publishes Lemonade, an open source server for running models on a PC, and Instella, small language models released with weights, training data and code.",
+      "private": 90,
+      "private_why": "A Ryzen AI Max+ 395 PC with 128 GB of memory can run a 235 billion parameter model locally, though in heavily compressed form.",
+      "votes": 35,
+      "votes_why": "One person is chair, president and chief executive, and shareholders elect every director each year.",
+      "serves": 5,
+      "serves_why": "Its proxy states the board aims to act in the best interests of stockholders and names no duty to anyone else.",
+      "weights": "yes",
+      "training_data": "partly",
+      "sources": {
+        "open": [
+          {
+            "publisher": "AMD",
+            "title": "Pushing the Boundaries of Foundation Model Training with AMD",
+            "date": "2026",
+            "url": "https://www.amd.com/en/developer/resources/open-source-models.html"
+          },
+          {
+            "publisher": "Lemonade project, GitHub",
+            "title": "Lemonade: Refreshingly fast local AI",
+            "date": "2026",
+            "url": "https://github.com/lemonade-sdk/lemonade"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Tech Times",
+            "title": "Local AI inference mini PC now runs 235B models: AMD Ryzen AI Max+ 395 vs cloud costs",
+            "date": "2026-06-14",
+            "url": "https://www.techtimes.com/articles/318353/20260614/local-ai-inference-mini-pc-now-runs-235b-models-amd-ryzen-ai-max+395-vs-cloud-costs.htm"
+          },
+          {
+            "publisher": "AMD",
+            "title": "AI Unleashed: How AMD Ryzen AI Max+ Makes Supercomputing Personal",
+            "date": "2025",
+            "url": "https://www.amd.com/en/blogs/2025/amd-ryzen-ai-max-personal-ai-supercomputing-guide.html"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "AMD, filed with the SEC",
+            "title": "2026 Proxy Statement (DEF 14A)",
+            "date": "2026-03-27",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "AMD, filed with the SEC",
+            "title": "2026 Proxy Statement (DEF 14A)",
+            "date": "2026-03-27",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "AMD",
+            "title": "Pushing the Boundaries of Foundation Model Training with AMD",
+            "date": "2026",
+            "url": "https://www.amd.com/en/developer/resources/open-source-models.html"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "AMD",
+            "title": "Introducing Instella: New State-of-the-art Fully Open 3B Language Models",
+            "date": "2025",
+            "url": "https://rocm.blogs.amd.com/artificial-intelligence/introducing-instella-3B/README.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zai",
+      "name": "Z.ai",
+      "color": "#2D5BFF",
+      "kind": "maker",
+      "mission": "Z.ai gives away the weights of its GLM models and sells hosted access to them.",
+      "open": 75,
+      "open_why": "Its flagship GLM weights are free to download, and only hosts with more than $10 billion in revenue must pass a security review.",
+      "private": 80,
+      "private_why": "Because the weights are free to download, anyone can run the model on hardware they own or rent.",
+      "votes": 15,
+      "votes_why": "No single shareholder controls it, though its chair and a cofounder steer about a quarter of the votes.",
+      "serves": 5,
+      "serves_why": "A listed company owes duties to its shareholders and its filings state no other legal duty.",
+      "weights": "yes",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "The New Stack",
+            "title": "Z.ai's GLM-5.3 goes open weight, but its new license aims at hyperscalers",
+            "date": "2026-08-28",
+            "url": "https://thenewstack.io/zai-glm-weights-license/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "The New Stack",
+            "title": "Z.ai's GLM-5.3 goes open weight, but its new license aims at hyperscalers",
+            "date": "2026-08-28",
+            "url": "https://thenewstack.io/zai-glm-weights-license/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "DIGITIMES Asia, citing the company's listing filings",
+            "title": "Decentralized shares, centralized control",
+            "date": "2025-04-16",
+            "url": "https://www.digitimes.com/news/a20250416PD215.html"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "DIGITIMES Asia, citing the company's listing filings",
+            "title": "Decentralized shares, centralized control",
+            "date": "2025-04-16",
+            "url": "https://www.digitimes.com/news/a20250416PD215.html"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "The New Stack",
+            "title": "Z.ai's GLM-5.3 goes open weight, but its new license aims at hyperscalers",
+            "date": "2026-08-28",
+            "url": "https://thenewstack.io/zai-glm-weights-license/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "The New Stack",
+            "title": "Z.ai's GLM-5.3 goes open weight, but its new license aims at hyperscalers",
+            "date": "2026-08-28",
+            "url": "https://thenewstack.io/zai-glm-weights-license/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "color": "#00A4EF",
+      "kind": "maker",
+      "mission": "Microsoft sells cloud computing and Copilot assistants to businesses and consumers.",
+      "open": 25,
+      "open_why": "Its small Phi models are an open family that anyone can download, while its in house MAI models run inside its own products.",
+      "private": 70,
+      "private_why": "Phi models run on your own machine, Azure sells model access pay as you go without training on customers' prompts, and consumer Copilot chats train its models unless the user opts out.",
+      "votes": 35,
+      "votes_why": "As of its October 2026 proxy statement, one person is both chairman and chief executive, and the board recommends voting against a shareholder proposal to split those jobs.",
+      "serves": 5,
+      "serves_why": "A listed company whose board answers to its shareholders, with no written duty to anyone else in its proxy statement.",
+      "weights": "partly",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "Microsoft Azure",
+            "title": "Phi open model family",
+            "date": "2026",
+            "url": "https://azure.microsoft.com/en-us/products/phi/"
+          },
+          {
+            "publisher": "The Next Web",
+            "title": "Microsoft begins swapping OpenAI and Anthropic models for its own MAI models",
+            "date": "2026-07-07",
+            "url": "https://thenextweb.com/news/microsoft-mai-models-replace-openai-apps"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Microsoft Learn",
+            "title": "Data, privacy, and security for Azure OpenAI Service",
+            "date": "2026",
+            "url": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy"
+          },
+          {
+            "publisher": "Microsoft Support",
+            "title": "Microsoft Copilot privacy controls",
+            "date": "2026",
+            "url": "https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls"
+          },
+          {
+            "publisher": "Microsoft Azure",
+            "title": "Phi open model family",
+            "date": "2026",
+            "url": "https://azure.microsoft.com/en-us/products/phi/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Microsoft",
+            "title": "Notice of Annual Shareholders Meeting and Proxy Statement 2026",
+            "date": "2026-10-21",
+            "url": "https://microsoft.gcs-web.com/static-files/b5842443-ad7a-4ce2-87a3-7a041afafea4"
+          },
+          {
+            "publisher": "Quartr",
+            "title": "Microsoft (MSFT) Proxy filing summary",
+            "date": "2026-10-21",
+            "url": "https://quartr.com/events/microsoft-corporation-msft-proxy-filing_3s18prv1"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Microsoft",
+            "title": "Notice of Annual Shareholders Meeting and Proxy Statement 2026",
+            "date": "2026-10-21",
+            "url": "https://microsoft.gcs-web.com/static-files/b5842443-ad7a-4ce2-87a3-7a041afafea4"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "Microsoft Azure",
+            "title": "Phi open model family",
+            "date": "2026",
+            "url": "https://azure.microsoft.com/en-us/products/phi/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "Microsoft Azure",
+            "title": "Phi open model family",
+            "date": "2026",
+            "url": "https://azure.microsoft.com/en-us/products/phi/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tsmc",
+      "name": "TSMC",
+      "color": "#E60012",
+      "kind": "chips",
+      "mission": "TSMC manufactures the advanced chips that other companies design.",
+      "open": 5,
+      "open_why": "It makes chips to order for other companies and publishes no AI model of its own, so there is nothing for the public to see or take.",
+      "private": 5,
+      "private_why": "It sells its chips to other companies, so people get them only inside Nvidia, Apple and other makers' products, never as an AI service.",
+      "votes": 35,
+      "votes_why": "Taiwan's National Development Fund holds 6.38% of this widely held company, and one person is both chairman and chief executive.",
+      "serves": 5,
+      "serves_why": "It is a company limited by shares whose board answers to its shareholders, and its report states no written duty to anyone else.",
+      "weights": null,
+      "training_data": null,
+      "sources": {
+        "open": [
+          {
+            "publisher": "Asia Economy",
+            "title": "Nvidia Surpasses Apple to Become TSMC's Largest Customer Amid AI Boom",
+            "date": "2026-03-06",
+            "url": "https://view.asiae.co.kr/en/article/2026030610061501773"
+          },
+          {
+            "publisher": "TSMC",
+            "title": "2025 Annual Report, chapter 4",
+            "date": "2026-02-28",
+            "url": "https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch4.pdf"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Asia Economy",
+            "title": "Nvidia Surpasses Apple to Become TSMC's Largest Customer Amid AI Boom",
+            "date": "2026-03-06",
+            "url": "https://view.asiae.co.kr/en/article/2026030610061501773"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "TSMC",
+            "title": "2025 Annual Report, chapter 4: major shareholders",
+            "date": "2026-02-28",
+            "url": "https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch4.pdf"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "TSMC",
+            "title": "2025 Annual Report, chapter 4: major shareholders",
+            "date": "2026-02-28",
+            "url": "https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch4.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alibaba",
+      "name": "Alibaba",
+      "color": "#FF6A00",
+      "kind": "maker",
+      "mission": "Alibaba gives away Qwen models so developers build on them and rent its cloud.",
+      "open": 55,
+      "open_why": "Qwen is the most downloaded open model family on Hugging Face, but the flagship Qwen4 Max can only be rented.",
+      "private": 70,
+      "private_why": "Open Qwen models run on hardware people own, but the flagship Qwen4 Max runs only on its cloud.",
+      "votes": 20,
+      "votes_why": "Every share gets one vote, but a partnership of 18 members can nominate up to a simple majority of the board and holds four of ten seats.",
+      "serves": 5,
+      "serves_why": "A listed company with a partnership that nominates directors, and no charter duty found beyond shareholders.",
+      "weights": "partly",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "The Next Web, citing Hugging Face's State of Open Models",
+            "title": "Qwen is the world's most downloaded open model, by a smaller margin than Alibaba says",
+            "date": "2026-08",
+            "url": "https://thenextweb.com/news/alibaba-qwen-downloads-hugging-face-open-models"
+          },
+          {
+            "publisher": "The New Stack",
+            "title": "With Qwen4-Max, Alibaba puts the open source jacket back on the hanger",
+            "date": "2026-11-16",
+            "url": "https://thenewstack.io/qwen4-max-alibaba-open-weights/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "AMD",
+            "title": "Run OpenClaw Locally On AMD Ryzen AI Max+ Processors and Radeon GPUs",
+            "date": "2026-03-13",
+            "url": "https://www.amd.com/en/resources/articles/run-openclaw-locally-on-amd-ryzen-ai-max-and-radeon-gpus.html"
+          },
+          {
+            "publisher": "The New Stack",
+            "title": "With Qwen4-Max, Alibaba puts the open source jacket back on the hanger",
+            "date": "2026-11-16",
+            "url": "https://thenewstack.io/qwen4-max-alibaba-open-weights/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Alibaba Group",
+            "title": "Alibaba Partnership",
+            "date": "2026",
+            "url": "https://home.alibabagroup.com/ir-corporate-governance-partnership"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Alibaba Group",
+            "title": "Alibaba Partnership",
+            "date": "2026",
+            "url": "https://home.alibabagroup.com/ir-corporate-governance-partnership"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "The New Stack",
+            "title": "With Qwen4-Max, Alibaba puts the open source jacket back on the hanger",
+            "date": "2026-11-16",
+            "url": "https://thenewstack.io/qwen4-max-alibaba-open-weights/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "The Next Web, citing Hugging Face's State of Open Models",
+            "title": "Qwen is the world's most downloaded open model, by a smaller margin than Alibaba says",
+            "date": "2026-08",
+            "url": "https://thenextweb.com/news/alibaba-qwen-downloads-hugging-face-open-models"
+          }
+        ]
+      }
+    },
+    {
+      "id": "broadcom",
+      "name": "Broadcom",
+      "color": "#CC092F",
+      "kind": "chips",
+      "mission": "Broadcom builds custom AI chips and networking gear for the largest AI companies.",
+      "open": 5,
+      "open_why": "It designs custom chips to order for six large customers, so there is no model for the public to see or take.",
+      "private": 5,
+      "private_why": "Its custom AI chips go to six large customers, including Google, Meta, OpenAI and Anthropic, not to the public.",
+      "votes": 38,
+      "votes_why": "The chair and the chief executive are separate, every director faces a vote each year, and the board gave the chief executive a stock award to stay through 2030.",
+      "serves": 5,
+      "serves_why": "A listed company whose board answers to its shareholders, with no written duty to anyone else in its proxy statement.",
+      "weights": null,
+      "training_data": null,
+      "sources": {
+        "open": [
+          {
+            "publisher": "Tom's Hardware",
+            "title": "The custom AI ASIC state of play (May 2026)",
+            "date": "2026-05",
+            "url": "https://tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Tom's Hardware",
+            "title": "The custom AI ASIC state of play (May 2026)",
+            "date": "2026-05",
+            "url": "https://tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia"
+          },
+          {
+            "publisher": "The Register",
+            "title": "Broadcom says AI companies can't make their own silicon any time soon",
+            "date": "2026-03-05",
+            "url": "https://theregister.com/2026/03/05/broadcom_q1_2026/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Broadcom",
+            "title": "2026 Proxy Statement",
+            "date": "2026-03-02",
+            "url": "https://investors.broadcom.com/static-files/7a669fec-a778-40db-9ecd-3731a0df4db9"
+          },
+          {
+            "publisher": "Broadcom, filed with the SEC",
+            "title": "Form 8-K: CEO performance stock award",
+            "date": "2025-09",
+            "url": "https://investors.broadcom.com/static-files/1d67c8b2-4510-435f-9d35-b58ef4311cab"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Broadcom",
+            "title": "2026 Proxy Statement",
+            "date": "2026-03-02",
+            "url": "https://investors.broadcom.com/static-files/7a669fec-a778-40db-9ecd-3731a0df4db9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "color": "#3A3F47",
+      "kind": "tools",
+      "mission": "OpenCode is a free, open source coding agent that works with any AI model.",
+      "open": 85,
+      "open_why": "The agent's code is open source under the MIT license, so anyone can read it, copy it and change it.",
+      "private": 90,
+      "private_why": "It runs on the user's own machine and works with more than 200 model providers, including local models.",
+      "votes": null,
+      "votes_why": "A private company called Anomaly builds it and publishes no record of who owns it, though the MIT license lets anyone copy the code and take it elsewhere.",
+      "serves": 5,
+      "serves_why": "It is a private company with no charter duty to anyone but its owners.",
+      "weights": null,
+      "training_data": null,
+      "sources": {
+        "open": [
+          {
+            "publisher": "OpenCode",
+            "title": "OpenCode: the open source AI coding agent",
+            "date": "2026",
+            "url": "https://opencode.ai/"
+          },
+          {
+            "publisher": "DataCamp",
+            "title": "What is OpenCode?",
+            "date": "2026",
+            "url": "https://www.datacamp.com/blog/what-is-opencode"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "OpenCode",
+            "title": "OpenCode: the open source AI coding agent",
+            "date": "2026",
+            "url": "https://opencode.ai/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "DataCamp",
+            "title": "What is OpenCode?",
+            "date": "2026",
+            "url": "https://www.datacamp.com/blog/what-is-opencode"
+          },
+          {
+            "publisher": "OpenCode",
+            "title": "OpenCode: the open source AI coding agent",
+            "date": "2026",
+            "url": "https://opencode.ai/"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "DataCamp",
+            "title": "What is OpenCode?",
+            "date": "2026",
+            "url": "https://www.datacamp.com/blog/what-is-opencode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "color": "#FA520F",
+      "kind": "maker",
+      "mission": "Mistral gives away the weights of its models and sells hosting and tools to companies and governments.",
+      "open": 60,
+      "open_why": "Its flagship is free to download and change, and only companies that resell it as a hosted service need a paid license.",
+      "private": 80,
+      "private_why": "Because the weights are free to download, anyone can run the model on hardware they own or rent.",
+      "votes": 10,
+      "votes_why": "Its three founders said they kept majority control after the 2025 funding round, and the largest outside holder, a chip equipment maker, owns about 11%.",
+      "serves": 5,
+      "serves_why": "A privately held French company with no public purpose found in its charter, so it answers to its owners.",
+      "weights": "yes",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "FourWeekMBA, citing the model card",
+            "title": "Mistral Releases Large 4 Weights, but Hosts Need a Licence",
+            "date": "2026-10-29",
+            "url": "https://fourweekmba.com/ai-mistral-releases-large-4-weights-but-hosts-need-a-licence/"
+          },
+          {
+            "publisher": "Mistral AI",
+            "title": "Mistral Large 4 documentation",
+            "date": "2026",
+            "url": "https://docs.mistral.ai/models/mistral-large/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "FourWeekMBA, citing the model card",
+            "title": "Mistral Releases Large 4 Weights, but Hosts Need a Licence",
+            "date": "2026-10-29",
+            "url": "https://fourweekmba.com/ai-mistral-releases-large-4-weights-but-hosts-need-a-licence/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "AFP, via IBTimes",
+            "title": "Mistral cements AI lead in Europe with cash infusion",
+            "date": "2025-09-09",
+            "url": "https://www.ibtimes.com/mistral-cements-ai-lead-europe-cash-infusion-3782885"
+          },
+          {
+            "publisher": "Techzine",
+            "title": "ASML maintains stake in Mistral with 400 million",
+            "date": "2026-09",
+            "url": "https://www.techzine.eu/news/applications/144205/asml-maintains-stake-in-mistral-with-400-million/"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Techzine",
+            "title": "ASML maintains stake in Mistral with 400 million",
+            "date": "2026-09",
+            "url": "https://www.techzine.eu/news/applications/144205/asml-maintains-stake-in-mistral-with-400-million/"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "Mistral AI",
+            "title": "Mistral Large 4 documentation",
+            "date": "2026",
+            "url": "https://docs.mistral.ai/models/mistral-large/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "Mistral AI",
+            "title": "Mistral Large 4 documentation",
+            "date": "2026",
+            "url": "https://docs.mistral.ai/models/mistral-large/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nvidia",
+      "name": "Nvidia",
+      "color": "#76B900",
+      "kind": "chips",
+      "mission": "Nvidia designs the chips and software that much of AI is trained and run on.",
+      "open": 85,
+      "open_why": "It publishes its Nemotron 3 Ultra model with weights, code, recipes and much of its training data under the permissive OpenMDW license.",
+      "private": 85,
+      "private_why": "It sells DGX Spark, a desktop computer that runs open models of up to 200 billion parameters locally, and four linked units run models of up to 700 billion.",
+      "votes": 33,
+      "votes_why": "In November 2026 the board accepted its chief executive's resignation, named its first chair, then voted unanimously to reinstate him 11 days later.",
+      "serves": 5,
+      "serves_why": "As a public company its board answers to its shareholders, and its filings state no written duty to anyone else.",
+      "weights": "yes",
+      "training_data": "partly",
+      "sources": {
+        "open": [
+          {
+            "publisher": "NVIDIA Developer",
+            "title": "NVIDIA Nemotron 3 Ultra Powers Faster, More Efficient Reasoning for Long-Running Agents",
+            "date": "2026-06",
+            "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-ultra-powers-faster-more-efficient-reasoning-for-long-running-agents/"
+          },
+          {
+            "publisher": "DeepLearning.AI, The Batch",
+            "title": "Nvidia's Nemotron Goes Big",
+            "date": "2026-06",
+            "url": "https://www.deeplearning.ai/the-batch/nvidias-nemotron-goes-big"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "NVIDIA",
+            "title": "Personal AI Supercomputer Powered by Blackwell | NVIDIA DGX Spark",
+            "date": "2026",
+            "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "NVIDIA, filed with the SEC",
+            "title": "Form 8-K: CEO transition and first Board Chair",
+            "date": "2026-11-12",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+          },
+          {
+            "publisher": "NVIDIA, filed with the SEC",
+            "title": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director",
+            "date": "2026-11-23",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+          },
+          {
+            "publisher": "The Next Web",
+            "title": "Nvidia reinstates Jensen Huang as CEO less than two weeks after he resigned",
+            "date": "2026-11-23",
+            "url": "https://thenextweb.com/news/nvidia-reinstates-jensen-huang-ceo-board"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "NVIDIA, filed with the SEC",
+            "title": "Form 8-K: CEO transition and first Board Chair",
+            "date": "2026-11-12",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "NVIDIA Developer",
+            "title": "NVIDIA Nemotron 3 Ultra Powers Faster, More Efficient Reasoning for Long-Running Agents",
+            "date": "2026-06",
+            "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-ultra-powers-faster-more-efficient-reasoning-for-long-running-agents/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "NVIDIA Developer",
+            "title": "NVIDIA Nemotron 3 Ultra Powers Faster, More Efficient Reasoning for Long-Running Agents",
+            "date": "2026-06",
+            "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-ultra-powers-faster-more-efficient-reasoning-for-long-running-agents/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "color": "#4D6BFE",
+      "kind": "maker",
+      "mission": "DeepSeek builds near frontier models at low cost and gives the weights away.",
+      "open": 85,
+      "open_why": "Anyone can download its best model under the standard MIT license.",
+      "private": 80,
+      "private_why": "Because the weights are free to download, anyone can run the model on hardware they own or rent.",
+      "votes": 3,
+      "votes_why": "Registry records traced by WireScreen show its founder holds about 81.6% through look-through ownership, and outside investors took nonvoting units, while a state AI fund keeps a small vote.",
+      "serves": 5,
+      "serves_why": "Registry records and reporting show a private company owned by its founder and partners, with no written duty to anyone else.",
+      "weights": "yes",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "Simon Willison's Weblog",
+            "title": "DeepSeek V4",
+            "date": "2026-04-24",
+            "url": "https://simonwillison.net/2026/Apr/24/deepseek-v4/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Simon Willison's Weblog",
+            "title": "DeepSeek V4",
+            "date": "2026-04-24",
+            "url": "https://simonwillison.net/2026/Apr/24/deepseek-v4/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "WireScreen",
+            "title": "China and Artificial Intelligence, special report",
+            "date": "2026-08",
+            "url": "https://wirescreen.ai/briefings/china-ai"
+          },
+          {
+            "publisher": "The Decoder, citing Reuters and The Information",
+            "title": "DeepSeek takes outside money for the first time at a $50 billion valuation",
+            "date": "2026-06",
+            "url": "https://the-decoder.com/deepseek-takes-outside-money-for-the-first-time-at-a-50-billion-valuation/"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "WireScreen",
+            "title": "China and Artificial Intelligence, special report",
+            "date": "2026-08",
+            "url": "https://wirescreen.ai/briefings/china-ai"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "Simon Willison's Weblog",
+            "title": "DeepSeek V4",
+            "date": "2026-04-24",
+            "url": "https://simonwillison.net/2026/Apr/24/deepseek-v4/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "Simon Willison's Weblog",
+            "title": "DeepSeek V4",
+            "date": "2026-04-24",
+            "url": "https://simonwillison.net/2026/Apr/24/deepseek-v4/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot AI",
+      "color": "#16171A",
+      "kind": "maker",
+      "mission": "Moonshot AI gives away the weights of its Kimi models and charges large hosts for a license.",
+      "open": 65,
+      "open_why": "Its flagship weights are free to download, and only hosts with more than $20 million in revenue need a commercial agreement.",
+      "private": 80,
+      "private_why": "Because the weights are free to download, people can run it themselves, and AMD has shown a Kimi model running on four desktop PCs.",
+      "votes": null,
+      "votes_why": "Corporate filings cited by Caixin show its founder owns about 51.8% of the domestic company, but the report does not cover offshore holdings or voting rights.",
+      "serves": 5,
+      "serves_why": "Control rests on corporate filings for the domestic entity and reporting, with no written duty to anyone but owners.",
+      "weights": "yes",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "Spaziocrypto",
+            "title": "Kimi K3.1 Pro Weights Released: Run It Yourself, But Big Providers Face a Catch",
+            "date": "2026-11-04",
+            "url": "https://en.spaziocrypto.com/ai/kimi-k3-1-pro-weights-licence-moonshot-hugging-face/"
+          },
+          {
+            "publisher": "VentureBeat",
+            "title": "Kimi K3's full weights are here, but they're open with a caveat",
+            "date": "2026-07",
+            "url": "https://venturebeat.com/technology/kimi-k3s-full-weights-are-here-but-theyre-open-with-a-caveat-what-enterprises-should-know"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Spaziocrypto",
+            "title": "Kimi K3.1 Pro Weights Released: Run It Yourself, But Big Providers Face a Catch",
+            "date": "2026-11-04",
+            "url": "https://en.spaziocrypto.com/ai/kimi-k3-1-pro-weights-licence-moonshot-hugging-face/"
+          },
+          {
+            "publisher": "AMD",
+            "title": "How to Run a One Trillion-Parameter LLM Locally: An AMD Ryzen AI Max+ Cluster Guide",
+            "date": "2026-02-25",
+            "url": "https://www.amd.com/en/developer/resources/technical-articles/2026/how-to-run-a-one-trillion-parameter-llm-locally-an-amd.html"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Caixin Global",
+            "title": "In Profile: The Rock Music Aficionado Behind China's Moonshot AI",
+            "date": "2026-09-09",
+            "url": "https://www.caixinglobal.com/2026-09-09/in-profile-the-rock-music-aficionado-behind-chinas-moonshot-ai-102483285.html"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Caixin Global",
+            "title": "In Profile: The Rock Music Aficionado Behind China's Moonshot AI",
+            "date": "2026-09-09",
+            "url": "https://www.caixinglobal.com/2026-09-09/in-profile-the-rock-music-aficionado-behind-chinas-moonshot-ai-102483285.html"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "Spaziocrypto",
+            "title": "Kimi K3.1 Pro Weights Released: Run It Yourself, But Big Providers Face a Catch",
+            "date": "2026-11-04",
+            "url": "https://en.spaziocrypto.com/ai/kimi-k3-1-pro-weights-licence-moonshot-hugging-face/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "VentureBeat",
+            "title": "Kimi K3's full weights are here, but they're open with a caveat",
+            "date": "2026-07",
+            "url": "https://venturebeat.com/technology/kimi-k3s-full-weights-are-here-but-theyre-open-with-a-caveat-what-enterprises-should-know"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thinking",
+      "name": "Thinking Machines",
+      "color": "#0F766E",
+      "kind": "maker",
+      "mission": "Thinking Machines builds AI models that people can tune for themselves, starting with its open Inkling model.",
+      "open": 85,
+      "open_why": "Its 975 billion parameter Inkling weights are free to download under the Apache 2.0 license, though reporting notes later models need not be open.",
+      "private": 80,
+      "private_why": "Because Inkling's weights are free to download, anyone can run and tune the model on hardware they own or rent.",
+      "votes": 3,
+      "votes_why": "Fortune reported its founder would hold a board vote equal to all other directors combined plus one, with supervoting shares for the founding team, under terms for a 2025 funding round.",
+      "serves": 5,
+      "serves_why": "It is a private company with no public benefit charter or outside enforcement found, so its owners come first.",
+      "weights": "yes",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "VentureBeat",
+            "title": "Thinking Machines open sources first multimodal language model Inkling",
+            "date": "2026-07-15",
+            "url": "https://venturebeat.com/technology/thinking-machines-open-sources-first-multimodal-language-model-inkling-focused-on-low-cost-and-resistance-to-censorship"
+          },
+          {
+            "publisher": "gHacks",
+            "title": "Thinking Machines Lab Releases Inkling, a 975 Billion Parameter Open Weights AI Model Under Apache 2.0",
+            "date": "2026-07-16",
+            "url": "https://www.ghacks.net/2026/07/16/thinking-machines-lab-releases-inkling-a-975-billion-parameter-open-weights-ai-model-under-apache-2-0/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "VentureBeat",
+            "title": "Thinking Machines open sources first multimodal language model Inkling",
+            "date": "2026-07-15",
+            "url": "https://venturebeat.com/technology/thinking-machines-open-sources-first-multimodal-language-model-inkling-focused-on-low-cost-and-resistance-to-censorship"
+          },
+          {
+            "publisher": "HPCwire, carrying the company announcement",
+            "title": "Thinking Machines Launches Open-Weight 'Inkling' Foundation Model for Fine-Tuning",
+            "date": "2026-07-17",
+            "url": "https://www.hpcwire.com/bigdatawire/this-just-in/thinking-machines-launches-open-weight-inkling-foundation-model-for-fine-tuning/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Fortune",
+            "title": "The new extreme in 'founder friendly' deals: Complete board control",
+            "date": "2025-05-02",
+            "url": "https://fortune.com/2025/05/02/the-new-extreme-in-founder-friendly-deals-complete-board-control/"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Fortune",
+            "title": "The new extreme in 'founder friendly' deals: Complete board control",
+            "date": "2025-05-02",
+            "url": "https://fortune.com/2025/05/02/the-new-extreme-in-founder-friendly-deals-complete-board-control/"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "VentureBeat",
+            "title": "Thinking Machines open sources first multimodal language model Inkling",
+            "date": "2026-07-15",
+            "url": "https://venturebeat.com/technology/thinking-machines-open-sources-first-multimodal-language-model-inkling-focused-on-low-cost-and-resistance-to-censorship"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "VentureBeat",
+            "title": "Thinking Machines open sources first multimodal language model Inkling",
+            "date": "2026-07-15",
+            "url": "https://venturebeat.com/technology/thinking-machines-open-sources-first-multimodal-language-model-inkling-focused-on-low-cost-and-resistance-to-censorship"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fireworks",
+      "name": "Fireworks AI",
+      "color": "#6720FF",
+      "kind": "cloud",
+      "mission": "Fireworks AI runs and tunes open models for developers who pay per use.",
+      "open": 10,
+      "open_why": "It runs more than 200 open models made by other companies, and sells access instead of giving a model away.",
+      "private": 40,
+      "private_why": "By default it does not log or store prompts or outputs for open models, but it runs only on its servers and some features, such as batch jobs, store data.",
+      "votes": null,
+      "votes_why": "It is a private company backed by venture firms, and who holds the votes is not public.",
+      "serves": 5,
+      "serves_why": "It is a venture backed private company with no charter duty found beyond its investors.",
+      "weights": null,
+      "training_data": null,
+      "sources": {
+        "open": [
+          {
+            "publisher": "Fireworks AI, press release carried by Fortune",
+            "title": "Fireworks raises $1.5B Series D, reaches $1B ARR",
+            "date": "2026-07-16",
+            "url": "https://fortune.com/press-releases/fireworks-raises-1-5b-series-d-reaches-1b-arr-2026-07-16/"
+          },
+          {
+            "publisher": "The Next Web",
+            "title": "Fireworks raised $1.5bn on a bet that companies will build AI, not rent it",
+            "date": "2026-07-16",
+            "url": "https://thenextweb.com/news/fireworks-1-5-billion-series-d-specialized-intelligence"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Fireworks AI",
+            "title": "Zero Data Retention",
+            "date": "2026",
+            "url": "https://docs.fireworks.ai/guides/security_compliance/data_handling"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Fireworks AI, press release carried by Fortune",
+            "title": "Fireworks raises $1.5B Series D, reaches $1B ARR",
+            "date": "2026-07-16",
+            "url": "https://fortune.com/press-releases/fireworks-raises-1-5b-series-d-reaches-1b-arr-2026-07-16/"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Fireworks AI, press release carried by Fortune",
+            "title": "Fireworks raises $1.5B Series D, reaches $1B ARR",
+            "date": "2026-07-16",
+            "url": "https://fortune.com/press-releases/fireworks-raises-1-5b-series-d-reaches-1b-arr-2026-07-16/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "color": "#10A37F",
+      "kind": "maker",
+      "mission": "OpenAI builds ChatGPT and the models behind it, aiming at artificial general intelligence.",
+      "open": 30,
+      "open_why": "It released two open weight models under the Apache 2.0 license in August 2025, its first since 2019, while its flagship models stay closed.",
+      "private": 50,
+      "private_why": "ChatGPT may train on consumer chats unless the user opts out, zero retention is for eligible API customers, and one small open model runs on a laptop.",
+      "votes": 15,
+      "votes_why": "A nonprofit foundation appoints and can replace every director, the chief executive sits on its board, and the largest outside holder owns about 27%.",
+      "serves": 45,
+      "serves_why": "A nonprofit foundation controls the public benefit corporation and appoints its whole board, so the public purpose is enforced from outside.",
+      "weights": "partly",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "InfoQ",
+            "title": "OpenAI Releases gpt-oss-120b and gpt-oss-20b, Open-Weight Language Models for Local Deployment",
+            "date": "2025-08",
+            "url": "https://www.infoq.com/news/2025/08/openai-gpt-oss"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "OpenAI",
+            "title": "How your data is used to improve model performance",
+            "date": "2026",
+            "url": "https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/"
+          },
+          {
+            "publisher": "OpenAI",
+            "title": "Our commitment to zero data retention",
+            "date": "2026",
+            "url": "https://openai.com/index/our-commitment-to-zero-data-retention"
+          },
+          {
+            "publisher": "InfoQ",
+            "title": "OpenAI Releases gpt-oss-120b and gpt-oss-20b, Open-Weight Language Models for Local Deployment",
+            "date": "2025-08",
+            "url": "https://www.infoq.com/news/2025/08/openai-gpt-oss"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "OpenAI",
+            "title": "Our structure",
+            "date": "2026",
+            "url": "https://openai.com/our-structure"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "OpenAI",
+            "title": "Our structure",
+            "date": "2026",
+            "url": "https://openai.com/our-structure"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "InfoQ",
+            "title": "OpenAI Releases gpt-oss-120b and gpt-oss-20b, Open-Weight Language Models for Local Deployment",
+            "date": "2025-08-08",
+            "url": "https://www.infoq.com/news/2025/08/openai-gpt-oss"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "InfoQ",
+            "title": "OpenAI Releases gpt-oss-120b and gpt-oss-20b, Open-Weight Language Models for Local Deployment",
+            "date": "2025-08-08",
+            "url": "https://www.infoq.com/news/2025/08/openai-gpt-oss"
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "color": "#D97757",
+      "kind": "maker",
+      "mission": "Anthropic builds Claude and sells it mostly to businesses, with a stated focus on AI safety.",
+      "open": 5,
+      "open_why": "Its model weights are not published, and its strongest model goes only to approved organizations.",
+      "private": 40,
+      "private_why": "Claude cannot run on a user's own hardware, consumer users choose whether chats train its models, and business customers can get zero retention by agreement, except for its newest models.",
+      "votes": 20,
+      "votes_why": "A trust with four filled seats elects four of seven directors through one special share, and the founders hold 50.1% of the general vote through another.",
+      "serves": 40,
+      "serves_why": "It is a public benefit corporation, and a long term benefit trust elects four of its seven directors, which enforces the public purpose from outside.",
+      "weights": "no",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "Anthropic",
+            "title": "Claude Mythos 5.1 model overview",
+            "date": "2026",
+            "url": "https://platform.claude.com/docs/en/models/mythos-5-1/overview"
+          },
+          {
+            "publisher": "TechCrunch",
+            "title": "Anthropic's Claude Fable 5 is a version of Mythos the public can access today",
+            "date": "2026-06-09",
+            "url": "https://techcrunch.com/2026/06/09/anthropics-claude-fable-5-is-a-version-of-mythos-the-public-can-access-today/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Anthropic",
+            "title": "Updates to Consumer Terms and Privacy Policy",
+            "date": "2025-08-28",
+            "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms"
+          },
+          {
+            "publisher": "Anthropic",
+            "title": "API and data retention",
+            "date": "2026",
+            "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "FourWeekMBA, citing Anthropic's listing filing",
+            "title": "How Anthropic's Public Benefit Duty Works: The Trust, Class F and the $2M Suit",
+            "date": "2026-11",
+            "url": "https://fourweekmba.com/anthropic-public-benefit-corporation/"
+          },
+          {
+            "publisher": "Anthropic",
+            "title": "The Long-Term Benefit Trust",
+            "date": "2023-09",
+            "url": "https://www.anthropic.com/news/the-long-term-benefit-trust"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Anthropic",
+            "title": "The Long-Term Benefit Trust",
+            "date": "2023-09",
+            "url": "https://www.anthropic.com/news/the-long-term-benefit-trust"
+          },
+          {
+            "publisher": "FourWeekMBA, citing Anthropic's listing filing",
+            "title": "How Anthropic's Public Benefit Duty Works: The Trust, Class F and the $2M Suit",
+            "date": "2026-11",
+            "url": "https://fourweekmba.com/anthropic-public-benefit-corporation/"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "Anthropic",
+            "title": "Claude Mythos 5.1 model overview",
+            "date": "2026",
+            "url": "https://platform.claude.com/docs/en/models/mythos-5-1/overview"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "Anthropic",
+            "title": "Claude Mythos 5.1 model overview",
+            "date": "2026",
+            "url": "https://platform.claude.com/docs/en/models/mythos-5-1/overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crusoe",
+      "name": "Crusoe",
+      "color": "#1E3A8A",
+      "kind": "cloud",
+      "mission": "Crusoe builds AI data centers for the largest AI companies and rents a cloud to everyone else.",
+      "open": 10,
+      "open_why": "It runs open models made by others on its cloud, and sells access instead of giving a model away.",
+      "private": 75,
+      "private_why": "Anyone can rent GPUs by the hour with no minimum commitment on isolated networks, and its terms bar training on customer data without consent, but access starts with a request form.",
+      "votes": null,
+      "votes_why": "Two cofounders lead this private company, large investment funds led its latest round, and who holds the votes is not public.",
+      "serves": 5,
+      "serves_why": "It is a private company with no public benefit status or other duty beyond its investors found.",
+      "weights": null,
+      "training_data": null,
+      "sources": {
+        "open": [
+          {
+            "publisher": "Crusoe",
+            "title": "The AI builder's cloud",
+            "date": "2026",
+            "url": "https://www.crusoe.ai/developers"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Crusoe",
+            "title": "Crusoe Cloud pricing",
+            "date": "2026-12",
+            "url": "https://www.crusoe.ai/cloud/pricing"
+          },
+          {
+            "publisher": "Crusoe",
+            "title": "Crusoe Cloud",
+            "date": "2026",
+            "url": "https://crusoe.ai/cloud"
+          },
+          {
+            "publisher": "Standard Compute, from Crusoe's own policies",
+            "title": "Crusoe: data residency and retention",
+            "date": "2026-09-02",
+            "url": "https://standardcompute.com/providers/crusoe"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "TechCrunch",
+            "title": "Crusoe raises $3.9B to build massive data centers and small modular 'AI factories'",
+            "date": "2026-09-17",
+            "url": "https://techcrunch.com/2026/09/17/crusoe-raises-3-9b-to-build-massive-data-centers-and-small-modular-ai-factories/"
+          },
+          {
+            "publisher": "Crusoe",
+            "title": "Crusoe Raises $3.9 Billion Series F",
+            "date": "2026-09-17",
+            "url": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-series-f-funding"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Crusoe",
+            "title": "Crusoe Raises $3.9 Billion Series F",
+            "date": "2026-09-17",
+            "url": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-series-f-funding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "color": "#4285F4",
+      "kind": "maker",
+      "mission": "Google builds Gemini and puts it into search, phones and its cloud.",
+      "open": 45,
+      "open_why": "Its Gemma 4 models are open under the Apache 2.0 license, while its Gemini models stay closed.",
+      "private": 75,
+      "private_why": "Gemma 4 runs on a 16GB laptop and Google Cloud says it does not train on customer data without permission, though the Gemini app keeps chats for 18 months by default.",
+      "votes": 8,
+      "votes_why": "Its two founders control 52.7% of the votes through shares that carry ten votes each.",
+      "serves": 5,
+      "serves_why": "Alphabet answers to its shareholders under ordinary corporate law, and its public pledges bind no one.",
+      "weights": "partly",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "eWeek",
+            "title": "Gemma 4 Arrives: Google Drops Restrictions, Embraces True Open Models",
+            "date": "2026-04-03",
+            "url": "https://www.eweek.com/news/google-gemma-4-apache-2-open-models/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "The New Stack",
+            "title": "Google Gemma 4 12B nearly matches 26B benchmarks, and runs on your laptop",
+            "date": "2026-06-04",
+            "url": "https://thenewstack.io/google-gemma-local-ai/"
+          },
+          {
+            "publisher": "Google Cloud",
+            "title": "Generative AI, privacy and Google Cloud",
+            "date": "2026",
+            "url": "https://services.google.com/fh/files/misc/genai_privacy_google_cloud.pdf"
+          },
+          {
+            "publisher": "Google",
+            "title": "Gemini Apps Privacy Notice",
+            "date": "2026-10",
+            "url": "https://support.google.com/gemini/answer/13594961"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Alphabet",
+            "title": "2026 Proxy Statement",
+            "date": "2026-04-24",
+            "url": "https://s206.q4cdn.com/479360582/files/doc_downloads/2026/GOOG_PXY_2026_WO27_WKV_WR-IR.pdf"
+          },
+          {
+            "publisher": "SEC API Insights",
+            "title": "Alphabet's 2026 annual meeting: the vote that was settled before it started",
+            "date": "2026-06",
+            "url": "https://sec-api.io/insights/alphabet-s-2026-annual-meeting-the-vote-that-was-settled-before-it-started"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Alphabet",
+            "title": "2026 Proxy Statement",
+            "date": "2026-04-24",
+            "url": "https://s206.q4cdn.com/479360582/files/doc_downloads/2026/GOOG_PXY_2026_WO27_WKV_WR-IR.pdf"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "eWeek",
+            "title": "Gemma 4 Arrives: Google Drops Restrictions, Embraces True Open Models",
+            "date": "2026-04-03",
+            "url": "https://www.eweek.com/news/google-gemma-4-apache-2-open-models/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "eWeek",
+            "title": "Gemma 4 Arrives: Google Drops Restrictions, Embraces True Open Models",
+            "date": "2026-04-03",
+            "url": "https://www.eweek.com/news/google-gemma-4-apache-2-open-models/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "color": "#0668E1",
+      "kind": "maker",
+      "mission": "Meta builds AI assistants into its social apps and glasses, paid for by advertising.",
+      "open": 55,
+      "open_why": "In October 2026 it released the weights of Muse Spark Open, an 816 billion parameter model, under its own license, while its newer Muse Wonder stays closed.",
+      "private": 50,
+      "private_why": "Its open model can run on a user's own hardware, but chats with its assistant are used to target ads, with no way to opt out in most countries.",
+      "votes": 3,
+      "votes_why": "Its founder held 60.6% of the total voting power as of October 1, 2026.",
+      "serves": 5,
+      "serves_why": "It answers to its shareholders under ordinary corporate law and has no written duty to anyone else.",
+      "weights": "partly",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "The New Stack",
+            "title": "Meta ships Muse Spark Open, its answer to China's best open-weight models",
+            "date": "2026-10-15",
+            "url": "https://thenewstack.io/meta-muse-spark-open/"
+          },
+          {
+            "publisher": "DeepLearning.AI, The Batch",
+            "title": "Meta Releases Wonder, Opens Spark",
+            "date": "2026-10",
+            "url": "https://www.deeplearning.ai/the-batch/meta-releases-wonder-opens-spark/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "DeepLearning.AI, The Batch",
+            "title": "Meta Releases Wonder, Opens Spark",
+            "date": "2026-10",
+            "url": "https://www.deeplearning.ai/the-batch/meta-releases-wonder-opens-spark/"
+          },
+          {
+            "publisher": "TechCrunch",
+            "title": "Meta plans to sell targeted ads based on data in your AI chats",
+            "date": "2025-10-01",
+            "url": "https://techcrunch.com/2025/10/01/meta-plans-to-sell-targeted-ads-based-on-data-in-your-ai-chats"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Meta Platforms, filed with the SEC",
+            "title": "Information Statement (DEF 14C)",
+            "date": "2026-11-02",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026068935/meta-20261102.htm"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Meta Platforms, filed with the SEC",
+            "title": "Information Statement (DEF 14C)",
+            "date": "2026-11-02",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026068935/meta-20261102.htm"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "DeepLearning.AI, The Batch",
+            "title": "Meta Releases Wonder, Opens Spark",
+            "date": "2026-10",
+            "url": "https://www.deeplearning.ai/the-batch/meta-releases-wonder-opens-spark/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "Meta",
+            "title": "Muse Spark Open",
+            "date": "2026-10-15",
+            "url": "https://research.meta.ai/blog/muse-spark-open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "color": "#F38020",
+      "kind": "cloud",
+      "mission": "Cloudflare runs a network in front of much of the web and rents AI computing on it.",
+      "open": 25,
+      "open_why": "It runs about 74 models, mostly from other makers, and publishes its own Clef models under Apache 2.0, but it keeps the training data private.",
+      "private": 55,
+      "private_why": "For standard requests it keeps no inputs or outputs and does not train on customer content, and its small Clef models can be downloaded to run on your own machine.",
+      "votes": 8,
+      "votes_why": "Its cofounders hold 50.3% of the votes, and in October 2026 a Delaware court paused their plan for nonvoting shares.",
+      "serves": 5,
+      "serves_why": "A public company whose directors owe duties to shareholders, with no public purpose written into its charter.",
+      "weights": "yes",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "Cloudflare",
+            "title": "Introducing Clef: our open-source decision models, and new RL fine-tuning platform",
+            "date": "2026-10-01",
+            "url": "https://blog.cloudflare.com/clef-decision-models/"
+          },
+          {
+            "publisher": "Cloudflare",
+            "title": "Workers AI pricing",
+            "date": "2026",
+            "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Cloudflare",
+            "title": "Workers AI privacy",
+            "date": "2026",
+            "url": "https://developers.cloudflare.com/workers-ai/privacy/"
+          },
+          {
+            "publisher": "Cloudflare",
+            "title": "Introducing Clef: our open-source decision models, and new RL fine-tuning platform",
+            "date": "2026-10-01",
+            "url": "https://blog.cloudflare.com/clef-decision-models/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Cloudflare, filed with the SEC",
+            "title": "2026 Proxy Statement (DEF 14A)",
+            "date": "2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000119312526263809/d160227ddef14a.htm"
+          },
+          {
+            "publisher": "Debevoise & Plimpton",
+            "title": "Delaware Court Enjoins Cloudflare Recapitalization",
+            "date": "2026-10-20",
+            "url": "https://www.debevoise.com/insights/publications/2026/10/delaware-court-enjoins-cloudflare-recapitalization"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Cloudflare, filed with the SEC",
+            "title": "2026 Proxy Statement (DEF 14A)",
+            "date": "2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000119312526263809/d160227ddef14a.htm"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "Cloudflare",
+            "title": "Introducing Clef: our open-source decision models, and new RL fine-tuning platform",
+            "date": "2026-10-01",
+            "url": "https://blog.cloudflare.com/clef-decision-models/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "Cloudflare",
+            "title": "Introducing Clef: our open-source decision models, and new RL fine-tuning platform",
+            "date": "2026-10-01",
+            "url": "https://blog.cloudflare.com/clef-decision-models/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bytedance",
+      "name": "ByteDance",
+      "color": "#00B8C4",
+      "kind": "maker",
+      "mission": "ByteDance wants Doubao to be China's everyday AI app and prices its models far below rivals.",
+      "open": 25,
+      "open_why": "It released Seed-OSS, a smaller open model, under the Apache 2.0 license, but its core Doubao models are not offered as weights.",
+      "private": 50,
+      "private_why": "Its smaller Seed-OSS model can run on hardware people own, but Doubao and its flagship models run only on the company's app and cloud.",
+      "votes": null,
+      "votes_why": "Its founder owns roughly 21%, but the company is private and its board seats and voting split are not public.",
+      "serves": 5,
+      "serves_why": "A private company with no reported duty to anyone but its owners.",
+      "weights": "partly",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "ByteDance Seed",
+            "title": "Seed-OSS Open-Source Models Release",
+            "date": "2025-08-21",
+            "url": "https://seed.bytedance.com/en/blog/seed-oss-open-source-models-release"
+          },
+          {
+            "publisher": "36Kr",
+            "title": "ByteDance suddenly open-sourced Seed-OSS",
+            "date": "2025-08-21",
+            "url": "https://eu.36kr.com/en/p/3431996374142339"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "ByteDance Seed",
+            "title": "Seed-OSS Open-Source Models Release",
+            "date": "2025-08-21",
+            "url": "https://seed.bytedance.com/en/blog/seed-oss-open-source-models-release"
+          },
+          {
+            "publisher": "TechNode",
+            "title": "ByteDance releases Doubao Seed 2.0",
+            "date": "2026-02-14",
+            "url": "https://technode.com/2026/02/14/bytedance-releases-doubao-seed-2-0/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Fortune",
+            "title": "TikTok's lawsuit against the U.S. reveals ByteDance founder is living in Singapore",
+            "date": "2024-05-08",
+            "url": "https://fortune.com/asia/2024/05/08/tiktoks-lawsuit-us-billionaire-bytedance-founder-zhang-yiming-living-singapore-china-citizenship/"
+          },
+          {
+            "publisher": "Revenue Memo",
+            "title": "Who owns ByteDance",
+            "date": "2026",
+            "url": "https://www.revenuememo.com/p/who-owns-bytedance"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "Revenue Memo",
+            "title": "Who owns ByteDance",
+            "date": "2026",
+            "url": "https://www.revenuememo.com/p/who-owns-bytedance"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "ByteDance Seed",
+            "title": "Seed-OSS Open-Source Models Release",
+            "date": "2025-08-21",
+            "url": "https://seed.bytedance.com/en/blog/seed-oss-open-source-models-release"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "ByteDance Seed",
+            "title": "Seed-OSS Open-Source Models Release",
+            "date": "2025-08-21",
+            "url": "https://seed.bytedance.com/en/blog/seed-oss-open-source-models-release"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spacex",
+      "name": "SpaceX",
+      "color": "#A7A9AC",
+      "kind": "maker",
+      "mission": "SpaceX builds the Grok models and rents AI computing to other labs.",
+      "open": 20,
+      "open_why": "It released the weights of an older model, Grok 2.5, under a restrictive license, while its filing calls its current AI applications proprietary.",
+      "private": 45,
+      "private_why": "Posts and chats on X train Grok by default unless the user opts out, though the older Grok 2.5 can be downloaded and run locally.",
+      "votes": 1,
+      "votes_why": "Its founder is chief executive, technology chief and chairman with about 85% of the votes after its June 2026 listing, and only Class B holders, which he controls, can remove him.",
+      "serves": 5,
+      "serves_why": "It answers to its shareholders under ordinary corporate law and has no written duty to anyone else.",
+      "weights": "partly",
+      "training_data": "no",
+      "sources": {
+        "open": [
+          {
+            "publisher": "Techzine",
+            "title": "xAI makes Grok 2.5 open source",
+            "date": "2025-08",
+            "url": "https://www.techzine.eu/news/applications/134028/xai-makes-grok-2-5-open-source/"
+          },
+          {
+            "publisher": "Simon Willison's Weblog, quoting the SpaceX listing filing",
+            "title": "SpaceX S-1",
+            "date": "2026-05-20",
+            "url": "https://simonwillison.net/2026/May/20/spacex-s1/"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "TechCrunch",
+            "title": "Here's how to disable X from using your data to train its Grok AI",
+            "date": "2024-07-26",
+            "url": "https://techcrunch.com/2024/07/26/heres-how-to-disable-x-twitter-from-using-your-data-to-train-its-grok-ai/"
+          },
+          {
+            "publisher": "Techzine",
+            "title": "xAI makes Grok 2.5 open source",
+            "date": "2025-08",
+            "url": "https://www.techzine.eu/news/applications/134028/xai-makes-grok-2-5-open-source/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "Reuters",
+            "title": "Only Elon Musk can fire Elon Musk from SpaceX, filing shows",
+            "date": "2026-04-29",
+            "url": "https://finance.yahoo.com/news/exclusive-only-elon-musk-fire-141923636.html"
+          },
+          {
+            "publisher": "TechCrunch",
+            "title": "How Elon Musk will increase his power through the SpaceX IPO",
+            "date": "2026-05-21",
+            "url": "https://techcrunch.com/2026/05/21/how-elon-musk-will-increase-his-power-through-the-spacex-ipo/"
+          },
+          {
+            "publisher": "National Law Review",
+            "title": "SpaceX IPO governance: how public investors lost their rights",
+            "date": "2026-06-24",
+            "url": "https://natlawreview.com/article/spacex-ipo-governance-how-public-investors-lost-their-rights"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "TechCrunch",
+            "title": "How Elon Musk will increase his power through the SpaceX IPO",
+            "date": "2026-05-21",
+            "url": "https://techcrunch.com/2026/05/21/how-elon-musk-will-increase-his-power-through-the-spacex-ipo/"
+          },
+          {
+            "publisher": "Reuters",
+            "title": "Only Elon Musk can fire Elon Musk from SpaceX, filing shows",
+            "date": "2026-04-29",
+            "url": "https://finance.yahoo.com/news/exclusive-only-elon-musk-fire-141923636.html"
+          }
+        ],
+        "weights": [
+          {
+            "publisher": "Techzine",
+            "title": "xAI makes Grok 2.5 open source",
+            "date": "2025-08",
+            "url": "https://www.techzine.eu/news/applications/134028/xai-makes-grok-2-5-open-source/"
+          }
+        ],
+        "training_data": [
+          {
+            "publisher": "Techzine",
+            "title": "xAI makes Grok 2.5 open source",
+            "date": "2025-08",
+            "url": "https://www.techzine.eu/news/applications/134028/xai-makes-grok-2-5-open-source/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "color": "#C74634",
+      "kind": "cloud",
+      "mission": "Oracle builds AI data centers and rents them, above all to one large AI lab.",
+      "open": 5,
+      "open_why": "It rents out data centers and cloud capacity, so there is no model of its own to see or take.",
+      "private": 70,
+      "private_why": "Anyone can rent its bare metal GPU servers on demand without long term commitments, so customers control the software that runs on them.",
+      "votes": 5,
+      "votes_why": "Its founder owns 38.2%, and an executive pay vote passed 1.499 billion to 851.4 million at the November 2026 meeting.",
+      "serves": 5,
+      "serves_why": "A public company whose directors owe duties to shareholders, with no public purpose written into its charter.",
+      "weights": null,
+      "training_data": null,
+      "sources": {
+        "open": [
+          {
+            "publisher": "The Motley Fool",
+            "title": "Oracle's Secret Weapon Against AI Customer Risk Has a Fatal Flaw",
+            "date": "2026-01-07",
+            "url": "https://www.fool.com/investing/2026/01/07/oracles-secret-weapon-against-ai-customer-risk-has"
+          }
+        ],
+        "private": [
+          {
+            "publisher": "Oracle",
+            "title": "GPU Instances",
+            "date": "2026",
+            "url": "https://www.oracle.com/cloud/compute/gpu/"
+          }
+        ],
+        "votes": [
+          {
+            "publisher": "CTech by Calcalist",
+            "title": "Oracle approves $884 million executive pay package, with Larry Ellison's 38% stake tipping the balance",
+            "date": "2026-11",
+            "url": "https://www.calcalistech.com/ctechnews/article/fuxje2rc6"
+          },
+          {
+            "publisher": "FourWeekMBA, from Oracle's filing",
+            "title": "Oracle Pay Vote Falls to 64% Support, From 82% a Year Ago",
+            "date": "2026-11",
+            "url": "https://fourweekmba.com/ai-oracle-pay-vote-falls-to-64-support-from-82-a-year-ago/"
+          }
+        ],
+        "serves": [
+          {
+            "publisher": "FourWeekMBA, from Oracle's filing",
+            "title": "Oracle Pay Vote Falls to 64% Support, From 82% a Year Ago",
+            "date": "2026-11",
+            "url": "https://fourweekmba.com/ai-oracle-pay-vote-falls-to-64-support-from-82-a-year-ago/"
+          }
+        ]
+      }
+    }
+  ]
+}
