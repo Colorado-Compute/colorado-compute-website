@@ -19,6 +19,10 @@ For any agent or contributor working outside Claude Code (a GitHub cloud agent, 
 
 `site-tests`, `site-e2e`, `build-notifier-tests`, `secret-scan`, `sast`, `voice-check` (advisory), and `vendored-copies`. A merge to `main` that touches `site/` deploys the site to production, so Paul reviews and merges every PR.
 
+## Checking the live site
+
+The site's firewall refuses non-browser clients. On 2026-11-12, `curl https://coloradoai.us/` returned HTTP 403 while the same page loaded normally in Chrome a minute later. After a merge that deploys, confirm the live page in a real browser and read its title or text. A 403 from `curl` does not mean the site is down. Never change the User-Agent to get past the firewall.
+
 ## Security
 
 Never commit secrets. Report a vulnerability as described in `SECURITY.md`, not in an issue.
