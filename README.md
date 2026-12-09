@@ -6,6 +6,31 @@ This repo is the public website at [coloradoai.us](https://coloradoai.us) and th
 
 Colorado Compute is the trade name of Colorado AI Action, a 501(c)(4) social welfare organization.
 
+```mermaid
+flowchart LR
+  MV["colorado-compute-movement"] -->|"export_to_sibling.mjs"| VEN["Vendored copies (VENDORED.json)"]
+  GEN["colorado-compute-generators (crusoe/)"] -->|"npm run sync:generators"| GPUS["site/public/build/gpus/"]
+  SC["colorado-compute-ai-scorecard"] -->|"npm run sync:scorecard"| DATA["site/src/data/ai_scorecard.json"]
+  VEN --> SITE["site/ (Astro static site + form Worker)"]
+  GPUS --> SITE
+  DATA --> SITE
+  SITE -->|"Workers Builds (main -> prod)"| CF["coloradoai-us at coloradoai.us"]
+  CF -->|"build failure or cancel event"| Q["Queue (coloradoai-builds-events)"]
+  Q --> BN["build_notifier/ Worker"]
+  BN -->|"Cloudflare Email Sending"| EMAIL["paul@coloradoai.us"]
+```
+
+## Architecture and components
+
+| Directory / Component | Purpose | Key Files / Commands |
+|---|---|---|
+| `site/` | Astro 7 static site and Cloudflare form/chat Worker (`coloradoai-us`) | `site/README.md`, `cd site && npm ci && npm run dev`, `npm run test:full`, `npm run test:e2e` |
+| `build_notifier/` | Standalone Worker that emails build-failure alerts for `coloradoai-us` | `build_notifier/README.md`, `cd build_notifier && npm test && npx wrangler deploy` |
+| `scripts/` & `VENDORED.json` | Enforces read-only vendored copies from `colorado-compute-movement` | `scripts/check_vendored.mjs`, `VENDORED.json` |
+| `docs/` | Domain cutover runbook (`S10`) and archived page notes | `docs/domain-cutover-s10.md`, `docs/pages/README.md` |
+| `.github/workflows/` | PR test suites, security scans, and advisory voice/brand checks | `site-tests.yml`, `build-notifier-tests.yml`, `vendored-copies.yml`, `voice-check.yml`, `sast.yml`, `secret-scan.yml`, `zap-dast.yml`, `sbom.yml`, `npm-audit.yml` |
+| Root governance | Agent rules, security reporting, and OSS contributor docs | `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` |
+
 ## What lives where
 
 | Repo | Holds |
