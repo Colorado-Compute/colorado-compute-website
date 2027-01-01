@@ -340,44 +340,7 @@ function northwardEquinoxUtcMidnight(gregYear: number): number {
 }
 
 function lunarPhaseUtcDayMs(k: number): number {
-  const T = k / 1236.85;
-  const T2 = T * T;
-  const T3 = T2 * T;
-  const T4 = T3 * T;
-  const rad = Math.PI / 180;
-  const jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T2 - 0.000000150 * T3 + 0.00000000073 * T4;
-  const E = 1 - 0.002516 * T - 0.0000074 * T2;
-  const M = (2.5534 + 29.10535670 * k - 0.0000014 * T2 - 0.00000011 * T3) * rad;
-  const Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T3 - 0.000000058 * T4) * rad;
-  const F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4) * rad;
-  const O = (124.7746 - 1.56375588 * k + 0.0020672 * T2 + 0.00000215 * T3) * rad;
-  const q = Math.round(((((k % 1) + 1) % 1) * 4)) % 4;
-  let corr = 0;
-  if (q === 0 || q === 2) {
-    const c1 = q === 0 ? -0.40720 : -0.40614;
-    const c2 = q === 0 ? 0.17241 : 0.17302;
-    const c3 = q === 0 ? 0.01608 : 0.01614;
-    const c4 = q === 0 ? 0.01039 : 0.01043;
-    const c5 = q === 0 ? 0.00739 : 0.00734;
-    const c6 = q === 0 ? -0.00514 : -0.00515;
-    const c7 = q === 0 ? 0.00208 : 0.00209;
-    corr = c1 * Math.sin(Mp) + c2 * E * Math.sin(M) + c3 * Math.sin(2 * Mp) + c4 * Math.sin(2 * F)
-      + c5 * E * Math.sin(Mp - M) + c6 * E * Math.sin(Mp + M) + c7 * E * E * Math.sin(2 * M)
-      - 0.00111 * Math.sin(Mp - 2 * F) - 0.00057 * Math.sin(Mp + 2 * F) + 0.00056 * E * Math.sin(2 * Mp + M)
-      - 0.00042 * Math.sin(3 * Mp) + 0.00042 * E * Math.sin(M + 2 * F) + 0.00038 * E * Math.sin(M - 2 * F)
-      - 0.00024 * E * Math.sin(2 * Mp - M) - 0.00017 * Math.sin(O);
-  } else {
-    corr = -0.62801 * Math.sin(Mp) + 0.17172 * E * Math.sin(M) - 0.01183 * E * Math.sin(Mp + M) + 0.00862 * Math.sin(2 * Mp)
-      + 0.00804 * Math.sin(2 * F) + 0.00454 * E * Math.sin(Mp - M) + 0.00204 * E * E * Math.sin(2 * M)
-      - 0.00180 * Math.sin(Mp - 2 * F) - 0.00070 * Math.sin(Mp + 2 * F) - 0.00040 * Math.sin(3 * Mp)
-      - 0.00034 * E * Math.sin(2 * Mp - M) + 0.00032 * E * Math.sin(M + 2 * F) + 0.00032 * E * Math.sin(M - 2 * F)
-      - 0.00028 * E * E * Math.sin(Mp + 2 * M) + 0.00027 * E * Math.sin(2 * Mp + M) - 0.00017 * Math.sin(O);
-    const W = 0.00306 - 0.00038 * E * Math.cos(M) + 0.00026 * Math.cos(Mp) - 0.00002 * Math.cos(Mp - M)
-      + 0.00002 * Math.cos(Mp + M) + 0.00002 * Math.cos(2 * F);
-    corr += q === 1 ? W : -W;
-  }
-  const utcMs = (jde + corr - 69 / 86400 - 2440587.5) * DAY_MS;
-  return Math.floor(utcMs / DAY_MS) * DAY_MS;
+  return Math.floor(lunarPhaseExactUtcMs(k) / DAY_MS) * DAY_MS;
 }
 
 const PHASE_META: ReadonlyArray<{ readonly kind: LunarPhaseKind; readonly glyph: string; readonly prefix: string }> = [
@@ -724,10 +687,12 @@ export function computeMatrixData(mode: CalendarSystem, loc: MatrixLocation = "b
       milestone,
     });
   }
+  const maxLbl = loc === "null" ? "Equatorial Sea Temp Peak" : "Thermal Max (+35d lag)";
+  const minLbl = loc === "null" ? "Equatorial Sea Temp Trough" : "Thermal Min (+33d lag)";
   const maxCell = cellMap.get(thMaxIso);
-  if (maxCell) maxCell.milestone = maxCell.milestone ? `${maxCell.milestone} · Thermal Max` : "Thermal Max (+35d lag)";
+  if (maxCell) maxCell.milestone = maxCell.milestone ? `${maxCell.milestone} · ${maxLbl}` : maxLbl;
   const minCell = cellMap.get(thMinIso);
-  if (minCell) minCell.milestone = minCell.milestone ? `${minCell.milestone} · Thermal Min` : "Thermal Min (+33d lag)";
+  if (minCell) minCell.milestone = minCell.milestone ? `${minCell.milestone} · ${minLbl}` : minLbl;
 
   const rows: MatrixRow[] = [];
   if (isHec) {

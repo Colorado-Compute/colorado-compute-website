@@ -131,7 +131,8 @@ if (root) {
       sw.style.background = r.color;
       const txt = document.createElement("span");
       txt.textContent = r.label;
-      lbl.append(sw, txt);
+      lbl.appendChild(sw);
+      lbl.appendChild(txt);
       row.appendChild(lbl);
 
       for (let c = 1; c <= 32; c++) {
@@ -155,7 +156,9 @@ if (root) {
         }
         btn.textContent = layers.moons && cell.glyph ? cell.glyph : String(cell.dayNum);
         const info = `${cell.lunarLabel}, ${cell.hecCompact} (${cell.iso}) | ${fmtDur(cell.dayLenHours)} | ${cell.tempC.toFixed(1)}C | Tide ${cell.tide.toFixed(2)}x | Geo ${cell.geoPct}%`;
-        btn.title = cell.milestone ? `${info} | ${cell.milestone}` : info;
+        const fullInfo = cell.milestone ? `${info} | ${cell.milestone}` : info;
+        btn.title = fullInfo;
+        btn.setAttribute("aria-label", fullInfo);
         btn.addEventListener("click", () => {
           if (dateInput) dateInput.value = cell.iso;
           updateCalendar(cell.iso);
@@ -213,7 +216,10 @@ if (root) {
   });
 
   dateInput?.addEventListener("input", () => {
-    if (dateInput.value) updateCalendar(dateInput.value);
+    if (dateInput.value) {
+      updateCalendar(dateInput.value);
+      renderMatrix();
+    }
   });
 
   presetBtns.forEach((btn) => {
