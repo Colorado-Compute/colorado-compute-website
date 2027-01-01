@@ -5,6 +5,7 @@ import {
   QUANTUM_BESIDE,
   SOLAR_SCENARIOS,
   toColoradoSolar,
+  toHoloceneEarth,
 } from "../../src/lib/compute_hub";
 
 describe("compute hub ladder and scenarios", () => {
@@ -27,7 +28,56 @@ describe("compute hub ladder and scenarios", () => {
   });
 });
 
-describe("50-week Colorado Solar Calendar converter", () => {
+describe("Holocene Earth Calendar converter", () => {
+  it("anchors 2026-03-20 as Dawn 1, 11726 (Seed 2)", () => {
+    const res = toHoloceneEarth("2026-03-20");
+    expect(res.holoceneYear).toBe(11726);
+    expect(res.dayOfYear).toBe(1);
+    expect(res.monthName).toBe("Dawn");
+    expect(res.dayInMonth).toBe(1);
+    expect(res.lunarDayLabel).toBe("Seed 2");
+    expect(res.isCardinal).toBe(true);
+  });
+
+  it("locks Summer Solstice, Autumn Equinox, and Winter Solstice to Day 1", () => {
+    const su = toHoloceneEarth("2026-06-21");
+    expect(su.monthName).toBe("Zenith");
+    expect(su.dayInMonth).toBe(1);
+    expect(su.lunarDayLabel).toBe("First");
+    const au = toHoloceneEarth("2026-09-22");
+    expect(au.monthName).toBe("Balance");
+    expect(au.dayInMonth).toBe(1);
+    expect(au.lunarDayLabel).toBe("Glow 4");
+    const wi = toHoloceneEarth("2026-12-21");
+    expect(wi.monthName).toBe("Core");
+    expect(wi.dayInMonth).toBe(1);
+    expect(wi.lunarDayLabel).toBe("Glow 5");
+  });
+
+  it("maps 2026-12-31 accurately to Still 1, Core 11, 11726", () => {
+    const res = toHoloceneEarth("2026-12-31");
+    expect(res.dayOfYear).toBe(287);
+    expect(res.monthName).toBe("Core");
+    expect(res.dayInMonth).toBe(11);
+    expect(res.lunarDayLabel).toBe("Still 1");
+    expect(res.formattedFull).toBe("Still 1, Core 11, 11726");
+  });
+
+  it("handles 2028 leap year (11728) with 366 days and Spark 30", () => {
+    const start = toHoloceneEarth("2028-03-19");
+    expect(start.holoceneYear).toBe(11728);
+    expect(start.yearLength).toBe(366);
+    expect(start.monthName).toBe("Dawn");
+    expect(start.dayInMonth).toBe(1);
+    const end = toHoloceneEarth("2029-03-19");
+    expect(end.holoceneYear).toBe(11728);
+    expect(end.dayOfYear).toBe(366);
+    expect(end.monthName).toBe("Spark");
+    expect(end.dayInMonth).toBe(30);
+  });
+});
+
+describe("legacy 50-week Colorado Solar Calendar converter", () => {
   it("anchors 2026-03-20 as Day 1, M01 Spring 1, Monday Workday 1", () => {
     const res = toColoradoSolar("2026-03-20");
     expect(res.dayOfYear).toBe(1);

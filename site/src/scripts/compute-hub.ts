@@ -4,7 +4,8 @@ import {
   COMPUTE_LADDER,
   QUANTUM_BESIDE,
   SOLAR_SCENARIOS,
-  toColoradoSolar,
+  toHoloceneEarth,
+  type CalendarSystem,
 } from "../lib/compute_hub";
 
 const root = document.querySelector<HTMLElement>("[data-compute-hub]");
@@ -86,35 +87,53 @@ if (root) {
     btn.addEventListener("click", () => selectScenario(btn.dataset.stackId ?? "base"));
   });
 
-  // 3. 50-Week Solar Calendar Date Converter
+  // 3. Holocene Earth Calendar (default Light Side) / Roman Empire Calendar (opt-in Dark Side)
+  const calBox = root.querySelector<HTMLElement>("[data-cal-box]");
   const dateInput = root.querySelector<HTMLInputElement>("[data-solar-date]");
   const presetBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-solar-preset]"));
+  const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cal-mode]"));
   const outDoy = root.querySelector<HTMLElement>("[data-solar-doy]");
   const outBlock = root.querySelector<HTMLElement>("[data-solar-block]");
   const outWeek = root.querySelector<HTMLElement>("[data-solar-week]");
   const outStatus = root.querySelector<HTMLElement>("[data-solar-status]");
   const outNote = root.querySelector<HTMLElement>("[data-solar-note]");
+  let calMode: CalendarSystem = "holocene";
+
+  function applyCalMode(mode: CalendarSystem) {
+    calMode = mode;
+    if (calBox) calBox.setAttribute("data-cal-system", mode);
+    modeBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.calMode === mode));
+    });
+    if (dateInput?.value) updateCalendar(dateInput.value);
+  }
 
   function updateCalendar(iso: string) {
     try {
-      const conv = toColoradoSolar(iso);
-      if (outDoy) outDoy.textContent = `Day ${conv.dayOfYear}`;
-      if (outBlock) {
-        outBlock.textContent = conv.isBreak
-          ? `${conv.blockName} · Day ${conv.dayInBlock}`
-          : `${conv.blockName} · Day ${conv.dayInBlock}`;
+      const conv = toHoloceneEarth(iso);
+      if (calMode === "holocene") {
+        if (outDoy) outDoy.textContent = `${conv.monthName} ${conv.dayInMonth}, ${conv.holoceneYear}`;
+        if (outBlock) outBlock.textContent = `${conv.quarterName} (Day ${conv.dayOfYear}/${conv.yearLength})`;
+        if (outWeek) outWeek.textContent = `${conv.lunarGlyph} ${conv.lunarDayLabel}`;
+        if (outStatus) outStatus.textContent = `${conv.solarArcDeg.toFixed(1)} deg solar arc`;
+        if (outNote) outNote.textContent = conv.note;
+      } else {
+        if (outDoy) outDoy.textContent = conv.romanLabel;
+        if (outBlock) outBlock.textContent = `ISO ${conv.isoDate}`;
+        if (outWeek) outWeek.textContent = `Holocene Earth: ${conv.formattedCompact}`;
+        if (outStatus) outStatus.textContent = "Legacy Roman Empire Grid";
+        if (outNote) outNote.textContent = "Compatibility mode anchored to 153 BCE Jan 1 consul shift. Switch back to Holocene Earth for solstice-locked dates.";
       }
-      if (outWeek) {
-        outWeek.textContent = conv.weekInMonth
-          ? `Week ${conv.weekInMonth} · ${conv.dayOfWeekLabel}`
-          : conv.dayOfWeekLabel;
-      }
-      if (outStatus) outStatus.textContent = conv.workStatus;
-      if (outNote) outNote.textContent = conv.note;
     } catch {
-      if (outNote) outNote.textContent = "Enter a valid calendar date such as 2026-12-01.";
+      if (outNote) outNote.textContent = "Enter a valid calendar date such as 2026-12-31.";
     }
   }
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyCalMode(btn.dataset.calMode === "roman" ? "roman" : "holocene");
+    });
+  });
 
   dateInput?.addEventListener("input", () => {
     if (dateInput.value) updateCalendar(dateInput.value);
@@ -122,7 +141,7 @@ if (root) {
 
   presetBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const val = btn.dataset.solarPreset ?? "2026-12-01";
+      const val = btn.dataset.solarPreset ?? "2026-12-31";
       if (dateInput) dateInput.value = val;
       updateCalendar(val);
     });
