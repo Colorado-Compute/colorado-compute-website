@@ -5,15 +5,15 @@ import {
   COMPUTE_LADDER,
   QUANTUM_BESIDE,
   SOLAR_SCENARIOS,
-  toColoradoSolar,
+  toHoloceneEarth,
 } from "../lib/compute_hub";
 
 const description =
-  "Explore the five-rung Colorado Compute Ladder, interactive solar and geothermal campus models, and the 50-week Colorado Solar Calendar.";
+  "Explore the five-rung Colorado Compute Ladder, interactive solar and geothermal campus models, and the Holocene Earth Calendar.";
 
 const defaultRung = COMPUTE_LADDER[2]; // Solar computer (2027 Flagship)
 const defaultScenario = SOLAR_SCENARIOS[1]; // Base $56M
-const defaultSolar = toColoradoSolar("2026-12-01");
+const defaultHec = toHoloceneEarth("2026-12-31");
 ---
 
 <BaseLayout title="Compute" description={description}>
@@ -183,45 +183,70 @@ const defaultSolar = toColoradoSolar("2026-12-01");
     </section>
 
     <section class="section container" aria-labelledby="solar-cal-heading">
-      <p class="eyebrow">Locked open-source specification · 50 weeks + 15 holidays</p>
-      <h2 id="solar-cal-heading">Convert any date to the Colorado Solar Calendar.</h2>
+      <p class="eyebrow">Locked open-source specification · 12 solar arcs + synodic lunar days</p>
+      <h2 id="solar-cal-heading">Convert any date to the Holocene Earth Calendar.</h2>
       <p class="container-text ch-intro">
-        Every month starts Monday on a 4-on, 3-off schedule anchored to Spring Equinox on 105°W.
+        Four hemisphere-neutral quarters locked to the global UTC Northward Equinox with Pure Kepler Wave months and real moon phases.
       </p>
 
-      <div class="card ch-cal-box">
+      <div class="card ch-cal-box" data-cal-box data-cal-system="holocene">
         <div class="ch-cal-controls">
-          <label class="ch-label" for="solar-date-input">Pick a Gregorian date</label>
+          <div class="ch-cal-mode-bar" role="group" aria-label="Calendar system">
+            <button type="button" class="ch-mode-btn ch-mode-hec" data-cal-mode="holocene" aria-pressed="true">Holocene Earth</button>
+            <button type="button" class="ch-mode-btn ch-mode-rec" data-cal-mode="roman" aria-pressed="false">Roman Empire</button>
+          </div>
+          <label class="ch-label" for="solar-date-input">Pick a date</label>
           <div class="ch-cal-row">
-            <input id="solar-date-input" data-solar-date type="date" value="2026-12-01" />
-            <div class="ch-chip-row" role="group" aria-label="Sample solar dates">
-              <button type="button" class="ch-chip" data-solar-preset="2026-03-20">Spring Equinox</button>
-              <button type="button" class="ch-chip" data-solar-preset="2026-12-01">Dec 1 (Day 257)</button>
-              <button type="button" class="ch-chip" data-solar-preset="2026-12-15">Winter Holiday</button>
-              <button type="button" class="ch-chip" data-solar-preset="2027-03-15">Spring Renewal</button>
+            <input id="solar-date-input" data-solar-date type="date" value="2026-12-31" />
+            <div class="ch-chip-row" role="group" aria-label="Sample Holocene Earth dates">
+              <button type="button" class="ch-chip" data-solar-preset="2026-03-20">Monena 1 (Equinox)</button>
+              <button type="button" class="ch-chip" data-solar-preset="2026-06-20">Tetrena 1 (Aphelion 32d)</button>
+              <button type="button" class="ch-chip" data-solar-preset="2026-12-21">Decena 1 (Sgr A*)</button>
+              <button type="button" class="ch-chip" data-solar-preset="2026-12-31">Still 1, Decena 11</button>
+              <button type="button" class="ch-chip" data-solar-preset="2027-01-01">Still 2, Decena 12</button>
             </div>
           </div>
         </div>
 
         <div class="ch-cal-readout" aria-live="polite">
           <div class="ch-cal-metric">
-            <span class="source-line">Solar Day</span>
-            <strong data-solar-doy>Day {defaultSolar.dayOfYear}</strong>
+            <span class="source-line">Date</span>
+            <strong data-solar-doy>{defaultHec.monthName} {defaultHec.dayInMonth}, {defaultHec.holoceneYear}</strong>
           </div>
           <div class="ch-cal-metric">
-            <span class="source-line">Month / Holiday</span>
-            <strong data-solar-block>{defaultSolar.blockName} · Day {defaultSolar.dayInBlock}</strong>
+            <span class="source-line" data-lbl-block>Quarter / Orbital</span>
+            <strong data-solar-block>{defaultHec.quarterName} (Day {defaultHec.dayOfYear}/{defaultHec.yearLength})</strong>
           </div>
           <div class="ch-cal-metric">
-            <span class="source-line">Week &amp; Day</span>
-            <strong data-solar-week>Week {defaultSolar.weekInMonth} · {defaultSolar.dayOfWeekLabel}</strong>
+            <span class="source-line" data-lbl-week>Lunar Day</span>
+            <strong data-solar-week>{defaultHec.lunarGlyph} {defaultHec.lunarDayLabel}</strong>
           </div>
           <div class="ch-cal-metric">
-            <span class="source-line">Work Cadence</span>
-            <strong data-solar-status>{defaultSolar.workStatus}</strong>
+            <span class="source-line" data-lbl-status>Mean Solar Arc</span>
+            <strong data-solar-status>{defaultHec.solarArcDeg.toFixed(1)} deg solar arc</strong>
           </div>
         </div>
-        <p class="caption" data-solar-note>{defaultSolar.note}</p>
+        <p class="caption" data-solar-note>{defaultHec.note}</p>
+
+        <div class="ch-matrix-wrap">
+          <div class="ch-matrix-bar" role="group" aria-label="Physical layer overlays">
+            <button type="button" class="ch-layer-btn" data-layer-tog="moons" aria-pressed="true">Moons</button>
+            <button type="button" class="ch-layer-btn" data-layer-tog="forces" aria-pressed="true">Forces</button>
+            <button type="button" class="ch-layer-btn" data-layer-tog="moonlight" aria-pressed="true">Moonlight (5d)</button>
+            <button type="button" class="ch-layer-btn" data-layer-tog="geo" aria-pressed="true">Geo</button>
+            <span class="ch-loc-group" role="group" aria-label="Reference latitude">
+              <button type="button" class="ch-layer-btn" data-cal-loc="boulder" aria-pressed="true" title="Boulder, CO (40.0 deg N, 105.3 deg W)">Boulder</button>
+              <button type="button" class="ch-layer-btn" data-cal-loc="null" aria-pressed="false" title="Null Island (0.0 deg N, 0.0 deg E, NOAA Station 13010 Soul)">Null Island</button>
+            </span>
+          </div>
+          <p class="source-line" data-matrix-heading>Holocene Earth 11,726 (Pure Kepler Wave) | Boulder (40.0 deg N, 105.3 deg W)</p>
+          <div class="ch-matrix-scroll">
+            <div class="ch-matrix-grid" data-cal-matrix></div>
+          </div>
+          <p class="source-line ch-matrix-legend">
+            ○ New · ◐ First · ● Full · ◑ Last (Meeus Ch. 49) · Orange border: Force / King Tide · Gold wash: Moonlight (5d) · Blue bottom bar: Geo equinox
+          </p>
+        </div>
       </div>
     </section>
 
@@ -384,7 +409,13 @@ const defaultSolar = toColoradoSolar("2026-12-01");
   .ch-dl dt { font-weight: 700; color: var(--color-ink); }
   .ch-dl dd { color: var(--color-stone); text-align: right; }
 
-  .ch-cal-box { padding: var(--space-5); display: grid; gap: var(--space-4); }
+  .ch-cal-box { color-scheme: only light; padding: var(--space-5); display: grid; gap: var(--space-4); background: #FFFFFF; border: 1px solid #00197028; color: #001970; }
+  .ch-cal-box[data-cal-system="holocene"] { background: #FAF3DD; border-color: #9E8107; }
+  .ch-cal-box[data-cal-system="roman"] { background: #FEEFEF; border-color: #DE565D; }
+  .ch-cal-mode-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 8px; background: #FFFFFF; border: 1px solid #D8DEEA; margin-block-end: var(--space-3); }
+  .ch-mode-btn { min-height: 44px; padding: 0 var(--space-3); border-radius: 6px; border: 1px solid transparent; background: transparent; color: #001970; font-size: var(--text-caption); font-weight: 700; cursor: pointer; }
+  .ch-mode-hec[aria-pressed="true"] { background: #FFD100; border-color: #001970; color: #001970; }
+  .ch-mode-rec[aria-pressed="true"] { background: #C3002F; border-color: #C3002F; color: #FFFFFF; }
   .ch-label { display: block; font-size: var(--text-subhead); font-weight: 700; margin-block-end: var(--space-2); }
   .ch-cal-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
   .ch-cal-row input[type="date"] {
@@ -398,6 +429,25 @@ const defaultSolar = toColoradoSolar("2026-12-01");
   .ch-cal-row .ch-chip-row { margin-block-end: 0; }
   .ch-cal-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-3); }
   .ch-cal-metric { padding: var(--space-3); border-radius: 6px; background: var(--color-paper); border: 1px solid var(--color-mist); display: flex; flex-direction: column; gap: 4px; }
+  .ch-matrix-wrap { display: grid; gap: var(--space-2); border-top: 1px solid #D8DEEA; padding-block-start: var(--space-3); }
+  .ch-matrix-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ch-loc-group { display: inline-flex; gap: 4px; margin-inline-start: auto; }
+  .ch-layer-btn { min-height: 36px; padding: 0 10px; border-radius: 6px; border: 1px solid #D8DEEA; background: #FFFFFF; color: #001970; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .ch-layer-btn[aria-pressed="true"] { background: #001970; border-color: #001970; color: #FFFFFF; }
+  .ch-matrix-scroll { overflow-x: auto; width: 100%; }
+  .ch-matrix-grid { min-width: 720px; display: grid; gap: 3px; }
+  .ch-matrix-row { display: grid; grid-template-columns: 74px repeat(32, minmax(0, 1fr)); gap: 2px; align-items: center; }
+  .ch-matrix-row.q-gap { margin-block-start: 6px; }
+  .ch-matrix-lbl { font-size: 12px; font-family: ui-monospace, monospace; font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap; color: #001970; }
+  .ch-matrix-swatch { width: 5px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+  .ch-matrix-cell { height: 22px; padding: 0; border-radius: 3px; border: 1px solid #D8DEEA; background: #FFFFFF; color: #001970; font-size: 12px; line-height: 1; font-family: ui-monospace, monospace; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .ch-matrix-cell.is-moonlight { background: #FAF3DD; border-color: #D9A400; }
+  .ch-matrix-cell.is-day32 { background: #FAF3DD; border-color: #9E8107; font-weight: 700; }
+  .ch-matrix-cell.is-force { border: 1.5px solid #C86A1B; font-weight: 700; }
+  .ch-matrix-cell.is-geo { box-shadow: inset 0 -3px 0 #0568A4; }
+  .ch-matrix-cell.is-sel { border: 2px solid #001970; font-weight: 700; }
+  .ch-matrix-cell.is-roman-sel { border: 2px solid #C3002F; font-weight: 700; }
+  .ch-matrix-legend { font-size: 12px; }
 
   .ch-quest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-4); margin-block-start: var(--space-4); }
   .ch-quest {

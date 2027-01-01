@@ -12,9 +12,17 @@ test("compute hub updates ladder XP, solar capital stack, and solar calendar", a
   await page.locator('[data-stack-id="high"]').click();
   await expect(page.locator("[data-stack-total]")).toHaveText("$93.00M");
 
-  await page.locator('[data-solar-preset="2026-12-15"]').click();
-  await expect(page.locator("[data-solar-doy]")).toHaveText("Day 271");
-  await expect(page.locator("[data-solar-block]")).toContainText("Winter Solstice Holiday");
+  await page.locator('[data-solar-preset="2026-03-20"]').click();
+  await expect(page.locator("[data-solar-doy]")).toHaveText("Monena 1, 11726");
+  await expect(page.locator("[data-solar-block]")).toContainText("Q1 Northward (Day 1/365)");
+
+  await page.locator('[data-solar-preset="2026-12-31"]').click();
+  await expect(page.locator("[data-solar-doy]")).toHaveText("Decena 11, 11726");
+  await expect(page.locator("[data-solar-week]")).toContainText("Still 1");
+
+  await page.locator('[data-cal-mode="roman"]').click();
+  await expect(page.locator("[data-solar-doy]")).toHaveText("Dec 31, 2026");
+  await expect(page.locator("[data-lbl-block]")).toHaveText("ISO Date");
 });
 
 test("alliance hub keeps corridor SVG labels unclipped and updates charter state", async ({
