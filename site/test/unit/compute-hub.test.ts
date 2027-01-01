@@ -4,6 +4,7 @@ import {
   COMPUTE_LADDER,
   QUANTUM_BESIDE,
   SOLAR_SCENARIOS,
+  computeMatrixData,
   toColoradoSolar,
   toHoloceneEarth,
 } from "../../src/lib/compute_hub";
@@ -99,6 +100,27 @@ describe("Holocene Earth Calendar v2 converter (Pure Kepler Wave, Global UTC)", 
     expect(end.monthLength).toBe(30);
     expect(end.dayInMonth).toBe(30);
     expect(end.lunarDayLabel).toBe("Still 2");
+  });
+
+  it("computes verified 12x32 physical matrix for Holocene 11726, Null Island, and Roman 2027", () => {
+    const hec = computeMatrixData("holocene", "boulder");
+    expect(hec.rows).toHaveLength(12);
+    expect(hec.rows[3].days).toBe(32);
+    expect(hec.rows[9].days).toBe(29);
+    expect(hec.brightEveCount).toBe(62);
+    expect(hec.geoPeakCount).toBeGreaterThan(100);
+    const aug28 = hec.rows[5].cells.find((c) => c.iso === "2026-08-28");
+    expect(aug28?.milestone).toContain("93%");
+
+    const nullIs = computeMatrixData("holocene", "null");
+    expect(nullIs.subtitle).toContain("Station 13010 Soul");
+    expect(nullIs.rows[0].cells[0].dayLenHours).toBeCloseTo(12.11, 1);
+
+    const rec = computeMatrixData("roman", "boulder");
+    expect(rec.title).toContain("2027");
+    expect(rec.rows.reduce((s, r) => s + r.days, 0)).toBe(365);
+    const aug2 = rec.rows[7].cells.find((c) => c.iso === "2027-08-02");
+    expect(aug2?.milestone).toContain("Total Solar Eclipse");
   });
 });
 

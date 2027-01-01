@@ -4,8 +4,10 @@ import {
   COMPUTE_LADDER,
   QUANTUM_BESIDE,
   SOLAR_SCENARIOS,
+  computeMatrixData,
   toHoloceneEarth,
   type CalendarSystem,
+  type MatrixLocation,
 } from "../lib/compute_hub";
 
 const root = document.querySelector<HTMLElement>("[data-compute-hub]");
@@ -100,7 +102,71 @@ if (root) {
   const lblBlock = root.querySelector<HTMLElement>("[data-lbl-block]");
   const lblWeek = root.querySelector<HTMLElement>("[data-lbl-week]");
   const lblStatus = root.querySelector<HTMLElement>("[data-lbl-status]");
+  const matrixHost = root.querySelector<HTMLElement>("[data-cal-matrix]");
+  const matrixHeading = root.querySelector<HTMLElement>("[data-matrix-heading]");
+  const layerBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-layer-tog]"));
+  const locBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cal-loc]"));
   let calMode: CalendarSystem = "holocene";
+  let calLoc: MatrixLocation = "boulder";
+  const layers = { moons: true, forces: true, moonlight: true, geo: true };
+
+  function fmtDur(h: number): string {
+    const t = Math.round(h * 60);
+    return `${Math.floor(t / 60)}h ${String(t % 60).padStart(2, "0")}m`;
+  }
+
+  function renderMatrix() {
+    if (!matrixHost) return;
+    const ds = computeMatrixData(calMode, calLoc);
+    if (matrixHeading) matrixHeading.textContent = `${ds.title} | ${ds.subtitle}`;
+    const frag = document.createDocumentFragment();
+    const selIso = dateInput?.value || "2026-12-31";
+    ds.rows.forEach((r, ri) => {
+      const row = document.createElement("div");
+      row.className = ri > 0 && ri % 3 === 0 ? "ch-matrix-row q-gap" : "ch-matrix-row";
+      const lbl = document.createElement("div");
+      lbl.className = "ch-matrix-lbl";
+      const sw = document.createElement("span");
+      sw.className = "ch-matrix-swatch";
+      sw.style.background = r.color;
+      const txt = document.createElement("span");
+      txt.textContent = r.label;
+      lbl.append(sw, txt);
+      row.appendChild(lbl);
+
+      for (let c = 1; c <= 32; c++) {
+        if (c > r.days) {
+          row.appendChild(document.createElement("div"));
+          continue;
+        }
+        const cell = r.cells[c - 1];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const cls = ["ch-matrix-cell"];
+        if (layers.moonlight && cell.brightEve) cls.push("is-moonlight");
+        if (calMode === "holocene" && cell.dayNum === 32) cls.push("is-day32");
+        if (layers.forces && cell.milestone) cls.push("is-force");
+        if (layers.geo && cell.isGeoPeak) cls.push("is-geo");
+        if (cell.iso === selIso) cls.push(calMode === "holocene" ? "is-sel" : "is-roman-sel");
+        btn.className = cls.join(" ");
+        if (cell.dayNum === 1 && r.card) {
+          btn.style.borderLeftWidth = "3px";
+          btn.style.borderLeftColor = r.color;
+        }
+        btn.textContent = layers.moons && cell.glyph ? cell.glyph : String(cell.dayNum);
+        const info = `${cell.lunarLabel}, ${cell.hecCompact} (${cell.iso}) | ${fmtDur(cell.dayLenHours)} | ${cell.tempC.toFixed(1)}C | Tide ${cell.tide.toFixed(2)}x | Geo ${cell.geoPct}%`;
+        btn.title = cell.milestone ? `${info} | ${cell.milestone}` : info;
+        btn.addEventListener("click", () => {
+          if (dateInput) dateInput.value = cell.iso;
+          updateCalendar(cell.iso);
+          renderMatrix();
+        });
+        row.appendChild(btn);
+      }
+      frag.appendChild(row);
+    });
+    matrixHost.replaceChildren(frag);
+  }
 
   function applyCalMode(mode: CalendarSystem) {
     calMode = mode;
@@ -112,6 +178,7 @@ if (root) {
     if (lblWeek) lblWeek.textContent = mode === "holocene" ? "Lunar Day" : "Holocene Earth";
     if (lblStatus) lblStatus.textContent = mode === "holocene" ? "Mean Solar Arc" : "System";
     if (dateInput?.value) updateCalendar(dateInput.value);
+    renderMatrix();
   }
 
   function updateCalendar(iso: string) {
@@ -154,6 +221,27 @@ if (root) {
       const val = btn.dataset.solarPreset ?? "2026-12-31";
       if (dateInput) dateInput.value = val;
       updateCalendar(val);
+      renderMatrix();
     });
   });
+
+  layerBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.layerTog as keyof typeof layers | undefined;
+      if (!key) return;
+      layers[key] = !layers[key];
+      btn.setAttribute("aria-pressed", String(layers[key]));
+      renderMatrix();
+    });
+  });
+
+  locBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      calLoc = btn.dataset.calLoc === "null" ? "null" : "boulder";
+      locBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.calLoc === calLoc)));
+      renderMatrix();
+    });
+  });
+
+  renderMatrix();
 }

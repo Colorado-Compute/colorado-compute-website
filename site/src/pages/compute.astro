@@ -200,9 +200,10 @@ const defaultHec = toHoloceneEarth("2026-12-31");
             <input id="solar-date-input" data-solar-date type="date" value="2026-12-31" />
             <div class="ch-chip-row" role="group" aria-label="Sample Holocene Earth dates">
               <button type="button" class="ch-chip" data-solar-preset="2026-03-20">Monena 1 (Equinox)</button>
-              <button type="button" class="ch-chip" data-solar-preset="2026-06-20">Tetrena 1 (North Solstice)</button>
+              <button type="button" class="ch-chip" data-solar-preset="2026-06-20">Tetrena 1 (Aphelion 32d)</button>
               <button type="button" class="ch-chip" data-solar-preset="2026-12-21">Decena 1 (Sgr A*)</button>
               <button type="button" class="ch-chip" data-solar-preset="2026-12-31">Still 1, Decena 11</button>
+              <button type="button" class="ch-chip" data-solar-preset="2027-01-01">Still 2, Decena 12</button>
             </div>
           </div>
         </div>
@@ -226,6 +227,26 @@ const defaultHec = toHoloceneEarth("2026-12-31");
           </div>
         </div>
         <p class="caption" data-solar-note>{defaultHec.note}</p>
+
+        <div class="ch-matrix-wrap">
+          <div class="ch-matrix-bar" role="group" aria-label="Physical layer overlays">
+            <button type="button" class="ch-layer-btn" data-layer-tog="moons" aria-pressed="true">Moons</button>
+            <button type="button" class="ch-layer-btn" data-layer-tog="forces" aria-pressed="true">Forces</button>
+            <button type="button" class="ch-layer-btn" data-layer-tog="moonlight" aria-pressed="true">Moonlight (5d)</button>
+            <button type="button" class="ch-layer-btn" data-layer-tog="geo" aria-pressed="true">Geo</button>
+            <span class="ch-loc-group" role="group" aria-label="Reference latitude">
+              <button type="button" class="ch-layer-btn" data-cal-loc="boulder" aria-pressed="true" title="Boulder, CO (40.0 deg N, 105.3 deg W)">Boulder</button>
+              <button type="button" class="ch-layer-btn" data-cal-loc="null" aria-pressed="false" title="Null Island (0.0 deg N, 0.0 deg E, NOAA Station 13010 Soul)">Null Island</button>
+            </span>
+          </div>
+          <p class="source-line" data-matrix-heading>Holocene Earth 11,726 (Pure Kepler Wave) | Boulder (40.0 deg N, 105.3 deg W)</p>
+          <div class="ch-matrix-scroll">
+            <div class="ch-matrix-grid" data-cal-matrix></div>
+          </div>
+          <p class="source-line ch-matrix-legend">
+            ○ New · ◐ First · ● Full · ◑ Last (Meeus Ch. 49) · Orange border: Force / King Tide · Gold wash: Moonlight (5d) · Blue bottom bar: Geo equinox
+          </p>
+        </div>
       </div>
     </section>
 
@@ -408,6 +429,25 @@ const defaultHec = toHoloceneEarth("2026-12-31");
   .ch-cal-row .ch-chip-row { margin-block-end: 0; }
   .ch-cal-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-3); }
   .ch-cal-metric { padding: var(--space-3); border-radius: 6px; background: var(--color-paper); border: 1px solid var(--color-mist); display: flex; flex-direction: column; gap: 4px; }
+  .ch-matrix-wrap { display: grid; gap: var(--space-2); border-top: 1px solid #D8DEEA; padding-block-start: var(--space-3); }
+  .ch-matrix-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ch-loc-group { display: inline-flex; gap: 4px; margin-inline-start: auto; }
+  .ch-layer-btn { min-height: 36px; padding: 0 10px; border-radius: 6px; border: 1px solid #D8DEEA; background: #FFFFFF; color: #001970; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .ch-layer-btn[aria-pressed="true"] { background: #001970; border-color: #001970; color: #FFFFFF; }
+  .ch-matrix-scroll { overflow-x: auto; width: 100%; }
+  .ch-matrix-grid { min-width: 720px; display: grid; gap: 3px; }
+  .ch-matrix-row { display: grid; grid-template-columns: 74px repeat(32, minmax(0, 1fr)); gap: 2px; align-items: center; }
+  .ch-matrix-row.q-gap { margin-block-start: 6px; }
+  .ch-matrix-lbl { font-size: 12px; font-family: ui-monospace, monospace; font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap; color: #001970; }
+  .ch-matrix-swatch { width: 5px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+  .ch-matrix-cell { height: 22px; padding: 0; border-radius: 3px; border: 1px solid #D8DEEA; background: #FFFFFF; color: #001970; font-size: 12px; line-height: 1; font-family: ui-monospace, monospace; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .ch-matrix-cell.is-moonlight { background: #FAF3DD; border-color: #D9A400; }
+  .ch-matrix-cell.is-day32 { background: #FAF3DD; border-color: #9E8107; font-weight: 700; }
+  .ch-matrix-cell.is-force { border: 1.5px solid #C86A1B; font-weight: 700; }
+  .ch-matrix-cell.is-geo { box-shadow: inset 0 -3px 0 #0568A4; }
+  .ch-matrix-cell.is-sel { border: 2px solid #001970; font-weight: 700; }
+  .ch-matrix-cell.is-roman-sel { border: 2px solid #C3002F; font-weight: 700; }
+  .ch-matrix-legend { font-size: 12px; }
 
   .ch-quest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-4); margin-block-start: var(--space-4); }
   .ch-quest {
