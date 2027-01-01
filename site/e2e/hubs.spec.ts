@@ -14,7 +14,7 @@ test("compute hub updates ladder XP, solar capital stack, and solar calendar", a
 
   await page.locator('[data-solar-preset="2026-03-20"]').click();
   await expect(page.locator("[data-solar-doy]")).toHaveText("Monena 1, 11726");
-  await expect(page.locator("[data-solar-block]")).toContainText("Q1 Spring (Day 1/365)");
+  await expect(page.locator("[data-solar-block]")).toContainText("Q1 Northward (Day 1/365)");
 
   await page.locator('[data-solar-preset="2026-12-31"]').click();
   await expect(page.locator("[data-solar-doy]")).toHaveText("Decena 11, 11726");

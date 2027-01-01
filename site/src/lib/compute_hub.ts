@@ -287,8 +287,8 @@ export function toColoradoSolar(isoDate: string): SolarConversion {
   };
 }
 
-// Holocene Earth Calendar (HEC) canonical math (Jean Meeus Ch. 27 equinox + Ch. 49 lunar phases, 105W MST).
-const MST_OFFSET_MS = 7 * 3_600_000;
+// Holocene Earth Calendar (HEC v2) canonical math: Pure Kepler Wave, global UTC (0 deg), hemisphere-neutral labels.
+// Jean Meeus Ch. 27 Northward Equinox + Ch. 49 lunar phases.
 const DAY_MS = 86_400_000;
 
 const HEC_MONTHS: ReadonlyArray<{
@@ -299,18 +299,18 @@ const HEC_MONTHS: ReadonlyArray<{
   readonly arcDeg: number;
   readonly note: string;
 }> = [
-  { name: "Monena", quarter: 1, quarterName: "Q1 Spring", baseDays: 31, arcDeg: 0, note: "Vernal Equinox locks Monena 1 at 0 deg solar longitude." },
-  { name: "Dimena", quarter: 1, quarterName: "Q1 Spring", baseDays: 31, arcDeg: 30, note: "Rapid daylight climb across 30 to 60 deg." },
-  { name: "Trimena", quarter: 1, quarterName: "Q1 Spring", baseDays: 31, arcDeg: 60, note: "Peak spring photoperiod expansion." },
-  { name: "Tetrena", quarter: 2, quarterName: "Q2 Summer", baseDays: 31, arcDeg: 90, note: "Summer Solstice opens Tetrena (2026-06-21 = Tetrena 1; +/- 1d across 33yr cycle)." },
-  { name: "Pentena", quarter: 2, quarterName: "Q2 Summer", baseDays: 31, arcDeg: 120, note: "Peak continental thermal lag (~+35d after solstice)." },
-  { name: "Hexena", quarter: 2, quarterName: "Q2 Summer", baseDays: 31, arcDeg: 150, note: "Late summer warmth as daylight declines." },
-  { name: "Heptena", quarter: 3, quarterName: "Q3 Autumn", baseDays: 30, arcDeg: 180, note: "Autumn Equinox opens Heptena (2026-09-22 = Heptena 1; +/- 1d across 33yr cycle)." },
-  { name: "Octena", quarter: 3, quarterName: "Q3 Autumn", baseDays: 30, arcDeg: 210, note: "Rapid cooling and geomagnetic equinox tail." },
-  { name: "Ennena", quarter: 3, quarterName: "Q3 Autumn", baseDays: 30, arcDeg: 240, note: "Deepening evening darkness approaching winter solstice." },
-  { name: "Decena", quarter: 4, quarterName: "Q4 Winter", baseDays: 30, arcDeg: 270, note: "Winter Solstice opens Decena (2026-12-21 = Decena 1, Sgr A* axis; +/- 1d across 33yr cycle)." },
-  { name: "Hendena", quarter: 4, quarterName: "Q4 Winter", baseDays: 30, arcDeg: 300, note: "Peak continental winter cold (~+33d after solstice)." },
-  { name: "Dodena", quarter: 4, quarterName: "Q4 Winter", baseDays: 29, arcDeg: 330, note: "Final arc before the next Vernal Equinox (30d in leap years)." },
+  { name: "Monena", quarter: 1, quarterName: "Q1 Northward", baseDays: 30, arcDeg: 0, note: "Northward Equinox locks Monena 1 at 0 deg (31d in UTC leap years)." },
+  { name: "Dimena", quarter: 1, quarterName: "Q1 Northward", baseDays: 31, arcDeg: 30, note: "Slowing toward Aphelion across 30 to 60 deg." },
+  { name: "Trimena", quarter: 1, quarterName: "Q1 Northward", baseDays: 31, arcDeg: 60, note: "Approaching North Solstice." },
+  { name: "Tetrena", quarter: 2, quarterName: "Q2 North", baseDays: 32, arcDeg: 90, note: "North Solstice opens Tetrena (32d slowest Aphelion arc; +/- 1d across cycle)." },
+  { name: "Pentena", quarter: 2, quarterName: "Q2 North", baseDays: 31, arcDeg: 120, note: "Peak continental thermal lag (~+35d after solstice)." },
+  { name: "Hexena", quarter: 2, quarterName: "Q2 North", baseDays: 31, arcDeg: 150, note: "Accelerating toward Southward Equinox." },
+  { name: "Heptena", quarter: 3, quarterName: "Q3 Southward", baseDays: 30, arcDeg: 180, note: "Southward Equinox opens Heptena (+/- 1d across cycle)." },
+  { name: "Octena", quarter: 3, quarterName: "Q3 Southward", baseDays: 30, arcDeg: 210, note: "Peak geomagnetic equinox coupling tail." },
+  { name: "Ennena", quarter: 3, quarterName: "Q3 Southward", baseDays: 30, arcDeg: 240, note: "Approaching South Solstice." },
+  { name: "Decena", quarter: 4, quarterName: "Q4 South", baseDays: 29, arcDeg: 270, note: "South Solstice opens Decena (29d fastest Perihelion arc, Sgr A* axis; +/- 1d)." },
+  { name: "Hendena", quarter: 4, quarterName: "Q4 South", baseDays: 30, arcDeg: 300, note: "Peak continental thermal lag (~+33d after solstice)." },
+  { name: "Dodena", quarter: 4, quarterName: "Q4 South", baseDays: 30, arcDeg: 330, note: "Final 30d arc before the next Northward Equinox." },
 ];
 
 const ROMAN_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
@@ -326,7 +326,7 @@ const EQUINOX_TERMS: ReadonlyArray<readonly [number, number, number]> = [
   [12, 320.81, 34777.259], [9, 227.73, 1222.114], [8, 15.45, 16859.074],
 ];
 
-function vernalEquinoxMstMidnight(gregYear: number): number {
+function northwardEquinoxUtcMidnight(gregYear: number): number {
   const y = (gregYear - 2000) / 1000;
   const jde0 = 2451623.80984 + 365242.37404 * y + 0.05169 * y * y - 0.00411 * y * y * y - 0.00057 * y * y * y * y;
   const T = (jde0 - 2451545.0) / 36525.0;
@@ -336,10 +336,10 @@ function vernalEquinoxMstMidnight(gregYear: number): number {
   for (const [A, B, C] of EQUINOX_TERMS) S += A * Math.cos(((B + C * T) * Math.PI) / 180);
   const jdUtc = jde0 + (0.00001 * S) / dL - 69 / 86400;
   const utcMs = (jdUtc - 2440587.5) * DAY_MS;
-  return Math.floor((utcMs - MST_OFFSET_MS) / DAY_MS) * DAY_MS;
+  return Math.floor(utcMs / DAY_MS) * DAY_MS;
 }
 
-function lunarPhaseMstDayMs(k: number): number {
+function lunarPhaseUtcDayMs(k: number): number {
   const T = k / 1236.85;
   const T2 = T * T;
   const T3 = T2 * T;
@@ -377,7 +377,7 @@ function lunarPhaseMstDayMs(k: number): number {
     corr += q === 1 ? W : -W;
   }
   const utcMs = (jde + corr - 69 / 86400 - 2440587.5) * DAY_MS;
-  return Math.floor((utcMs - MST_OFFSET_MS) / DAY_MS) * DAY_MS;
+  return Math.floor(utcMs / DAY_MS) * DAY_MS;
 }
 
 const PHASE_META: ReadonlyArray<{ readonly kind: LunarPhaseKind; readonly glyph: string; readonly prefix: string }> = [
@@ -387,27 +387,27 @@ const PHASE_META: ReadonlyArray<{ readonly kind: LunarPhaseKind; readonly glyph:
   { kind: "Last", glyph: "◑", prefix: "Still" },
 ];
 
-/** Converts any Gregorian YYYY-MM-DD date to the locked Holocene Earth Calendar (105W MST). */
+/** Converts any Gregorian YYYY-MM-DD date to the locked Holocene Earth Calendar v2 (Global UTC). */
 export function toHoloceneEarth(isoDate: string): HoloceneEarthDate {
   const target = parseUtcDate(isoDate);
   const targetMs = target.getTime();
   const gYear = target.getUTCFullYear();
   let eqYear = gYear;
-  let eqStart = vernalEquinoxMstMidnight(eqYear);
+  let eqStart = northwardEquinoxUtcMidnight(eqYear);
   if (targetMs < eqStart) {
     eqYear = gYear - 1;
-    eqStart = vernalEquinoxMstMidnight(eqYear);
+    eqStart = northwardEquinoxUtcMidnight(eqYear);
   }
-  const nextEqStart = vernalEquinoxMstMidnight(eqYear + 1);
+  const nextEqStart = northwardEquinoxUtcMidnight(eqYear + 1);
   const yearLength = Math.round((nextEqStart - eqStart) / DAY_MS);
   const doy = Math.round((targetMs - eqStart) / DAY_MS) + 1;
   const holoceneYear = eqYear + 9700;
 
   let rem = doy;
   let mIdx = 0;
-  let mLen = 31;
+  let mLen = 30;
   for (let i = 0; i < HEC_MONTHS.length; i++) {
-    const len = i === 11 ? (yearLength >= 366 ? 30 : 29) : HEC_MONTHS[i].baseDays;
+    const len = i === 0 ? (yearLength >= 366 ? 31 : 30) : HEC_MONTHS[i].baseDays;
     if (rem <= len) {
       mIdx = i;
       mLen = len;
@@ -419,13 +419,13 @@ export function toHoloceneEarth(isoDate: string): HoloceneEarthDate {
   const dayInMonth = rem;
   const solarArcDeg = Number((meta.arcDeg + ((dayInMonth - 1) / mLen) * 30).toFixed(1)); // Linear arc estimate within 30 deg month
 
-  // Find latest exact lunar phase at or before targetMs (MST civil date).
+  // Find latest exact lunar phase at or before targetMs (global UTC civil date).
   const approxK = (targetMs / DAY_MS + 2440587.5 - 2451550.09766) / 29.530588861;
   const startStep = Math.floor(approxK * 4) - 2;
   let bestStep = startStep;
-  let bestMs = lunarPhaseMstDayMs(startStep / 4);
+  let bestMs = lunarPhaseUtcDayMs(startStep / 4);
   for (let step = startStep + 1; step <= startStep + 6; step++) {
-    const pMs = lunarPhaseMstDayMs(step / 4);
+    const pMs = lunarPhaseUtcDayMs(step / 4);
     if (pMs <= targetMs && pMs >= bestMs) {
       bestMs = pMs;
       bestStep = step;

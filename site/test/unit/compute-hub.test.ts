@@ -28,30 +28,45 @@ describe("compute hub ladder and scenarios", () => {
   });
 });
 
-describe("Holocene Earth Calendar converter", () => {
-  it("anchors 2026-03-20 as Monena 1, 11726 (Seed 2)", () => {
+describe("Holocene Earth Calendar v2 converter (Pure Kepler Wave, Global UTC)", () => {
+  it("anchors 2026-03-20 as Monena 1, 11726 (Seed 1)", () => {
     const res = toHoloceneEarth("2026-03-20");
     expect(res.holoceneYear).toBe(11726);
     expect(res.dayOfYear).toBe(1);
     expect(res.monthName).toBe("Monena");
+    expect(res.monthLength).toBe(30);
     expect(res.dayInMonth).toBe(1);
-    expect(res.lunarDayLabel).toBe("Seed 2");
+    expect(res.quarterName).toBe("Q1 Northward");
+    expect(res.lunarDayLabel).toBe("Seed 1");
     expect(res.isCardinal).toBe(true);
   });
 
-  it("lands Summer Solstice, Autumn Equinox, and Winter Solstice on Day 1 in 2026", () => {
-    const su = toHoloceneEarth("2026-06-21");
-    expect(su.monthName).toBe("Tetrena");
-    expect(su.dayInMonth).toBe(1);
-    expect(su.lunarDayLabel).toBe("First");
-    const au = toHoloceneEarth("2026-09-22");
-    expect(au.monthName).toBe("Heptena");
-    expect(au.dayInMonth).toBe(1);
-    expect(au.lunarDayLabel).toBe("Glow 4");
-    const wi = toHoloceneEarth("2026-12-21");
-    expect(wi.monthName).toBe("Decena");
-    expect(wi.dayInMonth).toBe(1);
-    expect(wi.lunarDayLabel).toBe("Glow 5");
+  it("maps Pure Kepler Wave quarters, Aphelion Tetrena 32, and Perihelion Decena 29", () => {
+    const prevEnd = toHoloceneEarth("2026-03-19");
+    expect(prevEnd.formattedFull).toBe("New, Dodena 30, 11725");
+    expect(prevEnd.monthLength).toBe(30);
+
+    const ns = toHoloceneEarth("2026-06-20");
+    expect(ns.monthName).toBe("Tetrena");
+    expect(ns.monthLength).toBe(32);
+    expect(ns.dayInMonth).toBe(1);
+    expect(ns.lunarDayLabel).toBe("Seed 5");
+
+    const t32 = toHoloceneEarth("2026-07-21");
+    expect(t32.monthName).toBe("Tetrena");
+    expect(t32.dayInMonth).toBe(32);
+    expect(t32.lunarDayLabel).toBe("First");
+
+    const se = toHoloceneEarth("2026-09-22");
+    expect(se.monthName).toBe("Heptena");
+    expect(se.dayInMonth).toBe(1);
+    expect(se.lunarDayLabel).toBe("Glow 4");
+
+    const ss = toHoloceneEarth("2026-12-21");
+    expect(ss.monthName).toBe("Decena");
+    expect(ss.monthLength).toBe(29);
+    expect(ss.dayInMonth).toBe(1);
+    expect(ss.lunarDayLabel).toBe("Glow 4");
   });
 
   it("maps 2026-12-31 accurately to Still 1, Decena 11, 11726", () => {
@@ -63,17 +78,27 @@ describe("Holocene Earth Calendar converter", () => {
     expect(res.formattedFull).toBe("Still 1, Decena 11, 11726");
   });
 
-  it("handles 2028 leap year (11728) with 366 days and Dodena 30", () => {
-    const start = toHoloceneEarth("2028-03-19");
-    expect(start.holoceneYear).toBe(11728);
+  it("handles UTC leap year 2027 (11727) with 366 days, Monena 31, and Dodena 30", () => {
+    const start = toHoloceneEarth("2027-03-20");
+    expect(start.holoceneYear).toBe(11727);
     expect(start.yearLength).toBe(366);
     expect(start.monthName).toBe("Monena");
+    expect(start.monthLength).toBe(31);
     expect(start.dayInMonth).toBe(1);
-    const end = toHoloceneEarth("2029-03-19");
-    expect(end.holoceneYear).toBe(11728);
+    expect(start.lunarDayLabel).toBe("Glow 5");
+
+    const leapDay = toHoloceneEarth("2027-04-19");
+    expect(leapDay.monthName).toBe("Monena");
+    expect(leapDay.dayInMonth).toBe(31);
+    expect(leapDay.dayOfYear).toBe(31);
+
+    const end = toHoloceneEarth("2028-03-19");
+    expect(end.holoceneYear).toBe(11727);
     expect(end.dayOfYear).toBe(366);
     expect(end.monthName).toBe("Dodena");
+    expect(end.monthLength).toBe(30);
     expect(end.dayInMonth).toBe(30);
+    expect(end.lunarDayLabel).toBe("Still 2");
   });
 });
 
