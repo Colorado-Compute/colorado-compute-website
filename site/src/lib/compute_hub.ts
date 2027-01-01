@@ -299,18 +299,18 @@ const HEC_MONTHS: ReadonlyArray<{
   readonly arcDeg: number;
   readonly note: string;
 }> = [
-  { name: "Dawn", quarter: 1, quarterName: "Q1 Spring", baseDays: 31, arcDeg: 0, note: "Vernal Equinox locks Dawn 1 at 0 deg solar longitude." },
-  { name: "Rise", quarter: 1, quarterName: "Q1 Spring", baseDays: 31, arcDeg: 30, note: "Rapid daylight climb across 30 to 60 deg." },
-  { name: "Bright", quarter: 1, quarterName: "Q1 Spring", baseDays: 31, arcDeg: 60, note: "Peak spring photoperiod expansion." },
-  { name: "Zenith", quarter: 2, quarterName: "Q2 Summer", baseDays: 31, arcDeg: 90, note: "Summer Solstice opens Zenith (2026-06-21 = Zenith 1; +/- 1d across 33yr cycle)." },
-  { name: "Blaze", quarter: 2, quarterName: "Q2 Summer", baseDays: 31, arcDeg: 120, note: "Peak continental thermal lag (~+35d after solstice)." },
-  { name: "Amber", quarter: 2, quarterName: "Q2 Summer", baseDays: 31, arcDeg: 150, note: "Late summer warmth as daylight declines." },
-  { name: "Balance", quarter: 3, quarterName: "Q3 Autumn", baseDays: 30, arcDeg: 180, note: "Autumn Equinox opens Balance (2026-09-22 = Balance 1; +/- 1d across 33yr cycle)." },
-  { name: "Ember", quarter: 3, quarterName: "Q3 Autumn", baseDays: 30, arcDeg: 210, note: "Rapid cooling and geomagnetic equinox tail." },
-  { name: "Twilight", quarter: 3, quarterName: "Q3 Autumn", baseDays: 30, arcDeg: 240, note: "Deepening evening darkness approaching winter solstice." },
-  { name: "Core", quarter: 4, quarterName: "Q4 Winter", baseDays: 30, arcDeg: 270, note: "Winter Solstice opens Core (2026-12-21 = Core 1, Sgr A* axis; +/- 1d across 33yr cycle)." },
-  { name: "Crystal", quarter: 4, quarterName: "Q4 Winter", baseDays: 30, arcDeg: 300, note: "Peak continental winter cold (~+33d after solstice)." },
-  { name: "Spark", quarter: 4, quarterName: "Q4 Winter", baseDays: 29, arcDeg: 330, note: "Final arc before the next Vernal Equinox (30d in leap years)." },
+  { name: "Monena", quarter: 1, quarterName: "Q1 Spring", baseDays: 31, arcDeg: 0, note: "Vernal Equinox locks Monena 1 at 0 deg solar longitude." },
+  { name: "Dimena", quarter: 1, quarterName: "Q1 Spring", baseDays: 31, arcDeg: 30, note: "Rapid daylight climb across 30 to 60 deg." },
+  { name: "Trimena", quarter: 1, quarterName: "Q1 Spring", baseDays: 31, arcDeg: 60, note: "Peak spring photoperiod expansion." },
+  { name: "Tetrena", quarter: 2, quarterName: "Q2 Summer", baseDays: 31, arcDeg: 90, note: "Summer Solstice opens Tetrena (2026-06-21 = Tetrena 1; +/- 1d across 33yr cycle)." },
+  { name: "Pentena", quarter: 2, quarterName: "Q2 Summer", baseDays: 31, arcDeg: 120, note: "Peak continental thermal lag (~+35d after solstice)." },
+  { name: "Hexena", quarter: 2, quarterName: "Q2 Summer", baseDays: 31, arcDeg: 150, note: "Late summer warmth as daylight declines." },
+  { name: "Heptena", quarter: 3, quarterName: "Q3 Autumn", baseDays: 30, arcDeg: 180, note: "Autumn Equinox opens Heptena (2026-09-22 = Heptena 1; +/- 1d across 33yr cycle)." },
+  { name: "Octena", quarter: 3, quarterName: "Q3 Autumn", baseDays: 30, arcDeg: 210, note: "Rapid cooling and geomagnetic equinox tail." },
+  { name: "Ennena", quarter: 3, quarterName: "Q3 Autumn", baseDays: 30, arcDeg: 240, note: "Deepening evening darkness approaching winter solstice." },
+  { name: "Decena", quarter: 4, quarterName: "Q4 Winter", baseDays: 30, arcDeg: 270, note: "Winter Solstice opens Decena (2026-12-21 = Decena 1, Sgr A* axis; +/- 1d across 33yr cycle)." },
+  { name: "Hendena", quarter: 4, quarterName: "Q4 Winter", baseDays: 30, arcDeg: 300, note: "Peak continental winter cold (~+33d after solstice)." },
+  { name: "Dodena", quarter: 4, quarterName: "Q4 Winter", baseDays: 29, arcDeg: 330, note: "Final arc before the next Vernal Equinox (30d in leap years)." },
 ];
 
 const ROMAN_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
