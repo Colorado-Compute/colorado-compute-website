@@ -1,5 +1,5 @@
 // Progressive enhancement for /compute/: Ladder Quest XP explorer,
-// Solar Campus Capital Stack scenario switcher, and 50-Week Solar Calendar converter.
+// Solar Campus Capital Stack scenario switcher, and Holocene Earth Calendar converter.
 import {
   COMPUTE_LADDER,
   QUANTUM_BESIDE,
@@ -97,6 +97,9 @@ if (root) {
   const outWeek = root.querySelector<HTMLElement>("[data-solar-week]");
   const outStatus = root.querySelector<HTMLElement>("[data-solar-status]");
   const outNote = root.querySelector<HTMLElement>("[data-solar-note]");
+  const lblBlock = root.querySelector<HTMLElement>("[data-lbl-block]");
+  const lblWeek = root.querySelector<HTMLElement>("[data-lbl-week]");
+  const lblStatus = root.querySelector<HTMLElement>("[data-lbl-status]");
   let calMode: CalendarSystem = "holocene";
 
   function applyCalMode(mode: CalendarSystem) {
@@ -105,6 +108,9 @@ if (root) {
     modeBtns.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.calMode === mode));
     });
+    if (lblBlock) lblBlock.textContent = mode === "holocene" ? "Quarter / Orbital" : "ISO Date";
+    if (lblWeek) lblWeek.textContent = mode === "holocene" ? "Lunar Day" : "Holocene Earth";
+    if (lblStatus) lblStatus.textContent = mode === "holocene" ? "Mean Solar Arc" : "System";
     if (dateInput?.value) updateCalendar(dateInput.value);
   }
 
@@ -120,11 +126,15 @@ if (root) {
       } else {
         if (outDoy) outDoy.textContent = conv.romanLabel;
         if (outBlock) outBlock.textContent = `ISO ${conv.isoDate}`;
-        if (outWeek) outWeek.textContent = `Holocene Earth: ${conv.formattedCompact}`;
+        if (outWeek) outWeek.textContent = conv.formattedCompact;
         if (outStatus) outStatus.textContent = "Legacy Roman Empire Grid";
-        if (outNote) outNote.textContent = "Compatibility mode anchored to 153 BCE Jan 1 consul shift. Switch back to Holocene Earth for solstice-locked dates.";
+        if (outNote) outNote.textContent = "Compatibility mode anchored to 153 BCE Jan 1 consul shift. Switch back to Holocene Earth for equinox-anchored dates.";
       }
     } catch {
+      if (outDoy) outDoy.textContent = "Invalid date";
+      if (outBlock) outBlock.textContent = "";
+      if (outWeek) outWeek.textContent = "";
+      if (outStatus) outStatus.textContent = "";
       if (outNote) outNote.textContent = "Enter a valid calendar date such as 2026-12-31.";
     }
   }

@@ -213,15 +213,15 @@ const defaultHec = toHoloceneEarth("2026-12-31");
             <strong data-solar-doy>{defaultHec.monthName} {defaultHec.dayInMonth}, {defaultHec.holoceneYear}</strong>
           </div>
           <div class="ch-cal-metric">
-            <span class="source-line">Quarter / Orbital</span>
+            <span class="source-line" data-lbl-block>Quarter / Orbital</span>
             <strong data-solar-block>{defaultHec.quarterName} (Day {defaultHec.dayOfYear}/{defaultHec.yearLength})</strong>
           </div>
           <div class="ch-cal-metric">
-            <span class="source-line">Lunar Day</span>
+            <span class="source-line" data-lbl-week>Lunar Day</span>
             <strong data-solar-week>{defaultHec.lunarGlyph} {defaultHec.lunarDayLabel}</strong>
           </div>
           <div class="ch-cal-metric">
-            <span class="source-line">Solar Position</span>
+            <span class="source-line" data-lbl-status>Mean Solar Arc</span>
             <strong data-solar-status>{defaultHec.solarArcDeg.toFixed(1)} deg solar arc</strong>
           </div>
         </div>
@@ -388,11 +388,11 @@ const defaultHec = toHoloceneEarth("2026-12-31");
   .ch-dl dt { font-weight: 700; color: var(--color-ink); }
   .ch-dl dd { color: var(--color-stone); text-align: right; }
 
-  .ch-cal-box { padding: var(--space-5); display: grid; gap: var(--space-4); background: #FFFFFF; border: 1px solid #00197028; color: #001970; }
-  .ch-cal-box[data-cal-system="holocene"] { background: #FAF3DD; border-color: #D9A400; }
+  .ch-cal-box { color-scheme: only light; padding: var(--space-5); display: grid; gap: var(--space-4); background: #FFFFFF; border: 1px solid #00197028; color: #001970; }
+  .ch-cal-box[data-cal-system="holocene"] { background: #FAF3DD; border-color: #9E8107; }
   .ch-cal-box[data-cal-system="roman"] { background: #FEEFEF; border-color: #DE565D; }
   .ch-cal-mode-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 8px; background: #FFFFFF; border: 1px solid #D8DEEA; margin-block-end: var(--space-3); }
-  .ch-mode-btn { min-height: 36px; padding: 0 var(--space-3); border-radius: 6px; border: 1px solid transparent; background: transparent; color: #001970; font-size: var(--text-caption); font-weight: 700; cursor: pointer; }
+  .ch-mode-btn { min-height: 44px; padding: 0 var(--space-3); border-radius: 6px; border: 1px solid transparent; background: transparent; color: #001970; font-size: var(--text-caption); font-weight: 700; cursor: pointer; }
   .ch-mode-hec[aria-pressed="true"] { background: #FFD100; border-color: #001970; color: #001970; }
   .ch-mode-rec[aria-pressed="true"] { background: #C3002F; border-color: #C3002F; color: #FFFFFF; }
   .ch-label { display: block; font-size: var(--text-subhead); font-weight: 700; margin-block-end: var(--space-2); }
